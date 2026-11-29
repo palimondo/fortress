@@ -1,0 +1,7 @@
+(* An object's value parameters name its fields, so a component's object Np(z: ZZ32) does not satisfy its api's Np(a: ZZ32) (source-code.tex, subsection "Export Statements"). *)
+component ExportValueParameterNames
+export ExportValueParameterNames
+
+object Np(z: ZZ32) end
+
+end

@@ -719,12 +719,17 @@ object ExportChecker {
     left.length == right.length &&
     (left, right).zipped.forall((l,r) => equalParams(l,r))
 
-  /* Returns true if two optional lists of parameters are same. */
+  /* Returns true if two optional lists of an object's value parameters are
+   * same.  They name the object's fields, so their names count too, in their
+   * order; a function's parameter names do not (equalListParams).
+   */
   private def equalOptListParams(left: Option[List[Param]],
                                  right: Option[List[Param]]): Boolean =
     (left, right) match {
       case (None, None) => true
-      case (Some(paramL), Some(paramR)) => equalListParams(paramL, paramR)
+      case (Some(paramL), Some(paramR)) =>
+        equalListParams(paramL, paramR) &&
+        (paramL, paramR).zipped.forall((l, r) => equalNames(l.getName, r.getName))
       case _ => false
     }
 
