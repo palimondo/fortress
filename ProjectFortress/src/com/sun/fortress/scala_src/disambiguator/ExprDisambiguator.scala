@@ -506,6 +506,14 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         }
         SOpExpr(info, new_op, walk(args).asInstanceOf[List[Expr]])
 
+      // A link of a chain checks its OpRef as an OpExpr does.
+      case SLink(info, op, expr) =>
+        val new_op = opRefHelper(op).getOrElse {
+          error("Operator " + op.getNames.get(0).stringName + " is not defined.", op)
+          walk(op).asInstanceOf[FunctionalRef]
+        }
+        SLink(info, new_op, walk(expr).asInstanceOf[Expr])
+
       case SLabel(info, name, body) =>
         checkForShadowingLabel(name)
         val old_labels = labels
