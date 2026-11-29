@@ -21,6 +21,7 @@ tests/AsIfCallsWalk.fss	prelude
 tests/AsIfOverloadedMethodWalk.fss	one
 tests/BadEncloser.fss	one
 tests/BooleanEquivalenceWalk.fss	one
+tests/BooleanOplusNandNorMajorityWalk.fss	one
 tests/BooleanOps.fss	one
 tests/BuiltinBound.fss	prelude
 tests/CharAsStringSupplementaryWalk.fss	one
