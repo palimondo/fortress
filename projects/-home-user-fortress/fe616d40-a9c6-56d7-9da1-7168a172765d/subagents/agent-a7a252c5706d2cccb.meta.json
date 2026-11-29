@@ -1,1 +1,1 @@
-{"agentType":"general-purpose","isBuiltIn":true,"description":"Fable check of run 2's record","toolUseId":"toolu_01DubrQ8YEQreXy1pqSMmFfK","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"fable","pickedEffortModel":"claude-fable-5-2"}
+{"agentType":"general-purpose","isBuiltIn":true,"description":"Fable check of run 2's record","toolUseId":"toolu_01DubrQ8YEQreXy1pqSMmFfK","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"fable","pickedEffortModel":"claude-fable-5-2","finished":true}
