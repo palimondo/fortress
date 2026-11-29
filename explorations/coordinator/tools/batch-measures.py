@@ -45,8 +45,10 @@ def rung_of(label):
 # so that a quoted key such as "ant compileAll deletes the caches folder" is not one. The command a
 # `bash -c '...'` or `sh -c '...'` runs, as in the skill's detached form (its session.md, "Long commands"),
 # is split into segments too, so that `( ant compileAll ) > log 2>&1` inside it is one; a single-quoted
-# argument of any other command, such as a grep pattern, is not.
-BUILD_SEG = re.compile(r'^\(?\s*ant(\s+-\S+)*(\s+\w+)*?\s+(compileAll|clean)\s*\)?\s*(\d?>.*)?\)?$')
+# argument of any other command, such as a grep pattern, is not. The ant command may follow nice, as
+# `nice -n 19 ant compileAll`, which climb batch 36's rung K ran three times (reviews/batch-36-review.md,
+# process finding 7).
+BUILD_SEG = re.compile(r'^\(?\s*(nice(\s+-n\s*-?\d+|\s+-\d+)?\s+)?ant(\s+-\S+)*(\s+\w+)*?\s+(compileAll|clean)\s*\)?\s*(\d?>.*)?\)?$')
 LIBRARY_SEG = re.compile(r'fortress compile \S*CompilerLibrary')
 SHELL_C = re.compile(r"\b(?:bash|sh)\s+-c\s+'([^']*)'")
 

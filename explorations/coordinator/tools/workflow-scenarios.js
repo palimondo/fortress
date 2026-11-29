@@ -155,7 +155,12 @@ const SPEC_ONLY = ['Specification/appendices/changes.tex', 'explorations/compile
 // after: the agents after the scatter, in order. agentsPrefix: every agent, in order (S<n> is the n-th rung of the
 // scatter). landed, held, items, states: the result.
 const SCEN = [
-  { name: 'R1 every agent approves; no skill text, no cold read', over: {}, after: 'gather, gate, review, commit', landed: true, states: { R0: 'approved', R1: 'approved' }, itemsLack: ['microgpt-walk.1', 'skill-touched.1'] },
+  { name: 'R1 every agent approves; no skill text, no cold read', over: {}, after: 'gather, gate, review, commit', landed: true, states: { R0: 'approved', R1: 'approved' }, itemsLack: ['microgpt-walk.1', 'skill-touched.1'],
+    // climb batch 36's review, process findings 1 to 5: step 7's failing candidates listed by the gate and routed by the
+    // review; a plain test's cases read against the text, with fortress typecheck; the gather's cycle rule and its one-library
+    // tests in one junit.sh call; the review's own clause of the specification
+    promptHas: { gate: ['whose kind is candidate and whose verdict is FAIL'], review: ['Return each in candidatesRouted', 'no stage of the gate reads Specification/'],
+      gather: ['gives way first', 'never a whole track, ant testOneLibrary among them'], ['skeptic:' + R(0)]: ['run fortress typecheck once on the test'], ['rung:' + R(0)]: ['run fortress typecheck on it once with your build'] } },
   { name: 'M1 the microGPT walk check fails one program: listed, the push not held', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptWalk: MG_PASS.split('\n')[0] + '\nVERDICT: 6 PASS, 1 FAIL of 7 -- FAILED\nrc=0', summary: 's' }) },
     after: 'gather, gate, review, commit', landed: true, items: ['microgpt-walk.1'] },
   { name: 'M2 the microGPT walk check did not finish: listed', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptWalk: 'the run was refused', summary: 's' }) },
