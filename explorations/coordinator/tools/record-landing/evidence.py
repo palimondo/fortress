@@ -14,7 +14,8 @@ plan.md's stale list is cut:
                sections that it cites, each printed once at the end and cut at SECTION_BYTES
   rows.md      each gap-ledger row that the range opened, closed, rewrote or noted, with its claim
   cites.md     each other entry, review-queue item and INDEX line that names a changed entry or row, with
-               its file, its line and the sentence that names it
+               its file, its line and the sentence that names it; then, linked or not, the entries that
+               share terms with each changed entry (code spans and rows), for the sort's search by subject
   plan.md      PLAN.md's headings, the PLAN lines that the batch added, the other PLAN lines that name
                a changed entry or row, and the lines that look stale at AT: plan-moves.py --stale-at AT, each
                line whose own review-queue item is settled, each list of items that disagrees with the
@@ -400,7 +401,7 @@ def queue_items(text):
 
 
 def cites_md():
-    out = ['<!-- The record-landing workflow\'s evidence of what names a changed entry or row: each other FACTS or POSITIONS entry, review-queue item and INDEX line at %s that names an entry or a gap-ledger row that %s..%s changed, written by evidence.py. -->' % (AT, BASE, AT), '',
+    out = ['<!-- The record-landing workflow\'s evidence of what names a changed entry or row: each other FACTS or POSITIONS entry, review-queue item and INDEX line at %s that names an entry or a gap-ledger row that %s..%s changed, and the entries that share terms with a changed entry, linked or not, written by evidence.py. -->' % (AT, BASE, AT), '',
            '# What names a changed entry or row', '',
            'The changed entries are those of `entries.md`, the changed rows those of `rows.md`. PLAN.md\'s lines are in `plan.md`. '
            'Each line below: the file and line, what it names, then each sentence that names it.', '']
@@ -437,7 +438,51 @@ def cites_md():
             out.append('- INDEX.md:%d, `%s`, names %s: %s' % (i, m.group(1) if m else '?', describe(ents, rows), ' | '.join(sentences_at(ln, spans))))
     if not n:
         out.append('None.')
-    return '\n'.join(out)
+    return '\n'.join(out + shared())
+
+
+# ---------------------------------------------------------------- the entries that share terms, linked or not
+
+SPAN = re.compile(r'`([\w#/\\.\[][^`\n]{3,79})`')     # a span opens with a word character or a path's: no stray text between two spans
+COMMON = 15             # a term that more entries hold than this says nothing of a subject
+SHARE_MAX = 10          # entries listed for each changed entry
+
+
+def terms_of(text):
+    """The terms of an entry: each code span of four characters or more, and each gap-ledger row that it names."""
+    return {'`%s`' % s.strip() for s in SPAN.findall(text)} | {'row %d' % n for n, _ in rows_named(text)}
+
+
+def shared():
+    live = [e for k, name in R.FILES.items() for e in R.RecordFile(k, name, show(AT, COORD + name)).entries if e.key]
+    terms = {e.key: terms_of(e.line) for e in live}
+    links = {e.key: {'%s-%s' % (m.group(1), m.group(2)) for m in R.POINTER.finditer(e.line)} for e in live}
+    df = collections.Counter(t for ts in terms.values() for t in ts)
+    out = ['', '## The entries that share terms with a changed entry, linked or not', '',
+           'For each entry of `entries.md` that stands at %s: each other entry that shares with it two terms, one gap-ledger row, '
+           'or one term that at most three entries hold. A term is a code span of four characters or more, or a row that the '
+           'entry names; a term that more than %d entries hold is left out. "linked" marks a pair of which one names the other. '
+           'At most %d for each entry, those with the most shared terms first. Search further with `facts-extract.sh \'WORDS\'`.'
+           % (AT, COMMON, SHARE_MAX), '']
+    n = 0
+    for k in CHANGED:
+        if k not in terms:
+            continue
+        mine = {t for t in terms[k] if df[t] <= COMMON}
+        hits = []
+        for e in live:
+            s = mine & terms[e.key] if e.key != k else set()
+            if len(s) >= 2 or any(t.startswith('row ') or df[t] <= 3 for t in s):
+                hits.append((-len(s), R.sort_key(e.key), e.key, sorted(s)))
+        if not hits:
+            continue
+        n += 1
+        hits.sort()
+        out.append('- %s: %s' % (k, '; '.join('%s (%s%s)' % (o, clip(', '.join(s), 160), '; linked' if o in links[k] or k in links[o] else '')
+                                              for _, _, o, s in hits[:SHARE_MAX])))
+    if not n:
+        out.append('None.')
+    return out
 
 
 # ---------------------------------------------------------------- PLAN

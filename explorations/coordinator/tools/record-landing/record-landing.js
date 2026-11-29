@@ -1,13 +1,13 @@
 export const meta = {
   name: 'record-landing',
-  description: 'The record brought in line with a landed batch, in a worktree of its own: the evidence script and an Opus sort by home and weight; the entries and routing writers as two headless Opus streams with the mechanical checks; a checker and a cold read; one fix round; a judge who applies or holds each change once, makes two commits on the branch and writes diff.md; then, past the judge\'s checks, the commits landed on main and pushed, the worktree and branch removed, and the orientation update run as a child workflow on the entries the landing changed; then the skill writer installs what the orientation judge accepts and brings fortress-repo in line with the landing, a cold read of its commits, the writer\'s fixes, the page of fortress-repo\'s changes, and the pushes; then the revival page\'s update script, its commit and push, and the page republished by its URL, ending in one line for the coordinator\'s chat message',
+  description: 'The record brought in line with a landed batch, in a worktree of its own: the evidence script and an Opus sort by home and weight; the entries and routing writers as two headless Opus streams with the mechanical checks; a checker and a cold read; one fix round; a judge who applies or holds each change once, makes two commits on the branch and writes diff.md; then, past the judge\'s checks, the commits landed on main and pushed, the worktree and branch removed, where the run ends; a second run on its result (args.after): the orientation update run as a child workflow on the entries the landing changed; then the skill writer installs what the orientation judge accepts and brings fortress-repo in line with the landing, a cold read of its commits, the writer\'s fixes, the page of fortress-repo\'s changes, and the pushes; then the revival page\'s update script, its commit and push, and the page republished by its URL, ending in one line for the coordinator\'s chat message',
   phases: [
     { title: 'Sort', detail: 'prepare.sh makes the worktree and the evidence; the sorter writes owed.md, one line per change', model: 'opus' },
     { title: 'Write', detail: 'a Sonnet driver starts the entries and routing writers, two headless Opus streams, then checks.sh 1', model: 'sonnet' },
     { title: 'Check', detail: 'the checker and the clarity cold reader, side by side', model: 'opus' },
     { title: 'Fix', detail: 'both writers once more, in the same streams, then checks.sh 2', model: 'sonnet' },
     { title: 'Judge', detail: 'apply or hold each change once; final.sh checks and commits twice on the branch; diff.md', model: 'opus' },
-    { title: 'Land', detail: 'the two commits onto main (a fast-forward, or a cherry-pick if main moved), the checks on main, the three pushes, the worktree and branch removed; then the orientation update, a child workflow', model: 'sonnet' },
+    { title: 'Land', detail: 'the two commits onto main (a fast-forward, or a cherry-pick if main moved), the checks on main, the three pushes, the worktree and branch removed; the first run ends here, and the second run starts with the orientation update, a child workflow', model: 'sonnet' },
     { title: 'Skills', detail: 'skills.sh writes the task from the landed diff.md and the orientation judgement; the skill writer, a headless Opus session, installs and edits fortress-repo and commits on main', model: 'sonnet' },
     { title: 'Cold read', detail: 'the changed parts read as a worker new to the repository', model: 'opus' },
     { title: 'Fixes', detail: 'the same writer fixes the cold read\'s flags and commits', model: 'sonnet' },
@@ -37,9 +37,13 @@ const SONNET = FABLE_WEEK ? { model: 'fable', effort: 'low' } : { model: 'sonnet
 // the entries the landing changed (README.md, "Landing its result"); then the skill update, its cold read, its
 // fixes, the page and the pushes (README.md, "The skill update"); then the revival page's update, its commit, its
 // push and its republish (README.md, "The revival page"). A replay lands nothing and runs no update.
+// The run ends when the record is pushed. The stages from the orientation update on run as a second run of this
+// script, which the coordinator starts with the first run's result as args.after (README.md, "Running it").
 const T = '/home/user/fortress/explorations/coordinator/tools/record-landing/'
 const RC = '/home/user/fortress/explorations/coordinator/tools/record-clarity/'
-if (!args || !args.batch || !args.base || !args.landing) throw new Error('args: { batch, base, landing, at (a replay only) }')
+const MAIN = '/home/user/fortress'
+if (!args || !args.batch || !args.base || !args.landing) throw new Error('args: { batch, base, landing, at (a replay only), after (the second run only) }')
+const AFTER = args.after || null
 const N = String(args.batch)
 const BASE = String(args.base)
 const LANDING = String(args.landing)
@@ -75,6 +79,8 @@ const drive = (n) => {
 4. Your final message: the last 80 lines of ${log}, verbatim.`, { label: n === 1 ? 'write' : 'fix', phase: n === 1 ? 'Write' : 'Fix', ...SONNET })
 }
 
+let result, l
+if (!AFTER) {   // the first run: Sort to Land, to the record's push. The block is not indented, so that its stages read as before.
 phase('Sort')
 const s = await agent(`Read your brief and follow it: ${T}sort.md\n\n${where}\nFirst run, exactly: ${T}prepare.sh ${N} ${BASE} ${LANDING} ${AT} ${WT} ${BRANCH}`,
   { label: 'sort', phase: 'Sort', ...OPUS, schema: SORT })
@@ -97,7 +103,7 @@ phase('Judge')
 const j = await agent(`Read your brief and follow it: ${T}judge.md\n\n${where}`, { label: 'judge', phase: 'Judge', ...OPUS })
 log(`judged: ${cut(j, 200)}`)
 
-const result = {
+result = {
   batch: N, worktree: WT, branch: BRANCH, run: RUN, diff: RUN + 'diff.md',
   sort: { counts: s.counts, orientation: s.orientation, curator: s.curator, summary: cut(s.summary, 1200) },
   write: cut(w1, 1500), checks: checks.map(c => cut(c, 800)), fix: cut(w2, 1500), judge: cut(j, 2000),
@@ -106,9 +112,8 @@ if (args.at) return result   // a replay lands nothing on main
 if (!j) return Object.assign(result, { stopped: 'the judge returned nothing: nothing landed; read its transcript and the run folder before a resume' })
 
 // The landing (curator, 2026-11-03 06:2x, HELD.md): the commits go onto main in this run, and the orientation
-// update follows in the same chain. A fast-forward keeps the judge's hashes when main has not moved since AT; a
+// update follows in the second run. A fast-forward keeps the judge's hashes when main has not moved since AT; a
 // cherry-pick lands the same two commits when it has. The judge's diff.md, "Next", gives the update's entries.
-const MAIN = '/home/user/fortress'
 const LAND = {
   type: 'object',
   properties: {
@@ -125,7 +130,7 @@ const LAND = {
   required: ['landed', 'how', 'commits', 'pushed', 'facts', 'stopped', 'summary'],
 }
 phase('Land')
-const l = await agent([
+l = await agent([
   'You land the record-landing run of climb batch ' + N + ' on main. You run commands and report; you judge nothing and write no file. You work in the main tree, ' + MAIN + ', on the branch main, and read the worktree ' + WT + ' (branch ' + BRANCH + '). AT is in ' + RUN + 'run.env. Another agent may commit in the main tree meanwhile: on an index.lock error, wait five seconds and retry, up to four times; leave other uncommitted edits in the main tree alone.',
   '',
   'The judge\'s commits on the branch may have been made by the coordinator, who ran final.sh again after a stop at step 1 with the cause fixed: take them as the judge\'s. ' +
@@ -143,6 +148,13 @@ const l = await agent([
 result.land = l
 if (!l || !l.landed) return Object.assign(result, { stopped: 'nothing landed: ' + (l ? l.stopped : 'the lander returned nothing; read its transcript, git -C ' + MAIN + ' log origin/main..main and the branch before a resume') })
 if (l.stopped) return Object.assign(result, { stopped: 'landed on the local main, not all pushed, no orientation update: ' + l.stopped })
+return Object.assign(result, { next: 'landed and pushed; the second run, on this result: Workflow({ scriptPath: \'' + T + 'record-landing.js\', args: { batch: \'' + N + '\', base: \'' + BASE + '\', landing: \'' + LANDING + '\', after: <this result> } })' })
+}   // the end of the first run
+
+// The second run: its input is the first run's result, whose land holds the landed commits and the facts list.
+if (!AFTER.land || !AFTER.land.landed || AFTER.land.stopped) throw new Error('args.after: the first run\'s result, landed and pushed (its land.landed true and land.stopped empty)')
+l = AFTER.land
+result = { batch: N, after: 'the second run, after the landing of ' + (l.commits || []).join('; ') }
 
 // The orientation update, the child workflow (one level deep), on the entries diff.md's "Next" names. With no
 // entry there, the update has nothing to judge, and the skill update below still runs on diff.md's skill lines.

@@ -4,8 +4,7 @@
 For each FACTS or POSITIONS entry whose line in the worktree WT differs from its line at AT, the commit
 that the worktree was made at: its number, its characters at AT and now, the change, and whether it stands
 over the record's 600, the size that record.py reports. An entry already over 600 at AT that grew is marked
-"grew past 600": the judge holds it unless the clause that its change owes alone explains the growth
-(judge.md). The last line names each such entry. Information only; exit 0.
+"grew past 600", and the last line names each such entry. Information only; exit 0.
 """
 import argparse
 import os
