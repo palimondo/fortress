@@ -14,7 +14,8 @@
 
 - Close row 1110: `ledger.py close 1110 --commit 754d937430 --test ProjectFortress/tests/ExitOutOfTryAtomicWalk.fss` (the hash as it lands on main).
 - Close row 1111: `ledger.py close 1111 --commit 754d937430 --test ProjectFortress/tests/ThrowOutOfTryAtomicWalk.fss`.
-- No new row (no NEW-T-n), and no note: the rung measured no other defect. Row 952 (a `tryatomic` inside `atomic`) is unchanged, since the branch it names is not touched. No row line is given, so none was linted.
+- Note on row 1041 (the skeptic's program `SkTaLateExit`, a late exit called inside a `tryatomic` from a `try` with `catch e Exception =>`): under walk the late exit now leaves a `tryatomic` as it leaves an `atomic` block, so the block's write is kept and the `try` takes it, 'caught exception', 't=4', at one thread and four; on the base it ended the run, 'java.lang.RuntimeException: java.lang.RuntimeException: ... exit from nonexistent label block gone'. The `atomic` form of the same program prints 'caught exception', 't=4' on both codes. Append to row 1041's notes: "Under walk a late exit out of a `tryatomic` that no `atomic` encloses commits and is caught as out of `atomic`, since rows 1110 and 1111's fix."
+- No new row (no NEW-T-n): the rung measured no other defect. Row 952 (a `tryatomic` inside `atomic`) is unchanged, since the branch it names is not touched. No row line is given, so none was linted.
 
 ## Handover
 
