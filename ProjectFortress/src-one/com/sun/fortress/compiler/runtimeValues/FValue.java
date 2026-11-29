@@ -12,10 +12,9 @@
 package com.sun.fortress.compiler.runtimeValues;
 
 /**
- * The second set's FValue, for the one library: the first set's, with asString typed at
- * FValue, so that the run time names no class of the compiler's prelude.  The first set's
- * answers the prelude's String, which compiled generic code reaches through the payload
- * classes' bridges.
+ * The second set's FValue, for the one library: the first set's, with asString typed at the
+ * one library's String, so that the run time names no class of the compiler's prelude, and a
+ * compiled call of asString on a payload class, from a generic body, finds it here.
  */
 public abstract class FValue implements fortress.AnyType.Any {
     
@@ -24,12 +23,22 @@ public abstract class FValue implements fortress.AnyType.Any {
         return null;
     }
     
-    public FValue asString() {
-        return FJavaString.make("Bogus value from FValue.asString()"); /* replaced in generated code; necessary for primitive hierarchy */
+    public fortress.FortressLibrary.String asString() {
+        return (fortress.FortressLibrary.String) FJavaString.make("Bogus value from FValue.asString()"); /* replaced in generated code; necessary for primitive hierarchy */
     }
     
+    /**
+     * The text of the value's asString.  A string's asString can be the string itself, as a
+     * CatString's is: its text is then that of its flat form, a FlatString, whose toString
+     * gives its characters.
+     */
     public String toString() {
-        return this.asString().toString();
+        fortress.FortressLibrary.String s = this.asString();
+        if (s == this) {
+            s = s.asFlatString();
+            if (s == this) return super.toString();
+        }
+        return s.toString();
     }
 
 }

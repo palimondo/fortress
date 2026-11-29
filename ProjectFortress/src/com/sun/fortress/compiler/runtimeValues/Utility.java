@@ -12,7 +12,9 @@
 package com.sun.fortress.compiler.runtimeValues;
 
 import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Modifier;
 
 import com.sun.fortress.compiler.runtimeValues.FException;
 import com.sun.fortress.compiler.runtimeValues.FString;
@@ -36,9 +38,27 @@ public final class Utility {
     }
 
     /**
+     * The exception object of the class c without value parameters: the object's one instance,
+     * which the code generator keeps in the class's static field ONLY
+     * (NamingCzar.SINGLETON_FIELD_NAME), so that the raised exception is the object itself;
+     * by the constructor without parameters for a class without that field.
+     */
+    private static FValue singletonException(Class<?> c)
+        throws NoSuchMethodException, InstantiationException, IllegalAccessException, InvocationTargetException {
+        try {
+            Field only = c.getField("ONLY");
+            if (only.getDeclaringClass() == c && Modifier.isStatic(only.getModifiers()) && only.getType() == c) {
+                return (FValue) only.get(null);
+            }
+        } catch (NoSuchFieldException x) {
+        }
+        return (FValue) c.getConstructor().newInstance();
+    }
+
+    /**
      * The exception object name with the message msg: by its constructor over the library's
-     * String, or, for an object without one, as the one library's IOFailure, by its
-     * constructor without parameters.
+     * String, or, for an object without one, as the one library's IOFailure, the object
+     * itself (singletonException).
      */
     public static FException makeFortressException(String name, String msg) {
 	try {
@@ -47,7 +67,7 @@ public final class Utility {
 	    try {
 		fortressIOException = c.getConstructor(new Class[]{ Class.forName(LibraryNames.stringClass(), false, c.getClassLoader()) });
 	    } catch (NoSuchMethodException x) {
-		return new FException((FValue) c.getConstructor().newInstance());
+		return new FException(singletonException(c));
 	    }
 	    return new FException((FValue)fortressIOException.newInstance(FJavaString.make(msg == null ? "" : msg)));
 	} catch (ClassNotFoundException x) {
@@ -65,8 +85,7 @@ public final class Utility {
 
     public static FException makeFortressException(String name) {
 	try {
-	    Constructor fortressIOException = exceptionClass(name).getConstructor();
-	    return new FException((FValue)fortressIOException.newInstance());
+	    return new FException(singletonException(exceptionClass(name)));
 	} catch (ClassNotFoundException x) {
 	    throw new FortressImplementationError(x);
 	} catch (NoSuchMethodException x) {

@@ -1,0 +1,13 @@
+(* Under the one library's selection, a compiled program whose fail of a long concatenated string no catch takes reports the exception's own asString, the whole message. *)
+component OneLibraryUncaughtLongFail
+export Executable
+
+repeated(n: ZZ32): String = if n = 0 then "END" else "abcdefghij" || repeated(n - 1) end
+
+run(): () = do
+  message = repeated(60)
+  println("REACHED")
+  fail(message)
+end
+
+end

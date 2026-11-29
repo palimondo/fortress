@@ -1,0 +1,5 @@
+# The program that compares the exception that a ZZ32 sum's overflow raises with its object, compiled, runs and finds it the object itself.
+tests=HelperRaiseSingletonCompiled
+link
+run
+run_out_contains=PASS

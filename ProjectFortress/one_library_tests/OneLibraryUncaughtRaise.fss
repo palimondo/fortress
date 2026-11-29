@@ -1,4 +1,4 @@
-(* Under the one library's selection, a compiled program whose IntegerOverflow no catch takes exits non-zero, naming the exception's class with the run time's placeholder for its string. *)
+(* Under the one library's selection, a compiled program whose IntegerOverflow no catch takes exits non-zero, its report naming the exception's class and the exception's own asString. *)
 component OneLibraryUncaughtRaise
 export Executable
 

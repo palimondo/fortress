@@ -9,6 +9,12 @@ import com.sun.fortress.compiler.runtimeValues.RTTI;
  * classes of FortressLibrary's jar, which comes first on the class path, take their place.
  */
 public class FortressLibrary {
+    /** The library's String, with the two getters that the second set's FValue calls. */
+    public static interface String extends fortress.AnyType.Any {
+        public String asString();
+        public String asFlatString();
+    }
+
     public static interface JavaBufferedReader extends fortress.AnyType.Any {
         public static class RTTIc extends RTTI {
             public RTTIc(Class javaRep) { super(javaRep); }

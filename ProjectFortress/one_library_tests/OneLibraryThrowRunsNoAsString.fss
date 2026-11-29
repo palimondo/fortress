@@ -1,0 +1,22 @@
+(* Under the one library's selection, a compiled throw raises its exception without running the exception's asString, so a catch takes an exception whose asString fails. *)
+component OneLibraryThrowRunsNoAsString
+export Executable
+
+object Odd extends UncheckedException
+  getter asString(): String = do fail("the asString of Odd ran"); "never" end
+end
+
+caughtOdd(): Boolean =
+  try
+    throw Odd
+  catch e
+    Odd => true
+  end
+
+run(): () = do
+  println("REACHED")
+  assert(caughtOdd(), "the throw of Odd is caught as Odd")
+  println("PASS")
+end
+
+end
