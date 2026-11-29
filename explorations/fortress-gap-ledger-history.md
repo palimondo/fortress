@@ -11711,3 +11711,33 @@ note added
 note added
 
 | 1095 | components of the one library that no stage checks hold getters whose return types are not subtypes of those of the getters they keep from being inherited: `Sparse`'s `indexValuePairs` at `Generator`, and `Random`'s proxies' `left`, `min`, `max`, `right` at `Maybe[\T\]` beside `Maybe[\U\]` | NEGATIVE-VERIFIED | library bug (library) | `advanced/overloading.tex`, "Declarations with Static Parameters" | none | climb batch 34 rung G | siblings: 993. `explorations/coordinator/tools/distance/run.sh` with its components the library's 40 others, at 721bd2b25b: 'For left, the return type of RandomGenWithDistribution[\T,U\]->Maybe[\T\] @ Random.fss:159:5-46 should be a subtype of the return type of Random.RandomGen[\U\]->Maybe[\U\] @ Random.fss:28:5-31:27'; `Library/Sparse.fss:26`, `:124`, `:168`; `Library/Random.fss:159-162`, `:175-178`. Random's objects extend `RandomGen[\U\]` with members at `T`, as their `random(): T`, refused on the base. `Library/PureList.fss:175-177` has the forms, unmeasured: its overloading stage crashes first. |
+
+### Row 579
+
+rewritten
+
+| 579 | against the one library the compiled checker refuses the floor and ceiling brackets of a `ZZ32` and of a numeral, and `round` of a radix-point numeral, as an ambiguous coercion, and types `round` of a `ZZ32` at `QQ`'s `ZZ` | NEGATIVE-VERIFIED | library gap vs spec (library) | `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/one_library_tests/XXXOneLibraryRoundNumeral.test` | climb batch 8 rung Q's skeptic and repair round | `Integral`'s body declares both brackets and `round(self)` (`Library/FortressLibrary.fss:794`) and its api does not, nor does `RR64`'s api declare the `round` of its body (`.fss:548`), so only `QQ`'s (`.fsi:444`) and `RR32`'s apply: `round(3.5)` gives "Ambiguous coercion in call to function round: ... QQ->ZZ; RR32->ZZ64." (the reproducer; walk runs it). Repair: the two apis state them. The brackets' and the `ZZ32`'s cases are seen by no gated program before the switch-over (`compile-ladder/rung-numeral-library/REPORT.md` section 6). Step 7 of climb batch 36b's gate: also tests/NativeHelperFamilyFloatWalk.fss:251 (an RR64's round) and tests/NumeralTypesWalk.fss:74. full text: history, row 579 |
+
+### Row 1000
+
+rewritten
+
+| 1000 | the one library's `RR64` declares `round(self): ZZ64` once, in its component and not in its api, over a helper that answers `long`; P-68 asks `ZZ` for a float's `round`, which is row 330's | NEGATIVE-BOUNDED | library bug (library) | `basic-lib/numbers.tex`, "Rational Numbers" | `ProjectFortress/tests/RoundHalfEvenRungR.fss` | number-object merge probe | siblings: 330, 439. `Library/FortressLibrary.fss:548`, at 046c410c43, binds `simpleDoubleArith.doubleRound`; the api's `RR64` (`Library/FortressLibrary.fsi:292-387`) declares no `round`, where `RR32`'s api does (`ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:114`). Under walk `round(2.5).ilkName` prints `ZZ64`. The reproducer asserts the values, not the type. Not investigated: whether the checker should refuse an object's functional method whose return type is not below the trait's (row 993 holds a getter of that kind). |
+
+### Row 1150
+
+rewritten
+
+| 1150 | on the compiled path a component's own top-level declaration at the parameter types of a library's boolean operator stops the code generator, 'malformed overload set not rejected': `opr XOR(a: Boolean, b: Boolean)` under either library, `opr NAND` under the one library; walk runs the component's own | CONTESTED | implementation gap (codegen) | `advanced/overloading.tex`, "Declarations with Static Parameters" | none | climb batch 36b rung B's skeptic | siblings: 237, 814, 1142. A program declaring `opr XOR(a: Boolean, b: Boolean): Boolean = false` and printing `t XOR t`: `fortress compile` on the base under the prelude, and on rung B under the one library, 'Likely bug in static analysis, apparently malformed overload set not rejected for SkOwnXor..XOR(a:Boolean, b:Boolean):Boolean'; walk on both prints 'own XOR: false'. Rung B's four names join the set. Unsettled: the No Duplicates Rule against walk's component-wins reading (row 237). |
+
+### Row 237
+
+rewritten
+
+| 237 | a **component-level `opr` with exactly a library operator's parameter types but another result type is accepted, and wins**: `opr <(a: RR64, b: RR64): RR64` makes `2.0 < 3.0` evaluate to `99.0`, with no ambiguity error | POSITIVE-VERIFIED | — | silent | `explorations/apl/rung-3/t03_and.fss` | apl rung 3 | Case (b) of `t03_and.fss`. Sharpens row 218, where only the *more specific* overload won. APL's 0/1 scalar comparisons are thus reachable, at the price of changing every host use of `<` in the same component, the library's own included; rung 3 therefore declares the array shapes only, and `2<3` stays the host's `true`. A postfix `:` departs under walk: beside the one library's `opr (x:(ZZ32,ZZ32)):`, a component's `opr (x: (ZZ32, ZZ32)): : ZZ32 = 12` is not reached, `pr:` for `pr = (1, 2)` printing the library's range `([1,2,3,4,5... BY [2,3,4,5,6...)`; its `#` at the same type wins, `pr#` printing 12. full text: history, row 237 |
+
+### Row 1151
+
+rewritten
+
+| 1151 | compiled against the one library, an array literal of radix-point numerals bound at a declared `RR64` array type is refused, 'Right-hand side has type Array1[\OR(RadixPointNumeral[\2,1,10,0\], ...),0,3\], but declared type is Array1[\RR64,0,3\]'; walk binds it | CONTESTED | implementation gap (checker) | `basic/expressions/aggregate.tex`, "Array Expressions" | `ProjectFortress/tests/sequivTest.fss` | climb batch 36b review | The team's `g : RR64[3] = [ 0.0 1.0 3.14 ]` (`ProjectFortress/tests/sequivTest.fss:36`); the gate's step 7 on `3815c21612`, the one library's only error in the file; the count of 2026-11-24 stops it at typecheck too (`compile-ladder/suite-compiled-2026-11-24/programs.tsv`). The checker types the literal at the union of its elements' numeral types. Unsettled: P-173 lists a typed binding among the places that fix a numeral's type, and names no array literal's element; no gated one-library program binds such a literal. |
