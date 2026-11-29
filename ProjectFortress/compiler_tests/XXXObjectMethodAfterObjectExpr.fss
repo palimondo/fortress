@@ -1,5 +1,5 @@
 (* An object's method without a body is refused also where it follows a method whose body is an object expression. *)
-component ObjectMethodAfterObjectExprWalk
+component XXXObjectMethodAfterObjectExpr
 export Executable
 
 trait T end
@@ -9,8 +9,6 @@ object O
   n(): ZZ32
 end
 
-run(): () = do
-  println("loaded")
-end
+run(): () = println("PASS")
 
 end
