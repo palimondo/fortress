@@ -1,0 +1,19 @@
+(* Under the one library's selection, a program that applies OPLUS, NAND and NOR to two booleans, and majority to three, compiles. *)
+component OneLibraryBooleanOplusNandNorMajority
+export Executable
+
+run(): () = do
+  t: Boolean = true
+  f: Boolean = false
+  assert(t ⊕ f, "true OPLUS false")
+  assert(NOT (t OPLUS t), "true OPLUS true is false")
+  assert(f ⊼ t, "false NAND true")
+  assert(NOT (t NAND t), "true NAND true is false")
+  assert(f ⊽ f, "false NOR false")
+  assert(NOT (t NOR f), "true NOR false is false")
+  assert(majority(t, f, t), "majority of true, false, true")
+  assert(NOT (majority(f, f, t)), "majority of false, false, true is false")
+  println("PASS")
+end
+
+end

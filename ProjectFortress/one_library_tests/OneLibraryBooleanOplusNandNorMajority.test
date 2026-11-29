@@ -1,0 +1,3 @@
+# The program that applies OPLUS, NAND and NOR to two booleans and majority to three compiles under the one library's selection.
+tests=OneLibraryBooleanOplusNandNorMajority
+compile
