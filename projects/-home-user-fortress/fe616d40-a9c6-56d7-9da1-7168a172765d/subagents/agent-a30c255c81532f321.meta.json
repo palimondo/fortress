@@ -1,0 +1,1 @@
+{"agentType":"general-purpose","isBuiltIn":true,"description":"Post-batch review of climb batch 36b","toolUseId":"toolu_01MTt2S7hgx2cZULKDpRVxo6","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","effort":"xhigh","pickedEffortModel":"claude-fable-5-2"}
