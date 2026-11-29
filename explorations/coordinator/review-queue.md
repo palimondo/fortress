@@ -5,14 +5,14 @@
 The consequential items that stay after the triage of 2026-11-23, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`).
 
 **Counts**, 99 open items, all consequential:
-- The batch after climb batch 36: 2.
+- The batch after climb batch 37: 2.
 - Before the switch-over: 17.
 - Q-walk, after the switch-over: 4.
 - Before microGPT compiles: 13.
 - Before microGPT runs fast: 8.
 - No planned work: 55.
 
-**The batch after climb batch 36** (PLAN, "Where we stand", "Next", and phase 4, climb batch 36's line, its list: row 1136 first, whose tie P-181 decides; row 1094's dotted form, by the signature rule that fork K1 gives; row 1098 once it has its default).
+**The batch after climb batch 37** (PLAN, "Where we stand", "Next", and phase 4, climb batch 36's line, its list: row 1136 first, whose tie P-181 decides; row 1094's dotted form, by the signature rule that fork K1 gives; row 1098 once it has its default).
 - **616.** Row 1098, which export rule holds where a component declares a function at a wider type than its api: the text's, so that the one library's component declares `print`, `println` and `errorPrintln` at `Number` and `Boolean`, or the team note's, so that the code generator calls or bridges to the covering declaration. No default on record; as landed, neither rule built; the review proposes the note's rule.
 - **621.** Fork K1: in a trait with a `comprises` clause, `self` read at the plain trait type in each declaration's signature, the bodies and the exclusion test keeping the meet, which narrows the Working Draft's sentence of February 2011 (`var-ref.tex:63-69`) to the bodies and takes P-146 past its words; or that sentence whole, the meet in the signature too and the declaration in the type below hiding the trait's (`traits.tex:584-590`), not probed. Default: the plain trait type in the signature, as climb batch 36 landed it.
 
@@ -252,7 +252,7 @@ The consequential items that stay after the triage of 2026-11-23, grouped by the
    - The other way: The team's sentence whole: the meet in the signature too. The trait's declaration and a listed type's then have one domain, and the declaration in the type below hides the trait's (`Specification/basic/traits.tex:584-590`: a declaration whose parameter type, "not including the type of the self parameter", equals one that the trait declares is not inherited), with the Return Type Rule read one way, the lower's return type below the upper's. No sentence of the team is revised. Not probed.
    - Its cost: The default, by the planner's probe of the one change: the distance stayed 0; 5 of 1,770 compiled tests changed: rows 1127's and 770's expected failures compile, `ComprisesSelfAbstractFunctionalMethodCall` failed verification, the code generator passing `self` uncast (row 1100's original failure; fork K6 casts it), and row 528's `c = 0` for `c: RR32` became a static error under the prelude, where it compiled and overflowed the stack when it ran (fork K8). As landed, rows 1112, 1127 and 879 closed; row 770 stays open, since the export check still refuses its api. The other way: row 528's program still compiles; the distance, the tests that change and the prelude's `Equality` ties under it are unknown.
    - Home: `coordinator/CLIMB-BATCH-36.md`, section 2, "Your review list from this record", and section 3, fork K1; `coordinator/climb-batch-36-review.md`, section 2, point 1; POSITIONS P-146 and P-157; F-225, F-408; `Specification/basic/expressions/var-ref.tex:63-69`; `Specification/basic/traits.tex:584-590`; rows 1100, 1112, 1127, 770, 528 and 879 (closed by the default; a new row opens if he takes the other way); PLAN, "Climb batch 36, listed for his review", fork K1
-   - Needed by: the batch after climb batch 36, whose list repairs row 1094's dotted form by the signature rule that fork K1 gives (PLAN, phase 4, climb batch 36's line) (set by the landing workflow).
+   - Needed by: the batch after climb batch 37, whose list repairs row 1094's dotted form by the signature rule that fork K1 gives (PLAN, phase 4, climb batch 36's line) (set by the landing workflow).
 
 ### Walk's checks at load (3)
 
@@ -748,7 +748,7 @@ The consequential items that stay after the triage of 2026-11-23, grouped by the
    - The other way: The text's rule: the component declares the six at `Number` and `Boolean`, and the compiled export check refuses a component that does not. The note's rule: the code generator calls the covering declaration, or emits a bridge at the api's descriptor.
    - Its cost: Not sized: no probe has designed the code generator's half of the note's rule. The text's rule changes the library and the export check.
    - Home: PLAN, "Climb batch 34b, listed for his review", C.worker.1; `reviews/batch-34b-review.md`, Part 1, finding 1, and section 2; rows 1098 and 834; POSITIONS P-158
-   - Needed by: the batch after climb batch 36, whose list holds row 1098 once it has its default (PLAN, "Where we stand", "Next", and phase 4, climb batch 36's line; `coordinator/CLIMB-BATCH-36.md`, "What the batch leaves out") (set by the landing workflow).
+   - Needed by: the batch after climb batch 37, whose list holds row 1098 once it has its default (PLAN, "Where we stand", "Next", and phase 4, climb batch 36's line; `coordinator/CLIMB-BATCH-36.md`, "What the batch leaves out") (set by the landing workflow).
 
 623. **How does a program's own value type map onto a JVM primitive, such as a `Byte` stored in Java's `byte`, or a `Float16` like the Vector API's (decision 17 of the speed roadmap)?** His page comment of 07:19 UTC on 2026-11-22 on change 40 of the page of `fortress-repo` changes, on the example `value object Byte(b: ZZ32)`, which only bounds the value: "But we cannot avoid it, if we are to meet our goal." P-84 stores the built-in number types' arrays unboxed; nothing maps a program's own type, and the specification does not speak to the run time (`reviews/speed-roadmap-2026-11-20.md:39`, `1e3a81195f`). No default on record.
    - Home: `reviews/speed-roadmap-2026-11-20.md`, decision 17; P-84; `coordinator/postmortem-2026-11-24-held-list/evidence/held-lines-001-074.md`, line 27
