@@ -1,0 +1,7 @@
+# The program whose fail of a 603-character concatenated string no catch takes, compiled under the one library's selection, exits non-zero after REACHED, its report giving the exception's own asString to its end.
+tests=OneLibraryUncaughtLongFail
+compile
+run
+run_exits_nonzero=true
+run_out_contains=REACHED
+run_err_WImatches=.*with string FAIL: (abcdefghij){60}END.*

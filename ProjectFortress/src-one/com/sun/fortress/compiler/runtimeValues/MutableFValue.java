@@ -15,7 +15,7 @@ package com.sun.fortress.compiler.runtimeValues;
 
 /**
  * The second set's MutableFValue, for the one library: the first set's, with asString typed
- * at FValue.
+ * at the one library's String, as the second set's FValue has it.
  */
 public class MutableFValue {
 
@@ -35,8 +35,8 @@ public class MutableFValue {
         value = v;
     }
     
-    public FValue asString() {
-        return FJavaString.make("Bogus value from MutableFValue.asString()"); /* replaced in generated code; necessary for primitive hierarchy */
+    public fortress.FortressLibrary.String asString() {
+        return (fortress.FortressLibrary.String) FJavaString.make("Bogus value from MutableFValue.asString()"); /* replaced in generated code; necessary for primitive hierarchy */
     }
     
     public String toString() {
