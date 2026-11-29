@@ -72,8 +72,8 @@ coercions(): () = do
     assert(shown(three 0.5), "1.5 : RR64", "POSITIONS.md:159: a ZZ32 meets an RR64 by RR64's coerce")
     assert(widen(three) = big(3), "numbers.tex, section \"Rational Numbers\", opr <, <=, =, >= and >: a ZZ64 and a ZZ of one value are equal")
     assert(6/2 = w, "numbers.tex, section \"Rational Numbers\", opr <, <=, =, >= and >: a QQ and an NN64 of one value are equal")
-    assert(asFloat(1/2) = 0.5, "numbers.tex, section \"Rational Numbers\": no coercion carries a QQ into RR64, so a QQ meets a float through its written asFloat")
-    deny(asFloat(big(3)) = 3.5, "numbers.tex, section \"Rational Numbers\": no coercion carries a ZZ into RR64, so a ZZ meets a float through its written asFloat; other values are unequal")
+    assert((1/2).asRR64 = 0.5, "numbers.tex, section \"Rational Numbers\": no coercion carries a QQ into RR64, so a QQ meets a float through its written asRR64")
+    deny(big(3).asRR64 = 3.5, "numbers.tex, section \"Rational Numbers\": no coercion carries a ZZ into RR64, so a ZZ meets a float through its written asRR64; other values are unequal")
   end
 
 matCount(j: ZZ32): ZZ32 = j + 1
@@ -117,13 +117,13 @@ identities(): () = do
     assert(shown(SUM[\QQ\][j <- 0#0] j), "0 : Ratio", "POSITIONS.md:165: the QQ zero")
     assert(shown(SUM[\NN32\][j <- 0#0] unsigned(j)), "0 : NN32", "POSITIONS.md:165: the NN32 zero")
     assert(shown(SUM[\NN64\][j <- 0#0] widen(unsigned(j))), "0 : NN64", "POSITIONS.md:165: the NN64 zero")
-    assert(shown(SUM[\RR32\][j <- 0#0] narrow(asFloat(j))), "0.0 : RR32", "POSITIONS.md:165: the RR32 zero")
+    assert(shown(SUM[\RR32\][j <- 0#0] narrow(j.asRR64)), "0.0 : RR32", "POSITIONS.md:165: the RR32 zero")
     assert(shown(PROD[\ZZ64\][j <- 1#0] widen(j)), "1 : ZZ64", "POSITIONS.md:165: the ZZ64 one")
     assert(shown(PROD[\NN32\][j <- 1#0] unsigned(j)), "1 : NN32", "POSITIONS.md:165: the NN32 one")
     assert(shown(PROD[\NN64\][j <- 1#0] widen(unsigned(j))), "1 : NN64", "POSITIONS.md:165: the NN64 one")
     assert(shown(PROD[\ZZ\][j <- 1#0] big(j)), "1 : ZZ", "POSITIONS.md:165: the ZZ one")
     assert(shown(PROD[\QQ\][j <- 1#0] big(j)/big(1)), "1 : Ratio", "POSITIONS.md:165: the QQ one")
-    assert(shown(PROD[\RR32\][j <- 1#0] narrow(asFloat(j))), "1.0 : RR32", "POSITIONS.md:165: the RR32 one")
+    assert(shown(PROD[\RR32\][j <- 1#0] narrow(j.asRR64)), "1.0 : RR32", "POSITIONS.md:165: the RR32 one")
     assert(shown(SUM[\ZZ64\][j <- 0#4] j), "6 : ZZ64", "POSITIONS.md:159, :165: a ZZ64 sum of ZZ32 elements")
     assert(shown(strToFloat("3.25")), "3.25 : RR64", "POSITIONS.md:159, conversions-coercions.tex, section \"Principles of Coercion\": strToFloat's rational quotient reaches RR64 explicitly")
   end

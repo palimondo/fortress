@@ -43,7 +43,7 @@ run():()=do
    end
    probability = hits/n
    pi_est = 2.0/probability
-   elapsed = asFloat(nanoTime() - time) / 1000000000.0
+   elapsed = (nanoTime() - time).asRR64 / 1000000000.0
    println("hits = " || hits || " n = " || n)
    println("Buffons: estimated Pi = "  || pi_est || " took time " || elapsed)
 end

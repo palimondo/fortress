@@ -526,7 +526,7 @@ end
             a || b || c
         end
 
-        getter avFlat(): RR32 =  narrow(asFloat(ssizeField) / asFloat(numFlatField))
+        getter avFlat(): RR32 =  narrow(ssizeField.asRR64 / numFlatField.asRR64)
 
         collectStatsFor(s: CatString):() = do
             if ssizeField = 0 then ssizeField := |s| end

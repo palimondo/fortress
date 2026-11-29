@@ -5,7 +5,7 @@ export Executable
 
 object Pt(n: ZZ32) extends { Number, AdditiveGroup[\Pt\] }
     getter zero(): Pt = Pt(0)
-    asFloat(self): RR64 = n
+    getter asRR64(): RR64 = n
     opr +(self, other: Pt): Pt = Pt(n + other.n)
     opr -(self, other: Pt): Pt = Pt(n - other.n)
     opr -(self): Pt = Pt(-n)

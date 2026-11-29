@@ -1,3 +1,5 @@
-# The program that converts a value of each of the eight number types by the getter asRR64 compiles under the one library's selection.
+# The program that converts a value of each of the eight number types by the getter asRR64 compiles under the one library's selection, runs and finds each value.
 tests=OneLibraryAsRR64Getter
 compile
+run
+run_out_contains=PASS

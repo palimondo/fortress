@@ -200,7 +200,7 @@ object SystemRandomGen extends RandomGen[\ZZ64\]
     getter min(): Just[\ZZ64\] = just 0
     getter max(): Just[\ZZ64\] = just 9007199254740991 (* 2^53 - 1 *)
 
-    random(): ZZ64 = widen(|\ asFloat(9007199254740992) (* 2^53 *) __systemRandom() /|)
+    random(): ZZ64 = widen(|\ 9007199254740992.0 (* 2^53 *) __systemRandom() /|)
         (*
         (* This code returns a uniform ZZ32 random number and may be useful for
            a box with very slow floating number instructions. This is not the case

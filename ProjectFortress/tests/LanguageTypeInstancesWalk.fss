@@ -17,7 +17,7 @@ openAt[\I\](x: I): OpenRange[\I\] = openRange[\I\]()
 
 run(): () = do
     z: ZZ32 = 3
-    r: RR64 = asFloat(z)
+    r: RR64 = z.asRR64
     assert(kind(Cell(z)), "ZZ32", "Cell(z) for z: ZZ32 is a Cell[\\ZZ32\\] and runs the declaration over Cell[\\ZZ32\\] (inference.tex, section \"The Static Arguments of a Call\")")
     assert(kind(Cell(3)), "ZZ32", "Cell(3) is a Cell[\\ZZ32\\] and runs the declaration over Cell[\\ZZ32\\] (literals.tex, section \"Literals\"; inference.tex, section \"The Static Arguments of a Call\")")
     assert(kind(Cell(r)), "RR64", "Cell(r) for a computed r: RR64 is a Cell[\\RR64\\] and runs the declaration over Cell[\\RR64\\] (inference.tex, section \"The Static Arguments of a Call\")")

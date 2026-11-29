@@ -50,7 +50,7 @@ run():() = do
   assert(unsigned(m).asString, "4294967295", "unsigned")
   assert(a.asString, "2147483647", "asString")
   assert(b.asExprString, "-2147483648", "asExprString")
-  assert(asFloat(m), -1.0, "asFloat")
+  assert(m.asRR64, -1.0, "asRR64")
 end
 
 end

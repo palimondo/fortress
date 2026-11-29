@@ -1,4 +1,4 @@
-(* Under the one library's selection, the checker accepts the getter asRR64 at each of the eight number types, each answering an RR64. *)
+(* Under the one library's selection, the getter asRR64 at each of the eight number types compiles, answers an RR64 and converts its value, exactly or to the nearest RR64. *)
 component OneLibraryAsRR64Getter
 export Executable
 
@@ -13,8 +13,20 @@ fromRR64(x: RR64): RR64 = x.asRR64
 
 run(): () = do
   a: ZZ32 = 7
-  s: RR64 = fromZZ32(a) + fromRR64(0.5)
-  assert(s = 7.5, "ZZ32 7 and RR64 0.5")
+  b: ZZ64 = 9007199254740993
+  c: NN32 = 4294967295
+  d: NN64 = 18446744073709551615
+  e: ZZ = 1267650600228229401496703205377
+  q: QQ = 1/2
+  r: RR32 = 0.5
+  assert(fromZZ32(a) = 7.0, "ZZ32 7 converts exactly")
+  assert(fromZZ64(b) = 9007199254740992.0, "ZZ64 2^53+1 rounds to 2^53")
+  assert(fromNN32(c) = 4294967295.0, "NN32 maximum converts exactly")
+  assert(fromNN64(d) = 18446744073709551616.0, "NN64 maximum rounds to 2^64")
+  assert(fromZZ(e) = 1267650600228229401496703205376.0, "ZZ 2^100+1 rounds to 2^100")
+  assert(fromQQ(q) = 0.5, "QQ 1/2 converts exactly")
+  assert(fromRR32(r) = 0.5, "RR32 0.5 converts exactly")
+  assert(fromRR64(2.5) = 2.5, "RR64 2.5 is itself")
   println("PASS")
 end
 

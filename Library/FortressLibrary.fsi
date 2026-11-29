@@ -318,7 +318,7 @@ value object RR64 extends { Number, StandardPartialOrder[\RR64\], StandardMinMax
     (** next lower IEEE float **)
     getter nextDown():RR64
     (** The value as a float, the explicit conversion into %RR64%. **)
-    asFloat(self): RR64
+    getter asRR64(): RR64
     opr =(self, b:RR64):Boolean
     opr =(self, b:ZZ32):Boolean
     opr =(self, b:RR32):Boolean
@@ -408,11 +408,11 @@ trait QQ extends { Number, StandardPartialOrder[\QQ\], StandardMinMax[\QQ\],
     abstract getter isInfinite(): Boolean
     getter isNumber(): Boolean
     getter isFinite(): Boolean
+    (** The value as a float, the explicit conversion into %RR64%. **)
+    abstract getter asRR64(): RR64
     abstract numerator(self): ZZ
     abstract denominator(self): ZZ  (* Ideally would be NN *)
     opr |self| : QQ
-    (** The value as a float, the explicit conversion into %RR64%. **)
-    abstract asFloat(self): RR64
     opr =(self, other:QQ):Boolean
     opr =(self, b:ZZ32):Boolean
     opr =(self, b:ZZ64):Boolean
@@ -517,9 +517,9 @@ value object NN64 extends { AnyIntegral, Integral[\NN64\] }
     getter asNN64(): NN64
     getter asZZ(): ZZ
     getter bitsAsZZ64(): ZZ64
-    opr |self| : NN64
     (** The value as a float, the explicit conversion into %RR64%. **)
-    asFloat(self): RR64
+    getter asRR64(): RR64
+    opr |self| : NN64
     opr =(self, b:NN64):Boolean
     opr =(self, b:NN32):Boolean
     opr =(self, b:QQ):Boolean
@@ -581,12 +581,12 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
     getter asNN64(): NN64
     getter asZZ(): ZZ
     getter bitsAsNN32(): NN32
+    (** The value as a float, the explicit conversion into %RR64%. **)
+    getter asRR64(): RR64
 
 
 
     opr |self| : ZZ32
-    (** The value as a float, the explicit conversion into %RR64%. **)
-    asFloat(self): RR64
     opr =(self, b:ZZ32):Boolean
     opr =(self, b:RR64):Boolean
     opr =(self, b:QQ):Boolean
@@ -653,12 +653,12 @@ value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
     getter asNN64(): NN64
     getter asZZ(): ZZ
     getter bitsAsNN64(): NN64
+    (** The value as a float, the explicit conversion into %RR64%. **)
+    getter asRR64(): RR64
 
 
     opr |self| : ZZ64
 
-    (** The value as a float, the explicit conversion into %RR64%. **)
-    asFloat(self): RR64
     opr =(self, b:ZZ64):Boolean
     opr =(self, b:ZZ32):Boolean
     opr =(self, b:NN32):Boolean
@@ -724,7 +724,7 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
     getter asNN64(): NN64
     getter asZZ(): ZZ
     (** The value as a float, the explicit conversion into %RR64%. **)
-    asFloat(self): RR64
+    getter asRR64(): RR64
     opr =(self, b: ZZ):Boolean
     opr =(self, b:ZZ32):Boolean
     opr =(self, b:ZZ64):Boolean

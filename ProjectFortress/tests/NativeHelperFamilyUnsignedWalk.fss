@@ -1,4 +1,4 @@
-(* NN64's asString, asExprString, asFloat and prefix DOTMINUS, and NN32's CHOOSE, keep their values, their wraparound and their IntegerOverflow under walk, above the signed half among them. *)
+(* NN64's asString, asExprString, asRR64 and prefix DOTMINUS, and NN32's CHOOSE, keep their values, their wraparound and their IntegerOverflow under walk, above the signed half among them. *)
 component NativeHelperFamilyUnsignedWalk
 export Executable
 
@@ -47,17 +47,17 @@ run():() = do
   assert(nmaxm1.asExprString, "18446744073709551614", "asExprString of 2^64-2")
   assert(nmax.asExprString, "18446744073709551615", "asExprString of 2^64-1")
 
-  assert(asFloat(n0).asString, "0.0", "asFloat of 0")
-  assert(asFloat(n1).asString, "1.0", "asFloat of 1")
-  assert(asFloat(n7).asString, "7.0", "asFloat of 7")
-  assert(asFloat(n63).asString, "9.223372036854776E18", "asFloat of 2^63")
-  assert(asFloat(n63p1).asString, "9.223372036854776E18", "asFloat of 2^63+1 rounds to 2^63")
-  assert(asFloat(n63p1024).asString, "9.223372036854776E18", "asFloat of 2^63+1024, a tie, rounds to the even 2^63")
-  assert(asFloat(n63p1025).asString, "9.223372036854778E18", "asFloat of 2^63+1025 rounds up to 2^63+2048")
-  assert(asFloat(n63p3072).asString, "9.22337203685478E18", "asFloat of 2^63+3072, a tie, rounds to the even 2^63+4096")
-  assert(asFloat(nmaxm1).asString, "1.8446744073709552E19", "asFloat of 2^64-2 rounds to 2^64")
-  assert(asFloat(nmax).asString, "1.8446744073709552E19", "asFloat of 2^64-1 rounds to 2^64")
-  assert(asFloat(nmax) = asFloat(n63) + asFloat(n63), true, "asFloat of 2^64-1 is twice asFloat of 2^63")
+  assert(n0.asRR64.asString, "0.0", "asRR64 of 0")
+  assert(n1.asRR64.asString, "1.0", "asRR64 of 1")
+  assert(n7.asRR64.asString, "7.0", "asRR64 of 7")
+  assert(n63.asRR64.asString, "9.223372036854776E18", "asRR64 of 2^63")
+  assert(n63p1.asRR64.asString, "9.223372036854776E18", "asRR64 of 2^63+1 rounds to 2^63")
+  assert(n63p1024.asRR64.asString, "9.223372036854776E18", "asRR64 of 2^63+1024, a tie, rounds to the even 2^63")
+  assert(n63p1025.asRR64.asString, "9.223372036854778E18", "asRR64 of 2^63+1025 rounds up to 2^63+2048")
+  assert(n63p3072.asRR64.asString, "9.22337203685478E18", "asRR64 of 2^63+3072, a tie, rounds to the even 2^63+4096")
+  assert(nmaxm1.asRR64.asString, "1.8446744073709552E19", "asRR64 of 2^64-2 rounds to 2^64")
+  assert(nmax.asRR64.asString, "1.8446744073709552E19", "asRR64 of 2^64-1 rounds to 2^64")
+  assert(nmax.asRR64 = n63.asRR64 + n63.asRR64, true, "asRR64 of 2^64-1 is twice asRR64 of 2^63")
 
   assert((DOTMINUS n0).asString, "0", "DOTMINUS of 0")
   assert((DOTMINUS n1).asString, "18446744073709551615", "DOTMINUS of 1 wraps to 2^64-1")

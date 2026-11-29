@@ -28,7 +28,7 @@ object NPBRandom(seed:ZZ64)
   end
   generate():RR64 = do
     last := multiply(a, last)
-    asFloat(last) / base
+    last.asRR64 / base
   end
 end NPBRandom
 
