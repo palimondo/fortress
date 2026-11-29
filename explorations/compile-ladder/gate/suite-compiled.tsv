@@ -16,10 +16,10 @@
 tests/AfterTypeChecking.fss	one
 tests/AliasedGetterTest.fss	prelude
 tests/AnyNativesIntrinsicWalk.fss	one
-tests/AsRR64GetterWalk.fss	one
 tests/AsExprSimple.fss	prelude
 tests/AsIfCallsWalk.fss	prelude
 tests/AsIfOverloadedMethodWalk.fss	one
+tests/AsRR64GetterWalk.fss	one
 tests/BadEncloser.fss	one
 tests/BooleanEquivalenceWalk.fss	one
 tests/BooleanOplusNandNorMajorityWalk.fss	one
