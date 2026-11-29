@@ -251,7 +251,9 @@ if (r) {
   const rule = (() => { const a = s4.indexOf('\n### The rule the rungs keep'); return a < 0 ? '' : s4.slice(a) })()
   const overlaps = (id) => (/\*\*Overlaps by file\.\*\* ([^\n]*)/.exec(section(id) || '') || [, ''])[1]
   if (RUN === '1') {
-    say(/^- \*\*Run 1\.\*\* No two rungs edit one file of the code, the library or the tests\. K and G both edit `Specification\/appendices\/changes\.tex`, each at its own entries: K at `:4836-4845` and `:5587-5592`, G at `:6593-6596`\. K and P both edit Scala under `scala_src\/`, in different files[^\n]*$/m.test(rule) &&
+    // The lines of changes.tex as the landed tree of run 2 of climb batch 36 holds them, 22 below the base's (the record's
+    // reading on that tree, section 6, "Before the launch", step 2).
+    say(/^- \*\*Run 1\.\*\* No two rungs edit one file of the code, the library or the tests\. K and G both edit `Specification\/appendices\/changes\.tex`, each at its own entries: K at `:4858-4867` and `:5609-5614`, G at `:6615-6618`\. K and P both edit Scala under `scala_src\/`, in different files[^\n]*$/m.test(rule) &&
       /^- The gather's order is the script's: [^\n]*$/m.test(rule),
       'section 4\'s rule for run 1: no two rungs on one file of the code, the library or the tests; K and G their own entries of changes.tex; K and P Scala in different files; the gather\'s order is the script\'s')
   } else {
