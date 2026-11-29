@@ -339,10 +339,14 @@ class ExprDisambiguator(compilation_unit: CompilationUnit,
         extendWithVars(Set(NF.makeId(span, "self")))
         extendWithFields(vars)
         extendWithMethods(inheritedMs ++ fns)
+        val old_inTraitOrObject = inTraitOrObject
+        inTraitOrObject = true
+        val new_decls = walk(decls).asInstanceOf[List[Decl]]
+        inTraitOrObject = old_inTraitOrObject
         val result = SObjectExpr(info,
                                  STraitTypeHeader(sparams, mods, name, where, throwsC,
                                                   contract, extendsClause, params,
-                                                  walk(decls).asInstanceOf[List[Decl]]),
+                                                  new_decls),
                                  self)
         env = old_env
         result
