@@ -2,7 +2,7 @@
 
 # Boot note
 
-**State at 21:50 UTC on 2026-11-29** (22:50 his time), written whole before a compaction that he asked for at about 21:08 UTC: "I'm disappointed. I have to keep re-explaining you things. Context management is not a solved problem. I want to compact you. Get ready." He said at about 21:2x UTC: "I will contact you after the batch lands. Just send me a notification when it does land." The notification went at 21:48 UTC. The session runs on Fable 5.2, at high reasoning effort. Boot by the skill's section "The boot", every step. Check-ins armed: `trig_01Nm6e4FyyR4uvqGiJarMCwG` (21:51 UTC) and `trig_014tmsvXTMBLZ3WM7YLpN2nX` (22:36 UTC); arm one more 45 minutes out while a worker or a run goes on.
+**State at 21:47 UTC on 2026-11-29** (22:47 his time), written whole before a compaction that he asked for at about 21:08 UTC: "I'm disappointed. I have to keep re-explaining you things. Context management is not a solved problem. I want to compact you. Get ready." He said at about 21:2x UTC: "I will contact you after the batch lands. Just send me a notification when it does land." The notification went at 21:46 UTC. The session runs on Fable 5.2, at high reasoning effort. Boot by the skill's section "The boot", every step. Check-ins armed: `trig_01Nm6e4FyyR4uvqGiJarMCwG` (21:51 UTC) and `trig_014tmsvXTMBLZ3WM7YLpN2nX` (22:36 UTC); arm one more 45 minutes out while a worker or a run goes on.
 
 **How the coordinator works with him. Read these before anything else:**
 
