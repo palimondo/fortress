@@ -1,1 +1,1 @@
-{"agentType":"general-purpose","isBuiltIn":true,"description":"Ledger triage 6: the compiled path","toolUseId":"toolu_013hT9kWFCTaUnTUYhsyrYgC","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","pickedEffortModel":"claude-fable-5-2"}
+{"agentType":"general-purpose","isBuiltIn":true,"description":"Ledger triage 6: the compiled path","toolUseId":"toolu_013hT9kWFCTaUnTUYhsyrYgC","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","pickedEffortModel":"claude-fable-5-2","finished":true}
