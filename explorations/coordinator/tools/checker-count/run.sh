@@ -42,12 +42,11 @@
 # says whether it still matches.
 #
 # The overloading checker's memo is off (-Dfortress.analyzer.overload.cache=false, read
-# at OverloadingChecker.scala:77), since 2026-09-27 (climb batch 7). The memo is keyed on
-# declaration pairs and hides 27 to 35 errors depending on the build order once an api's
-# overloading check runs (perf-probes/nat/triage.md section 1; FACTS.md, "The hidden
-# layer, classified"); with it off every build gives one count. The table's "#cache"
-# row says so. On the tree of 2026-09-27 the count is 62 with the memo on and off,
-# because the FortressLibrary api stops before its overloading check.
+# at OverloadingChecker.scala:79), since 2026-09-27 (climb batch 7). The memo reuses a
+# "valid" verdict only between contexts with the same key, but its exclusion test reads
+# signatures that the key does not hold (FACTS.md, F-43), so the count runs with it off.
+# The table's "#cache" row says so. On the tree of 2026-09-27 the count is 62 with the
+# memo on and off, because the FortressLibrary api stops before its overloading check.
 #
 # The table, tab-separated, every row tagged:
 #   #api        one row per api the checker checked, with that api's error count

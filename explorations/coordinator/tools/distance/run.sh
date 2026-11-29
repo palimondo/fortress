@@ -37,9 +37,9 @@
 # with the measurements on file; the gate never passes it.
 #
 # The overloading checker's memo is off (-Dfortress.analyzer.overload.cache=false), as in
-# every run of the measurement: keyed on declaration pairs, it hides 27 to 35 errors
-# depending on the build order (FACTS.md, "The overloading checker's memo hides errors
-# by build order, so every count runs with it off ...").
+# every run of the measurement: it reuses a "valid" verdict only between contexts with
+# the same key, but its exclusion test reads signatures that the key does not hold
+# (FACTS.md, F-43).
 #
 # The sources beside this script are copies, taken 2026-09-27, so that the gate does not
 # depend on a probe directory, as the checker-count stage's were: DistanceMulti.java from
