@@ -11693,3 +11693,21 @@ closed by 95e32419c
 closed by 8b4f8167f
 
 | 1121 | the one library declares none of `⊕` (`OPLUS`), `⊼` (`NAND`) and `⊽` (`NOR`), which the specification gives `Boolean` and the compiler's prelude declares, nor `majority`: walk and the compiled path under the one library refuse `t OPLUS f`, 'Operator OPLUS is not defined.' | NEGATIVE-VERIFIED | library gap vs spec (library) | `Specification-1.0-frozen/basic-lib/booleans.tex:240-308`, "Booleans and Boolean Intervals", trait `Fortress.Core.Boolean` | ProjectFortress/tests/BooleanOplusNandNorMajorityWalk.fss | climb batch 35b rung E's skeptic | siblings: 184. The one library declares the four top-level beside `<->`, `EQV` and `NEQV` (`Library/FortressLibrary.fsi:2795-2798`, `.fss:4925-4928`); the compiled path under the one library: one_library_tests/OneLibraryBooleanOplusNandNorMajority.test. The prelude keeps its three in `Boolean` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:464`, `:469-470`) and gains no `majority` (P-37). The typeset sentence of `NOR` (`:293-294`) describes `OR`, against its name and the trait's property `(a NOR b) = NOT (a OR b)` (`:76`); the test follows the property. |
+
+### Row 579
+
+note added
+
+| 579 | against the one library the compiled checker refuses the floor and ceiling brackets of a `ZZ32` and of a numeral, and `round` of a radix-point numeral, as an ambiguous coercion, and types `round` of a `ZZ32` at `QQ`'s `ZZ` | NEGATIVE-VERIFIED | library gap vs spec (library) | `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/one_library_tests/XXXOneLibraryRoundNumeral.test` | climb batch 8 rung Q's skeptic and repair round | `Integral`'s body declares both brackets and `round(self)` (`Library/FortressLibrary.fss:794`) and its api does not, nor does `RR64`'s api declare the `round` of its body (`.fss:548`), so only `QQ`'s (`.fsi:444`) and `RR32`'s apply: `round(3.5)` gives "Ambiguous coercion in call to function round: ... QQ->ZZ; RR32->ZZ64." (the reproducer; walk runs it). Repair: the two apis state them. The brackets' and the `ZZ32`'s cases are seen by no gated program before the switch-over (`compile-ladder/rung-numeral-library/REPORT.md` section 6). full text: history, row 579 |
+
+### Row 1149
+
+note added
+
+| 1149 | compiled against the one library, a string subscripted by a left-bounded implicit range, `s[2:]`, compiles and dies at run time, 'AbstractMethodError: Receiver class RangeInternals$LeftScalarRange does not define or inherit ... left()', where walk answers the rest of the string | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/ranges.tex`, "Ranges" | `ProjectFortress/one_library_tests/XXXOneLibraryRunOpenRangeSubscript.test` | climb batch 36b rung F's skeptic | siblings: 1140. `LeftScalarRange` declares `getter left(): Just[\ZZ32\]` (`Library/RangeInternals.fss:682`) where `Range` declares `abstract getter left(): Maybe[\I\]` (`Library/FortressLibrary.fsi:2328`), and `ScalarRangeWithLeft`'s `maxLeft` calls `other.left` (`Library/RangeInternals.fss:672`): the class answers `left()` at `Just` only. The same on the base. `String.beyond`'s `self[(n+1):]` (`Library/FortressLibrary.fss:4672`) meets it, so compiled `strToFloat` dies. Not traced further. |
+
+### Row 1095
+
+note added
+
+| 1095 | components of the one library that no stage checks hold getters whose return types are not subtypes of those of the getters they keep from being inherited: `Sparse`'s `indexValuePairs` at `Generator`, and `Random`'s proxies' `left`, `min`, `max`, `right` at `Maybe[\T\]` beside `Maybe[\U\]` | NEGATIVE-VERIFIED | library bug (library) | `advanced/overloading.tex`, "Declarations with Static Parameters" | none | climb batch 34 rung G | siblings: 993. `explorations/coordinator/tools/distance/run.sh` with its components the library's 40 others, at 721bd2b25b: 'For left, the return type of RandomGenWithDistribution[\T,U\]->Maybe[\T\] @ Random.fss:159:5-46 should be a subtype of the return type of Random.RandomGen[\U\]->Maybe[\U\] @ Random.fss:28:5-31:27'; `Library/Sparse.fss:26`, `:124`, `:168`; `Library/Random.fss:159-162`, `:175-178`. Random's objects extend `RandomGen[\U\]` with members at `T`, as their `random(): T`, refused on the base. `Library/PureList.fss:175-177` has the forms, unmeasured: its overloading stage crashes first. |
