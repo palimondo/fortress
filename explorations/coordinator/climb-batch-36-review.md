@@ -1,5 +1,6 @@
 <!-- The check of climb batch 36's record, `CLIMB-BATCH-36.md`, with its probe notes `compile-ladder/plan-36/probes/fixes-36.md`, before the launch and after the curator's go of 00:2x UTC on 2026-11-24, by a fresh reader on Fable: run 1's citations at their sources on `main`'s code (`4b0e3abd6a`), run 1's reproducers run again on a worktree seeded from the base build `/home/user/fortress-wsuite`, each repair against the team's sources, each rung against the decisions on record, the forks, the merge, the measures and the estimate, and the section for the curator; of run 2, the repairs, the decisions, the forks and the estimate. One fork judged consequential, K1, which the record names and whose default reverses no decision; six corrections of the record in place. -->
 <!-- History. Written 2026-11-24, 01:15 to 01:3x UTC. The machine restarted at 01:16 UTC during the work; the worktree and the record were whole, and each reproducer below ran once to its end. The reviewer's worktree, `/home/user/fortress-chk36`, was seeded with `seed-worktree.sh /home/user/fortress-wsuite /home/user/fortress-chk36 -` and removed after. -->
+<!-- Run 2's check, the last section, added 2026-11-29 by the same kind of reader on Fable, on `main` at `42d2ea546c`: sections F, Y, B and T, their forks and section 6's steps for run 2, read and run on the tree that run 1 landed; nine corrections of the record, none in a rung's section; one question, on P-180's sentence of 2026-11-24. Its programs ran from the main tree's build through `old-fortress.sh` with a private caches folder; nothing was built. -->
 
 # The check of climb batch 36's record before its launch
 
@@ -116,3 +117,117 @@ The count and the distance are 0 and 0 by the planner's hack run for K1; N's eff
 ### Check 8, the section for the curator
 
 It gives each rung a program, its message today and the result after, the forks with their defaults, what is left out and why. It was wrong on the ground of rung K (changes 1 and 2), now corrected. Left as it is: "The forks that wait for you: None new" stands beside the review list's new line on K1; the coordinator words the ask.
+
+## Run 2, on the landed tree, 2026-11-29
+
+The check of run 2, climb batch 36b (rungs F, Y, B and T), before its launch, on `main` at `42d2ea546c`. Its code is run 1's landing, `61b50cd34a`, with three test files added by `a58edf89ba` (`git diff --stat 61b50cd34a 42d2ea546c -- . ':!explorations' ':!docs' ':!.claude'`). I read sections F, Y, B and T of the record's parts 1, 2 and 4, "The rule the rungs keep, and how they meet", the forks X1, X2, F1, Y1, B1 and T1, and section 6's steps for run 2. I built nothing and launched nothing. Walk and the prelude's compiled path ran from the main tree's build through `explorations/coordinator/tools/old-fortress.sh /home/user/fortress <private caches>`, with the programs and the caches in the scratchpad, at one thread.
+
+### What I checked, rung by rung
+
+**F, the getter `asRR64` in place of `asFloat`.**
+
+- The task stands. The one library still declares `asFloat(self): RR64` nine times for the eight types: `Library/FortressLibrary.fsi:321`, `:415`, `:522`, `:589`, `:661`, `:727`, `ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:66`, `:132`, and `Ratio`'s body at `Library/FortressLibrary.fss:727`. Run 1 left its uses where the record gives them: `RR64`'s two coercions at `.fss:386-387`, rung N's numeral coercions beside them at `:388-389`. `git grep -c asFloat` gives 39 lines in eight library files, 33 files of `tests/` with 146 lines, 18 demos with 23 lines, and `one_library_tests/OneLibraryDot.fss:9`. No file of microGPT or of its helpers holds the name.
+- Its first test fails today. `n: ZZ64 = 3` and `y: RR64 = n.asRR64` under walk: 'Cannot find definition for method asRR64 given receiver 3: ZZ64'. The one-library compile test fails by reading: no file of the one library declares `asRR64`.
+- Fork F1 holds, and is P-165's text: "each declare the getter `asRR64`, so the written conversion into `RR64` is `x.asRR64` at every concrete type", and the vector norm "each by its own `asRR64`".
+- A numeral as the receiver. 54 of the 146 test lines, in 12 files, and `Library/Random.fss:203` pass a numeral or a folded constant, as `asFloat(2.5)`, `asFloat(3)` and `asFloat(1/2)`. P-174 gives a numeral type no getter, so I ran the form. Under walk a numeral in the receiver's place takes its default type first: `println((3).asZZ64)` prints `3`, and the errors for `(2.5).floor` and `(1/2).numerator`, which name no dotted method, give the receivers as `2.5:RR64` and `Ratio`. Compiled against the prelude, `a: ZZ = (3).asZZ`, `b: ZZ = (9007199254740992).asZZ` and `c: RR64 = (3).asRR64()` compile and print `3`, `9007199254740992` and `3.0`. So `(2.5).asRR64` reaches the same declaration that `asFloat(2.5)` reaches today, and fork F1's "every use becomes `x.asRR64`" can be built at these lines too.
+- The prelude's form. The prelude declares `asRR64()` as a method, on `ZZ32` and `NN32` only (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:268`, `:327`). Compiled against the prelude on this tree, `c: RR64 = i.asRR64` for a `ZZ32` is refused, 'ZZ32 has no getter called asRR64', and `n.asRR64()` for a `ZZ64`, 'No such method ZZ64.asRR64.' So after rung F the two paths spell the conversion differently until the switch-over. The rung's section keeps out of the prelude, and P-38 says why: "The compiler prelude's own text is not repaired: its defects go with it at the switch-over." No question follows. The skill's `compiler.md:144` tells a worker today to write `i.asRR64` against the prelude, which this run shows wrong.
+- The specification. Every line that the section cites holds: `Specification/basic-lib/numbers.tex:61`, `:63`, `:71`, `:73`, and `Specification/appendices/changes.tex:578`, `:2882-2951`, `:4929`, `:5328`, `:5336`, `:5396`, `:5741`. `git grep asFloat -- Specification` finds no other line, and no line of the specification names `asRR64` yet. The sentence on the integer types' five getters (`Specification/basic-lib/basic-integers.tex:39-41`) stays true: it does not say that they are the only getters.
+
+**Y, three run-time differences against the one library.**
+
+- The task stands. Run 1's rung C changed the code generator and none of rung Y's files. The placeholder is at `compiler/runtimeValues/FValue.java:22` and in the second set at `ProjectFortress/src-one/com/sun/fortress/compiler/runtimeValues/FValue.java:28`; the second instance is made at `compiler/runtimeValues/Utility.java:50` and `:69`.
+- Its three tests fail today as the section says. I did not run them again: run 1's gate ran the onelibrary track on this code, and its output, which is not committed, holds 'NoSuchMethodError: 'fortress.FortressLibrary$String com.sun.fortress.compiler.runtimeValues.FZZ32.asString()'' for row 1101, 'FAIL: the caught IntegerOverflow is the object IntegerOverflow' with 'FortressException: class fortress.FortressLibrary$FailCalled with string Bogus value from FValue.asString()' for rows 1103 and 1102, and `OneLibraryUncaughtRaise` passing with the placeholder pinned.
+- Row 1140, the crash of a failing `assert` with a message, does not reach rung Y's own tests. The crash is in the form `assert(x, y, message...)`, whose message is built by `BIG ||` (`Library/FortressLibrary.fss:308-320`, the `BIG ||` at `:318`). `OneLibraryHelperRaiseSingleton` calls `assert(flag, message)` (`:303-306`), which builds nothing.
+- `Utility.java` has one copy, which both libraries run. So the repair of row 1103 reaches the prelude too, as row 1103 says the defect does. No test pins the second instance (`git grep 'SEQV IntegerOverflow' -- ProjectFortress` finds rung Y's program only).
+- Fork Y1 holds. Review-queue item 617 still reads "Not consequential".
+
+**B, `⊕`, `⊼`, `⊽` and `majority` on booleans.**
+
+- The task stands, and every citation holds: `Specification/basic-lib/booleans.tex:60-69`, `:131`; `CompilerBuiltin.fsi:464`, `:469-470`; `Library/FortressLibrary.fsi:2792-2794`, `.fss:4922-4924`.
+- Its test fails today. `tests/XXXBooleanOplusNandNorMajorityWalk.fss` under walk: 'Operator OPLUS is not defined.', and the same for `NAND` and `NOR`.
+- A program's own `OPLUS`. Six demos and three tests declare their own `OPLUS` and run under walk against the one library: `demos/Words.fss`, `wordcount2.fss`, `BirdCount1m.fss` to `BirdCount1p.fss`, `tests/FileConversion.fss`, `fmTest2.fss` and `fmTest3.fss`. After rung B each joins one overload set with the library's `OPLUS` on booleans. I ran the shapes in one component: a top-level `opr OPLUS(a: Boolean, b: Boolean)`, `NAND`, `NOR` and `majority` beside `opr OPLUS(x: ZZ32, y: ZZ32)`, a trait with `comprises` whose functional `OPLUS` two objects define, and an object's own `OPLUS`. Walk loads it and prints `true`, `7`, `3`, `3`, `true`, `false`, `true`, each the right answer. This is one component, not the library; the gather's demos and the gate's `testSystem` run the real programs. No program in the tree declares `majority`, `NAND` or `NOR` of its own.
+- Fork B1 holds. P-37 keeps the prelude as it is. The form, top-level operators, is fork E1's, which F-403 still gives as "a default of the batch's plan, which the curator has not decided".
+- The specification: no sentence on walk or the compiled path names these operators (`grep -n 'OPLUS\|NAND\|NOR\|majority' Specification/appendices/changes.tex` finds none, and `booleans.tex` holds no revision box). The `NOR` entry's wrong text at `booleans.tex:293-294` stays, as the section says.
+
+**T, walk's `tryatomic`.**
+
+- The task stands. `forTryAtomicExpr` is at `interpreter/evaluator/Evaluator.java:205-233`, with `throw new RuntimeException(e)` at `:229-231`. Run 1 did not touch the file.
+- Both tests fail today, at one thread. `XXXExitOutOfTryAtomicWalk`: 'java.lang.RuntimeException: java.lang.RuntimeException: ... exit from nonexistent label block done'. `XXXThrowOutOfTryAtomicWalk`: 'java.lang.RuntimeException: java.lang.RuntimeException: FortressException: Boom'.
+- Fork T1 holds, and is the text's: a `tryatomic` "acts exactly like `atomic`" (`Specification/basic/expressions/atomic.tex:45-48`).
+- The specification holds no sentence on walk's `tryatomic` outside the Working Draft's own text, so the rung makes none false.
+
+**The merge.** No two rungs edit one declaration. F and B meet in `FortressLibrary.fss` 56 lines apart at the nearest (`:4866` and `:4922-4924`) and in `.fsi` at `:727` and `:2792-2794`. Only F edits the specification. The tests that F rewrites are none of the tests that B, T and Y promote.
+
+**The specification, by row.** `grep -rn '~1121\|~1101\|~1102\|~1103\|~1110\|~1111' Specification --include=*.tex` prints nothing: no sentence cites a row that run 2 closes.
+
+**The manifest.** After my changes: `lists36.py --run 2`, "bad lists 0"; `gen36.py --run 2` and `check36.js --run 2` with `OUT36` in the scratchpad, "the tracked script's block equals the generated one" and "problems: 0". So the spliced block stands and needs no new splice.
+
+### Changes of the record that I made
+
+Each is in `CLIMB-BATCH-36.md` as committed with this section. None is in section 1, in a rung's section of part 4 or in the intro, which the block is made from. No rung's scope and no fork's default changed.
+
+1. **The header, a new comment line.** It names this check and its changes. Reason: the record's history says who changed it and when.
+2. **Section 2, "The go".** One sentence with the curator's go of 17:0x UTC on 2026-11-29, in his words from `coordinator/BOOT.md`. Reason: the record named only the go of 2026-11-24, and run 2 launches on the later one.
+3. **Section 2, rung F's bullet, and "Cost and time".** "about 30 lines of the library" is now "39 lines in eight files of the library", and "about 50 files" is "about 60 files". Reason: the counts on the tree, 39 lines and 62 files.
+4. **Section 2, rung F, one bullet added.** The prelude keeps a method `i.asRR64()` on `ZZ32` and `NN32` only. Reason: the section told the curator "After: `3.0`" without saying that the prelude's spelling differs until the switch-over.
+5. **Section 3, "That these defects are fixed now".** It now quotes P-180's sentence of 14:00Z on 2026-11-24 and says that run 2's sections name their own rows only, with a pointer to the question below. Reason: the record quoted P-180 as it stood before that sentence.
+6. **Section 4, "The rule the rungs keep", run 2, one line added under the rule's line.** The nearest lines of F and B, that only F edits the specification, and that the rewritten tests are none of the promoted ones. Reason: "far apart" made exact for the gather. The rule's own line is word for word as before, since `check36.js` reads it.
+7. **Section 6, "Before the launch", run 2's line.** "a base build at run 1's landing" is now a base build at run 2's base, `main`'s head at the launch, with the command that shows that `/home/user/fortress-base36b` at `42d2ea546c` still serves; the two steps that are done are marked done; the disk as read at this check, 11.04 GiB. Reason: the base is not run 1's landing, since `main` gained three test files after it.
+8. **Section 6, "For the record-landing workflow", after run 2.** Twelve entries added to the three, in six lines: F-353 and F-336 (rows 1101 and 1103, Y), F-401 (rows 1110 and 1111, T), F-323, F-311, F-151, F-168 and F-109 (the name `asFloat`, F), and F-299, F-308, F-310 and F-313 as one line (the `asFloat` bindings, F). Reason: each names a row that run 2 closes, or the name that rung F removes, and the list lacked it.
+9. **Section 6, the skill writer's list, the item on `compiler.md:144`.** It now gives the prelude's form with the two messages measured above, for that passage and for `revival-changes.md:112`. Reason: the passage rewritten as the list had it would tell a worker to write `i.asRR64` on both paths, which the prelude refuses.
+
+### The question
+
+**Does run 2 take P-180's sentence of 24 November?**
+
+- The source. P-180 gained this sentence at 14:00Z on 2026-11-24, after the record was written and after run 1 landed: "Each rung fixes the open ledger rows that cite the files that it edits and need no decision, or says in its report why a row stays." Its history gives his words of 13:08 UTC that day: "the current batch that we are in the middle of is by the skill, and then by file in hand should be the standing rule." Review-queue item 622, decided, ends: "Still to do: the planner's manual gives each rung its rows." `coordinator/BOOT.md` says that the decision "is in no manual" yet. The briefs of run 2 do not carry it: P-180 is in no rung's briefing, and each section's "Rows." names its own rows only.
+- The rows, by `ledger.py find --open --all --cites FILE`. T: 16 open rows cite `Evaluator.java`; one is in the method that T edits, row 952, `tryatomic` inside `atomic` runs as plain code (`Evaluator.java:205-214`). Y: row 350 at `Utility.java:45`, `IntegerOverflow` carries no value, and row 321 at `FValue.java`, the prelude's `toString`. F and B: 74 open rows cite `Library/FortressLibrary.fss` and 50 `.fsi`, 109 rows in all; none is about a declaration that F or B edits. Rows 579 and 1000 cite two of F's line numbers, `.fss:727` and `.fsi:321`, for `round` and the floor and ceiling brackets, which have moved from those lines. Plan 37's triage has sorted these rows for the batch of small fixes: 952 and 350 "medium", 321 "goes" with the prelude (`compile-ladder/plan-37/triage/slice-5.md:115`, `:78`; `slice-4.md:68`).
+- The ways.
+  1. **The default: run 2 goes as it is scoped.** Each rung fixes its own rows. The other open rows of its files stay with the batch of small fixes, climb batch 37, which his go of 29 November names as the next step and which groups the rows by file. The post-batch review of run 2 names, for each rung, the open rows in the members that it edited and why each stayed. This keeps every brief and the spliced block.
+  2. Each section's "Rows." gains one sentence: the open rows in the members that the rung edits, each to fix or to report with its reason: row 952 for T, rows 350 and 321 for Y, none for F and B. Four sections change, so the block is generated and spliced again, and the base moves to that commit. It can add the repair of row 952 or row 350, both "medium", to a rung.
+  3. Each rung takes every open row of its files that needs no decision. For F and B that is a share of 109 rows. This is another batch.
+- Way 1 keeps what the record does today. It reverses no decision: no defect is left without a home, and his words of 13:08 UTC put "the current batch" before the standing rule. But it reads P-180's sentence for a run written before it, so by the rule of the `coordinator` skill's "The curator's role and decisions" I judge it consequential. By "The go" it takes its default and does not hold the launch, and it goes to him after.
+
+No other question. No fork's default reverses or bends a decision on record.
+
+### Points for the coordinator before the launch
+
+1. **The base is `main`'s head after this commit,** so that each worktree holds the record as corrected. The rungs' sections in the block are unchanged either way.
+2. **The main tree is not clean.** `git status --porcelain` shows `?? explorations/compile-ladder/plan-37/manifest/`, another worker's folder. The gather needs the status empty.
+3. **The disk margin is 1.04 GiB** (`df -P /home/user`, 11,581,332 blocks available against 10,485,760). `/home/user/fortress-wsuite`, the old base build, is still there.
+
+### What I did not check
+
+- The two one-library compile tests that F and B write, and the three one-library tests of Y, were not run by me. The first fail by reading; the second by run 1's gate on this code.
+- Whether a getter on a type parameter bounded by a number type, as `u.asRR64` for `U extends ZZ32`, runs compiled against the one library after rung F. Row 1101 is that case for `asString`. Rung F's tests call the getter at the eight types themselves.
+- The real demos and tests with their own `OPLUS` against a library that declares it. My program holds the same shapes in one component.
+- The estimate of run 2, 3.8 million tokens. Run 1 wrote 5.35 million, 4 % under its estimate (`reviews/batch-36-review.md`, its title).
+
+### For the curator
+
+**What run 2 does.** It has four tasks, on the tree that run 1 landed.
+
+- **F.** A number becomes a float by `x.asRR64`. That is a getter: a method that is called without parentheses. Today the library spells it `asFloat(x)`. The task renames it on the eight number types, and rewrites every use: 39 lines of the library, 33 tests, 18 demos and the specification's sentences. This is your decision P-165.
+- **Y.** Three small faults of compiled programs that use the interpreter's library. One example: a program catches an overflow and asks whether the caught object is the object `IntegerOverflow`. Under the interpreter the answer is yes. Compiled, it is no. After the task it is yes.
+- **B.** Three more operators on booleans: exclusive or, nand and nor. And the function `majority` of three booleans. The specification has them. The interpreter's library does not, so `true ⊕ false` is an error today.
+- **T.** One fault of the interpreter. A `tryatomic` block is a block that runs as one step or fails. Today an exit or an exception cannot leave it: the program dies. After the task both leave it, as they leave an `atomic` block.
+
+**What I found.**
+
+- Every task still stands. Run 1 changed none of the code that run 2 repairs.
+- Every program that should fail today does fail, with the message that the record gives. I ran the interpreter's programs myself. The compiled ones ran in run 1's gate, on this same code.
+- No task changes a line of microGPT.
+- No decision of yours is reversed.
+- I changed nine things in the record. All are words and lists: counts, the go that you gave on 29 November, the commit that the run starts from, and entries that the record's lists had missed. I changed no task and no default.
+- One thing to know about `x.asRR64`. Before the switch-over, the compiler's own small library still has its old form: `i.asRR64()`, with parentheses, and only on two of the eight types. The task does not touch that library, because it is deleted at the switch-over. That follows your decision P-38.
+
+**One question, which does not stop the launch.**
+
+On 24 November you added a rule to P-180: each task also fixes the other open defects in the files that it edits, or says why one stays. The record of run 2 was written earlier that day. So its four tasks fix their own defects only.
+
+- The numbers. Task T edits one method, and one other open defect is in that method. Task Y's files hold two. The library's two big files, which F and B edit, hold 109 open defects in all.
+- The default: run 2 goes as it is written. The other defects stay for the batch of small fixes, which you named as the next step and which sorts all open defects by file. The review after the run says which defects stayed and why.
+- The other way: each task also gets the open defects of its own method, to fix or to explain. That changes four briefs before the launch. It can add one middle-sized repair to task T and one to task Y.
+- Your words of 24 November put "the current batch" before the new rule. So I read the default as yours. I ask because the rule as written has no exception.
+
+Nothing stops the launch.
