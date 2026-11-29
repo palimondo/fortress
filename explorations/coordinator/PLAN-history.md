@@ -3550,3 +3550,11 @@ Item 419 of the review queue, fork K4, answered by P-181; the lines that pointed
 ### Climb batch 36, listed for his review
 
 - Fork K4 of climb batch 36's rung K (rows 935 and 1136): which rule of the language decides a tie among a call's most specific declarations, or is such a tie a static error? As landed, the declarations' places, file then line then column (F-408); his words of 07:0x UTC on 2026-11-24 reject the order of writing as a decider. No default on record. Review-queue item 419.
+
+## Before climb batch 36b's launch, 2026-11-29
+
+The lead of climb batch 36's list for his review, brought in line with its one pointer: fork K4's left it at P-181.
+
+### Climb batch 36, listed for his review
+
+The items for him that climb batch 36, run 1 of `coordinator/CLIMB-BATCH-36.md` (rungs K, G, N and C, all four landed), left (`compile-ladder/climb-batch-36/RECORD.md`, "Items for the curator, and where each is in `PLAN.md`"). The items that an entry settles, or that only inform him, left this list at the landing, each with what settles it (`PLAN-history.md`, "Climb batch 36's landing, 2026-11-24"). Two stay, each a pointer to its review-queue item. None holds a launch. Its one reserved point, G.reserved.1, not consequential, is listed in that record for the landing's one line, not here.
