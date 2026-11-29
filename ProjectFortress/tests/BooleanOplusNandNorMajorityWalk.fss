@@ -2,7 +2,6 @@
 component BooleanOplusNandNorMajorityWalk
 export Executable
 
-(* booleans.tex, trait Boolean, the properties of OPLUS, NAND and NOR *)
 pair(a: Boolean, b: Boolean): () = do
   assert(a OPLUS b, a XOR b, "booleans.tex, trait Boolean, property (a XOR b) = (a OPLUS b)")
   assert(a ⊕ b, a XOR b, "booleans.tex, trait Boolean, opr OPLUS spelled with its symbol")
@@ -12,7 +11,6 @@ pair(a: Boolean, b: Boolean): () = do
   assert(a ⊽ b, NOT (a OR b), "booleans.tex, trait Boolean, opr NOR spelled with its symbol")
 end
 
-(* booleans.tex, trait Boolean, majority: true where two or three of the arguments are true *)
 triple(a: Boolean, b: Boolean, c: Boolean): () =
   assert(majority(a, b, c), (a AND b) OR (a AND c) OR (b AND c), "booleans.tex, trait Boolean, majority")
 
