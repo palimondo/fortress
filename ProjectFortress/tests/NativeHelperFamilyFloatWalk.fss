@@ -3,25 +3,26 @@ component NativeHelperFamilyFloatWalk
 export Executable
 
 run():() = do
-  z: RR64 = asFloat(0.0)
+  z: RR64 = 0.0
   nz: RR64 = -z
-  one: RR64 = asFloat(1.0)
-  two: RR64 = asFloat(2.0)
-  a: RR64 = asFloat(2.5)
-  b: RR64 = asFloat(-0.75)
-  large: RR64 = asFloat(1000000000000000000000.0)
+  one: RR64 = 1.0
+  two: RR64 = 2.0
+  a: RR64 = 2.5
+  b: RR64 = -0.75
+  large: RR64 = 1000000000000000000000.0
   huge: RR64 = (large DOT large) DOT (large DOT large)
   inf: RR64 = (huge DOT huge) DOT (huge DOT huge)
   ninf: RR64 = -inf
   nan: RR64 = z / z
-  m1: RR64 = asFloat(-1.0)
-  half: RR64 = asFloat(0.5)
-  four: RR64 = asFloat(4.0)
-  sq: RR64 = asFloat(6.25)
+  m1: RR64 = -1.0
+  half: RR64 = 0.5
+  four: RR64 = 4.0
+  sq: RR64 = 6.25
   nlarge: RR64 = -large
 
   assert(a.asString, "2.5", "asString")
-  assert(asFloat(0.1).asString, "0.1", "asString of 0.1")
+  tenth: RR64 = 0.1
+  assert(tenth.asString, "0.1", "asString of 0.1")
   assert(large.asString, "1.0E21", "asString of a large value")
   assert(z.asString, "0.0", "asString of 0.0")
   assert(nz.asString, "-0.0", "asString of -0.0")
@@ -166,21 +167,21 @@ run():() = do
 
   assert(sin(z), z, "sin 0.0")
   assert(sin(nz).asString, "-0.0", "sin -0.0")
-  assert(sin(asFloat(3.141592653589793)), 1.2246467991473532 TIMES 10.0^(-16), "sin pi")
+  assert(sin(3.141592653589793), 1.2246467991473532 TIMES 10.0^(-16), "sin pi")
   assert(sin(inf).isNaN, true, "sin infinity")
   assert(sin(nan).isNaN, true, "sin NaN")
   assert(sin(large), -0.6671201770718048, "sin of a large value")
   assert(sin(ninf).isNaN, true, "sin -infinity")
   assert(cos(z), one, "cos 0.0")
   assert(cos(nz), one, "cos -0.0")
-  assert(cos(asFloat(3.141592653589793)), -one, "cos pi")
+  assert(cos(3.141592653589793), -one, "cos pi")
   assert(cos(ninf).isNaN, true, "cos -infinity")
   assert(cos(large), 0.7449501119831339, "cos of a large value")
   assert(cos(inf).isNaN, true, "cos infinity")
   assert(cos(nan).isNaN, true, "cos NaN")
   assert(tan(z), z, "tan 0.0")
   assert(tan(nz).asString, "-0.0", "tan -0.0")
-  assert(tan(asFloat(0.7853981633974483)), 0.9999999999999999, "tan pi/4")
+  assert(tan(0.7853981633974483), 0.9999999999999999, "tan pi/4")
   assert(tan(inf).isNaN, true, "tan infinity")
   assert(tan(large), -0.8955232925542654, "tan of a large value")
   assert(tan(ninf).isNaN, true, "tan -infinity")
@@ -210,7 +211,7 @@ run():() = do
   assert(atan(nan).isNaN, true, "atan NaN")
   assert(atan(z).asString, "0.0", "atan 0.0")
   assert(atan(large), 1.5707963267948966, "atan of a large value")
-  assert(log(asFloat(2.718281828459045)), one, "log e")
+  assert(log(2.718281828459045), one, "log e")
   assert(log(one), z, "log 1")
   assert(log(z), ninf, "log 0.0")
   assert(log(nz), ninf, "log -0.0")
@@ -232,23 +233,27 @@ run():() = do
   assert(floor(nz).asString, "-0.0", "floor -0.0")
   assert(floor(large), large, "floor of a large value")
   assert(floor(z).asString, "0.0", "floor 0.0")
-  assert(ceiling(a), asFloat(3.0), "ceiling")
+  assert(ceiling(a), 3.0, "ceiling")
   assert(ceiling(b).asString, "-0.0", "ceiling of -0.75")
   assert(ceiling(z).asString, "0.0", "ceiling 0.0")
   assert(ceiling(large), large, "ceiling of a large value")
   assert(ceiling(nz).asString, "-0.0", "ceiling -0.0")
   assert(truncate(a), 2, "truncate")
-  assert(truncate(asFloat(-2.7)), -2, "truncate toward zero")
+  assert(truncate(-2.7), -2, "truncate toward zero")
   assert(truncate(b), 0, "truncate of -0.75")
-  assert(truncate(asFloat(4503599627370496.0)).asString, "4503599627370496", "truncate of 2^52")
+  assert(truncate(4503599627370496.0).asString, "4503599627370496", "truncate of 2^52")
   assert(truncate(z), 0, "truncate 0.0")
   assert(truncate(nz), 0, "truncate -0.0")
+  up: RR64 = 3.5
+  negHalf: RR64 = -2.5
+  nearThree: RR64 = 2.7
+  p52: RR64 = 4503599627370496.0
   assert(round(a), 2, "round half to even, down")
-  assert(round(asFloat(3.5)), 4, "round half to even, up")
-  assert(round(asFloat(-2.5)), -2, "round of a negative half")
-  assert(round(asFloat(2.7)), 3, "round up")
+  assert(round(up), 4, "round half to even, up")
+  assert(round(negHalf), -2, "round of a negative half")
+  assert(round(nearThree), 3, "round up")
   assert(round(b), -1, "round of -0.75")
-  assert(round(asFloat(4503599627370496.0)).asString, "4503599627370496", "round of 2^52")
+  assert(round(p52).asString, "4503599627370496", "round of 2^52")
   assert(round(z), 0, "round 0.0")
   assert(round(nz), 0, "round -0.0")
 end

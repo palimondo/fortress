@@ -339,10 +339,10 @@ timing(x:()->Any): (Any,NanoInterval) = do
   end
 
 value object NanoInterval(i:ZZ64)
-    getter sec(): RR64 = asFloat(i) / 10.0^9
-    getter ms(): RR64 = asFloat(i) / 10.0^6
-    getter us(): RR64 = asFloat(i) / 10.0^3
-    getter ns(): RR64 = asFloat(i)
+    getter sec(): RR64 = i.asRR64 / 10.0^9
+    getter ms(): RR64 = i.asRR64 / 10.0^6
+    getter us(): RR64 = i.asRR64 / 10.0^3
+    getter ns(): RR64 = i.asRR64
     getter asString(): String =
         if i = 0 then "0"
         elif i >= 10^9 then self.sec "s"

@@ -4,7 +4,7 @@ export Executable
 
 object Mine extends ZZ32
     getter asString(): String = "Mine"
-    asFloat(self): RR64 = 0.0
+    getter asRR64(): RR64 = 0.0
 end
 
 run(): () = do

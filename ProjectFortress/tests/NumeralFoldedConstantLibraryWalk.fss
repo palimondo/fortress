@@ -14,7 +14,7 @@ run(): () = do
     assert(x.rawBits, -4474790173233643520, "-3000000000 at RR64 is the double -3.0E9")
     h: RR32 = -0.5
     assert(typeOf(h).asString, "RR32", "-0.5 at RR32 is an RR32")
-    assert(asFloat(h) SEQV -0.5, "-0.5 at RR32 is exactly -0.5")
+    assert(h.asRR64 SEQV -0.5, "-0.5 at RR32 is exactly -0.5")
     r: RR64 = -0.0
     assert(r.rawBits, -9223372036854775808, "-0.0 at RR64 is IEEE's negative zero")
     assert((1/r).isInfinite AND (1/r) < 0, "1/r is -Infinity for r: RR64 = -0.0")

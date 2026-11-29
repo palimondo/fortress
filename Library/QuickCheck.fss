@@ -368,8 +368,8 @@ object genRR64 extends Gen[\RR64\]
     generate(c:TestContext): RR64 = do
         x = c.random()
         y = c.random()
-        asFloat(genZZ64.generate(c)) (x / 4294967296.0 (* 2.0^32 *) +
-                             y / 18446744073709551616.0 (* 2.0^64 *))
+        (genZZ64.generate(c).asRR64) (x / 4294967296.0 (* 2.0^32 *) +
+                                      y / 18446744073709551616.0 (* 2.0^64 *))
     end
 
     perturb(obj:RR64, g:AnySeededRandomGen): AnySeededRandomGen =

@@ -1,0 +1,4 @@
+# The program that rounds the numeral 3.5 compiles under the one library's selection; today the checker refuses the call as an ambiguous coercion between QQ's and RR32's round.
+tests=XXXOneLibraryRoundNumeral
+compile
+compile_err_contains=Ambiguous coercion in call to function round

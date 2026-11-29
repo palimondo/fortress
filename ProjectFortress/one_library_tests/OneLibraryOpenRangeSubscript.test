@@ -1,0 +1,3 @@
+# The program that subscripts a string by the implicit range 2: compiles under the one library's selection.
+tests=OneLibraryOpenRangeSubscript
+compile

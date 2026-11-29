@@ -5,9 +5,9 @@ export Executable
 
 run() = do
     println("REACHED")
-    a = asFloat(narrow(1.5) + 2.5)
+    a = (narrow(1.5) + 2.5).asRR64
     assert(a, 4.0, "conversions-coercions.tex, section \"Automatic Widening\"")
-    b = asFloat(narrow(1.5) + 2)
+    b = (narrow(1.5) + 2).asRR64
     assert(b, 3.5, "conversions-coercions.tex, section \"Automatic Widening\"")
     println("PASS")
   end

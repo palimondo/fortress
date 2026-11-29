@@ -3,23 +3,23 @@ component NativeHelperFamilyFloatBitsWalk
 export Executable
 
 run():() = do
-  z: RR64 = asFloat(0.0)
+  z: RR64 = 0.0
   nz: RR64 = -z
-  one: RR64 = asFloat(1.0)
-  two: RR64 = asFloat(2.0)
-  three: RR64 = asFloat(3.0)
-  a: RR64 = asFloat(2.5)
-  b: RR64 = asFloat(-0.75)
-  p1: RR64 = asFloat(0.1)
-  p2: RR64 = asFloat(0.2)
-  sq: RR64 = asFloat(6.25)
-  large: RR64 = asFloat(1000000000000000000000.0)
+  one: RR64 = 1.0
+  two: RR64 = 2.0
+  three: RR64 = 3.0
+  a: RR64 = 2.5
+  b: RR64 = -0.75
+  p1: RR64 = 0.1
+  p2: RR64 = 0.2
+  sq: RR64 = 6.25
+  large: RR64 = 1000000000000000000000.0
   huge: RR64 = (large DOT large) DOT (large DOT large)
   huge2: RR64 = huge DOT huge
   inf: RR64 = (huge DOT huge) DOT (huge DOT huge)
   ninf: RR64 = -inf
   nan: RR64 = z / z
-  tiny: RR64 = two^(asFloat(-1074.0))
+  tiny: RR64 = two^(-1074.0)
   ntiny: RR64 = -tiny
 
   assert(tiny.asString, "4.9E-324", "the smallest subnormal")

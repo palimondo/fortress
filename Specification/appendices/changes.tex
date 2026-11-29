@@ -575,7 +575,7 @@ coercions the library declares: \EXP{\mathbb{Z}64} from \EXP{\mathbb{Z}32} and
 \EXP{\mathbb{N}32}; \EXP{\mathbb{N}64} from \EXP{\mathbb{N}32}; \EXP{\mathbb{Z}}
 from the four fixed-size types; \EXP{\mathbb{Q}} from the five integer types;
 \EXP{\mathbb{R}64} from \EXP{\mathbb{Z}32} and from integer numerals.
-Every other conversion between them is explicit, the one into \EXP{\mathbb{R}64} written \EXP{\VAR{asFloat}(x)} with the method that each number type declares (\secref{revival-asfloat}).
+Every other conversion between them is explicit, the one into \EXP{\mathbb{R}64} written \EXP{x.\VAR{asRR64}} with the getter that each number type declares (\secref{revival-asfloat}).
 \EXP{\mathbb{Q}} includes \EXP{+\infty}, \EXP{-\infty} and \EXP{0/0}; the integer
 types hold no infinite value.
 A subset such as the positive values is tested at run time, and the two checks
@@ -2878,32 +2878,41 @@ value object that adds no instantiation of its own.
 whichever rule on instantiations the compiled type checker keeps.
 \end{description}
 
-\subsection{The conversion into a float, declared by each number type}
+\subsection{The conversion into a float, the getter \VAR{asRR64} of each number type}
 \seclabel{revival-asfloat}
 
 \begin{description}
 \item[Affected sections] \secref{basic-rationals}; \secref{revival-numbers}.
 \item[Change] The passage on the conversions between number types says that
-the explicit conversion into \EXP{\mathbb{R}64}, \EXP{\VAR{asFloat}(x)}, is the
-method that each number type declares, and that \TYP{Number} itself declares
-no conversion, where it said that \library\ declare the method on
-\TYP{Number}.
+the explicit conversion into \EXP{\mathbb{R}64}, \EXP{x.\VAR{asRR64}}, is the
+getter that each number type declares, and that \TYP{Number} itself declares
+no conversion, where it said that \library\ declare the method \VAR{asFloat}
+on \TYP{Number}, and then, from this entry's first form, that each number type
+declares its own method \VAR{asFloat}, written \EXP{\VAR{asFloat}(x)}.
 The change of \secref{revival-numbers} says the same.
 \item[Rationale] The revival decided on 6~November 2026 that \VAR{asFloat}, and
 the \EXP{=} that the library built on it, leave the trait \TYP{Number}, and that
-each of the library's number types keeps its own \VAR{asFloat}.
+each of the library's number types keeps its own \VAR{asFloat}, and on
+23~November 2026 that the conversion is the getter \VAR{asRR64}, in place of
+\VAR{asFloat}.
 The team's later compiler library declares \TYP{Number} with nothing in it
 (\nolinkurl{ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss}, lines
 510--511, in the revival's repository), and declares its conversion into
-\EXP{\mathbb{R}64} on each of its number types, not on a shared trait; the
-Working Draft names no such method.
+\EXP{\mathbb{R}64} on each of its number types, not on a shared trait, by the
+name \VAR{asRR64} (\nolinkurl{ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi},
+the value objects \EXP{\mathbb{Z}32} and \EXP{\mathbb{N}32}); the name
+\VAR{asFloat} is the interpreter library's earlier idea, and the Working Draft
+names neither.
+The conversion is a getter by the library's pattern: the conversions named for
+their target type, as \VAR{asZZ32} (\secref{revival-int-conversions}), are
+getters, and a getter may throw an unchecked exception.
 With \TYP{Number} open to a program's own number types, an abstract
 \VAR{asFloat} would oblige a program's complex number to give a float, and an
 \EXP{=} on \TYP{Number} built on it would call two different complex numbers
 equal.
-\Library\ now declare \VAR{asFloat} on \EXP{\mathbb{R}64}, \EXP{\mathbb{R}32},
+\Library\ now declare the getter \VAR{asRR64} on \EXP{\mathbb{R}64}, \EXP{\mathbb{R}32},
 \EXP{\mathbb{Q}}, \EXP{\mathbb{Z}32}, \EXP{\mathbb{Z}64}, \EXP{\mathbb{N}32},
-\EXP{\mathbb{N}64} and \EXP{\mathbb{Z}}
+\EXP{\mathbb{N}64} and \EXP{\mathbb{Z}}, and no \VAR{asFloat}
 (\nolinkurl{Library/FortressLibrary.fsi};
 \nolinkurl{ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi}), and the vector
 norm at each of the eight number types as its element type.
@@ -2912,9 +2921,19 @@ since no value of a numeral type exists when a program runs
 (\secref{revival-numerals}).
 A reversal would declare \VAR{asFloat} on \TYP{Number} again, abstract, with an
 \EXP{=} built on it, so that every type below \TYP{Number} must give a float, or
-declare it on a new trait that the number types extend.
-\item[Effect] \EXP{\VAR{asFloat}(x)} is unchanged at every number type of the
-library.
+declare it on a new trait that the number types extend; a reversal of the name
+alone would declare the method \VAR{asFloat} on each number type again in the
+getter's place, and write \EXP{\VAR{asFloat}(x)} at each of its uses.
+\item[Effect] \EXP{x.\VAR{asRR64}} converts a value of each number type of the
+library into \EXP{\mathbb{R}64}: a value of an integer type exactly where
+\EXP{\mathbb{R}64} holds it, else to the nearest \EXP{\mathbb{R}64}, and a
+rational as the quotient of the floats of its numerator and denominator;
+\EXP{\VAR{asFloat}(x)} is no longer declared, with no other name in its place.
+On the interpreter and on the compiled code checked against \library, the getter
+is declared at all eight types.
+Until the compiled code moves onto \library, the compiler's own library declares
+\VAR{asRR64} as a method called with parentheses, \EXP{x.\VAR{asRR64}()}, on
+\EXP{\mathbb{Z}32} and \EXP{\mathbb{N}32} only.
 Two numbers of different types compare by \EXP{=} where a coercion carries one
 into the other: for each of the library's fourteen coercions between number
 types, the type converted to declares \EXP{=} at the type converted from, and
@@ -2926,7 +2945,7 @@ since no value of a numeral type exists when a program runs
 Two numbers of different types that no coercion joins, as a \EXP{\mathbb{Q}}
 and an \EXP{\mathbb{R}64}, compare by the library's fallback \EXP{=} over
 \TYP{Any}, which answers \EXP{a \sequiv b}; a program that means their values
-writes the conversion, \EXP{\VAR{asFloat}(x) = y}.
+writes the conversion, \EXP{x.\VAR{asRR64} = y}.
 Two values of different types are never strictly equivalent
 (\secref{equivalence}), so that fallback answers \VAR{false} for them, on the
 interpreter as in the compiled code's helper.
@@ -2946,6 +2965,9 @@ is explicit, written \EXP{\VAR{asFloat}(x)} with the method that \library\ decla
 and the change of \secref{revival-numbers} said that the conversion into
 \EXP{\mathbb{R}64} is written ``with the method the library declares on
 \TYP{Number}''.
+This entry's first form, of 6~November 2026, gave the passage as
+``written \EXP{\VAR{asFloat}(x)} with the method that each of these types
+declares'', with the numeral types declaring no \VAR{asFloat}.
 \item[Route C] The same under route~C.
 \end{description}
 
@@ -4926,7 +4948,7 @@ it; thirty-two bindings of the object \EXP{\mathbb{N}64}, its getter
 \VAR{asNN32} among them, thirty-one of \EXP{\mathbb{N}32}, forty-one of
 \TYP{Char}, sixty-one of \EXP{\mathbb{R}64} and fifty-one of
 \EXP{\mathbb{R}32}; the getters \VAR{asString}, \VAR{asExprString} and
-\VAR{asFloat} of \EXP{\mathbb{Z}32}, \EXP{\mathbb{Z}64} and
+\VAR{asRR64} of \EXP{\mathbb{Z}32}, \EXP{\mathbb{Z}64} and
 \EXP{\mathbb{Z}}; the two private functions that round a numeral's value once,
 into \EXP{\mathbb{R}64} for the coercions of \EXP{\mathbb{R}64}, and into
 \EXP{\mathbb{R}32} for the coercions of \EXP{\mathbb{R}32}; the thirteen methods of the object \TYP{FlatString} of \library\
@@ -5325,7 +5347,7 @@ default for a type parameter or the branches that several numerals fix, and the
 tie of a numeral with a radix point read as an \EXP{\mathbb{R}64}, with a box.
 \secref{basic-rationals} names the coercions from the two numeral types, generic
 over the four numbers, and says that the numeral types declare no \EXP{=} with a
-number type and no \VAR{asFloat}, with a box.
+number type and no \VAR{asRR64}, with a box.
 \secref{natparams} gains a box on a \KWD{nat} parameter used as a value and on
 the four numbers of a numeral type, which in a coercion's body are converted
 where they stand (\secref{revival-numeral-numbers}), and the binary chapter's declarations over
@@ -5393,7 +5415,7 @@ section~12, in the revival's repository).
 that a type's two coercions from the numeral types are valid overloads, as
 \TYP{AnyIntegral} above \TYP{Integral} serves the integer types of \library.
 No value of a numeral type exists when a program runs, so a numeral type declares
-no method, no \VAR{asFloat} and no \EXP{=} with a number type; the team's one
+no method, no \VAR{asRR64} and no \EXP{=} with a number type; the team's one
 word on a numeral's value at run time, that ``IntLiterals should always be
 transient objects with minimal lifetime''
 (\nolinkurl{ProjectFortress/src/com/sun/fortress/compiler/runtimeValues/FIntLiteral.java},

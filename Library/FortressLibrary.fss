@@ -383,8 +383,8 @@ end
 
 value object RR64 extends { Number, StandardPartialOrder[\RR64\], StandardMinMax[\RR64\],
                             AdditiveGroup[\RR64\], MultiplicativeRing[\RR64\] }
-    coerce(x: ZZ32) = asFloat(x)
-    coerce(x: RR32) = asFloat(x)
+    coerce(x: ZZ32) = x.asRR64
+    coerce(x: RR32) = x.asRR64
     coerce[\nat n, nat r, nat v\](x: NaturalNumeral[\n, r, v\]) = numeralRR64(v, r, 0)
     coerce[\nat n, nat m, nat r, nat v\](x: RadixPointNumeral[\n, m, r, v\]) = numeralRR64(v, r, m)
     getter zero(): RR64 = 0.0
@@ -419,9 +419,9 @@ value object RR64 extends { Number, StandardPartialOrder[\RR64\], StandardMinMax
     (** next lower IEEE float **)
     getter nextDown():RR64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleNextDown")
+    getter asRR64(): RR64 = self
     opr |self| : RR64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleAbs")
-    asFloat(self): RR64 = self
     opr =(self, b:RR64):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleEQ")
     opr =/=(self, b:RR64):Boolean =
@@ -511,11 +511,11 @@ value object RR64 extends { Number, StandardPartialOrder[\RR64\], StandardMinMax
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doublePowInt")
     (** Shouldn't need this extra declaration. **)
     opr ^(self, b:AnyIntegral):RR64 = typecase b of
-        c:ZZ32 ⇒ self^(asFloat(c))
-        c:ZZ64 ⇒ self^(asFloat(c))
-        c:NN32 ⇒ self^(asFloat(c))
-        c:NN64 ⇒ self^(asFloat(c))
-        c:ZZ ⇒ self^(asFloat(c))
+        c:ZZ32 ⇒ self^(c.asRR64)
+        c:ZZ64 ⇒ self^(c.asRR64)
+        c:NN32 ⇒ self^(c.asRR64)
+        c:NN64 ⇒ self^(c.asRR64)
+        c:ZZ ⇒ self^(c.asRR64)
       end
     sin(self):RR64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleDoubleArith.doubleSin")
@@ -639,10 +639,10 @@ trait QQ extends { Number, StandardPartialOrder[\QQ\], StandardMinMax[\QQ\],
     getter isInfinite(): Boolean
     getter isNumber(): Boolean = NOT self.isNaN
     getter isFinite(): Boolean = (denominator(self) =/= 0)
+    getter asRR64(): RR64
     numerator(self): ZZ
     denominator(self): ZZ  (* Ideally would be NN *)
     opr |self| : QQ = |numerator(self)| / denominator(self)
-    asFloat(self): RR64
     (* Note that 0/0 = 0/0 is supposed to be true (//unlike// the behavior of floating-point NaN) *)
     opr =(self, other:QQ):Boolean =
         numerator(self) = numerator(other) AND: denominator(self) = denominator(other)
@@ -724,7 +724,7 @@ value object Ratio(num: ZZ, den: ZZ) extends { QQ }
     comparable in magnitude to den.  Good algorithms for this case
     exist (we can find the simplest rational within epsilon of the
     given rational) and we ought to support them. *)
-    asFloat(self): RR64 = asFloat(num) / asFloat(den)
+    getter asRR64(): RR64 = num.asRR64 / den.asRR64
     numerator(self):ZZ = num
     denominator(self):ZZ = den
 end
@@ -859,10 +859,10 @@ value object ZZ32 extends { AnyIntegral, Integral[\ZZ32\], Index }
     getter asNN64(): NN64 = if self < 0 then throw IntegerOverflow else widen(unsigned(self)) end
     getter asZZ(): ZZ = big(self)
     getter bitsAsNN32(): NN32 = unsigned(self)
+    getter asRR64(): RR64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intToDouble")
 
     opr |self| : ZZ32 = if self>=0 then self else -self end
-    asFloat(self): RR64 =
-        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intToDouble")
     opr =(self, b:ZZ32):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleIntArith.intEQ")
     opr =(self, b:RR64):Boolean = do c: RR64 = self; (c = b) end
@@ -968,11 +968,11 @@ value object ZZ64 extends { AnyIntegral, Integral[\ZZ64\] }
     getter asNN64(): NN64 = if self < 0 then throw IntegerOverflow else unsigned(self) end
     getter asZZ(): ZZ = big(self)
     getter bitsAsNN64(): NN64 = unsigned(self)
+    getter asRR64(): RR64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longToDouble")
 
     opr |self| : ZZ64 = if self>=0 then self else -self end
 
-    asFloat(self): RR64 =
-        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longToDouble")
     opr =(self, b:ZZ64):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleLongArith.longEQ")
     opr =(self, b:ZZ32):Boolean = do c: ZZ64 = b; (self = c) end
@@ -1082,9 +1082,9 @@ value object NN64 extends { AnyIntegral, Integral[\NN64\] }
     getter asNN64(): NN64 = self
     getter asZZ(): ZZ = big(self)
     getter bitsAsZZ64(): ZZ64 = signed(self)
-    opr |self| : NN64 = self
-    asFloat(self): RR64 =
+    getter asRR64(): RR64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongToDouble")
+    opr |self| : NN64 = self
     opr =(self, b:NN64):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleUnsignedLongArith.unsignedLongEQ")
     opr =(self, b:NN32):Boolean = do c: NN64 = b; (self = c) end
@@ -1190,10 +1190,10 @@ value object ZZ extends { AnyIntegral, Integral[\ZZ\] }
     getter asNN64(): NN64 =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.bigOverflowingToUnsignedLong")
     getter asZZ(): ZZ = self
+    getter asRR64(): RR64 =
+        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.toDouble")
     numerator(self):ZZ = self
     opr |self| : ZZ = if self>=0 then self else -self end
-    asFloat(self): RR64 =
-        builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.toDouble")
     opr =(self, b: ZZ):Boolean =
         builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.eq")
     opr =(self, b:ZZ32):Boolean = do c: ZZ = b; (self = c) end
@@ -2890,13 +2890,13 @@ opr juxtaposition[\ T extends { Number, MultiplicativeRing[\T\] }, nat n \]
 
 squaredNorm[\T extends { Number, MultiplicativeRing[\T\] }, nat s0\](a:Vector[\T,s0\]):T = a.dot(a)
 
-opr ||[\nat k\] me: Vector[\ZZ32,k\]|| : RR64 = SQRT asFloat(squaredNorm(me))
-opr ||[\nat k\] me: Vector[\ZZ64,k\]|| : RR64 = SQRT asFloat(squaredNorm(me))
-opr ||[\nat k\] me: Vector[\NN32,k\]|| : RR64 = SQRT asFloat(squaredNorm(me))
-opr ||[\nat k\] me: Vector[\NN64,k\]|| : RR64 = SQRT asFloat(squaredNorm(me))
-opr ||[\nat k\] me: Vector[\ZZ,k\]|| : RR64 = SQRT asFloat(squaredNorm(me))
-opr ||[\nat k\] me: Vector[\QQ,k\]|| : RR64 = SQRT asFloat(squaredNorm(me))
-opr ||[\nat k\] me: Vector[\RR32,k\]|| : RR64 = SQRT asFloat(squaredNorm(me))
+opr ||[\nat k\] me: Vector[\ZZ32,k\]|| : RR64 = SQRT squaredNorm(me).asRR64
+opr ||[\nat k\] me: Vector[\ZZ64,k\]|| : RR64 = SQRT squaredNorm(me).asRR64
+opr ||[\nat k\] me: Vector[\NN32,k\]|| : RR64 = SQRT squaredNorm(me).asRR64
+opr ||[\nat k\] me: Vector[\NN64,k\]|| : RR64 = SQRT squaredNorm(me).asRR64
+opr ||[\nat k\] me: Vector[\ZZ,k\]|| : RR64 = SQRT squaredNorm(me).asRR64
+opr ||[\nat k\] me: Vector[\QQ,k\]|| : RR64 = SQRT squaredNorm(me).asRR64
+opr ||[\nat k\] me: Vector[\RR32,k\]|| : RR64 = SQRT squaredNorm(me).asRR64
 opr ||[\nat k\] me: Vector[\RR64,k\]|| : RR64 = SQRT squaredNorm(me)
 
 (** Array2[\T,b0,s0,b1,s1\] is the type of 2-dimensional arrays of
@@ -4863,7 +4863,7 @@ strToFloat(s: String): RR64 = do   (*) Quick and dirty implementation
   frac = s.beyond('.')
   both = intpart || frac
   ten: ZZ32 = 10
-  asFloat((SUM[\ZZ32\][k <- 0 # |both|] ten^k (both[|both| - 1 - k].codePoint - '0'.codePoint))/(ten^(|frac|)))
+  ((SUM[\ZZ32\][k <- 0 # |both|] ten^k (both[|both| - 1 - k].codePoint - '0'.codePoint))/(ten^(|frac|))).asRR64
 end
 
 

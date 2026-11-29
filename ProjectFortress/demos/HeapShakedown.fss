@@ -105,7 +105,7 @@ checkGen(h:Heap[\ZZ32,ZZ32\], n:ZZ32): () = do
   end
 
 timeDiffMS(start:ZZ64, fin:ZZ64): RR64 =
-    asFloat((fin-start) / 10^6)
+    ((fin-start) / 10^6).asRR64
 
 lg(n:ZZ32):ZZ32 =
     if n <= 1 then 0

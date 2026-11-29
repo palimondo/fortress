@@ -1,7 +1,7 @@
 component NumberOwnTypeNoAsFloatWalk
 export Executable
 
-(*) A program's own object below Number, with no asFloat and no =, loads, and its values compare by the library's fallback = through SEQV.
+(*) A program's own object below Number, with no asRR64 and no =, loads, and its values compare by the library's fallback = through SEQV.
 
 object Tally(n: ZZ32) extends Number end
 

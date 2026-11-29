@@ -24,8 +24,8 @@ pairV[\T extends Number\](x: T, y: T): String = shownV(x) ", " shownV(y)
 run() = do
     a: RR32 = narrow(1.5)
     b: RR32 = narrow(2.5)
-    f: RR64 = asFloat(2.5)
-    g: RR64 = asFloat(1.5)
+    f: RR64 = 2.5
+    g: RR64 = 1.5
     z: ZZ32 = 2
     w: ZZ64 = widen(3)
 

@@ -62,8 +62,8 @@ value object RR32 extends { Number, StandardPartialOrder[\RR32\], StandardMinMax
     getter nextUp():RR32
     (** next lower IEEE float **)
     getter nextDown():RR32
+    getter asRR64(): RR64
     opr |self| : RR32
-    asFloat(self): RR64
     opr =(self, b:RR32):Boolean
     opr =(self, b:RR64):Boolean
     opr =/=(self, b:RR32):Boolean
@@ -128,8 +128,8 @@ value object NN32 extends { AnyIntegral, Integral[\NN32\] }
     getter asNN64(): NN64
     getter asZZ(): ZZ
     getter bitsAsZZ32(): ZZ32
+    getter asRR64(): RR64
     opr |self| : NN32
-    asFloat(self): RR64
     opr =(self, b:NN32):Boolean
     opr =(self, b:QQ):Boolean
     opr =(self, b:ZZ):Boolean

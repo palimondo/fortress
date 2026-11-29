@@ -1,0 +1,10 @@
+(* Under the one library's selection, round of a radix-point numeral compiles, the numeral taking its default RR64 at RR64's round. *)
+component XXXOneLibraryRoundNumeral
+export Executable
+
+run(): () = do
+  assert(round(3.5) = 4, "round half to even, up")
+  println("PASS")
+end
+
+end

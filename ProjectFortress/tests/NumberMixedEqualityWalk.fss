@@ -110,9 +110,9 @@ run(): () = do
     nan: RR64 = 0.0/0.0
     deny(nan = i3, "numbers.tex and conversions-coercions.tex, section \"Coercion Resolution\": RR64 coerces from ZZ32, and NaN equals no number")
     deny(i3 = nan, "numbers.tex and conversions-coercions.tex, section \"Coercion Resolution\": RR64 coerces from ZZ32, and NaN equals no number")
-    assert(asFloat(1/2) = 0.5, "numbers.tex, section \"Rational Numbers\": no coercion carries a QQ into RR64, so the program writes asFloat; the float of 1/2 is 0.5")
-    assert(asFloat(widen(i3)) = 3.0, "numbers.tex, section \"Rational Numbers\": no coercion carries a ZZ64 into RR64, so the program writes asFloat")
-    deny(asFloat(big(i3)) = 3.5, "numbers.tex, section \"Rational Numbers\": no coercion carries a ZZ into RR64, so the program writes asFloat; 3.0 is not 3.5")
+    assert((1/2).asRR64 = 0.5, "numbers.tex, section \"Rational Numbers\": no coercion carries a QQ into RR64, so the program writes asRR64; the float of 1/2 is 0.5")
+    assert(widen(i3).asRR64 = 3.0, "numbers.tex, section \"Rational Numbers\": no coercion carries a ZZ64 into RR64, so the program writes asRR64")
+    deny(big(i3).asRR64 = 3.5, "numbers.tex, section \"Rational Numbers\": no coercion carries a ZZ into RR64, so the program writes asRR64; 3.0 is not 3.5")
   end
 
 end
