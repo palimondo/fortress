@@ -1,0 +1,21 @@
+(* Under the one library's selection, the checker accepts the getter asRR64 at each of the eight number types, each answering an RR64. *)
+component OneLibraryAsRR64Getter
+export Executable
+
+fromZZ32(x: ZZ32): RR64 = x.asRR64
+fromZZ64(x: ZZ64): RR64 = x.asRR64
+fromNN32(x: NN32): RR64 = x.asRR64
+fromNN64(x: NN64): RR64 = x.asRR64
+fromZZ(x: ZZ): RR64 = x.asRR64
+fromQQ(x: QQ): RR64 = x.asRR64
+fromRR32(x: RR32): RR64 = x.asRR64
+fromRR64(x: RR64): RR64 = x.asRR64
+
+run(): () = do
+  a: ZZ32 = 7
+  s: RR64 = fromZZ32(a) + fromRR64(0.5)
+  assert(s = 7.5, "ZZ32 7 and RR64 0.5")
+  println("PASS")
+end
+
+end

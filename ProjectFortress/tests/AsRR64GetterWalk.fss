@@ -1,0 +1,40 @@
+(* Each of the eight number types converts into RR64 by its getter asRR64: exactly where RR64 holds the value, else to the nearest RR64. *)
+component AsRR64GetterWalk
+export Executable
+
+run(): () = do
+  a: ZZ32 = 7
+  am: ZZ32 = -2147483648
+  b: ZZ64 = -5
+  bt: ZZ64 = 9007199254740993
+  c: NN32 = 4294967295
+  d: NN64 = 9007199254740992
+  dt: NN64 = 18446744073709551615
+  e: ZZ = 1267650600228229401496703205376
+  et: ZZ = 1267650600228229401496703205377
+  h: QQ = 1/2
+  q: QQ = 1/3
+  r: RR32 = 0.5
+  rm: RR32 = 0.1
+  s: RR64 = 2.5
+  one: RR64 = 1.0
+  three: RR64 = 3.0
+  third: RR64 = one / three
+  tenthRR32: RR64 = 0.100000001490116119384765625
+  assert(a.asRR64 SEQV 7.0, "ZZ32 7 converts exactly")
+  assert(am.asRR64 SEQV -2147483648.0, "ZZ32 minimum converts exactly")
+  assert(b.asRR64 SEQV -5.0, "ZZ64 -5 converts exactly")
+  assert(bt.asRR64 SEQV 9007199254740992.0, "ZZ64 2^53+1 rounds to 2^53")
+  assert(c.asRR64 SEQV 4294967295.0, "NN32 maximum converts exactly")
+  assert(d.asRR64 SEQV 9007199254740992.0, "NN64 2^53 converts exactly")
+  assert(dt.asRR64 SEQV 18446744073709551616.0, "NN64 maximum rounds to 2^64")
+  assert(e.asRR64 SEQV 1267650600228229401496703205376.0, "ZZ 2^100 converts exactly")
+  assert(et.asRR64 SEQV 1267650600228229401496703205376.0, "ZZ 2^100+1 rounds to 2^100")
+  assert(h.asRR64 SEQV 0.5, "QQ 1/2 converts exactly")
+  assert(q.asRR64 SEQV third, "QQ 1/3 rounds to the nearest RR64")
+  assert(r.asRR64 SEQV 0.5, "RR32 0.5 converts exactly")
+  assert(rm.asRR64 SEQV tenthRR32, "RR32 0.1 converts exactly to its own value")
+  assert(s.asRR64 SEQV 2.5, "RR64 2.5 is itself")
+end
+
+end
