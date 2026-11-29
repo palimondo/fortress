@@ -41,6 +41,7 @@ Fields common to the eight rungs:
   - Each line of a test whose asserted value or pinned message changed, before and after.
   - The two stages' tables on your final tree against the comparand, and the checker's timing before and after.
   - Each sentence of the specification that your change makes false, before and after.
+  - Each open row that cites a file you edited, beyond your section's, and why it stays (P-180; fork X3).
   - A file edited beyond those named.
 - **briefing** (15 keys, 12 checks):
   - ledger:842 (check): the getter refused for an api field, which closes.
@@ -70,6 +71,7 @@ Fields common to the eight rungs:
   - Each row that turned out not to be small, with what you found and the row's whole new line.
   - The compiled tracks and the onelibrary track on your final code.
   - Each sentence of the specification that your change makes false, before and after.
+  - Each open row that cites a file you edited, beyond your section's, and why it stays (P-180; fork X3).
   - The files you edited, for `STAGE_BLIND`; a file edited beyond those named.
 - **briefing** (15 keys, 11 checks):
   - ledger:790 (check): the repeated parent that fails at class load, which closes.
@@ -100,6 +102,7 @@ Fields common to the eight rungs:
   - Each line of a test whose asserted value changed, before and after; each value that walk prints that changed.
   - Walk's suite and the onelibrary track on your final tree, and the two stages' tables against the comparand.
   - Each sentence of the specification that your change makes false, before and after.
+  - Each open row that cites a file you edited, beyond your section's, and why it stays (P-180; fork X3).
   - A file edited beyond those named.
 - **briefing** (18 keys, 10 checks):
   - ledger:808 (check): the shifted Array2's slice, which closes.
@@ -133,6 +136,7 @@ Fields common to the eight rungs:
   - The build file's filesets before and after.
   - Walk's suite and the compiled tracks on your final code, and the two stages' tables against the comparand, with the checker's timing before and after.
   - Each sentence of the specification that your change makes false, before and after.
+  - Each open row that cites a file you edited, beyond your section's, and why it stays (P-180; fork X3).
   - A file edited beyond those named.
 - **briefing** (16 keys, 9 checks):
   - ledger:27 (check): the dim without a default clause, which closes.
@@ -164,6 +168,7 @@ Fields common to the eight rungs:
   - Each line of a test whose asserted value changed, before and after.
   - Walk's suite on your final code: every test that failed after your change, with its cause.
   - Each sentence of the specification that your change makes false, before and after.
+  - Each open row that cites a file you edited, beyond your section's, and why it stays (P-180; fork X3).
   - The files you edited, for `STAGE_BLIND`; a file edited beyond those named.
 - **briefing** (14 keys, 12 checks):
   - ledger:1006 (check): the postfix operator after a power, which closes.
@@ -193,6 +198,7 @@ Fields common to the eight rungs:
   - Each line of a team test that changed, before and after, and the value it checks.
   - Walk's suite on your final code, and the two stages' tables against the comparand.
   - Each sentence of the specification that your change makes false, before and after.
+  - Each open row that cites a file you edited, beyond your section's, and why it stays (P-180; fork X3).
   - A file edited beyond those named.
 - **briefing** (16 keys, 11 checks):
   - ledger:372 (check): the cyclic trait hierarchy that overflows the stack, which closes.
@@ -224,6 +230,7 @@ Fields common to the eight rungs:
   - Each line of a test whose asserted value changed, before and after.
   - Walk's suite and the compiled tracks on your final code, and the two stages' tables against the comparand.
   - Each sentence of the specification that your change makes false, before and after.
+  - Each open row that cites a file you edited, beyond your section's, and why it stays (P-180; fork X3).
   - A file edited beyond those named.
 - **briefing** (15 keys, 10 checks):
   - ledger:925 (check): the short character names that begin with two hexadecimal digits, which closes.
@@ -254,6 +261,7 @@ Fields common to the eight rungs:
   - Each line of a test whose asserted value changed, before and after; each value that walk prints that changed.
   - Walk's suite and the onelibrary track on your final tree, and the two stages' tables against the comparand.
   - Each citation of Appendix I rewritten, before and after; each other sentence of the specification that your change makes false.
+  - Each open row that cites a file you edited, beyond your section's, and why it stays (P-180; fork X3).
   - A file edited beyond those named.
 - **briefing** (16 keys, 11 checks):
   - ledger:881 (check): DIVREM and DIVMOD, which closes.
@@ -472,7 +480,7 @@ Each fork below builds within a decision on record or chooses where the record l
 
 1. **X1. One record, two runs.** Run 1 is K, G, A and P; run 2 is W, L, U and N on run 1's landed tree. **Default: so.** The reasons: the disk floor, 1.5 GiB a rung and 4 GiB, holds four rungs against 10.51 GiB free; rungs A and N both edit `Library/FortressLibrary.fss` and `.fsi`; one sentence of Appendix I (`Specification/appendices/changes.tex:6593-6596`) names row 761 (rung L) and row 366 (rung G). Run 1 takes the four rungs whose rows the record most works around (section 2, "The two runs"). Ways not taken: three runs of smaller rungs, which cost a third set of fixed roles and a third landing; A and N as one rung of sixteen rows.
 2. **X2. What the batch takes.** The 65 rows that the triage classes small, less the ten of section 5, "Left out, each with its home": 55 rows. **Default: so.** No medium row is added to a rung: none is the same function as a rung's small rows with its way known and its test settled; section 8 lists the medium rows for a next batch.
-3. **X3. One row at a time.** Each rung takes its rows in its section's order, each with its test first and its own commit. A row that turns out not to be small, because its fix reaches past the function its section names or its test cannot be written as the section gives it, is reported: its row stays open, with its whole new line in `record.md`, and the rung goes on to its next row. **Default: so.** The skeptic checks each row's commit as its own fix.
+3. **X3. One row at a time.** Each rung takes its rows in its section's order, each with its test first and its own commit. A row that turns out not to be small, because its fix reaches past the function its section names or its test cannot be written as the section gives it, is reported: its row stays open, with its whole new line in `record.md`, and the rung goes on to its next row. **Default: so.** The skeptic checks each row's commit as its own fix. For P-180's sentence "Each rung fixes the open ledger rows that cite the files that it edits and need no decision, or says in its report why a row stays", each rung lists the open rows that cite the files it edits (`ledger.py find --cites FILE`) and says in its report why each stays: in this batch, a row that the triage classes other than small stays for its class, as its triage file gives it (`compile-ladder/plan-37/triage/`), and the rung fixes no row beyond its section's.
 4. **K1. The export check's three.** An api's field is met by a component getter of its name with no static or value parameters and its type, and an api's `var` field by such a getter and a setter of its name; a `bool` static argument equals another of the same `BoolExpr` (a `BoolBase` by its value, a `BoolRef` by its name) and the same `lifted`, an `opr` one equals another of the same name, and `dim` and `unit` ones stay unequal, not built (row 26); an object's value parameters match only with the same names in the same order, since they name its fields, and a function's parameter names still do not count. **Default: so.** If the stages show an object of the library whose api names a value parameter otherwise than its component, row 839 is not small in this run, since the library is rung A's: report each such object and leave the row open.
 5. **K2. The numeral joins and the array literal.** `numeralResult`, `joinNumerals` and `joinInto` take an atomic and a `tryatomic` expression to their body, as they take `SDo`; `joinNumerals` takes a `try` without `finally` to its block and its `catch` clauses' bodies, as `numeralResult` and `joinInto` already do; `tupleJoin` takes a `case` and a `try` to their branches, as its `if` case does, where the branches' types are the same; the array literal whose every element failed returns before it reads `dims.head`, so that each element's own error is reported. **Default: so.**
 6. **G1. The code generator's six,** each the way its row gives: a repeated interface name dropped, the first kept in its place; the local tuple variable cast to the boxed tuple's class, as `CodeGen` casts tuples; row 413's measured patch, applied as it is; the `Any` case of the plain static argument given to the tuple's and the arrow's elements; a private method left unwrapped, as `<init>` and `<clinit>` are; the singleton read where no parameter is left after the `opr` ones. **Default: so.** Row 368's other half, a public method with an unmapped type and the message that names no method, stays its row's, rewritten.
