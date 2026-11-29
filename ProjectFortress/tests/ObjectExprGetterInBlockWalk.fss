@@ -1,0 +1,21 @@
+(* A getter of an object expression that ends a do block, after a local binding, is the object's getter, not a local function. *)
+component ObjectExprGetterInBlockWalk
+export Executable
+
+trait Nd
+  getter data(): ZZ32
+end
+
+mk(k: ZZ32): Nd = do
+  c = k
+  object extends Nd
+    getter data(): ZZ32 = c
+  end
+end
+
+run(): () = do
+  n = mk(7)
+  assert(n.data, 7, "the getter of an object expression at the end of a block")
+end
+
+end
