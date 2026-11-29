@@ -28,7 +28,9 @@ No other row changes: none names the departure that this rung closes (F-324, "no
 
 ## New rows
 
-None.
+One, from the rung's skeptic, for `explorations/coordinator/tools/ledger.py add` (a defect that the skeptic's differential measured at `strToFloat`, which the rung rewrites; it is the same on the base):
+
+| NEW-F-1 | compiled against the one library, a string subscripted by a left-bounded implicit range, `s[2:]`, compiles and dies at run time, 'AbstractMethodError: Receiver class RangeInternals$LeftScalarRange does not define or inherit ... left()', where walk answers the rest of the string | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/expressions/ranges.tex`, "Ranges" | `ProjectFortress/one_library_tests/XXXOneLibraryRunOpenRangeSubscript.test` | climb batch 36b rung F's skeptic | siblings: 1140. `LeftScalarRange` declares `getter left(): Just[\ZZ32\]` (`Library/RangeInternals.fss:682`) where `Range` declares `abstract getter left(): Maybe[\I\]` (`Library/FortressLibrary.fsi:2328`), and `ScalarRangeWithLeft`'s `maxLeft` calls `other.left` (`Library/RangeInternals.fss:672`): the class answers `left()` at `Just` only. The same on the base. `String.beyond`'s `self[(n+1):]` (`Library/FortressLibrary.fss:4672`) meets it, so compiled `strToFloat` dies. Not traced further. |
 
 ## Handover line
 

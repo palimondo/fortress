@@ -1,0 +1,13 @@
+(* Under the one library's selection, a string subscripted by the implicit range 2: reads from index 2 to its end. *)
+component OneLibraryOpenRangeSubscript
+export Executable
+
+run(): () = do
+  s: String = "3.25"
+  println("REACHED")
+  t = s[2:]
+  assert(t = "25", "ranges.tex, section \"Ranges\": the implicit range a: is a:u, here 2:3")
+  println("PASS")
+end
+
+end
