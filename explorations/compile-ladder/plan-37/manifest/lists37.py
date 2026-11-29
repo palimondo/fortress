@@ -129,7 +129,6 @@ P_BRIEFING = [
   ('ledger:128', 'The getter in an object expression inside a do block, which closes.', CHECK),
   ('ledger:127', "An object expression's fields read as top-level names, which closes.", CHECK),
   ('ledger:1118', 'The undeclared operator as a link of a chain, which closes.', CHECK),
-  ('ledger:125', 'The property after a method, which closes.', CHECK),
   ('ledger:702', "The grammar parser's folder that no run deletes, which closes.", CHECK),
   ('ledger:1116', "The two sweeps that run the one library's suite without its selection, which closes.", CHECK),
   ('P-180', 'A defect fixed as the work goes, and its workaround dropped.'),
