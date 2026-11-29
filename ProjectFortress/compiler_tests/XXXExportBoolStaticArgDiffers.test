@@ -1,0 +1,3 @@
+tests=ExportBoolStaticArgDiffers
+compile
+compile_err_contains=does not define all declarations in ExportBoolStaticArgDiffers

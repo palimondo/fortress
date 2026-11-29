@@ -71,9 +71,6 @@ import com.sun.fortress.useful.HasAt
  *     TaggedUnitType
  *
  * The following static arguments are ignored for now:
- *     IntArg
- *     BoolArg
- *     OpArg
  *     DimArg
  *     UnitArg
  *
@@ -677,6 +674,19 @@ object ExportChecker {
         equalTypes(typeL, typeR) && liftedL == liftedR
       case (SIntArg(_, liftedL, intL), SIntArg(_, liftedR, intR)) =>
         equalIntExprs(intL,intR) && liftedL == liftedR
+      case (SBoolArg(_, liftedL, boolL), SBoolArg(_, liftedR, boolR)) =>
+        equalBoolExprs(boolL, boolR) && liftedL == liftedR
+      case (SOpArg(_, liftedL, opL), SOpArg(_, liftedR, opR)) =>
+        equalIdOrOps(opL, opR) && liftedL == liftedR
+      // dimension and unit arguments are not built (ledger row 26)
+      case _ => false
+    }
+
+  /* Returns true if two BoolExprs are same: two values, or two names. */
+  private def equalBoolExprs(left: BoolExpr, right: BoolExpr): Boolean =
+    (left, right) match {
+      case (SBoolBase(_, _, valL), SBoolBase(_, _, valR)) => valL == valR
+      case (SBoolRef(_, _, nameL, _), SBoolRef(_, _, nameR, _)) => equalIds(nameL, nameR)
       case _ => false
     }
 

@@ -1,4 +1,4 @@
-api XXXExportBoolStaticArg
+api ExportBoolStaticArg
 
 object Flag[\bool b\] end
 

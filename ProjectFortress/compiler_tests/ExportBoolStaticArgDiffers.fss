@@ -1,0 +1,9 @@
+(* A declaration whose parameter type has the bool static argument false does not satisfy the exported declaration whose parameter type has true (components/source-code.tex, section "Export Statements"; types-vals-vars.tex, section "Types"). *)
+component ExportBoolStaticArgDiffers
+export ExportBoolStaticArgDiffers
+
+object Flag[\bool b\] end
+
+f(x: Flag[\false\]): ZZ32 = 1
+
+end

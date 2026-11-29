@@ -1,0 +1,9 @@
+(* A declaration satisfies the exported declaration that is the same, a parameter type with an opr static argument included (components/source-code.tex, section "Export Statements"; types-vals-vars.tex, section "Types"). *)
+component ExportOprStaticArg
+export ExportOprStaticArg
+
+object Opd[\opr ODOT\] end
+
+f(x: Opd[\+\]): ZZ32 = 1
+
+end
