@@ -17,6 +17,8 @@
 # A relative <work-dir> or list file is taken from the tree's root; a pass resumed in the same <work-dir>
 # skips every test whose log has its trailer and appends to pass.txt.  Stop a pass only by its own path,
 # never by this script's name across the box (climb-batch-workflow.md, "Shared prefix").
+# Each test's limit is COUNT_RUN_LIMIT seconds, 1200 by default: ReflectiveQuickCheckTest took up to 581 s
+# under load, near the old limit of 600, which cut its output (gap ledger, row 532).
 set -u
 cd "$(dirname "$0")/../../../.."                            # $FORTRESS_HOME
 # env.sh without its rm of /tmp/fortress*rats, which a parallel agent's runs may be using
@@ -27,6 +29,7 @@ W=$(mkdir -p "${1:?$U}" && cd "$1" && pwd)
 L=${2:--}
 SH=${3:-}
 N=${4:-4}
+LIMIT=${COUNT_RUN_LIMIT:-1200}
 mkdir -p "$W/log"
 if [ "$L" = - ]; then
   LC_ALL=C ls ProjectFortress/tests/*.fss > "$W/list.txt"
@@ -43,7 +46,7 @@ FAST="-XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=1"
   echo "commit=$(git rev-parse HEAD)"
   echo "changed=$(git status --porcelain --untracked-files=no | wc -l) tracked files differ from the commit"
   echo "tests=$(grep -c . "$W/list.txt")"
-  echo "shadow=${SH:-none} shards=$N"
+  echo "shadow=${SH:-none} shards=$N limit=${LIMIT}s"
   echo "start=$(date -u +%FT%TZ) load: $(cut -d' ' -f1-3 /proc/loadavg)"
 } | tee -a "$W/pass.txt"
 for i in $(seq 0 $((N-1))); do
@@ -54,7 +57,7 @@ for i in $(seq 0 $((N-1))); do
       t=$(basename "$f" .fss)
       grep -q '^rc=' "$W/log/$t.txt" 2>/dev/null && continue
       start=$(date +%s)
-      FORTRESS_CACHES="$C" timeout -k 10 600 \
+      FORTRESS_CACHES="$C" timeout -k 10 "$LIMIT" \
         java -Xmx4g -Xss64m -Djava.io.tmpdir="$T" $FAST -Dfile.encoding=UTF-8 -cp "$CP" com.sun.fortress.Shell walk "$f" \
         < /dev/null > "$W/log/$t.txt" 2>&1
       rc=$?

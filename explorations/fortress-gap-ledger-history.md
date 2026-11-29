@@ -11741,3 +11741,27 @@ rewritten
 rewritten
 
 | 1151 | compiled against the one library, an array literal of radix-point numerals bound at a declared `RR64` array type is refused, 'Right-hand side has type Array1[\OR(RadixPointNumeral[\2,1,10,0\], ...),0,3\], but declared type is Array1[\RR64,0,3\]'; walk binds it | CONTESTED | implementation gap (checker) | `basic/expressions/aggregate.tex`, "Array Expressions" | `ProjectFortress/tests/sequivTest.fss` | climb batch 36b review | The team's `g : RR64[3] = [ 0.0 1.0 3.14 ]` (`ProjectFortress/tests/sequivTest.fss:36`); the gate's step 7 on `3815c21612`, the one library's only error in the file; the count of 2026-11-24 stops it at typecheck too (`compile-ladder/suite-compiled-2026-11-24/programs.tsv`). The checker types the literal at the union of its elements' numeral types. Unsettled: P-173 lists a typed binding among the places that fix a numeral's type, and names no array literal's element; no gated one-library program binds such a literal. |
+
+### Row 297
+
+closed by ec01be9f5
+
+| 297 | `Array[\RR64,(ZZ32,ZZ32,ZZ32)\]` cannot join an overload family with `Matrix[\RR64,r,c\]`: the model's `^T` pair with its rank-3 member over the plain array type is refused at declaration, because `Array[\E,I\]` carries no `Rank` | NEGATIVE-VERIFIED | design limit (library) | `Specification-1.0-frozen/advanced/overloading.tex:258-262`, "Meet Rule" | none | run-c4 vocabulary | siblings: 97, 159, 214. Not reproduced at c124c6b65: walk loads the pair and prints `m^T` and `t^T`, exit 0, cold and warm, for a reduced copy of the first probe below (no `FlatArrays2` import, the rank-3 body `t`, `fill` made `tabulate`); the plain rank-2 `Array` member beside the rank-3 one is still refused, 'are unrelated ... no excluding pair is present' (row 416). The close waits on its commit, by bisect (candidates `6d187d069`, `14e91723f`, `c41c3d2b0`). Probes `explorations/run-c4/probes/vocabulary/v18_postfix_pair.fss`, `explorations/run-c4/probes/vocabulary/v18b_postfix_nat.fss`, in the parent of `11bf69c39`; full text: history, row 297 |
+
+### Row 547
+
+closed by ec01be9f5
+
+| 547 | the compiled checker's verdict on an overload set can depend on the components compiled before it in the same JVM: `SkFnBetween` is refused alone, 'Invalid overloading of choose in trait M', and accepted after `CoverageReturnGood.fss` | CONTESTED | implementation gap (checker) | `Specification/advanced/overloading.tex`, "The Meet Rule for Functional Methods" | `explorations/compile-ladder/climb-batch-N/merged-tests/junit.sh` | climb batch 7b's gather | `SkFnBetween`: `choose(self)` returning `LeftResult` in `S comprises { U, V }`, `RightResult` in `T comprises { V, W }`, `BothResult` in `V`; `trait M extends { S, T } comprises { V }` declares none; `V extends M`; with `ONE_JVM=1`. Untraced: the clause-memo switch (`scala_src/typechecker/TraitTable.scala:82-84` at 052a7c3fe) changes nothing. Candidate, unclaimed: the overloading memo's hash order (row 562), though it is per compilation unit (`ProjectFortress/src/com/sun/fortress/compiler/StaticChecker.java:275`). At c124c6b65 `fortress junit` refuses it alone and after `CoverageReturnGood.test` in one JVM; the commit that removed the dependence is not named; full text: history, row 547 |
+
+### Row 581
+
+closed by ec01be9f5
+
+| 581 | under the compiled checker over the one library, `(3).minimum` and `(3).maximum` are refused, "IntLiteral has no getter called minimum" | NEGATIVE-VERIFIED | library gap vs spec (library) | silent | none | climb batch 8 rung Q's second skeptic | Does not reproduce at b5b0f82c13 or on climb batch 29b's merged tree: `WorldFlip -stop check` (`explorations/coordinator/tools/checker-count/`, the count stage's driver) of a program printing `(3).minimum` and `(3).maximum` ends rc 0 with no error, where `(3).noSuchGetterHere` is refused, 'NaturalNumeral[\1,10,3\] has no getter called noSuchGetterHere' (at b5b0f82c13 'NaturalNumeral has no getter ...'). They are `ZZ32`'s getters (`Library/FortressLibrary.fsi:542-543`, at de6d905f5). Rung Q's check of `base` (0 errors) against `edit3` (2 errors): `explorations/compile-ladder/rung-numeral-library/SKEPTIC.md:100`. full text: history, row 581 |
+
+### Row 44
+
+closed by d846e3644
+
+| 44 | the library's `SUM` is sealed twice over, by `[\T extends Number\]` and an `unwrap` that is `cast[\Number\]`, so it reduces nothing but a `Number`, not even plain `RR64` vectors | NEGATIVE-VERIFIED | library gap vs spec (library) | `Specification-1.0-frozen/basic/expressions/reductions.tex:27-34`, "Summations and Other Reduction Expressions" | `explorations/apl/rung-1/r14_nested.fss` | ours | The specification places no bound on `T`. `CastError` at `FortressLibrary.fss:36` via `:1120` (`r.lift`) from `opr SUM` at `:3041-3042`, at `b9c8ee33e`. The same `CastError` on a plain `Array[\Array[\RR64,ZZ32\],ZZ32\]`, while the nested array itself builds and prints. What is missing is the algebra, not the representation. Probe `explorations/matrix-ad-probes/p10.fss`, in the parent of `e879b6a44`; full text: history, row 44 |
