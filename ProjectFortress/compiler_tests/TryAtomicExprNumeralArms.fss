@@ -1,0 +1,14 @@
+(* A tryatomic expression over an if whose arms are numerals has its body's value at a declared return type: the checker accepts it. *)
+component TryAtomicExprNumeralArms
+export Executable
+
+g: ZZ32 := 3
+
+pick(): ZZ32 = tryatomic if g > 0 then 1 else 0 end
+
+run(): () = do
+  assert(pick(), 1, "numeral arms of a tryatomic if")
+  println("PASS")
+end
+
+end
