@@ -10086,3 +10086,9 @@ pointers to F-360 rewritten to F-379 in: F-361
 ### F-411
 
 2026-11-29 20:04Z · added · from `explorations/compile-ladder/rung-boolean-operators-one-library/REPORT.md`, "What changed and why" · by climb batch 36b gather: rung B, row 1121
+
+### F-401
+
+2026-11-29 20:06Z · rewritten · from `explorations/compile-ladder/rung-walk-tryatomic-rethrow/REPORT.md`, "What changed and why" · by climb batch 36b gather: rung T, rows 1110 and 1111
+
+- F-401 **An exit out of an `atomic` block commits the block's transaction and keeps its writes, on both paths.** Compiled, the block's handler `BaseTask.leaveTransaction` commits on a `LabelExit` as `endTransaction` does at a normal end (`runtimeSystem/BaseTask.java:303-309`); walk's `FortressTaskRunner.doItOnce` commits on a `LabelException` as at a normal end (`interpreter/evaluator/tasks/FortressTaskRunner.java:133-141`). A commit that fails runs the block again, as at a normal end, and an exception other than an exit still discards the writes. A nested block's commit hands its writes to the outer one, whose commit on the same exit stores them. Neither path tells an exit to an enclosing label from one to a label block that has completed, so such a late exit also commits the atomic blocks it passes (row 1041). Under walk an exit or an exception out of a `tryatomic` block that no `atomic` block encloses is wrapped in a `RuntimeException` and reaches neither its label nor a `catch` (rows 1110 and 1111). So a program may exit out of an atomic block (`Specification/basic/expressions/atomic.tex:59-63`). Tests: `tests/ExitOutOfAtomicWalk.fss`, `compiler_tests/ExitOutOfAtomicCompiled`. Detail: `compile-ladder/rung-exit-out-of-atomic/REPORT.md`, "What changed and why" and "The tests: failing on the base, passing after".

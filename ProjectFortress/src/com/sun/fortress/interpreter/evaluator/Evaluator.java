@@ -226,6 +226,9 @@ public class Evaluator extends EvaluatorBase<FValue> {
             FortressError f_exc = new FortressError(x, e, f);
             throw f_exc;
         }
+        catch (RuntimeException re) {
+            throw re;
+        }
         catch (Exception e) {
             throw new RuntimeException(e);
         }

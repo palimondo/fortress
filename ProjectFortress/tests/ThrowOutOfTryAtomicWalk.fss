@@ -1,5 +1,5 @@
 (* An exception thrown out of a tryatomic block reaches the catch clause around it and discards the block's writes, as out of an atomic block. atomic.tex, section "Atomic Expressions". *)
-component XXXThrowOutOfTryAtomicWalk
+component ThrowOutOfTryAtomicWalk
 export Executable
 
 object Boom extends UncheckedException end
