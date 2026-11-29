@@ -2792,6 +2792,10 @@ opr ->(a: Boolean, b:()->Boolean):Boolean
 opr <->(a: Boolean, b:Boolean):Boolean
 opr EQV(a: Boolean, b:Boolean):Boolean
 opr NEQV(a: Boolean, b:Boolean):Boolean
+opr OPLUS(a: Boolean, b:Boolean):Boolean
+opr NAND(a: Boolean, b:Boolean):Boolean
+opr NOR(a: Boolean, b:Boolean):Boolean
+majority(a: Boolean, b: Boolean, c: Boolean):Boolean
 
 (*)true : Boolean
 (*)false : Boolean

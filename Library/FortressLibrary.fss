@@ -4922,6 +4922,10 @@ opr ->(a: Boolean, b:()->Boolean):Boolean = if a then b() else true end
 opr <->(a: Boolean, b:Boolean):Boolean = a=b
 opr EQV(a: Boolean, b:Boolean):Boolean = if a then b else NOT b end
 opr NEQV(a: Boolean, b:Boolean):Boolean = NOT (a EQV b)
+opr OPLUS(a: Boolean, b:Boolean):Boolean = if a then NOT b else b end
+opr NAND(a: Boolean, b:Boolean):Boolean = NOT (a AND b)
+opr NOR(a: Boolean, b:Boolean):Boolean = NOT (a OR b)
+majority(a: Boolean, b: Boolean, c: Boolean):Boolean = if a then b OR c else b AND c end
 
 (*)true : Boolean = () SEQV ()
 (*)false : Boolean = true SEQV ()
