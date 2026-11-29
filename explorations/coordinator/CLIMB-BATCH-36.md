@@ -1,6 +1,7 @@
 <!-- The record of climb batch 36, in two runs (climb batch 36 and climb batch 36b), for the coordinating session, the curator and the batch's workers: the list that climb batch 35b's review left, in the brief's order of priority. Run 1, four rungs: the checker's choice among a call's declarations by their signatures as declared, in an order that no hash decides, a tie the rules leave a static error (K, rows 1100, 935, 1112, 1127 and 543, with the gate repair's special case removed); three of walk's departures, two generic dotted methods that differ only in their bounds, a tuple result between two generic declarations, and a numeral type written as a return, a variable's or a field's type (G, rows 1125, 1122 and 1124); a numeral coercion's four numbers converting where they stand, with no getter, on both paths (N, P-174); three walls of a compiled program against the one library (C, rows 994, 1091 and 1099, with `Arr` and `Dot` as run tests). Run 2, four rungs on run 1's landed tree: the getter `asRR64` in place of `asFloat` (F, P-165); the one library's run-time names (Y, rows 1101, 1102 and 1103); `⊕`, `⊼`, `⊽` and `majority` in the one library (B, row 1121); walk's `tryatomic` that wraps an exit or an exception (T, rows 1110 and 1111). -->
 <!-- History. Drafted 2026-11-24 by the planning worker of climb batch 36, on Opus, against `main` with the code of `4b0e3abd6a` (the base build `/home/user/fortress-wsuite`; `git diff --stat 4b0e3abd6a HEAD -- . ':!explorations' ':!docs' ':!.claude'` printed nothing on `98b96c0b04`). -->
 <!-- Reviewed 2026-11-24 by the fresh reader on Fable (`coordinator/climb-batch-36-review.md`), its corrections in place: the ground of fork K1 (the Working Draft's sentence of February 2011 on `self` in a trait with a `comprises` clause, which the fork revises for signatures, and P-146's text as it stands), fork K8's ground, the varying count of rung K's first test, and rung G's tests of the variable's and the field's forms. -->
+<!-- Run 2's sections read again on run 1's landed tree on 2026-11-29 by the worker that prepared run 2 (Opus), against `main` with the code of `61b50cd34a` (its review, `reviews/batch-36-review.md`, Part 5, and "The steps due before the batch after", step 6): the lines of `Specification/appendices/changes.tex` that rung F cites, which run 1's edits of the appendix moved; rung C's `Dot` named as its test, `one_library_tests/OneLibraryDot.fss`; row 1140, the failing `assert`'s crash, named in rung Y's section as a sibling that stays; the skill's passages after run 2 at their lines on the landed skill, with two that the list lacked; run 2's 25 briefing keys checked again, each matching one place. No rung's scope and no fork's default changed. -->
 <!-- **The go.** The curator's go, at 00:2x UTC on 2026-11-24: "approved for the next batch with planner's defaults after Fable review. Go overnight." The batch launches after the Fable review of this record, every fork at its default; a fork whose default would reverse a decision of his holds the batch (the `coordinator` skill's `references/batch.md`, "The go"). This record finds none. -->
 <!-- Sources: the planner's brief (`<scratchpad>/batch36/planner-36-brief.md`); `reviews/batch-35b-review.md`, Part 5, "The batch after", and "The steps due before the batch after"; `PLAN.md`, phase 4's line for climb batch 35b; POSITIONS P-180, P-174 with its history, P-173, P-165, P-146 with its history, P-157, P-60, P-45, P-37, P-12, P-87, P-79, P-103, P-148; FACTS F-26, F-53, F-76, F-225, F-232, F-253, F-324, F-341, F-342, F-345, F-347, F-377, F-396, F-403, F-405; review-queue items 58, 503, 616 and 617; `compile-ladder/climb-batch-35/REPAIR-gate.md`; the ledger rows named in section 1, and rows 1128 and 1129 from the coordinator's message of 2026-11-24; `Specification/basic/overloading.tex`, "Overloading Resolution"; the `coordinator` skill's `references/batch.md`, "The go" and "The workflow"; the manual `climb-batch-workflow.md`, "Preparing a batch record" and "Before the launch"; `CLIMB-BATCH-35.md` for the form. -->
 <!-- The planner's probes: `compile-ladder/plan-36/probes/fixes-36.md`, with its programs in `programs/` and two patches beside it, run in a worktree of the planner's own, `/home/user/fortress-p36`, seeded from the base build and removed after. Every defect that a rung takes was reproduced there on the base, under walk, compiled against the prelude, or compiled against the one library through `old-fortress.sh`; an instrumented checker counted the ties over the one library and the compiled suite, and one marked hack sized rung K. No timing ran; the distance stage and the compiled suite's `compiler_tests/` ran twice each, as probes. -->
@@ -9,7 +10,7 @@
 
 ## 1. The manifest, rung by rung
 
-The batch's generator writes each run's manifest from this section. Each rung's `section` is its section 4 heading, word for word without its backticks. Run 1, climb batch 36, holds K, G, N and C in that order; run 2, climb batch 36b, holds F, Y, B and T. No two rungs of a run are expected to edit one declaration; where two rungs of run 1 reach one file, section 4, "The rule the rungs keep", gives each its members. The expected minutes order the scatter only. REC stands for `doc:explorations/coordinator/CLIMB-BATCH-36.md#`, PRB for `doc:explorations/compile-ladder/plan-36/probes/fixes-36.md#`, SPEC for `doc:Specification/`, and SRC for `code:ProjectFortress/src/com/sun/fortress/`. A briefing key marked (check) is also in the rung's `checks` list, which its skeptic, a judge and a repair round read. Every key was checked with `facts-extract.sh --check` on `main`, each of the 65 distinct keys matching one place, REC's on this record as committed.
+The batch's generator writes each run's manifest from this section. Each rung's `section` is its section 4 heading, word for word without its backticks. Run 1, climb batch 36, holds K, G, N and C in that order; run 2, climb batch 36b, holds F, Y, B and T. No two rungs of a run are expected to edit one declaration; where two rungs of run 1 reach one file, section 4, "The rule the rungs keep", gives each its members. The expected minutes order the scatter only. REC stands for `doc:explorations/coordinator/CLIMB-BATCH-36.md#`, PRB for `doc:explorations/compile-ladder/plan-36/probes/fixes-36.md#`, SPEC for `doc:Specification/`, and SRC for `code:ProjectFortress/src/com/sun/fortress/`. A briefing key marked (check) is also in the rung's `checks` list, which its skeptic, a judge and a repair round read. Every key was checked with `facts-extract.sh --check` on `main`, each of the 65 distinct keys matching one place, REC's on this record as committed; run 2's 25 distinct keys were checked again on run 1's landed tree on 2026-11-29, each matching one place (`lists36.py --run 2`: "bad lists 0").
 
 | run | id | slug | title | expected minutes |
 |---|---|---|---|---|
@@ -357,7 +358,7 @@ Each program is shortened to the lines that matter.
 - **The checker count and the distance** stay 0 and 0. Rungs K, N, F and B run them, since they change the checker or the library that it reads.
 - **microGPT:** no line changes. Its quick checks under walk stay 7 of 7 for both programs, checked at each commit stage. Rung N changes how each numeral of microGPT converts under walk, through the library's coercions, to the same values; rung F renames a method that microGPT does not call.
 - **Rows closed:** run 1 closes about 12 (1100, 935, 1112, 1127, 543 and 770 by K; 1125, 1122 and 1124 by G; 994, 1091 and 1099 by C), and removes two departures from your P-174 that had no row. Run 2 closes 6 (1101, 1102, 1103, 1121, 1110 and 1111), and removes the departure from your P-165 that had no row.
-- **The skill:** 14 passages go or are rewritten, 8 after run 1 and 6 after run 2 (section 6, the list for the skill writer).
+- **The skill:** 16 passages go or are rewritten, 8 after run 1 and 8 after run 2 (section 6, the list for the skill writer; two of run 2's were added when its sections were read again on run 1's landed tree).
 - **Which suites each rung's fix touches:** K the compiled tracks and the onelibrary track; G walk's; N walk's, the compiled tracks and the onelibrary track; C the onelibrary track; F walk's, the onelibrary track and the demos; Y the onelibrary track; B walk's and the onelibrary track; T walk's. The gate runs them all.
 
 ### What the batch leaves out
@@ -445,7 +446,7 @@ Each fork below builds within a decision on record or chooses where the record l
 
 ## 4. The rungs
 
-Each rung's section is its worker's brief. The briefing keys of section 1 give the decisions, rows and code that the rung rests on. A line citation is of `main`'s code at `4b0e3abd6a`. The record's forks are section 3's. The planner's probe programs are in `explorations/compile-ladder/plan-36/probes/programs/`, its notes in `fixes-36.md` beside them (PRB); a test is written new in the test folders, and no file is moved from there. The skill is cited by its sections. Run 2's sections are read again on run 1's landed tree before its launch.
+Each rung's section is its worker's brief. The briefing keys of section 1 give the decisions, rows and code that the rung rests on. A line citation is of `main`'s code at `4b0e3abd6a` in run 1's sections, and of run 1's landed code, `61b50cd34a`, in run 2's, which were read again on that tree on 2026-11-29. The record's forks are section 3's. The planner's probe programs are in `explorations/compile-ladder/plan-36/probes/programs/`, its notes in `fixes-36.md` beside them (PRB); a test is written new in the test folders, and no file is moved from there. The skill is cited by its sections. Run 2's sections are read again on run 1's landed tree before its launch.
 
 ### K. The checker chooses among a call's declarations by their signatures as declared, in an order that no hash decides, and refuses a tie that the rules leave (rows 1100, 935, 1112, 1127 and 543)
 
@@ -573,13 +574,13 @@ The code generator gathers a class's bridges with an identity set per declaratio
 
 ### F. The getter asRR64 in place of asFloat on the eight number types, in the one library, its uses, the tests, the demos and the specification (P-165)
 
-**The mission.** P-165: "`ZZ32`, `ZZ64`, `NN32`, `NN64`, `ZZ`, `QQ`, `RR32` and `RR64` each declare the getter `asRR64`, so the written conversion into `RR64` is `x.asRR64` at every concrete type". The one library declares `asFloat(self): RR64` on each, called `asFloat(x)` (F-324; `Library/FortressLibrary.fsi` six declarations, `ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:66`, `:132`), and uses it in its own bodies, in `QuickCheck`, `Random`, `String` and `Timing` (PRB section 7). 33 test files, 18 demos and rung C's `Dot` call it. You declare the getter on the eight types in its place, and rewrite every use.
+**The mission.** P-165: "`ZZ32`, `ZZ64`, `NN32`, `NN64`, `ZZ`, `QQ`, `RR32` and `RR64` each declare the getter `asRR64`, so the written conversion into `RR64` is `x.asRR64` at every concrete type". The one library declares `asFloat(self): RR64` on each, called `asFloat(x)` (F-324; `Library/FortressLibrary.fsi` six declarations, `ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi:66`, `:132`), and uses it in its own bodies, in `QuickCheck`, `Random`, `String` and `Timing` (PRB section 7). 33 test files, 18 demos and rung C's `Dot` test, `one_library_tests/OneLibraryDot.fss:9`, call it; among the library's uses are `RR64`'s two coercions `coerce(x: ZZ32) = asFloat(x)` and `coerce(x: RR32) = asFloat(x)` (`Library/FortressLibrary.fss:386-387`), beside which rung N's numeral coercions stand (`:388-389`). You declare the getter on the eight types in its place, and rewrite every use.
 
 **The decisions this rung builds.** P-165, P-161 for the getter's form, P-79 for the demos. Section 3's fork F1.
 
 **What you build, in order.**
 1. **The tests first.** `tests/AsRR64GetterWalk.fss`: `x.asRR64` at each of the eight types, at a value where each converts exactly and one where it rounds; seen failing on the base (`asRR64` is not a member of the one library's types). A one-library compile test that the checker accepts `x.asRR64` at the eight types; seen failing on the base.
-2. **The library** (fork F1), its declarations and uses. Then the tests and the demos that call `asFloat`, and `Dot`. Run the tests that you rewrote in one JVM.
+2. **The library** (fork F1), its declarations and uses. Then the tests and the demos that call `asFloat`, and `OneLibraryDot`. Run the tests that you rewrote in one JVM.
 3. **Walk's suite once,** `ant testSystem`, and **`ant testOneLibrary`**. The gather runs the 52 demos on the merged tree; rewrite each demo's `asFloat` all the same (P-79).
 4. **The stages** once on your final tree.
 
@@ -587,7 +588,7 @@ The code generator gathers a class's bridges with an identity set per declaratio
 
 **Rows.** None names the departure; F-324 states it ("no row"). Quote F-324's "but for P-165's name: the types declare `asFloat`, not the getter `asRR64` (no row)" in your report for the record-landing.
 
-**Specification.** `Specification/basic-lib/numbers.tex:60-75` ("written \EXP{\VAR{asFloat}(x)} with the method that each of these types declares"), and Appendix I's entry on `asFloat`, `revival-asfloat` (`Specification/appendices/changes.tex:2882-2951`) and its other mentions (`:578`, `:4855`, `:5254`, `:5262`, `:5322`, `:5658`): bring each in line in the revision form, and list each before and after.
+**Specification.** `Specification/basic-lib/numbers.tex:60-75` ("written \EXP{\VAR{asFloat}(x)} with the method that each of these types declares"), and Appendix I's entry on `asFloat`, `revival-asfloat` (`Specification/appendices/changes.tex:2882-2951`) and its other mentions (`:578`, `:4929`, `:5328`, `:5336`, `:5396`, `:5740-5741`, which PRB section 7 gives at their lines of `4b0e3abd6a`, before run 1's edits of the appendix moved them): bring each in line in the revision form, and list each before and after.
 
 **Files.** `Library/FortressLibrary.fsi` and `.fss`, the `asFloat` declarations and uses; `ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi` and `.fss`; `Library/QuickCheck.fss`, `Random.fss`, `String.fss`, `Timing.fss`; the tests and demos that call `asFloat`; `one_library_tests/OneLibraryDot.fss`; `numbers.tex` and `changes.tex` as named. Not: the prelude (P-37); microGPT; walk's Java.
 
@@ -612,7 +613,7 @@ You make each behave as under walk, in the second set of run-time classes (`Proj
 
 **The stages.** None. List your files (`STAGE_BLIND`).
 
-**Rows.** Close 1101, 1102 and 1103.
+**Rows.** Close 1101, 1102 and 1103. Row 1140, a failing `assert` with a message that dies compiled against the one library, 'AbstractMethodError' in `NativeArray`'s `map`, in place of its `FAIL` line, is a sibling that stays: the batch after takes it (`PLAN.md`, climb batch 36's line in phase 4).
 
 **Specification.** `grep -rn '~1101\|~1102\|~1103' Specification --include=*.tex`: list any sentence that your change makes false, or none.
 
@@ -774,6 +775,7 @@ The comparands for run 1 are climb batch 35b's, in `compile-ladder/climb-batch-3
 - The checker count: 0; the distance: 0, `#crash none`; reported, never red.
 - The 52 team demos at the gather. microGPT's quick pair at the commit stage, 7 of 7 each.
 - For run 2 the comparands are run 1's gate. `testSystem` gains F's test and its rewritten tests, B's promotion and T's two; `testFast`'s onelibrary track F's and B's compile tests and Y's promotions.
+- Between run 1's landing and run 2's base, `tests/` gained one expected failure, `XXXGenericMethodBoundsInheritedNoMeetWalk` (row 1139), the `Both` case moved out of `GenericMethodBoundsDifferWalk`: run 2's `testSystem` counts one test more than run 1's gate for it.
 
 ### The ledger
 
@@ -825,13 +827,15 @@ After run 1:
 - `references/revival-changes.md:99` (section "Numbers"): "The tree departs: walk, the checker and the code generator read each as a `ZZ`, so walk refuses `Byte(v)` (F-341, F-342, F-347). Under walk, write `Byte(v.asZZ32)`, as the one library does: the getter raises `IntegerOverflow` outside `ZZ32`'s range." Goes (N).
 - `references/compiler.md:49`, `:50` and `:52` (section "What the compiled path cannot compile yet"): the bullets on a varargs call (row 1091), a reduction over a range (row 1099), and `=` and `<` of two strings and `=` of two booleans (row 994). Go (C); the list's lead-in stays for rows 1098, 1101 and 1102 until run 2.
 
-After run 2:
+After run 2, each as on `main` at `1959157fb4`, the last commit that changed the skill, the update after run 1's landing:
 
+- `references/revival-changes.md:93` (section "Numbers"): "so a numeral type has no getters, no `asFloat`, no `asString` and no `=` with a number type": no type declares `asFloat` after the rename, so the word goes (F).
 - `references/revival-changes.md:112` (section "Numbers"): "The one library departs: each declares `asFloat(self): RR64` instead, so write `asFloat(x)` (F-324)." and "write `asFloat(x) = y` for an `RR64` `y`". Rewritten to `x.asRR64` (F).
 - `references/revival-changes.md:116`: "convert each `ZZ64` operand with the one library's `asFloat`, as `asFloat(s) / asFloat(n)`". Rewritten to `s.asRR64 / n.asRR64` (F).
 - `references/library.md:23`: "`ZZ64` converts into `RR64` only explicitly, by `asFloat`." Rewritten (F).
-- `references/compiler.md:53` and `:54` (section "What the compiled path cannot compile yet"): the bullets on `u.asString` in a generic body (row 1101) and an uncaught exception's placeholder (row 1102). Go (Y).
-- `references/compiler.md:156` (section "Traps of the compiled path"): "On the compiled path, against either library, an exception object without value parameters that a helper raises is a second instance of the object ... (ledger row 1103)." Goes, or narrows to the prelude if Y's fix reaches only the one library (Y).
+- `references/compiler.md:144` (section "Traps of the compiled path"): "The prelude has no `asFloat`, and no `isInfinite`.": the one library has no `asFloat` either after the rename, so the clause on it goes (F).
+- `references/compiler.md:50` and `:51` (section "What the compiled path cannot compile yet"): the bullets on `u.asString` in a generic body (row 1101) and an uncaught exception's placeholder (row 1102). Go (Y).
+- `references/compiler.md:153` (section "Traps of the compiled path"): "On the compiled path, against either library, an exception object without value parameters that a helper raises is a second instance of the object ... (ledger row 1103)." Goes, or narrows to the prelude if Y's fix reaches only the one library (Y).
 
 ## 7. Files cited, with their links
 
