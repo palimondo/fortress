@@ -1,0 +1,7 @@
+Climb batch 36b's record-landing: PLAN, its history and the review queue after the landing, and the run's folder
+
+- PLAN "Where we stand": Runs, The live thread, Landed and Next brought to climb batch 36b's landing at c1e4e30855.
+- PLAN phase 4: a new line for climb batch 36b, with row 1152, review-routed.1 and review-routed.2 on the list for the batch after; rows 1149 to 1151 join climb batch 36's list; climb batch 35b's line says run 2 built its rows.
+- PLAN "Climb batch 36b, listed for his review" and E.skeptic.1 of climb batch 35b moved to PLAN-history, each with what settles it; no queue item opens.
+- Review queue: items 384 and 617 in (a) say rows 1101 to 1103 are closed; item 622's two orphan lines removed and "How batches run" counted (3), a defect at AT that failed queue-check.
+- The run's folder: the sort, the evidence, the writers' files and reports, the checks and the judge's diff.md.

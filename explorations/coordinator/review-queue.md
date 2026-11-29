@@ -754,7 +754,7 @@ The consequential items that stay after the triage of 2026-11-23, grouped by the
    - Home: `reviews/speed-roadmap-2026-11-20.md`, decision 17; P-84; `coordinator/postmortem-2026-11-24-held-list/evidence/held-lines-001-074.md`, line 27
    - Needed by: microGPT runs fast: the speed roadmap's stage 6, "No stage needs it before stage 6" (PLAN, phase 6).
 
-### How batches run (4)
+### How batches run (3)
 
 403. **Does a crash in the distance stage that no rung declared make a later gate red, as it does in the checker count?** The post-batch review's finding A. At climb batch 27's gate the distance held two `#crash` rows: the compiled checker crashed while it typed `value object Char`, so the zero did not cover `Char`'s body (row 929; F-54). Climb batch 28's rung K closed row 929 (`a3eba5067`; F-334), and that batch's gate reads `#crash none`, as climb batch 29's does (`reviews/batch-29-review.md`, section 1); the question stays for later gates. The distance stage is report-only until the switch-over (P-39), so it cannot fail a gate. The finding's first half, the push, is answered: his go of 14:0x UTC on 2026-11-07, "You have a go.", given after the probe of the crash (`coordinator/HELD.md`), and the row is filed as row 929.
    - Landed: (i), the distance report-only, as P-39 has it. Default: (i), the record's.
@@ -776,9 +776,6 @@ The consequential items that stay after the triage of 2026-11-23, grouped by the
    - Its cost: Ways 1 and 2, none in work. Way 3, one line a test, and the skill's "in a message" becomes "in the call that first runs it".
    - Home: PLAN, "Climb batch 34, listed for his review", finding A1; `reviews/batch-34-review.md`, Part 1, "The finding for the curator", A1, and section 3; `coordinator/HELD.md`, "Held in chat (2026-11-18)"; POSITIONS P-102
    - Needed by: no planned work; for his review as landed.
-
-   - Home: `reviews/process-dead-ends-2026-11-23.md`, A1; POSITIONS P-180; `compile-ladder/plan-35/probes/skill-workarounds.md`; `coordinator/postmortem-2026-11-24-held-list/evidence/held-lines-001-074.md`, line 22
-   - Needed by: no planned work named in the record.
 
 ### The record, its tools and the repository (7)
 
@@ -864,7 +861,7 @@ Each with its verdict, on `main` at `6a36bd3e6e`: settled or stale, with what se
 - **381, Rung C's new row went to a character past U+FFFF written as itself (row 924). Is that the intended use?.** Settled or stale. Told: row 898 is closed, and row 924 holds the defect that the rung measured.
 - **382, Eleven of the parser's short names, as `BETA` and `delta`, are refused as character literals (row 925).** Settled or stale. P-180 answers it: the production gets its check, as the work goes; row 925 holds the repair.
 - **383, `BufferedWriter` keeps no buffer, while its api still takes a size.** Not consequential: a library writer's buffering, off microGPT's path, which can be undone; F-330 states it.
-- **384, Should the library's exceptions carry the helper's message?.** Settled or stale. P-180 answers it: the paths' difference in an exception's message is a defect, repaired the way the one library already takes on the compiled path, a message where the exception has a constructor over `String` (F-336); row 1103 holds it.
+- **384, Should the library's exceptions carry the helper's message?.** Settled or stale. P-180 answers it: the paths' difference in an exception's message is a defect, repaired the way the one library already takes on the compiled path, a message where the exception has a constructor over `String` (F-336); row 1103 is closed, fixed by `4939f0f149`, and F-336 states the landed form.
 - **386, Should row 321's class become `implementation gap (prelude)`, now that its claim narrows to the…** Not consequential: a row's class, the record's choice; row 321 states it, and goes with the prelude.
 - **387, A second long tuple in `TransposedMatrixAndFreeze` respelled beyond the brief's one line; told, not asked.** Settled or stale. Told, not asked: both tuples respelled in one form (`ProjectFortress/tests/TransposedMatrixAndFreeze.fss:23-24`); row 923 holds the comparison, which item 401's answer repairs.
 - **388, The objects chapter's note on value objects, revised by the gather; told, not asked.** Settled or stale. Told, not asked: the revised note stands at `Specification/basic/objects.tex:15-17`, and F-326 states the comparison it describes.
@@ -1006,7 +1003,7 @@ Each with its verdict, on `main` at `6a36bd3e6e`: settled or stale, with what se
 - **613, The crashes of the overloading stage in three components that no stage checks (row 1096): shown older…** Not consequential: whether to run a measurement, which changes nothing in the tree; row 1096 (`NEGATIVE-BOUNDED`) states that it was not run.
 - **614, Item 71's default no longer as landed, and the item restated (row 818); told.** Settled or stale. Told: the record's restatement of PLAN's item 71 and of item 375, now settled.
 - **615, One sentence of Appendix I that no rung edited now names row 1094; told.** Settled or stale. Told, not asked: the sentence names row 1094, which holds the departure.
-- **617, How is `FValue.asString` typed in each set of run-time classes (rows 1101 and 1102), with fork C3?.** Not consequential: the type of a run-time method in each set of classes, which can be undone; rows 1101 and 1102 hold the two differences that it leaves.
+- **617, How is `FValue.asString` typed in each set of run-time classes (rows 1101 and 1102), with fork C3?.** Not consequential: the type of a run-time method in each set of classes, which can be undone; climb batch 36b's rung Y built it (`4939f0f149`; F-410), and rows 1101 and 1102 are closed.
 - **618, Fork B2's premise, that only `Arr` and `Dot` meet row 994, does not hold on the compiled one library; told.** Settled or stale. Told: row 994's repair is item 1 of the list for the batch after (PLAN, phase 4, climb batch 34b's line); row 994 holds it.
 - **619, The reserved points that climb batch 34b's rung C reached: two run tests against the one library that…** Settled or stale. Told: P-180 and the list for the batch after hold the repairs, rows 1101 and 1102 with fork C3's question and row 1103 (PLAN, phase 4, climb batch 34b's line).
 - **620, The record's forks of run 2 that no other item holds.** Not consequential: climb batch 34b's forks, which the same go took at the planner's defaults; F-396 states what rung C built, and row 1100 the dispatch that follows the JVM's history.
