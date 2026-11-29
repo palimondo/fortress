@@ -1,5 +1,5 @@
 (* A case or a try whose branches are tuples of numerals, bound to names without declared types, takes the numerals' defaults (literals.tex, section "Literals"; case.tex, section "Case Expressions"; try.tex, section "Try Expressions"). *)
-component XXXNumeralTupleBranchesUntypedCompiled
+component NumeralTupleBranchesUntypedCompiled
 export Executable
 
 run(): () = do

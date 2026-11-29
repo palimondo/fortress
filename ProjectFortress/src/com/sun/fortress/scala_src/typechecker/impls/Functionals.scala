@@ -1394,6 +1394,8 @@ trait Functionals { self: STypeChecker with Common =>
     def same(ts: List[Type]): Option[Type] =
       if (ts.nonEmpty && ts.forall(t => isSubtype(t, ts.head) && isSubtype(ts.head, t))) Some(ts.head) else None
     def typed(x: Expr) = getType(x)
+    def all[A](rs: List[Option[A]]): Option[List[A]] =
+      if (rs.forall(_.isDefined)) Some(rs.map(_.get)) else None
     e match {
       case t: TupleExpr =>
         val d = defaultNumeral(t)
@@ -1413,6 +1415,21 @@ trait Functionals { self: STypeChecker with Common =>
                       if (rs.forall(_.isDefined)) Some(rs.map(_.get)) else None };
              ty <- same((ne :: ncs.map(_.getBody)).flatMap(typed(_))))
           yield SIf(SExprInfo(sp, p, Some(ty)), ncs, Some(ne))
+      case SCaseExpr(SExprInfo(sp, p, _), param, cmp, eq, in, clauses, els) if clauses.nonEmpty =>
+        for (ne <- all(els.toList.map(block));
+             ncs <- all(clauses.map { case SCaseClause(i, m, b, o) => block(b).map(SCaseClause(i, m, _, o)) });
+             ty <- same((ne ++ ncs.map(_.getBody)).flatMap(typed(_))))
+          yield SCaseExpr(SExprInfo(sp, p, Some(ty)), param, cmp, eq, in, ncs, ne.headOption)
+      case STry(SExprInfo(sp, p, _), body, catchC, forbid, None) =>
+        for (nb <- block(body);
+             nc <- catchC match {
+               case None => Some(None)
+               case Some(SCatch(i, name, cs)) =>
+                 all(cs.map { case SCatchClause(ci, t, b) => block(b).map(SCatchClause(ci, t, _)) })
+                   .map(ncs => Some(SCatch(i, name, ncs)))
+             };
+             ty <- same((nb :: nc.toList.flatMap { case SCatch(_, _, cs) => cs.map(_.getBody) }).flatMap(typed(_))))
+          yield STry(SExprInfo(sp, p, Some(ty)), nb, nc, forbid, None)
       case _ => None
     }
   }
