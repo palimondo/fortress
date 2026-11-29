@@ -244,12 +244,16 @@ run():() = do
   assert(truncate(4503599627370496.0).asString, "4503599627370496", "truncate of 2^52")
   assert(truncate(z), 0, "truncate 0.0")
   assert(truncate(nz), 0, "truncate -0.0")
+  up: RR64 = 3.5
+  negHalf: RR64 = -2.5
+  nearThree: RR64 = 2.7
+  p52: RR64 = 4503599627370496.0
   assert(round(a), 2, "round half to even, down")
-  assert(round(3.5), 4, "round half to even, up")
-  assert(round(-2.5), -2, "round of a negative half")
-  assert(round(2.7), 3, "round up")
+  assert(round(up), 4, "round half to even, up")
+  assert(round(negHalf), -2, "round of a negative half")
+  assert(round(nearThree), 3, "round up")
   assert(round(b), -1, "round of -0.75")
-  assert(round(4503599627370496.0).asString, "4503599627370496", "round of 2^52")
+  assert(round(p52).asString, "4503599627370496", "round of 2^52")
   assert(round(z), 0, "round 0.0")
   assert(round(nz), 0, "round -0.0")
 end
