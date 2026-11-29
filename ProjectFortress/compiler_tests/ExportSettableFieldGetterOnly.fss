@@ -1,0 +1,9 @@
+(* A settable field declaration is satisfied by a getter and a setter declaration (source-code.tex, subsection "Export Statements"), so a component's trait with a getter x and no setter x does not match its api's settable field x. *)
+component ExportSettableFieldGetterOnly
+export ExportSettableFieldGetterOnly
+
+trait T
+    getter x(): ZZ32
+end
+
+end

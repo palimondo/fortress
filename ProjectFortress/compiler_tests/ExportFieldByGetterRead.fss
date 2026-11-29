@@ -1,0 +1,11 @@
+(* A client's read of the api's field x on the T that mk makes runs the component's getter x, which answers 7. *)
+component ExportFieldByGetterRead
+import ExportFieldByGetter.{...}
+export Executable
+
+run(): () = do
+    assert(mk().x, 7, "mk().x")
+    println("PASS")
+  end
+
+end
