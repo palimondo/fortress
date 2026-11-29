@@ -159,8 +159,14 @@ const SCEN = [
     // climb batch 36's review, process findings 1 to 5: step 7's failing candidates listed by the gate and routed by the
     // review; a plain test's cases read against the text, with fortress typecheck; the gather's cycle rule and its one-library
     // tests in one junit.sh call; the review's own clause of the specification
-    promptHas: { gate: ['whose kind is candidate and whose verdict is FAIL'], review: ['Return each in candidatesRouted', 'no stage of the gate reads Specification/'],
-      gather: ['gives way first', 'never a whole track, ant testOneLibrary among them'], ['skeptic:' + R(0)]: ['run fortress typecheck once on the test'], ['rung:' + R(0)]: ['run fortress typecheck on it once with your build'] } },
+    // climb batch 36b's review, process findings 1 to 7: the count stage after step 7, and F-240's figure with what ran
+    // beside it; probes under timeout; the rules before CONTESTED and before a widening rewrite; routed work on the list
+    // for the batch after; a FACTS entry's detail at SKEPTIC.md; a one-library run test with its compile test
+    promptHas: { gate: ['whose kind is candidate and whose verdict is FAIL', 'Start it only once step 7\'s log has printed EXIT=', 'under timeout at 120 s or less'],
+      review: ['Return each in candidatesRouted', 'no stage of the gate reads Specification/', 'never under a heading "listed for his review"', 'find --open on the new words'],
+      commit: ['step 7 ran beside the stage'],
+      gather: ['gives way first', 'never a whole track, ant testOneLibrary among them', 'points to the section of SKEPTIC.md', 'each run test after the compile or link test'],
+      ['skeptic:' + R(0)]: ['run fortress typecheck once on the test', 'Each row that record.md or you file CONTESTED'], ['rung:' + R(0)]: ['run fortress typecheck on it once with your build', 'Before a row is filed CONTESTED'] } },
   { name: 'M1 the microGPT walk check fails one program: listed, the push not held', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptWalk: MG_PASS.split('\n')[0] + '\nVERDICT: 6 PASS, 1 FAIL of 7 -- FAILED\nrc=0', summary: 's' }) },
     after: 'gather, gate, review, commit', landed: true, items: ['microgpt-walk.1'] },
   { name: 'M2 the microGPT walk check did not finish: listed', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptWalk: 'the run was refused', summary: 's' }) },
