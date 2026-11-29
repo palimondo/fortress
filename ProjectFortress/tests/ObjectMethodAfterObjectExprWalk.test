@@ -1,0 +1,2 @@
+# Walk refuses at load an object method without a body that follows a method whose body is an object expression.
+load_exception_contains=Object method n lacks a body.
