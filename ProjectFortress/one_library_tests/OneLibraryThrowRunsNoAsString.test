@@ -1,0 +1,6 @@
+# The program that throws and catches an exception whose asString fails, compiled under the one library's selection, runs to its end without running that asString.
+tests=OneLibraryThrowRunsNoAsString
+compile
+run
+run_out_contains=PASS
+run_out_does_not_contain=the asString of Odd ran

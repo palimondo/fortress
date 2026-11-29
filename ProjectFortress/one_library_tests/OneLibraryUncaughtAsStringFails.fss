@@ -1,0 +1,14 @@
+(* Under the one library's selection, a compiled program whose exception no catch takes, and whose asString fails, reports the exception itself, with what its asString threw. *)
+component OneLibraryUncaughtAsStringFails
+export Executable
+
+object Odd extends UncheckedException
+  getter asString(): String = do fail("the asString of Odd ran"); "never" end
+end
+
+run(): () = do
+  println("REACHED")
+  throw Odd
+end
+
+end

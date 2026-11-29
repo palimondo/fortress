@@ -1,0 +1,7 @@
+# The program whose exception no catch takes and whose asString fails, compiled under the one library's selection, exits non-zero after REACHED, its report naming the exception's own class and what its asString threw.
+tests=OneLibraryUncaughtAsStringFails
+compile
+run
+run_exits_nonzero=true
+run_out_contains=REACHED
+run_err_contains=FortressException: class OneLibraryUncaughtAsStringFails$Odd with string (its asString threw FortressException: class fortress.FortressLibrary$FailCalled with string FAIL: the asString of Odd ran)
