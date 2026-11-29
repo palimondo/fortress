@@ -1,0 +1,19 @@
+(* A block whose last expression, after a local declaration, is a try whose block and catch clause each end in a numeral, at a binding without a declared type, takes the numerals' default and runs. *)
+component NumeralTryAfterDeclarationCompiled
+export Executable
+
+run(): () = do
+    x = do
+        k: ZZ32 = 3
+        try
+          4
+        catch e
+          Exception => 5
+        end
+      end
+    y: ZZ32 = x
+    assert(y, 4, "the try's numeral at its default, ZZ32, after a local declaration")
+    println("PASS")
+end
+
+end

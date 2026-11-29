@@ -1452,6 +1452,8 @@ trait Functionals { self: STypeChecker with Common =>
       case SLetExpr(_, body) => joinNumerals(body)
       case SIf(_, clauses, Some(els)) => all(els :: clauses.map(_.getBody))
       case SCaseExpr(_, _, _, _, _, clauses, els) if clauses.nonEmpty => all(els.toList ++ clauses.map(_.getBody))
+      case STry(_, body, catchC, _, None) =>
+        all(body :: catchC.toList.flatMap { case SCatch(_, _, cs) => cs.map { case SCatchClause(_, _, b) => b } })
       case _ => None
     }
   }
