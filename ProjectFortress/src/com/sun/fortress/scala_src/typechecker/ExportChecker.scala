@@ -71,9 +71,6 @@ import com.sun.fortress.useful.HasAt
  *     TaggedUnitType
  *
  * The following static arguments are ignored for now:
- *     IntArg
- *     BoolArg
- *     OpArg
  *     DimArg
  *     UnitArg
  *
@@ -677,6 +674,19 @@ object ExportChecker {
         equalTypes(typeL, typeR) && liftedL == liftedR
       case (SIntArg(_, liftedL, intL), SIntArg(_, liftedR, intR)) =>
         equalIntExprs(intL,intR) && liftedL == liftedR
+      case (SBoolArg(_, liftedL, boolL), SBoolArg(_, liftedR, boolR)) =>
+        equalBoolExprs(boolL, boolR) && liftedL == liftedR
+      case (SOpArg(_, liftedL, opL), SOpArg(_, liftedR, opR)) =>
+        equalIdOrOps(opL, opR) && liftedL == liftedR
+      // dimension and unit arguments are not built (ledger row 26)
+      case _ => false
+    }
+
+  /* Returns true if two BoolExprs are same: two values, or two names. */
+  private def equalBoolExprs(left: BoolExpr, right: BoolExpr): Boolean =
+    (left, right) match {
+      case (SBoolBase(_, _, valL), SBoolBase(_, _, valR)) => valL == valR
+      case (SBoolRef(_, _, nameL, _), SBoolRef(_, _, nameR, _)) => equalIds(nameL, nameR)
       case _ => false
     }
 
@@ -709,12 +719,17 @@ object ExportChecker {
     left.length == right.length &&
     (left, right).zipped.forall((l,r) => equalParams(l,r))
 
-  /* Returns true if two optional lists of parameters are same. */
+  /* Returns true if two optional lists of an object's value parameters are
+   * same.  They name the object's fields, so their names count too, in their
+   * order; a function's parameter names do not (equalListParams).
+   */
   private def equalOptListParams(left: Option[List[Param]],
                                  right: Option[List[Param]]): Boolean =
     (left, right) match {
       case (None, None) => true
-      case (Some(paramL), Some(paramR)) => equalListParams(paramL, paramR)
+      case (Some(paramL), Some(paramR)) =>
+        equalListParams(paramL, paramR) &&
+        (paramL, paramR).zipped.forall((l, r) => equalNames(l.getName, r.getName))
       case _ => false
     }
 
@@ -793,7 +808,7 @@ object ExportChecker {
     (inComp.forall( 
     	d => d match {
     	  case SFnDecl(_,h,_,_,_) => if (h.getMods().isAbstract() && !h.getMods().isPrivate()) {
-    	    val b = inAPI.exists(r => equalMember(r,d))
+    	    val b = inAPI.exists(r => equalMember(r,d) || standsForField(r,d))
     	    if (b) true else { cause = addMessage(cause, "Asbtract method " + h.getName() + " @ " + NodeUtil.getSpan(d) + " is not declared in the API") ; false }
     	  }  else true
     	  case _ => true
@@ -834,7 +849,8 @@ object ExportChecker {
       var cause = original
       def handleOne(l: Decl) = {
         val eq = inComp.exists(r => equalMember(l, r) ||
-                                    (isAbstractMember(l) && equalAbstractMember(l, r)))
+                                    (isAbstractMember(l) && equalAbstractMember(l, r))) ||
+                 fieldByAccessors(l, inComp)
         if ( ! eq )
           l match {
             case SVarDecl(_,lhs,_) =>
@@ -871,6 +887,70 @@ object ExportChecker {
         sparamsL.isEmpty && paramsL.isEmpty && throwsL.forall(_.isEmpty) &&
         ! modsR.isHidden && ! modsR.isPrivate &&
         equalNames(nameL, nameR) && equalTypes(retTyL, tyR)
+      case _ => false
+    }
+
+  /* Returns true if each name of a field of the API that is not hidden has a
+   * getter in the component, and also a setter where the field is settable or
+   * var: from the spec (source-code.tex, "Export Statements"), "A field
+   * declaration is satisfied by a (possibly implicit) getter and/or setter
+   * declaration, depending on whether the field is declared to be hidden
+   * and/or settable by the exported declaration."
+   */
+  private def fieldByAccessors(inAPI: Decl, inComp: List[Decl]): Boolean =
+    inAPI match {
+      case SVarDecl(_, lhs, _) =>
+        lhs.nonEmpty && lhs.forall(lv => ! lv.getMods.isHidden &&
+          inComp.exists(isGetterFor(lv, _)) &&
+          ( ! needsSetter(lv) || inComp.exists(isSetterFor(lv, _)) ))
+      case _ => false
+    }
+
+  /* Returns true if a member of the component is a getter or a setter that
+   * stands for a field of the API.
+   */
+  private def standsForField(inAPI: Decl, inComp: Decl): Boolean =
+    inAPI match {
+      case SVarDecl(_, lhs, _) =>
+        lhs.exists(lv => ! lv.getMods.isHidden &&
+          (isGetterFor(lv, inComp) || (needsSetter(lv) && isSetterFor(lv, inComp))))
+      case _ => false
+    }
+
+  private def needsSetter(lv: LValue): Boolean =
+    lv.getMods.isSettable || lv.getMods.isVar
+
+  /* Returns true if a member is a getter of the field's name and type, with
+   * no static or value parameters.
+   */
+  private def isGetterFor(lv: LValue, inComp: Decl): Boolean =
+    (lv, inComp) match {
+      case (SLValue(_, nameL, _, Some(tyL@SType(_)), _),
+            SFnDecl(_, SFnHeader(sparamsR, modsR, nameR, _, throwsR, _,
+                                 paramsR, Some(retTyR@SType(_))), _, _, _)) =>
+        modsR.remove(Modifiers.Abstract).equals(Modifiers.Getter) &&
+        sparamsR.isEmpty && paramsR.isEmpty && throwsR.forall(_.isEmpty) &&
+        equalNames(nameL, nameR) && equalTypes(tyL, retTyR)
+      case _ => false
+    }
+
+  /* Returns true if a member is a setter of the field's name, with no static
+   * parameters and one value parameter of the field's type.
+   */
+  private def isSetterFor(lv: LValue, inComp: Decl): Boolean =
+    (lv, inComp) match {
+      case (SLValue(_, nameL, _, Some(tyL@SType(_)), _),
+            SFnDecl(_, SFnHeader(sparamsR, modsR, nameR, _, throwsR, _,
+                                 List(SParam(_, _, _, Some(tyR@SType(_)), None, None)),
+                                 retTyR), _, _, _)) =>
+        modsR.remove(Modifiers.Abstract).equals(Modifiers.Setter) &&
+        sparamsR.isEmpty && throwsR.forall(_.isEmpty) &&
+        (retTyR match {
+           case None => true
+           case Some(STupleType(_, Nil, None, Nil)) => true
+           case _ => false
+         }) &&
+        equalNames(nameL, nameR) && equalTypes(tyL, tyR)
       case _ => false
     }
 

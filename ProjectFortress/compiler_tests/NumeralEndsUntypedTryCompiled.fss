@@ -1,5 +1,5 @@
 (* A try whose block and catch clause each end in a numeral, at a binding without a declared type, takes the numerals' default (literals.tex, section "Literals"; try.tex, section "Try Expressions"). *)
-component XXXNumeralEndsUntypedTryCompiled
+component NumeralEndsUntypedTryCompiled
 export Executable
 
 run(): () = do

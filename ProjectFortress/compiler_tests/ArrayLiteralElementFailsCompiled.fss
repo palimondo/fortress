@@ -1,0 +1,12 @@
+(* An array literal whose only element fails to check is refused with that element's own error. *)
+component ArrayLiteralElementFailsCompiled
+export Executable
+
+g(x: ZZ32): ZZ32 = x
+
+run(): () = do
+    a = [ g("s") ]
+    println("PASS")
+end
+
+end

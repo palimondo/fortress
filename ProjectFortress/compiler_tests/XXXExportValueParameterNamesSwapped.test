@@ -1,0 +1,3 @@
+tests=ExportValueParameterNamesSwapped
+compile
+compile_err_contains=different parameters for object constructors

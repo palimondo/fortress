@@ -904,6 +904,8 @@ trait Misc { self: STypeChecker with Common =>
                                                           case Some((_,is)) => res ++ List(is)})
       // one of your subarrays already failed
       if (temp.size != types.size) failed = true
+      // every element failed: each has reported its own error
+      if (failed && dims.isEmpty) return expr
       val first = dims.head
       var same_size = true
       dims.foreach(d => if (!d.equals(first)) same_size = false)

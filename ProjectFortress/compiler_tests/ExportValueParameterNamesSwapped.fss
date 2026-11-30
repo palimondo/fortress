@@ -1,0 +1,7 @@
+(* An object's value parameters name its fields, so a component's object Tq(b: ZZ32, a: ZZ32) does not satisfy its api's Tq(a: ZZ32, b: ZZ32) (source-code.tex, subsection "Export Statements"). *)
+component ExportValueParameterNamesSwapped
+export ExportValueParameterNamesSwapped
+
+object Tq(b: ZZ32, a: ZZ32) end
+
+end
