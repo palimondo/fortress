@@ -32,6 +32,8 @@ is in the transcript backup.
 | `13-comparison-reduced-load.md` | The same brief on a fresh Fable worker with less to read: of the skills only `fortress-repo`'s main file and `records.md` and the whole coordinator skill, and about 100,000 tokens of reading in all. As written. |
 | `14-comparison-reduced-load-seven-verdicts.md` | As file 13, with a seventh verdict, "differs on purpose", and an instruction to look for a stated choice before calling a row partial or absent. As written. |
 | `15-comparison-opus-xhigh.md` | File 14's brief on an Opus worker at extra-high effort, in the live tree. As written. |
+| `15a-opus-xhigh-rows-pressed.md` | That worker pressed, one row at a time, on rows 1, 2, 3 and 5. It changed all four to "differs on purpose". |
 | `16-comparison-fable-5-1.md` | File 14's brief on the earlier Fable, at high effort, run from the command line in the live tree. As written. |
+| `16a-fable-5-1-rows-pressed.md` | That worker pressed, one row at a time, on rows 1, 3, 4 and 5. It changed row 1 to "same" and the other three to "differs on purpose". |
 
 Files 4, 5 and 6 were lifted by script from the workers' replies; the session that ran the experiment at first received only their short verdicts. It read file 5 after the curator found the list of 25 rows unreadable, and rewrote that list so that each row says which part of the design it is about. The first version is in git (`ad43998a5`).
