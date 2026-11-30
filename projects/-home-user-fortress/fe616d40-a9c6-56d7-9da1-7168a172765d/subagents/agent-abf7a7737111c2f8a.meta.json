@@ -1,1 +1,1 @@
-{"agentType":"general-purpose","isBuiltIn":true,"description":"Rerun comparison with ordered skill reading","toolUseId":"toolu_01PQmRmjK89452rb5CKBVRc4","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"fable","pickedEffortModel":"claude-fable-5-2","finished":true}
+{"agentType":"general-purpose","isBuiltIn":true,"description":"Rerun comparison with ordered skill reading","toolUseId":"toolu_01PQmRmjK89452rb5CKBVRc4","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"fable","pickedEffortModel":"claude-fable-5-2"}
