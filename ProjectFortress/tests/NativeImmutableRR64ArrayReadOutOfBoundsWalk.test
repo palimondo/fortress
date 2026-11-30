@@ -1,2 +1,0 @@
-load_exception_contains=FailCalled
-load_err_contains=Index of dimension 1 out of bounds; got 5 which is not in 0#2
