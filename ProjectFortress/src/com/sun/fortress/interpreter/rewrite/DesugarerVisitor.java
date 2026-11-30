@@ -1585,18 +1585,19 @@ public class DesugarerVisitor extends NodeUpdateVisitor implements HasRewrites {
                                               NodeFactory.makeIfClause(sp, cond, inner_block),
                                               ExprFactory.makeThrow(sp, WellKnownNames.calleeViolationException));
 
+            Option<Expr> _pre = e.getPre();
+            if (_pre.isNone()) {
+                // no provided part: the postcondition is checked at every call
+                LocalVarDecl r = ExprFactory.makeLocalVarDecl(sp, NodeFactory.makeId(sp, WellKnownNames.outcome), b, _inner_if);
+                b = ExprFactory.makeBlock(sp, r);
+                continue;
+            }
             cond = ExprFactory.makeGeneratorClause(sp, Useful.<Id>list(), (Expr) ExprFactory.makeVarRef(sp, t1));
             If _if = ExprFactory.makeIf(sp,
                                         NodeFactory.makeIfClause(sp, cond, ExprFactory.makeBlock(sp, _inner_if)),
                                         ExprFactory.makeBlock(sp, ExprFactory.makeVarRef(sp, WellKnownNames.outcome)));
             LocalVarDecl r = ExprFactory.makeLocalVarDecl(sp, NodeFactory.makeId(sp, WellKnownNames.outcome), b, _if);
-            Option<Expr> _pre = e.getPre();
-            LocalVarDecl provided_lvd = ExprFactory.makeLocalVarDecl(sp,
-                                                                     t1,
-                                                                     _pre.unwrap(ExprFactory.makeVarRef(sp,
-                                                                                                        WellKnownNames.fortressLibrary(),
-                                                                                                        "true")),
-                                                                     ExprFactory.makeBlock(sp, r));
+            LocalVarDecl provided_lvd = ExprFactory.makeLocalVarDecl(sp, t1, _pre.unwrap(), ExprFactory.makeBlock(sp, r));
             b = ExprFactory.makeBlock(sp, provided_lvd);
         }
         return b;

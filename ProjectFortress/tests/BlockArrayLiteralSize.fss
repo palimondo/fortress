@@ -1,5 +1,5 @@
 (* An array literal bound in a block to an array type of another size is refused; variables.tex, section "Local Variable Declarations". *)
-component XXXBlockArrayLiteralSize
+component BlockArrayLiteralSize
 export Executable
 
 second: ZZ32 = do

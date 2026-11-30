@@ -1,0 +1,13 @@
+(* A typecase clause whose pattern nests a tuple at an element of type Any is reachable. *)
+component XXXTypecaseNestedTupleUnderAny
+export Executable
+
+inner(a: Any, b: Any): String =
+  typecase (a, b) of
+    (ZZ32, q: (s: String, ZZ32)) => s
+    else => "other"
+  end
+
+run(): () = println(inner(3, ("k", 4)))
+
+end

@@ -1,5 +1,5 @@
 (* Under walk, a name of a typecase clause's tuple pattern beside an element given by its type alone is bound to its own element, not to the whole tuple (typecase.tex, section "Typecase Expressions"). *)
-component XXXTypecaseTypeOnlyElementWalk
+component TypecaseTypeOnlyElementWalk
 export Executable
 
 tag(x: String): String = "string " || x
@@ -16,9 +16,16 @@ second(a: Any, b: Any): String =
     else => "other"
   end
 
+third(a: Any, b: (Any, Any)): String =
+  typecase (a, b) of
+    (ZZ32, q: (s: String, ZZ32)) => tag(s)
+    else => "other"
+  end
+
 run(): () = do
   assert(first("m", 1), "string m", "the name before a type-only element")
   assert(second(2, "n"), "string n", "the name after a type-only element")
+  assert(third(3, ("k", 4)), "string k", "the name inside a nested pattern beside a type-only element")
 end
 
 end
