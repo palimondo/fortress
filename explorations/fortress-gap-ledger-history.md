@@ -12149,3 +12149,159 @@ rewritten
 rewritten
 
 | 579 | against the one library the compiled checker refuses the floor and ceiling brackets of a `ZZ32` and of a numeral as an ambiguous coercion, and types `round` of a `ZZ32` at `QQ`'s `ZZ` | NEGATIVE-VERIFIED | library gap vs spec (library) | `Specification/basic-lib/basic-integers.tex`, "Integers" | none | climb batch 8 rung Q's skeptic and repair round | siblings: 1000. `Integral`'s body declares both brackets and `round(self)` (`Library/FortressLibrary.fss:792-794` at dcd3f310e) and its api (`Library/FortressLibrary.fsi:471`) does not, so only other types' apply: at c124c6b65, "Ambiguous coercion ... QQ->ZZ." and "Function body has type ZZ, but declared return type is ZZ32.". Repair: `Integral`'s api states the three. An `RR64`'s and a radix-point numeral's `round` is row 1000's. No gated program sees it before the switch-over: `explorations/reviews/numerics-plan-coordinator/probes-B/check.sh FloorBracketCk base` and `edit3` (84aef6a4f^), 5 errors each (`compile-ladder/rung-numeral-library/REPORT.md` section 6). full text: history, row 579 |
+
+### Row 1006
+
+closed by 6fdfb985d
+
+| 1006 | under walk a postfix operator directly after an exponentiation, `n^2!` or `n^T!`, is refused, where the reassociation applies the operator to the power and the compiled path runs it | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/operators/juxtameaning.tex`, "Juxtaposition" | `ProjectFortress/tests/XXXPostfixAfterExponentiation.fss` | climb batch 32 rung S | siblings: 158. `Syntax Error: an exponentiation should not be immediately followed by a non-expression element.`: walk's postfix branch refuses an operand that is an exponentiation (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/Evaluator.java:971-974`, at `21045c6c65`). The section makes an error only of an exponentiation followed by a subscripting or an exponentiation. Compiled, `n^2!` is `1009` and `n^T!` is `1103` for `opr (x: ZZ32)!` adding 1000 and `^T` adding 100. After a dot, `B.n^2!`, the same on each path. Workaround: `(n^2)!`. |
+
+### Row 1068
+
+closed by 6fdfb985d
+
+| 1068 | under walk, the names of a `typecase` clause's tuple pattern that holds an element given by its type alone are not bound to their elements: `(s: String, ZZ32) => tag(s)` passes the whole tuple to `tag(x: String)`, 'got arg (m,1)' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/typecase.tex`, "Typecase Expressions" | `ProjectFortress/tests/XXXTypecaseTypeOnlyElementWalk.fss` | climb batch 33 rung V's skeptic | siblings: 498, 964. `Evaluator.forTypecase` collects only the pattern's names, binds a single name to the whole value, and pairs several names with the elements from the first, skipping no type-only element (`interpreter/evaluator/Evaluator.java:1530-1551` at 173fc4a21f). The checker types `s` as `String`; the compiled path binds it to its element and prints `string m`. Workaround: name every element, as `(s: String, _: ZZ32)`. |
+
+### Row 1065
+
+closed by 6fdfb985d
+
+| 1065 | under walk a `typecase` arm that is a tuple of a name and a type binds the name to the whole selector, not to its element: `(first, ZZ32) => first` gives `("s", 3)` for `("s", 3)`, where `(first, second)` binds each element | NEGATIVE-BOUNDED | implementation gap (walk) | silent | `ProjectFortress/tests/TypecaseTupleArmMixedBinderWalk.fss` | climb batch 33 rung D | siblings: 498, 1064. Compiled, the name is unbound, as in row 498: `NoClassDefFoundError: PArmTupleMixedC$first` on 1609258002's code, for `typecase p of (first, ZZ32) => typecase first of String => ... end` with `p: (String, ZZ32)`. The disambiguator rewrites the arm into a pattern of a binder over `Any` beside a type pattern (`compiler/disambiguator/TypeDisambiguator.java`, `typeToPatternBinding`); where walk's `Evaluator.forTypecase` binds it is not traced. Workaround: test `(String, ZZ32)` and bind the elements after, `(a, b) = p`. |
+
+### Row 1022
+
+closed by 6fdfb985d
+
+| 1022 | under walk an array literal bound in a block to a declared array type of another size is not refused: `a: ZZ32[4] = [27 16 27]` binds an array of three elements, and `a[1]` is 16; the same declaration at the top level is refused | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/variables.tex`, "Local Variable Declarations"; `Specification/basic/expressions/aggregate.tex`, "Array Expressions" | `ProjectFortress/tests/XXXBlockArrayLiteralSize.fss` | climb batch 32 rung B | siblings: 49, 104. `LHSEvaluator.forLValue` stores the array that `libraryArray` builds at the literal's own extents and never compares it with the declared type (`LHSEvaluator.java:204-206` at 06b90ba6cf); the top-level binding checks it in `BuildEnvironments.forVarDecl4`, 'Type mismatch binding __DefaultVector[\ZZ32,3\] ... to shp (type Array1[\ZZ32,0,4\])' (test `TopLevelArrayLiteralSize`). Command: `bin/fortress BodyBad.fss`, whose `run()` is `a: ZZ32[4] = [27 16 27]` then `println(a[1])`, prints `16` and exits 0. The test binds in a block inside a top-level initializer, so that the refusal is one at load. The compiled prelude has no array type. |
+
+### Row 1024
+
+closed by 6fdfb985d
+
+| 1024 | under walk a `var` variable declared in a block with an array type and bound to an array literal is bound immutable: `var t: ZZ32[2] = [5 6]` then `t := u`, `u` an array of that type, stops with `Cannot assign to immutable t`; the same declaration at the top level is mutable | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/variables.tex`, "Local Variable Declarations" | `ProjectFortress/tests/XXXArrayLiteralLocalVar.fss` | climb batch 32 rung B | siblings: 49, 104, 142. `LHSEvaluator.forLValue` stores the built array with `putValue`, whatever the declaration's mutability (`LHSEvaluator.java:204-206` at 06b90ba6cf); its arm for a value that is no paste stores a variable. `t: ZZ32[2] := [5 6]` does the same. Assigning an element, `t[0] := 9`, works. Workaround: bind the literal to an immutable name and initialize the `var` from it. |
+
+### Row 920
+
+closed by 6fdfb985d
+
+| 920 | under walk a binding cannot take apart a tuple under a type assumption: `(a, k) = (Leaf, 3) asif (Named, ZZ32)` stops, "RHS does not yield a tuple" | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/type-annotation.tex`, "Type Assumption" | XXXAsIfTupleWalk | the walk guard of the code generator's asif | The message is `interpreter/evaluator/BuildLetEnvironments.java:106`: the `FAsIf` wrapper (`interpreter/evaluator/values/FAsIf.java`) is no tuple. The compiled path takes the tuple apart (AsIfCallsCompiled). The library puts an assumption on a tuple as a comprehension's element (`String.fss:468`, `:471`). |
+
+### Row 119
+
+closed by 6fdfb985d
+
+| 119 | a bare `ensures { e }`, the `provided` subclause omitted as the specification's grammar allows, crashes the desugarer | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/functions.tex`, "Function Contracts" | none | run-b2 | `** bug! Non-top-level reference to imported FortressLibrary.true`. `DesugarerVisitor.translateEnsures` (`ProjectFortress/src/com/sun/fortress/interpreter/rewrite/DesugarerVisitor.java:1576`) substitutes the missing guard with a qualified `FortressLibrary.true` (`:1594-1598`), which the interpreter then refuses outside top level. Workaround: `ensures { e provided true }`. Probe `explorations/run-b2/probes/g1b_ensures_bare.fss`, in the parent of `22ea0cd90`; full text: history, row 119 |
+
+### Row 372
+
+closed by 7ae58b5ef
+
+| 372 | under walk, a cyclic trait hierarchy, `trait X extends Y end` with `trait Y extends X end`, overflows the stack with no source location instead of being diagnosed | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic/traits.tex`, "Trait Declarations" | none | climb batch 3 rung M's skeptic | siblings: 407. Walk dies with `StackOverflowError`: the topological sort recurses on `getExtends()` with no in-progress mark (`interpreter/evaluator/types/FTraitOrObject.java:245-247` at c124c6b65). `X[\T\] extends Y[\T\]` and `trait T[\X extends N\] extends T[\N\]` overflow alike. The compiled checker refuses each, 'Cyclic type hierarchy' (`TypeHierarchyChecker.scala:199-200`). Fix: a visiting mark in `visitTrait` (`FTraitOrObject.java:237-252`). Probes `explorations/compile-ladder/rung-analyzer-memo/probes/skeptic/SkWalkCyclePlain.fss`, `explorations/compile-ladder/rung-spec-route-a/probes/skeptic/SkSelfExtBound.fss`, in the parent of ab067d9b6. full text: history, row 372 |
+
+### Row 761
+
+closed by 7ae58b5ef
+
+| 761 | under walk, an object or trait whose method has a parameter type with a `bool` static argument stops at load, 'subtypeCompareTo(BoolArg, BoolArg) is not implemented': `unflag[\bool b\](f: Flag[\b\])` or `unflagTrue(f: Flag[\true\])` in `object O`, for `object Flag[\bool b\](v: ZZ32)` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/trait-parameters.tex`, "Bool Parameters" | `ProjectFortress/tests/XXXBoolStaticArgMethod.fss` | walk-generic-static probe | siblings: 307, 763, 764. `NodeComparator.subtypeCompareTo(StaticArg, StaticArg)` has its `BoolArg` case commented out (`ProjectFortress/src/com/sun/fortress/nodes_util/NodeComparator.java:410-428` at 3aea3da53), reached when `FTraitOrObjectOrGeneric.initializeFunctionalMethods` sorts the declarations (`FTraitOrObjectOrGeneric.java:78`). A top-level function or a field of such a type runs, and so does a method's own `bool` parameter that no parameter type mentions. The compiled path stops otherwise (763, 764). |
+
+### Row 1135
+
+closed by 7ae58b5ef
+
+| 1135 | under walk a numeral type written as a static parameter's bound or as a `typecase` arm's type loads and runs: `bnd[\T extends NaturalNumeral[\1, 10, 3\]\](x: ZZ32): ZZ32 = x` loads, where the text makes it a static error (P-174) and the checker refuses it | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/tests/XXXNumeralTypeBoundWalk.fss` | climb batch 36 rung G's skeptic | siblings: 1124, 974, 981. Walk's load check reads the extends, comprises and static-argument forms, a return type, a variable's and a field's type and an object's value parameters, and no other (`checkNumeralTypesWritten`, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/BuildEnvironments.java:1212-1261` at 750e37dea6). The arm: `tests/XXXNumeralTypeTypecaseWalk.fss`. The checker refuses both, 'NaturalNumeral cannot be written in a program except as a parameter's type.' (`fortress typecheck`, `FORTRESS_LIBRARY=one`). An `excludes`, `throws` or `where` clause and an ascription are not measured; after the switch-over walk runs the checker (P-12). |
+
+### Row 1019
+
+closed by 7ae58b5ef
+
+| 1019 | under walk, an immutable top-level variable of arrow type keeps a generic function as it is, not its instance at that type: for a top-level `g: Vector[\RR64,3\] -> Vector[\RR64,3\] = half`, `g(w)` runs for a `w: Vector[\RR64,2\]` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/expressions/var-ref.tex`, "Identifier References" | `ProjectFortress/tests/XXXGenericFunctionTopLevelVariableWalk.fss` | climb batch 32 rung F | siblings: 156. A parameter, a local variable declared with the type, an assignment and a mutable top-level variable receive the instance (`values/NonPrimitive.java`, `buildEnvFromParams`; `BaseEnv.java`, `putVariable` and `assignValue`), and refuse the call: 'Closure/Constructor for half param 1 (x:Vector[\RR64,3\]) got arg __DefaultVector[\RR64,2\]'. The immutable top-level binding is a lazily evaluated cell whose value is only checked against the declared type (`interpreter/evaluator/BuildEnvironments.java`, `forVarDecl1` and `forVarDecl4`). Repair: `Fcn.received` where that cell's value is checked. |
+
+### Row 938
+
+closed by 7ae58b5ef
+
+| 938 | under walk `wait()` and `val()` on a spawned thread that completes abruptly spin forever: on `spawn do 1 DIV z end` neither returns, where `val` throws the deferred exception and `wait` returns; its `ready()` answers `true` | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/evaluation/parallelism.tex`, "Threads and Parallelism" | `ProjectFortress/tests/SpawnAbruptCompletionWalk.fss` | climb batch 28 rung H's skeptic | siblings: 61, 82. `SpawnTask.compute` sets `resultIsReady` only after `fcn.functionInvocation` returns (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/tasks/SpawnTask.java:30-39` at 39d7718690), and `result()` and `waitForResult()` spin until it is set (`:56-68`); `ready()` reads the task's own completion (`interpreter/glue/prim/Thread.java`, `ready`: `isDone()`), which a thrown body completes. The section's note says deferred exceptions are not yet supported. The test asks `w.ready()` and `v.ready()` of two threads that call `h.wait()` and `h.val()` a bounded number of times, so it ends. |
+
+### Row 1045
+
+closed by 7ae58b5ef
+
+| 1045 | `ProjectFortress/tests/XXXNonValueOfValue.fss`, the team's expected-failure test of an object that is no value object below a value trait, fails before that check, 'Variable f is not defined.', so it would stay green if the check were lost | NEGATIVE-VERIFIED | implementation gap (tests) | `basic/traits.tex`, "Value Traits" | `ProjectFortress/tests/XXXNonValueOfValue.fss` | climb batch 31 rung V | siblings: 115. Its trait's method calls the getter `f` as `f()` (`ProjectFortress/tests/XXXNonValueOfValue.fss:18`), which the disambiguator refuses under walk before any type is built: `cd ProjectFortress && ../bin/fortress tests/XXXNonValueOfValue.fss` prints 'XXXNonValueOfValue.fss:18:41: Variable f is not defined.' at fcdf7bc2da. The refusal itself is held by `ProjectFortress/tests/NonValueBelowValueTypeWalk.fss`, 'non-value subtype of value type Stamp'. Repair: write `self.f` in the team's test and give it a `load_exception_contains` key, or delete it for the new test. Walk only: the test is an interpreter test. |
+
+### Row 925
+
+closed by 8eb16ab54
+
+| 925 | a character literal of a short name that the parser lists and that begins with two hexadecimal digits of one case, as `'BETA'`, `'delta'`, `'CAP'` or `'DEL'`, is refused: "Syntax Error: a hexadecimal character literal has fewer than four hexadecimal digits"; `'ALPHA'` reads 913 | NEGATIVE-VERIFIED | implementation gap (parser) | `appendices/ascii-to-unicode.tex`, "Converting Names of Unicode Characters and ASCII Shorthand" | XXXCharLiteralShortName | climb batch 27 | `CharLiteralContent` tries `UnicodeCharLiteralContent` before the names (`ProjectFortress/src/com/sun/fortress/parser/Literal.rats:198-200`); `UnicodeHexChar`'s `ErrorProduction2` (`:473-477`) takes the two digits and commits. Eleven names: BETA DELTA beta delta CAP CAPCAP CENTS DEGREES DEL CBRT DASHV. `Parser.parseString` of `c = 'BETA'` on the base's and rung C's classes: the message above both times. |
+
+### Row 924
+
+closed by 8eb16ab54
+
+| 924 | the parser reads one 16-bit unit as the character of a character literal, so a character past U+FFFF written as itself is refused, alone, `'😀'`, or followed by a space and its code, `'😀 1f600'`: "Syntax Error"; its code alone, `'1f600'`, reads 128512 | NEGATIVE-VERIFIED | implementation gap (parser) | `basic/lexical-structure.tex`, "Character Literals" | XXXCharLiteralSupplementary | climb batch 27 | The single-character and redundant choices of `CharLiteralContent` take `a1:(!InvalidCharLiteralContent _)`, one Java `char` (`ProjectFortress/src/com/sun/fortress/parser/Literal.rats:447`, `:453`), so a supplementary character's high surrogate is read alone and the low one stands where the space or the closing mark must be. A sweep with `Parser.parseString` of the form 'character, space, code' refused every code point of plane 1 (65,536) and of a sample of planes 2 to 15 (131,072). `Char`'s `asExprString` writes the code alone past U+FFFF, so its text reads back. |
+
+### Row 872
+
+closed by 8eb16ab54
+
+| 872 | `Char`'s `asString` of a character past U+FFFF answers the one-character string of its low 16 bits, under walk's glue, the helper `simpleChar.charToString` and the compiled prelude alike: `char(66560).asString`, U+10400, equals `char(1024).asString`, U+0400 | NEGATIVE-VERIFIED | implementation gap (runtime) | silent | `ProjectFortress/tests/CharAsStringSupplementaryWalk.fss` | climb batch 24 rung H | Walk's glue `Char$ToString` is `String.valueOf((char) val)` (`ProjectFortress/src/com/sun/fortress/interpreter/evaluator/values/FChar.java:100-102`); the helper `Char`'s `asString` names is `Character.toString((char)x)` (`nativeHelpers/simpleChar.java:16-19`); the prelude's `Character` `asString` calls it (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1065`). `FlatString.javaIndexOf` names `stringOps.indexOf`, which searches for the code point: in `"a" \|\| char(128512).asString \|\| "b"` it answers -1 for `char(128512)`, where the glue's low 16 bits answered 1. A compiled program: 'true' for U+10400 and for U+1F600. flatConcat at a Char too: simpleConcatenate.nativeConcatenateChar. |
+
+### Row 915
+
+closed by 8eb16ab54
+
+| 915 | `\|\|` of a string and a `Char` past U+FFFF keeps only the character's low 16 bits: under walk `"x" \|\| '1F600'` is two units, `x` and U+F600, and compiled the same | NEGATIVE-VERIFIED | implementation gap (runtime) | `basic/lexical-structure.tex`, "Character Literals" | none | review strings-in-fortress-2026-11-07 | siblings: 872. Walk: `FlatString`'s `\|\|(self, b:Char)` calls `flatConcat(self, b)`, bound to the glue `FlatString$Concat`, which takes `other.getString()`, and `FChar.getString` is `String.valueOf((char) val)` (`Library/FlatString.fss:96-97`, `:144-149`; `interpreter/glue/prim/FlatString.java:173-178`; `interpreter/evaluator/values/FChar.java:97-102`, at 1176c7979). Compiled: `JavaString`'s `\|\|` takes `b.asString`, row 872's helper (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:432`). Workaround: join the two surrogates as `Char`s, `("x" \|\| e[1]) \|\| e[2]`. `bin/fortress` on `"x" \|\| '1F600'`, each unit's code point: '120 62976'. flatConcat: now nativeConcatenateChar, same. |
+
+### Row 927
+
+closed by 8eb16ab54
+
+| 927 | a `Char` past U+FFFF written through a `Writer` keeps only its low 16 bits: under walk `w.write(char(128512))` to a file reads back as U+F600, on the glue before the writer moved and on `fileOps.jbwWriteChar` after | NEGATIVE-VERIFIED | implementation gap (runtime) | `basic/lexical-structure.tex`, "Character Literals" | XXXWriterCharSupplementaryWalk | climb batch 27 rung W | siblings: 915. `jbwWriteChar` (`ProjectFortress/src/com/sun/fortress/nativeHelpers/fileOps.java:100`) calls `FortressBufferedWriter.write(int)`, which calls `java.io.BufferedWriter.write(int)`, one 16-bit unit (`compiler/runtimeValues/FortressBufferedWriter.java:38-40`), at 85236bf98; the glue took `FChar.getString`, `String.valueOf((char) val)` (row 915). The old and the new code wrote the same bytes, 'ed 84 9e', for `stdOut.write(char(119070))` and to a file (probe `WriterOldNew.fss`). Workaround: write the character as a string literal. `jbwWriteChar` is now at `nativeHelpers/fileOps.java:105`, below the new `jbrStdIn`. |
+
+### Row 887
+
+closed by 8eb16ab54
+
+| 887 | `ZZ`'s `CHOOSE` answers `1` where the specification's zero rule gives `0`, at `k < 0` or `k > n` for a natural `n`: `3 CHOOSE 5`, `0 CHOOSE 1` and `5 CHOOSE -1` are `1` under walk and through its helper compiled, where the fixed widths give `0` | NEGATIVE-VERIFIED | implementation gap (walk) | `Specification/basic-lib/basic-integers.tex`, "Integers" | `ProjectFortress/tests/XXXChooseZZOutOfRangeWalk.fss` | climb batch 25 rung N | siblings: 337. `simpleArbitraryPrecisionArith.choose` (`ProjectFortress/src/com/sun/fortress/nativeHelpers/simpleArbitraryPrecisionArith.java:164-177`), copied from walk's `BigNum.choose` (`interpreter/glue/prim/BigNum.java:326-345`, at 647163a9c4), swaps `k` with `n - k` where `n - k < k`, so a negative `k` gives its loop no step and the result stays `1`; a negative `n` gives `1` too. The fixed widths' helpers return `0` first (`simpleIntArith.java:218`). Repair: `0` where `k < 0` or `k > n` at a natural `n`; a negative `n` is review-queue item 333's. Compiled, a program's own binding of the helper prints `1` at `3 CHOOSE 5`. |
+
+### Row 881
+
+closed by c94f7cefc
+
+| 881 | `DIVREM` and `DIVMOD`, which the operators chapter specifies on the integers as the pair of quotient and remainder of the truncating and of the floor division, are declared by neither library: `m DIVREM two` on `ZZ32` is refused, 'Operator DIVREM is not defined.', under walk and on the compiled path | NEGATIVE-VERIFIED | library gap vs spec (library) | `basic/operators/opr-overview.tex`, "Multiplication, Division, Modulo, and Remainder Operators" | XXXDivRemDivModWalk | climb batch 25 rung R's skeptic | siblings: 792. At 97a416b18 no `opr DIVREM` or `opr DIVMOD` in `Library/` or `ProjectFortress/LibraryBuiltin/` (`git grep -n DIVREM`), but for `Library/incomplete/basic/Fortress.Number.fsi:130-131`, which no build reads. The same refusal on the compiled path (`bin/fortress compile` of the test's program). Workaround: `(a DIV b, a REM b)`, and for `DIVMOD` the floor quotient `(a - a MOD b) DIV b` with `a MOD b`. |
+
+### Row 456
+
+closed by c94f7cefc
+
+| 456 | under `walk`, `LessThan`'s and `GreaterThan`'s `CMP` against another total comparison answer the converse of their own `<`: `LessThan < EqualTo` is `true` and `LessThan CMP EqualTo` is `GreaterThan` | NEGATIVE-VERIFIED | library bug (library) | silent | `ProjectFortress/tests/ExclusionRemainderRungH.fss:24-30` | climb batch 7 rung H | siblings: 457, 462. `LessThan`'s `CMP` at a `TotalComparison` is `GreaterThan` and `GreaterThan`'s `LessThan` (`Library/FortressLibrary.fss:187`, `:199` at c124c6b65); the prelude's answer `LessThan` and `GreaterThan` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1551`, `:1571`). Walk's `TotalComparison` extends `Comparison` and `StandardMinMax` only (`:159-160`), so no `StandardTotalOrder` default intervenes: these bodies run against a different total comparison; the equal cases (`:186`, `:198`) and `EqualTo`'s `CMP` (`:209`) are right. The test asserts today's values (`ExclusionRemainderRungH.fss:24-30`, `:55`); a fix changes five of them. full text: history, row 456 |
+
+### Row 457
+
+closed by c94f7cefc
+
+| 457 | under `walk`, a total comparison `LEXICO Unordered` answers `Unordered`, where the specification gives the left argument: `LessThan LEXICO Unordered` and `GreaterThan LEXICO Unordered` are `Unordered` | NEGATIVE-VERIFIED | library bug (library) | `Specification-1.0-frozen/advanced-lib/comparison.tex:163-177`, the trait `Comparison`'s `LEXICO` table, in `Specification-1.0-frozen/advanced-lib/advanced-lib.tex`, "Fortress APIs and Documentation for Library Writers" | `ProjectFortress/tests/XXXLexicoUnorderedRungH.fss` | climb batch 7 rung H | Only `Comparison`'s `opr LEXICO(self, other:Comparison) = Unordered` applies (`Library/FortressLibrary.fss:138`, at d4d454f9d): `TotalComparison` declares `LEXICO` at a `TotalComparison` and at thunks only (`:177-179`). The lazy form follows the table: `LessThan LEXICO: Unordered` is `LessThan` (`compile-ladder/climb-batch-13/RECORD.md:174`), and a `()->Comparison` thunk reaches `:179` and `:214` (`ComparisonLazyLexico`). The prelude's body is the specification's (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss:1494-1495`). Workaround: `LEXICO:`. full text: history, row 457 |
+
+### Row 140
+
+closed by c94f7cefc
+
+| 140 | the library's `strToFloat` mis-parses a sign and overflows on a long mantissa under walk (the compiled prelude has no `strToFloat`): `strToFloat "-1.5"` is `-28.5`, and a 17-digit mantissa dies with `Overflow of ZZ32 100000000000000000` | NEGATIVE-VERIFIED | library bug (library) | silent | none | run-c | `strToFloat` (`Library/FortressLibrary.fss:4606-4611` at c124c6b65, "Quick and dirty implementation") sums `10^k (both[\|both\| - 1 - k].codePoint - '0'.codePoint)` under `SUM[\ZZ32\]` over every character, sign included, so `-` counts as -3 and `"-1.5"` is (-3*100 + 1*10 + 5)/10 = -28.5; and `10^k` is a `ZZ32`, which overflows at the 10th digit; `"1.5"` parses right. Workaround: `parseFloat` in `explorations/run-c/src/FlatData.fss:13` (digits into an `RR64` mantissa, a power of ten, `-` and the high minus, an `e`/`E` exponent). Probe `explorations/run-c/probes/g140_strtofloat.fss`, in the parent of 4ebf80aec; full text: history, row 140 |
+
+### Row 332
+
+closed by c94f7cefc
+
+| 332 | the one library's `Maybe` has no `isNothing`, which the specification declares on it: under walk `Just[\ZZ32\](7).isNothing` is "Cannot find definition for method isNothing", and compiled it answers `false` | NEGATIVE-VERIFIED | library gap vs spec (library) | `Specification/basic-lib/convenience.tex`, "Convenience Types" | none | climb batch 1, rung M's skeptic | siblings: 331. `value trait Maybe[\T\]` (`Library/FortressLibrary.fss:1628-1638` at c124c6b65) declares `SQCAP`, the size, indexing, `map` and `ivmap`, no `isNothing`; the prelude declares `getter isNothing(): Boolean` (`Library/CompilerLibrary.fsi:224`, body `.fss:529`). Repair: `getter isNothing(): Boolean = NOT self.holds` on the one library's `Maybe`; `Just`'s `holds` is `true` (`FortressLibrary.fss:1643`), `Nothing`'s `false` (`:1673`). The compiled side is pinned by `ProjectFortress/library_tests/MaybeRungM.fss`. Probe `explorations/compile-ladder/rung-maybe/probes/skeptic/SkIsNothing.fss`, in the parent of ab067d9b6. full text: history, row 332 |
+
+### Row 431
+
+closed by c94f7cefc
+
+| 431 | `genZZ.perturb` in `Library/QuickCheck.fss` recurses on its argument shifted left by 32 where peeling 32 bits at a time needs a right shift, so only a large `ZZ`'s low 32 bits reach the generator, and one outside `ZZ64` raises: under walk it answers 2^40+7 and 2^50+7 alike, and raises at 2^70+7 | NEGATIVE-VERIFIED | library bug (library) | silent | none | climb batch 6 rung F | `Library/QuickCheck.fss:322` is `perturb(big(obj.asZZ64 LSHIFT 32), ...)`, which stays within 64 bits and ends; the team's `obj LSHIFT 32` never ends on a `BigNum` (`OutOfMemoryError` in `ReflectiveQuickCheckTest`). Probe of `explorations/reviews/quickcheck-widen.md`, 7.3, with a `catch`: '2^40 + 7: 1001751898', '2^50 + 7: 1001751898', '2^70 + 7: IntegerOverflow'. No test sees it: `genZZ.generate` makes no value beyond 64 bits under walk (row 387). Fix: `perturb(obj RSHIFT 32, ...)`, which changes every QuickCheck test's generated data. full text: history, row 431 |
+
+### Row 905
+
+closed by c94f7cefc
+
+| 905 | Appendix I cites the library's apis by line in nine places, and at least five of its seven citations of `Library/FortressLibrary.fsi` name other declarations than their sentences claim: lines 459--460, cited for `LSHIFT` and `RSHIFT` on every integer type, hold `DOT` and `TIMES` | NEGATIVE-VERIFIED | implementation gap (specification) | `appendices/changes.tex`, "Changes Made by the 2026 Revival to the Working Draft" | none | climb batch 27's planner | Read at 551b02858 (`Specification/appendices/changes.tex:1613`, `:1749`, `:1861`, `:1902`, `:2684`): 433--436, cited for `AnyIntegral`, hold `QQ`'s `^`, `floor` and `ceiling`; 510--511, for the integers' exclusions, `NN64`'s `-` and `DOTMINUS`; 387--388, for `QQ`'s four traits, `RR64`'s `MAXNUM`; 291--296, for `RR64`'s coercion from `RR32`, `Number`'s `asFloat` and `=`. Each library edit shifts them. A fix cites the declaration by name, as the tests cite the specification by section. |
