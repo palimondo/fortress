@@ -504,6 +504,9 @@ trait Integral[\I extends Integral[\I\]\] extends { StandardTotalOrder[\I\], Mul
     floor(self): I
     ceiling(self): I
     truncate(self): I
+    opr |\self/|: I
+    opr |/self\|: I
+    round(self): I
     opr MINNUM(self, other:I):I
     opr MAXNUM(self, other:I):I
     odd(self): Boolean
