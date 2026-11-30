@@ -1,0 +1,29 @@
+(* Vocabulary 29, another spelling: gather at sizes written in its type, from the sized factory's tabulate. *)
+component V29bGatherSized
+export Executable
+vec4(): Vector[\RR64,4\] = do
+  a = vector[\RR64,4\]()
+  for i <- seq(0#4) do a[i] := i.asRR64 + 1.0 end
+  a
+end
+mat23(): Matrix[\RR64,2,3\] = do
+  m = matrix[\RR64,2,3\]()
+  for i <- seq(0#2), j <- seq(0#3) do m[i,j] := (10 i + j).asRR64 + 1.0 end
+  m
+end
+arr234(): Array3[\RR64,0,2,0,3,0,4\] = do
+  t = array3[\RR64,2,3,4\]()
+  for p <- seq(0#2), i <- seq(0#3), j <- seq(0#4) do t[p,i,j] := (100 p + 10 i + j).asRR64 end
+  t
+end
+gatherS[\nat r, nat c, nat k\](m: Matrix[\RR64,r,c\], ks: Vector[\ZZ32,k\]): Matrix[\RR64,k,c\] =
+    matrix[\RR64,k,c\]().tabulate(fn (i: ZZ32, j: ZZ32): RR64 => m[ks[i], j])
+run(): () = do
+  ks: Vector[\ZZ32,3\] = vector[\ZZ32,3\]()
+  ks[0] := 1
+  ks[1] := 0
+  ks[2] := 1
+  z = gatherS(mat23(), ks)
+  println("gather(m, ks)[2,1] = " || z[2,1].asString)
+end
+end

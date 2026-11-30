@@ -1,0 +1,11 @@
+(* Rung 13: a Vector and a Matrix with their sizes written in their types, and their sizes read. *)
+component L13Sizes
+export Executable
+run(): () = do
+  v: Vector[\RR64,4\] = vector[\RR64,4\](1.0)
+  m: Matrix[\RR64,3,4\] = matrix[\RR64,3,4\]()
+  (r, c) = m.sizes
+  println("|v| = " || (|v|).asString || ", v[2] = " || v[2].asString)
+  println("m.sizes = " || r.asString || " " || c.asString || ", |m| = " || (|m|).asString)
+end
+end

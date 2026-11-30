@@ -1,0 +1,30 @@
+(* Vocabulary 30, onehot (FlatArrays.fss:174-175), as written; the form of MicroGptFlat.fss:58, :65. *)
+component V30Onehot
+export Executable
+vec4(): Vector[\RR64,4\] = do
+  a = vector[\RR64,4\]()
+  for i <- seq(0#4) do a[i] := i.asRR64 + 1.0 end
+  a
+end
+mat23(): Matrix[\RR64,2,3\] = do
+  m = matrix[\RR64,2,3\]()
+  for i <- seq(0#2), j <- seq(0#3) do m[i,j] := (10 i + j).asRR64 + 1.0 end
+  m
+end
+arr234(): Array3[\RR64,0,2,0,3,0,4\] = do
+  t = array3[\RR64,2,3,4\]()
+  for p <- seq(0#2), i <- seq(0#3), j <- seq(0#4) do t[p,i,j] := (100 p + 10 i + j).asRR64 end
+  t
+end
+mat(r: ZZ32, c: ZZ32, f: (ZZ32,ZZ32) -> RR64): Array[\RR64,(ZZ32,ZZ32)\] = array[\RR64\](r,c).tabulate(f)
+onehot[\nat k\](ks: Vector[\ZZ32,k\], width: ZZ32): Array[\RR64,(ZZ32,ZZ32)\] =
+    mat(|ks|, width, fn (i: ZZ32, j: ZZ32): RR64 => if ks[i] = j then 1.0 else 0.0 end)
+run(): () = do
+  ks: Vector[\ZZ32,3\] = vector[\ZZ32,3\]()
+  ks[0] := 1
+  ks[1] := 0
+  ks[2] := 1
+  z = onehot(ks, 4)
+  println("onehot(ks, 4)[2,1] = " || z[2,1].asString || ", [2,0] = " || z[2,0].asString)
+end
+end

@@ -1,0 +1,32 @@
+(* Vocabulary 21, another spelling: the unheads view at sizes written in its type, in place of reflect's run-time sizes. *)
+component V21bUnheadsSized
+export Executable
+vec4(): Vector[\RR64,4\] = do
+  a = vector[\RR64,4\]()
+  for i <- seq(0#4) do a[i] := i.asRR64 + 1.0 end
+  a
+end
+mat23(): Matrix[\RR64,2,3\] = do
+  m = matrix[\RR64,2,3\]()
+  for i <- seq(0#2), j <- seq(0#3) do m[i,j] := (10 i + j).asRR64 + 1.0 end
+  m
+end
+arr234(): Array3[\RR64,0,2,0,3,0,4\] = do
+  t = array3[\RR64,2,3,4\]()
+  for p <- seq(0#2), i <- seq(0#3), j <- seq(0#4) do t[p,i,j] := (100 p + 10 i + j).asRR64 end
+  t
+end
+object UnheadsView[\nat a, nat b, nat c, nat r, nat cc\](base: Array3[\RR64,0,a,0,b,0,c\], nh: ZZ32)
+        extends Matrix[\RR64,r,cc\]
+    get(ij: (ZZ32,ZZ32)): RR64 = do (i, j) = ij; base.get(((i DIV b) nh + (j DIV c), i MOD b, j MOD c)) end
+    put(ij: (ZZ32,ZZ32), x: RR64): () = do (i, j) = ij; base.put(((i DIV b) nh + (j DIV c), i MOD b, j MOD c), x) end
+    init0(ij: (ZZ32,ZZ32), x: RR64): () = do (i, j) = ij; base.init0(((i DIV b) nh + (j DIV c), i MOD b, j MOD c), x) end
+    replica[\U\](): Array2[\U,0,r,0,cc\] = array2[\U,r,cc\]()
+end
+run(): () = do
+  t = array3[\RR64,4,2,2\]()
+  for p <- seq(0#4), i <- seq(0#2), j <- seq(0#2) do t[p,i,j] := (100 p + 10 i + j).asRR64 end
+  u = UnheadsView[\4,2,2,4,4\](t, 2)
+  println("unheads(t, 2)[0,3] = " || u[0,3].asString)
+end
+end

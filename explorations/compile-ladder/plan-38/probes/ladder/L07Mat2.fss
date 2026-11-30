@@ -1,0 +1,10 @@
+(* Rung 7: a matrix of rank 2 from the sized factory, written and read by m[i,j]. *)
+component L07Mat2
+export Executable
+run(): () = do
+  m = array2[\RR64,3,4\]()
+  for i <- seq(0#3), j <- seq(0#4) do m[i,j] := (10 i + j).asRR64 end
+  println("m[1,2] = " || m[1,2].asString)
+  println("m[2,3] = " || m[2,3].asString)
+end
+end

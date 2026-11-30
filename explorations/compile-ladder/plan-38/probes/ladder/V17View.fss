@@ -1,0 +1,36 @@
+(* Vocabulary 17, view (FlatArrays.fss:55-64), as written, its sizes made at run time by reflect; the form of MicroGptFlat.fss:40, :48. *)
+component V17View
+export Executable
+import NatReflect.{...}
+vec4(): Vector[\RR64,4\] = do
+  a = vector[\RR64,4\]()
+  for i <- seq(0#4) do a[i] := i.asRR64 + 1.0 end
+  a
+end
+mat23(): Matrix[\RR64,2,3\] = do
+  m = matrix[\RR64,2,3\]()
+  for i <- seq(0#2), j <- seq(0#3) do m[i,j] := (10 i + j).asRR64 + 1.0 end
+  m
+end
+arr234(): Array3[\RR64,0,2,0,3,0,4\] = do
+  t = array3[\RR64,2,3,4\]()
+  for p <- seq(0#2), i <- seq(0#3), j <- seq(0#4) do t[p,i,j] := (100 p + 10 i + j).asRR64 end
+  t
+end
+object PView[\nat s, nat r, nat c\](base: Vector[\RR64,s\], off: ZZ32) extends Matrix[\RR64,r,c\]
+    get(ij: (ZZ32,ZZ32)): RR64 = do (i, j) = ij; base.get(off + i c + j) end
+    put(ij: (ZZ32,ZZ32), x: RR64): () = do (i, j) = ij; base.put(off + i c + j, x) end
+    init0(ij: (ZZ32,ZZ32), x: RR64): () = do (i, j) = ij; base.init0(off + i c + j, x) end
+    replica[\U\](): Array2[\U,0,r,0,c\] = array2[\U,r,c\]()
+end
+viewN[\nat s, nat r, nat c\](base: Vector[\RR64,s\], off: ZZ32, _: N[\r\], _: N[\c\]): Matrix[\RR64,r,c\] =
+    PView[\s,r,c\](base, off)
+view[\nat s\](p: Vector[\RR64,s\], off: ZZ32, nr: ZZ32, nc: ZZ32): Array[\RR64,(ZZ32,ZZ32)\] =
+    viewN(p, off, reflect(nr), reflect(nc))
+run(): () = do
+  p: Vector[\RR64,12\] = vector[\RR64,12\]()
+  for i <- seq(0#12) do p[i] := i.asRR64 end
+  w = view(p, 2, 2, 3)
+  println("view(p, 2, 2, 3)[1,2] = " || w[1,2].asString)
+end
+end

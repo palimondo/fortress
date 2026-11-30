@@ -1,0 +1,13 @@
+(* Rung 8: the library's DOT on two Vector[\RR64,4\]. *)
+component L08VecDot
+export Executable
+run(): () = do
+  a: Vector[\RR64,4\] = vector[\RR64,4\]()
+  b: Vector[\RR64,4\] = vector[\RR64,4\]()
+  for i <- seq(0#4) do
+    a[i] := i.asRR64
+    b[i] := 2.0
+  end
+  println("a DOT b = " || (a DOT b).asString)
+end
+end

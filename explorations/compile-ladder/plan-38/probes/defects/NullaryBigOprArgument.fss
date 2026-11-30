@@ -1,0 +1,13 @@
+(* A nullary big operator called with its static arguments written, as the argument of another call: walk prints red, the compiled path dies with IncompatibleClassChangeError, against either library. *)
+component NullaryBigOprArgument
+export Executable
+trait Red[\T extends Object\] getter name(): String end
+object RedI[\T extends Object\] extends Red[\T\] getter name(): String = "red" end
+opr BIG OPLUS[\T extends Object\](): Red[\T\] = RedI[\T\]
+opr BIG OPLUS[\T extends Object\](g: T): String = use[\T\](BIG OPLUS[\T\](), g)
+use[\T extends Object\](r: Red[\T\], g: T): String = r.name
+run(): () = do
+  x: ZZ32 = 3
+  println(BIG OPLUS[\ZZ32\](x))
+end
+end

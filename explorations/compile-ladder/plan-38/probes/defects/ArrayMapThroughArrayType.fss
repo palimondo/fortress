@@ -1,0 +1,14 @@
+(* An array generic method, map, called through the type Array[\RR64,ZZ32\] on a vector from the sized factory: walk prints plain 1.5 and generic 1.5; compiled against the one library it dies, AbstractMethodError, the object having no map at Array's schema. *)
+component ArrayMapThroughArrayType
+export Executable
+half(a: Array[\RR64,ZZ32\]): Array[\RR64,ZZ32\] = a.map[\RR64\](fn (e: RR64): RR64 => e / 2.0)
+halfG[\I extends Index\](a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => e / 2.0)
+run(): () = do
+  v = vector[\RR64,4\]()
+  for i <- seq(0#4) do v[i] := 3.0 end
+  x = half(v)
+  println("plain " || x[1].asString)
+  y = halfG(v)
+  println("generic " || y[1].asString)
+end
+end

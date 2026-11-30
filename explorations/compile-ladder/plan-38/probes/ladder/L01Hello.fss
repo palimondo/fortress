@@ -1,0 +1,5 @@
+(* Rung 1: one println of a string. *)
+component L01Hello
+export Executable
+run(): () = println("Hello, one library")
+end

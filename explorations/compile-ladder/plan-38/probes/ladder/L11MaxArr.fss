@@ -1,0 +1,10 @@
+(* Rung 11: BIG MAX over an array, the form of MicroGptFlat.fss:23. *)
+component L11MaxArr
+export Executable
+run(): () = do
+  a: Vector[\RR64,4\] = vector[\RR64,4\]()
+  for i <- seq(0#4) do a[i] := ((i + 2) MOD 4).asRR64 end
+  m: RR64 = BIG MAX a
+  println("BIG MAX a = " || m.asString)
+end
+end

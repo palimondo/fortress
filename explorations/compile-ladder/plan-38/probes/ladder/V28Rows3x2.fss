@@ -1,0 +1,37 @@
+(* Vocabulary 28, rows of two rank-3 arrays, dyadic (FlatArrays.fss:160-165), as written; the form of MicroGptFlat.fss:61. *)
+component V28Rows3x2
+export Executable
+vec4(): Vector[\RR64,4\] = do
+  a = vector[\RR64,4\]()
+  for i <- seq(0#4) do a[i] := i.asRR64 + 1.0 end
+  a
+end
+mat23(): Matrix[\RR64,2,3\] = do
+  m = matrix[\RR64,2,3\]()
+  for i <- seq(0#2), j <- seq(0#3) do m[i,j] := (10 i + j).asRR64 + 1.0 end
+  m
+end
+arr234(): Array3[\RR64,0,2,0,3,0,4\] = do
+  t = array3[\RR64,2,3,4\]()
+  for p <- seq(0#2), i <- seq(0#3), j <- seq(0#4) do t[p,i,j] := (100 p + 10 i + j).asRR64 end
+  t
+end
+object Row3View[\nat a, nat b, nat c\](base: Array3[\RR64,0,a,0,b,0,c\], p: ZZ32, i: ZZ32) extends Vector[\RR64,c\]
+    get(j: ZZ32): RR64 = base.get((p, i, j))
+    put(j: ZZ32, x: RR64): () = base.put((p, i, j), x)
+    init0(j: ZZ32, x: RR64): () = base.init0((p, i, j), x)
+    replica[\U\](): Array1[\U,0,c\] = array1[\U,c\]()
+end
+row3[\nat a, nat b, nat c\](t: Array3[\RR64,0,a,0,b,0,c\], p: ZZ32, i: ZZ32): Array[\RR64,ZZ32\] = Row3View[\a,b,c\](t, p, i)
+rows[\nat a, nat b, nat c, nat a2, nat b2, nat c2\](f: (Array[\RR64,ZZ32\], Array[\RR64,ZZ32\]) -> Array[\RR64,ZZ32\], x: Array3[\RR64,0,a,0,b,0,c\], y: Array3[\RR64,0,a2,0,b2,0,c2\]): Array[\RR64,(ZZ32,ZZ32,ZZ32)\] = do
+    (np, n, d) = x.sizes
+    out = array[\RR64\](np, n, d)
+    for p <- 0#np, i <- 0#n do (row3(out, p, i)).assign(f(row3(x, p, i), row3(y, p, i))) end
+    out
+  end
+run(): () = do
+  g = fn (w: Array[\RR64,ZZ32\], y: Array[\RR64,ZZ32\]): Array[\RR64,ZZ32\] => w.ivmap[\RR64\](fn (i: ZZ32, e: RR64): RR64 => e + y[i])
+  z = rows(g, arr234(), arr234())
+  println("rows(g, t, t)[1,2,3] = " || z[1,2,3].asString)
+end
+end

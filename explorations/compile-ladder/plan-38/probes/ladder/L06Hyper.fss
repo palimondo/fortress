@@ -1,0 +1,12 @@
+(* Rung 6: the model's hyperparameter lines, top-level tuple bindings with numeral powers (MicroGptFlat.fss:17-18), and the learning rate's float numeral times a ZZ32 (:77). *)
+component L06Hyper
+export Executable
+(nEmbd, blockSize, nHead, headDim, vocabSize, bosId) = (16, 16, 4, 4, 27, 26)
+(epsilon, lr0, beta1, beta2, epsilon_A, nSteps) = (10.0^(-5), 0.01, 0.85, 0.99, 10.0^(-8), 1000)
+learningRate(s: ZZ32): RR64 = lr0 (1 - (1.0 s) / nSteps)
+run(): () = do
+  println("nEmbd = " || nEmbd.asString || ", vocab = " || vocabSize.asString)
+  println("beta1 = " || beta1.asString || ", epsilon = " || epsilon.asString)
+  println("lr(500) = " || learningRate(500).asString)
+end
+end

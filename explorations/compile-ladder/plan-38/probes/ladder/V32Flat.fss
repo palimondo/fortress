@@ -1,0 +1,36 @@
+(* Vocabulary 32, flat, varargs (FlatArrays.fss:180-189), as written; the form of MicroGptFlat.fss:66. *)
+component V32Flat
+export Executable
+vec4(): Vector[\RR64,4\] = do
+  a = vector[\RR64,4\]()
+  for i <- seq(0#4) do a[i] := i.asRR64 + 1.0 end
+  a
+end
+mat23(): Matrix[\RR64,2,3\] = do
+  m = matrix[\RR64,2,3\]()
+  for i <- seq(0#2), j <- seq(0#3) do m[i,j] := (10 i + j).asRR64 + 1.0 end
+  m
+end
+arr234(): Array3[\RR64,0,2,0,3,0,4\] = do
+  t = array3[\RR64,2,3,4\]()
+  for p <- seq(0#2), i <- seq(0#3), j <- seq(0#4) do t[p,i,j] := (100 p + 10 i + j).asRR64 end
+  t
+end
+zeros(n: ZZ32): Array[\RR64,ZZ32\] = array[\RR64\](n).fill(0.0)
+flat(ms: Array[\RR64,(ZZ32,ZZ32)\]...): Array[\RR64,ZZ32\] = do
+    out = zeros(SUM[\ZZ32\][m <- ms] |m|)
+    off: ZZ32 := 0
+    for m <- seq(ms) do
+        (nr, nc) = m.sizes
+        for i <- 0#nr, j <- 0#nc do out[off + i nc + j] := m[i,j] end
+        off += nr nc
+    end
+    out
+  end
+run(): () = do
+  m: Matrix[\RR64,2,2\] = matrix[\RR64,2,2\]()
+  for i <- seq(0#2), j <- seq(0#2) do m[i,j] := (10 i + j).asRR64 end
+  z = flat(mat23(), m)
+  println("|flat(m, n)| = " || (|z|).asString || ", [7] = " || z[7].asString)
+end
+end

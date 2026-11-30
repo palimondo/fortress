@@ -1,0 +1,10 @@
+(* Rung 17: the library's transpose of a matrix, m.t(). *)
+component L17MatT
+export Executable
+run(): () = do
+  m: Matrix[\RR64,3,4\] = matrix[\RR64,3,4\]()
+  for i <- seq(0#3), j <- seq(0#4) do m[i,j] := (10 i + j).asRR64 end
+  t = m.t()
+  println("m.t()[3,1] = " || t[3,1].asString)
+end
+end

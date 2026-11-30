@@ -1,0 +1,14 @@
+(* Rung 9: the library's SUM in clause form over the elements of two vectors. *)
+component L09VecSum
+export Executable
+run(): () = do
+  a: Vector[\RR64,4\] = vector[\RR64,4\]()
+  b: Vector[\RR64,4\] = vector[\RR64,4\]()
+  for i <- seq(0#4) do
+    a[i] := i.asRR64
+    b[i] := 2.0
+  end
+  s: RR64 = SUM[\RR64\][i <- 0#4] a[i] b[i]
+  println("sum = " || s.asString)
+end
+end

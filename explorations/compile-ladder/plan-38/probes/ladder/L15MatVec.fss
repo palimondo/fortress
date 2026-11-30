@@ -1,0 +1,12 @@
+(* Rung 15: the library's matrix-vector product m v. *)
+component L15MatVec
+export Executable
+run(): () = do
+  m: Matrix[\RR64,3,4\] = matrix[\RR64,3,4\]()
+  v: Vector[\RR64,4\] = vector[\RR64,4\]()
+  for i <- seq(0#3), j <- seq(0#4) do m[i,j] := (i + j).asRR64 end
+  for j <- seq(0#4) do v[j] := 1.0 end
+  r = m v
+  println("(m v)[2] = " || r[2].asString)
+end
+end

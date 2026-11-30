@@ -1,0 +1,9 @@
+(* Rung 5: println of strings juxtaposed with numbers, the form of MicroGptFlat.fss:81 and :90. *)
+component L05PrintJux
+export Executable
+run(): () = do
+  s: ZZ32 = 3
+  l: RR64 = 0.25
+  println "step " (s + 1) " loss " l " ms " (7 DIV 2)
+end
+end

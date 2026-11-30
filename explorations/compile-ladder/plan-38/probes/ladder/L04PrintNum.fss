@@ -1,0 +1,10 @@
+(* Rung 4: println of a number, a ZZ32 and an RR64. *)
+component L04PrintNum
+export Executable
+run(): () = do
+  n: ZZ32 = 42
+  println(n)
+  x: RR64 = 2.5
+  println(x)
+end
+end

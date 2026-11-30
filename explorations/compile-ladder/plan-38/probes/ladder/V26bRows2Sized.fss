@@ -1,0 +1,39 @@
+(* Vocabulary 26, another spelling: dyadic rows of two matrices with its result from the sized factory, each result written element by element where the checker refuses assign on an Array. *)
+component V26bRows2Sized
+export Executable
+vec4(): Vector[\RR64,4\] = do
+  a = vector[\RR64,4\]()
+  for i <- seq(0#4) do a[i] := i.asRR64 + 1.0 end
+  a
+end
+mat23(): Matrix[\RR64,2,3\] = do
+  m = matrix[\RR64,2,3\]()
+  for i <- seq(0#2), j <- seq(0#3) do m[i,j] := (10 i + j).asRR64 + 1.0 end
+  m
+end
+arr234(): Array3[\RR64,0,2,0,3,0,4\] = do
+  t = array3[\RR64,2,3,4\]()
+  for p <- seq(0#2), i <- seq(0#3), j <- seq(0#4) do t[p,i,j] := (100 p + 10 i + j).asRR64 end
+  t
+end
+object RowView[\nat r, nat c\](base: Matrix[\RR64,r,c\], i: ZZ32) extends Vector[\RR64,c\]
+    get(j: ZZ32): RR64 = base.get(i, j)
+    put(j: ZZ32, x: RR64): () = base.put((i, j), x)
+    init0(j: ZZ32, x: RR64): () = base.init0((i, j), x)
+    replica[\U\](): Array1[\U,0,c\] = array1[\U,c\]()
+end
+row[\nat r, nat c\](m: Matrix[\RR64,r,c\], i: ZZ32): Array[\RR64,ZZ32\] = RowView[\r,c\](m, i)
+rowsS[\nat r, nat c\](f: (Array[\RR64,ZZ32\], Array[\RR64,ZZ32\]) -> Array[\RR64,ZZ32\], x: Matrix[\RR64,r,c\], y: Matrix[\RR64,r,c\]): Matrix[\RR64,r,c\] = do
+    out = matrix[\RR64,r,c\]()
+    for i <- 0#r do
+        z = f(row(x, i), row(y, i))
+        for j <- 0#c do out[i,j] := z[j] end
+    end
+    out
+  end
+run(): () = do
+  g = fn (w: Array[\RR64,ZZ32\], y: Array[\RR64,ZZ32\]): Array[\RR64,ZZ32\] => w.ivmap[\RR64\](fn (i: ZZ32, e: RR64): RR64 => e + y[i])
+  z = rowsS(g, mat23(), mat23())
+  println("rows(g, m, m)[1,2] = " || z[1,2].asString)
+end
+end

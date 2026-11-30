@@ -1,0 +1,41 @@
+(* Vocabulary 23, another spelling: the batched product at sizes written in its types, its result from the sized factory and its planes typed Matrix, each result written element by element where the checker refuses assign on an Array. *)
+component V23bBatchedSized
+export Executable
+vec4(): Vector[\RR64,4\] = do
+  a = vector[\RR64,4\]()
+  for i <- seq(0#4) do a[i] := i.asRR64 + 1.0 end
+  a
+end
+mat23(): Matrix[\RR64,2,3\] = do
+  m = matrix[\RR64,2,3\]()
+  for i <- seq(0#2), j <- seq(0#3) do m[i,j] := (10 i + j).asRR64 + 1.0 end
+  m
+end
+arr234(): Array3[\RR64,0,2,0,3,0,4\] = do
+  t = array3[\RR64,2,3,4\]()
+  for p <- seq(0#2), i <- seq(0#3), j <- seq(0#4) do t[p,i,j] := (100 p + 10 i + j).asRR64 end
+  t
+end
+object PlaneView[\nat a, nat b, nat c\](base: Array3[\RR64,0,a,0,b,0,c\], p: ZZ32) extends Matrix[\RR64,b,c\]
+    get(ij: (ZZ32,ZZ32)): RR64 = do (i, j) = ij; base.get((p, i, j)) end
+    put(ij: (ZZ32,ZZ32), x: RR64): () = do (i, j) = ij; base.put((p, i, j), x) end
+    init0(ij: (ZZ32,ZZ32), x: RR64): () = do (i, j) = ij; base.init0((p, i, j), x) end
+    replica[\U\](): Array2[\U,0,b,0,c\] = array2[\U,b,c\]()
+end
+planeS[\nat a, nat b, nat c\](t: Array3[\RR64,0,a,0,b,0,c\], p: ZZ32): Matrix[\RR64,b,c\] = PlaneView[\a,b,c\](t, p)
+bmm[\nat a, nat b, nat c, nat c2\](x: Array3[\RR64,0,a,0,b,0,c\], y: Array3[\RR64,0,a,0,c,0,c2\]): Array3[\RR64,0,a,0,b,0,c2\] = do
+    out = array3[\RR64,a,b,c2\]()
+    for p <- 0#a do
+        z = (planeS(x, p)) (planeS(y, p))
+        for i <- 0#b, j <- 0#c2 do out[p,i,j] := z[i,j] end
+    end
+    out
+  end
+run(): () = do
+  x = arr234()
+  y = array3[\RR64,2,4,2\]()
+  for p <- seq(0#2), i <- seq(0#4), j <- seq(0#2) do y[p,i,j] := (i - j).asRR64 end
+  z = bmm(x, y)
+  println("(x y)[1,2,1] = " || z[1,2,1].asString)
+end
+end

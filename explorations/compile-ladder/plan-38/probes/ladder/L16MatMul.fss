@@ -1,0 +1,12 @@
+(* Rung 16: the library's matrix product m n. *)
+component L16MatMul
+export Executable
+run(): () = do
+  m: Matrix[\RR64,3,4\] = matrix[\RR64,3,4\]()
+  n: Matrix[\RR64,4,2\] = matrix[\RR64,4,2\]()
+  for i <- seq(0#3), j <- seq(0#4) do m[i,j] := (i + j).asRR64 end
+  for i <- seq(0#4), j <- seq(0#2) do n[i,j] := (i - j).asRR64 end
+  p = m n
+  println("(m n)[2,1] = " || p[2,1].asString)
+end
+end

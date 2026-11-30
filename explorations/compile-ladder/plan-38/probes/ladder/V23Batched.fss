@@ -1,0 +1,40 @@
+(* Vocabulary 23, the batched product of two rank-3 arrays (FlatArrays.fss:127-133), as written; the form of MicroGptFlat.fss:54. *)
+component V23Batched
+export Executable
+vec4(): Vector[\RR64,4\] = do
+  a = vector[\RR64,4\]()
+  for i <- seq(0#4) do a[i] := i.asRR64 + 1.0 end
+  a
+end
+mat23(): Matrix[\RR64,2,3\] = do
+  m = matrix[\RR64,2,3\]()
+  for i <- seq(0#2), j <- seq(0#3) do m[i,j] := (10 i + j).asRR64 + 1.0 end
+  m
+end
+arr234(): Array3[\RR64,0,2,0,3,0,4\] = do
+  t = array3[\RR64,2,3,4\]()
+  for p <- seq(0#2), i <- seq(0#3), j <- seq(0#4) do t[p,i,j] := (100 p + 10 i + j).asRR64 end
+  t
+end
+object PlaneView[\nat a, nat b, nat c\](base: Array3[\RR64,0,a,0,b,0,c\], p: ZZ32) extends Matrix[\RR64,b,c\]
+    get(ij: (ZZ32,ZZ32)): RR64 = do (i, j) = ij; base.get((p, i, j)) end
+    put(ij: (ZZ32,ZZ32), x: RR64): () = do (i, j) = ij; base.put((p, i, j), x) end
+    init0(ij: (ZZ32,ZZ32), x: RR64): () = do (i, j) = ij; base.init0((p, i, j), x) end
+    replica[\U\](): Array2[\U,0,b,0,c\] = array2[\U,b,c\]()
+end
+plane[\nat a, nat b, nat c\](t: Array3[\RR64,0,a,0,b,0,c\], p: ZZ32): Array[\RR64,(ZZ32,ZZ32)\] = PlaneView[\a,b,c\](t, p)
+opr juxtaposition[\nat a, nat b, nat c, nat a2, nat b2, nat c2\](x: Array3[\RR64,0,a,0,b,0,c\], y: Array3[\RR64,0,a2,0,b2,0,c2\]): Array[\RR64,(ZZ32,ZZ32,ZZ32)\] = do
+    (np, n, d) = x.sizes
+    (yp, yn, yd) = y.sizes
+    out = array[\RR64\](np, n, yd)
+    for p <- 0#np do (plane(out, p)).assign((plane(x, p)) (plane(y, p))) end
+    out
+  end
+run(): () = do
+  x = arr234()
+  y = array3[\RR64,2,4,2\]()
+  for p <- seq(0#2), i <- seq(0#4), j <- seq(0#2) do y[p,i,j] := (i - j).asRR64 end
+  z = x y
+  println("(x y)[1,2,1] = " || z[1,2,1].asString)
+end
+end

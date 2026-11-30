@@ -1,0 +1,30 @@
+(* Vocabulary 11, log of an array (FlatArrays.fss:32), as written with the index bound, at rank 1 and then at rank 2. *)
+component V11Log
+export Executable
+vec4(): Vector[\RR64,4\] = do
+  a = vector[\RR64,4\]()
+  for i <- seq(0#4) do a[i] := i.asRR64 + 1.0 end
+  a
+end
+mat23(): Matrix[\RR64,2,3\] = do
+  m = matrix[\RR64,2,3\]()
+  for i <- seq(0#2), j <- seq(0#3) do m[i,j] := (10 i + j).asRR64 + 1.0 end
+  m
+end
+arr234(): Array3[\RR64,0,2,0,3,0,4\] = do
+  t = array3[\RR64,2,3,4\]()
+  for p <- seq(0#2), i <- seq(0#3), j <- seq(0#4) do t[p,i,j] := (100 p + 10 i + j).asRR64 end
+  t
+end
+log[\I extends Index\](a: Array[\RR64,I\]): Array[\RR64,I\] = a.map[\RR64\](fn (e: RR64): RR64 => log(e))
+run(): () = do
+  a = vec4()
+  b = vec4()
+  r = log(a)
+  println("rank 1: " || r[3].asString)
+  m = mat23()
+  n = mat23()
+  q = log(m)
+  println("rank 2: " || q[1,2].asString)
+end
+end

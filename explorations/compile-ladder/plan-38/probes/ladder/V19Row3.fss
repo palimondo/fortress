@@ -1,0 +1,30 @@
+(* Vocabulary 19, row3, Row3View (FlatArrays.fss:74-80), as written. *)
+component V19Row3
+export Executable
+vec4(): Vector[\RR64,4\] = do
+  a = vector[\RR64,4\]()
+  for i <- seq(0#4) do a[i] := i.asRR64 + 1.0 end
+  a
+end
+mat23(): Matrix[\RR64,2,3\] = do
+  m = matrix[\RR64,2,3\]()
+  for i <- seq(0#2), j <- seq(0#3) do m[i,j] := (10 i + j).asRR64 + 1.0 end
+  m
+end
+arr234(): Array3[\RR64,0,2,0,3,0,4\] = do
+  t = array3[\RR64,2,3,4\]()
+  for p <- seq(0#2), i <- seq(0#3), j <- seq(0#4) do t[p,i,j] := (100 p + 10 i + j).asRR64 end
+  t
+end
+object Row3View[\nat a, nat b, nat c\](base: Array3[\RR64,0,a,0,b,0,c\], p: ZZ32, i: ZZ32) extends Vector[\RR64,c\]
+    get(j: ZZ32): RR64 = base.get((p, i, j))
+    put(j: ZZ32, x: RR64): () = base.put((p, i, j), x)
+    init0(j: ZZ32, x: RR64): () = base.init0((p, i, j), x)
+    replica[\U\](): Array1[\U,0,c\] = array1[\U,c\]()
+end
+row3[\nat a, nat b, nat c\](t: Array3[\RR64,0,a,0,b,0,c\], p: ZZ32, i: ZZ32): Array[\RR64,ZZ32\] = Row3View[\a,b,c\](t, p, i)
+run(): () = do
+  r = row3(arr234(), 1, 2)
+  println("row3(t, 1, 2)[3] = " || r[3].asString)
+end
+end

@@ -1,0 +1,10 @@
+(* Rung 10: the big operator over an array as its generator, the form of MicroGptFlat.fss:23 and :47, written SUM. *)
+component L10SumArr
+export Executable
+run(): () = do
+  a: Vector[\RR64,4\] = vector[\RR64,4\]()
+  for i <- seq(0#4) do a[i] := i.asRR64 + 0.5 end
+  s: RR64 = SUM a
+  println("SUM a = " || s.asString)
+end
+end

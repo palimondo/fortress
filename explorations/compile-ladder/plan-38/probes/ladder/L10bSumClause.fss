@@ -1,0 +1,10 @@
+(* Rung 10, another spelling: SUM in clause form over the array as its generator, SUM[x <- a] x. *)
+component L10bSumClause
+export Executable
+run(): () = do
+  a: Vector[\RR64,4\] = vector[\RR64,4\]()
+  for i <- seq(0#4) do a[i] := i.asRR64 + 0.5 end
+  s: RR64 = SUM[x <- a] x
+  println("SUM a = " || s.asString)
+end
+end

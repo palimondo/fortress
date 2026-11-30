@@ -1,0 +1,11 @@
+(* Top rung 1: a parallel for writing the elements of an array, the form of FlatArrays.fss:145 and :185, then read in a seq loop. *)
+component W01ParFor
+export Executable
+run(): () = do
+  a = array1[\RR64,8\]()
+  for i <- 0#8 do a[i] := (i i).asRR64 end
+  s: RR64 := 0.0
+  for i <- seq(0#8) do s += a[i] end
+  println("parallel-written sum = " || s.asString)
+end
+end

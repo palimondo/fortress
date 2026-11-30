@@ -1,0 +1,39 @@
+(* Vocabulary 20, heads (FlatArrays.fss:84-96), as written, its sizes made at run time by reflect; the form of MicroGptFlat.fss:49. *)
+component V20Heads
+export Executable
+import NatReflect.{...}
+vec4(): Vector[\RR64,4\] = do
+  a = vector[\RR64,4\]()
+  for i <- seq(0#4) do a[i] := i.asRR64 + 1.0 end
+  a
+end
+mat23(): Matrix[\RR64,2,3\] = do
+  m = matrix[\RR64,2,3\]()
+  for i <- seq(0#2), j <- seq(0#3) do m[i,j] := (10 i + j).asRR64 + 1.0 end
+  m
+end
+arr234(): Array3[\RR64,0,2,0,3,0,4\] = do
+  t = array3[\RR64,2,3,4\]()
+  for p <- seq(0#2), i <- seq(0#3), j <- seq(0#4) do t[p,i,j] := (100 p + 10 i + j).asRR64 end
+  t
+end
+object HeadsView[\nat br, nat bc, nat a, nat b, nat c\](base: Matrix[\RR64,br,bc\], p: ZZ32, nh: ZZ32, k: ZZ32)
+        extends Array3[\RR64,0,a,0,b,0,c\]
+    get(ix: (ZZ32,ZZ32,ZZ32)): RR64 = do (q, i, j) = ix; base.get((q DIV nh) p + i, (q MOD nh) k + j) end
+    put(ix: (ZZ32,ZZ32,ZZ32), x: RR64): () = do (q, i, j) = ix; base.put(((q DIV nh) p + i, (q MOD nh) k + j), x) end
+    init0(ix: (ZZ32,ZZ32,ZZ32), x: RR64): () = do (q, i, j) = ix; base.init0(((q DIV nh) p + i, (q MOD nh) k + j), x) end
+    replica[\U\](): Array3[\U,0,a,0,b,0,c\] = array3[\U,a,b,c\]()
+end
+headsN[\nat br, nat bc, nat a, nat b, nat c\](base: Matrix[\RR64,br,bc\], p: ZZ32, nh: ZZ32, k: ZZ32, _: N[\a\], _: N[\b\], _: N[\c\]): Array3[\RR64,0,a,0,b,0,c\] =
+    HeadsView[\br,bc,a,b,c\](base, p, nh, k)
+heads[\nat br, nat bc\](base: Matrix[\RR64,br,bc\], p: ZZ32, nh: ZZ32, k: ZZ32): Array[\RR64,(ZZ32,ZZ32,ZZ32)\] = do
+    (nr, nc) = base.sizes
+    headsN(base, p, nh, k, reflect((nr DIV p) nh), reflect(p), reflect(k))
+  end
+run(): () = do
+  m: Matrix[\RR64,4,4\] = matrix[\RR64,4,4\]()
+  for i <- seq(0#4), j <- seq(0#4) do m[i,j] := (10 i + j).asRR64 end
+  h = heads(m, 2, 2, 2)
+  println("heads(m, 2, 2, 2)[1,0,1] = " || h[1,0,1].asString)
+end
+end

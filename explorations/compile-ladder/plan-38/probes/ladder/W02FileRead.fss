@@ -1,0 +1,26 @@
+(* Top rung 2: the file read of the model's loader (FlatData.fss:68-80): FileReadStream, readLine, close, line by line, then readLines as written. The file ladder-names.txt sits beside the program. *)
+component W02FileRead
+export Executable
+import File.{...}
+readLines(path: String): Array[\String,ZZ32\] = do
+    f = FileReadStream(path)
+    cnt: ZZ32 := 0
+    line: String := f.readLine()
+    while |line| > 0 do cnt += 1; line := f.readLine() end
+    f.close()
+    g = FileReadStream(path)
+    out = array[\String\](cnt).fill("")
+    for i <- seq(0#cnt) do out[i] := g.readLine() end
+    g.close()
+    out
+  end
+run(): () = do
+  f = FileReadStream("ladder-names.txt")
+  first = f.readLine()
+  second = f.readLine()
+  f.close()
+  println("first two lines: " || first || ", " || second || "; length " || (|second|).asString)
+  names = readLines("ladder-names.txt")
+  println("readLines: " || (|names|).asString || " lines, the last " || names[2])
+end
+end
