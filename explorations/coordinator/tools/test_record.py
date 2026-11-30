@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Tests of record.py, of record-number.py and of facts-extract.py's number queries
-and former-title fallback, over a temporary copy of the record in a git repository
-of its own: the record as it stood before the numbering (HEAD's, or the numbering
-commit's parent once HEAD is numbered), numbered there by record-number.py. The
-record itself is not touched.
+"""Tests of record.py, of record-number.py and of facts-extract.py's number queries,
+former-title fallback and index by title (titles:, positions-titles:), over a
+temporary copy of the record in a git repository of its own: the record as it
+stood before the numbering (HEAD's, or the numbering commit's parent once HEAD
+is numbered), numbered there by record-number.py. The record itself is not
+touched.
 
 usage: python3 explorations/coordinator/tools/test_record.py [-v]
 """
@@ -652,6 +653,53 @@ class RecordTest(unittest.TestCase):
         self.run_tool('set', pe.key, self.line_file('- %s **Retitled for the test.** %s' % (pe.key, R.body_of(pe.line))), '--note', 'n')
         out = self.fx('positions:' + pe.title[:40]).stdout
         self.assertIn('%s was retitled' % pe.key, out)
+
+    def titled(self, out):
+        """(context line, line) for each line of out that opens with an entry's number."""
+        ctx, got = None, []
+        for ln in out.split('\n'):
+            if ln.startswith('== '):
+                ctx = ln
+            elif re.match(r'[FP]-\d+ ', ln):
+                got.append((ctx, ln))
+        return got
+
+    def test_facts_extract_titles(self):
+        st = self.store()
+        index = {}
+        for kind, query in (('F', 'titles:'), ('P', 'positions-titles:')):
+            name = R.FILES[kind]
+            index[kind] = [('== %s/%s, ## %s' % (COORD, name, '%s, ### %s' % (e.top, e.section) if e.top else e.section),
+                            '%s %s' % (e.key, e.title)) for e in st.files[kind].entries]
+            # every entry's number and title, without its body, under its section's heading, in file order
+            p = self.fx('--page-bytes', '10000000', query)
+            self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+            self.assertIn('part 1 of 1.', p.stdout)
+            self.assertEqual(self.titled(p.stdout), index[kind])
+        # in parts, as the other queries page: the same lines, part after part, each part under its section's
+        # heading (the copy's POSITIONS.md titles fit one part of 8000 bytes, its FACTS.md titles do not)
+        parts = int(re.search(r'part 1 of (\d+)\.', self.fx('--page-bytes', '8000', 'titles:').stdout).group(1))
+        self.assertGreater(parts, 1)
+        paged = []
+        for k in range(1, parts + 1):
+            out = self.fx('--page-bytes', '8000', '--part', str(k), 'titles:').stdout
+            self.assertLessEqual(len(out.encode('utf-8')), 8000)
+            paged += self.titled(out)
+        self.assertEqual(paged, index['F'])
+        # one section alone; a ## heading takes the ### sections inside it
+        e = [x for x in st.files['F'].entries if x.section][-1]
+        p = self.fx('titles:' + e.section)
+        self.assertEqual([ln for c, ln in self.titled(p.stdout)],
+                         ['%s %s' % (x.key, x.title) for x in st.files['F'].entries if x.section == e.section])
+        sub = [x for x in st.files['P'].entries if x.top]
+        p = self.fx('--page-bytes', '10000000', 'positions-titles:' + sub[0].top)
+        self.assertEqual([ln for c, ln in self.titled(p.stdout)],
+                         ['%s %s' % (x.key, x.title) for x in st.files['P'].entries if x.top == sub[0].top or x.section == sub[0].top])
+        p = self.fx('--check', 'titles:no heading holds these words', 'positions-titles:' + sub[0].section)
+        self.assertEqual(p.returncode, 1)
+        self.assertIn('NOT FOUND: no FACTS.md heading holds it', p.stdout)
+        self.assertRegex(p.stdout, r'POSITIONS\.md:\d+ %s, %d entries in 1 section ' % (
+            re.escape(sub[0].section), sum(x.section == sub[0].section for x in st.files['P'].entries)))
 
 
 if __name__ == '__main__':

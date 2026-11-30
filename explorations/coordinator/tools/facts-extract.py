@@ -9,7 +9,10 @@ number, P-48) and the two history files beside them, which record.py writes,
 the gap ledger explorations/fortress-gap-ledger.md (one table row per gap),
 the maps under explorations/coordinator/map/, any other note by path and
 heading, such as a judge's ruling or a section of the specification's .tex
-sources, and code by the declaration it starts at.
+sources, and code by the declaration it starts at. Its titles: and
+positions-titles: queries print the index of FACTS.md or POSITIONS.md, each
+entry's number and title alone, by section, from which a number query fetches
+an entry whole.
 """
 
 import collections
@@ -80,6 +83,15 @@ QUERY is one of:
                          whose former titles (in FACTS-history.md) does, with a
                          line saying it was retitled
   section:HEADING        every entry of the FACTS.md section whose heading holds HEADING
+  titles:, titles:HEADING
+                         the index of FACTS.md: each entry's number and title,
+                         without its body, under its section's heading, in file
+                         order; titles: alone prints every section, titles:HEADING
+                         the section whose heading holds HEADING; an F-87 query
+                         then prints an entry whole
+  positions-titles:, positions-titles:HEADING
+                         the same for POSITIONS.md; a ## section's titles
+                         include those of the ### sections inside it
   index:WORDS            the INDEX.md lines that hold every one of WORDS (at most 10)
   ledger:ROW             row ROW of the gap ledger, whole, under its section and
                          the table's header
@@ -368,6 +380,63 @@ def former_title_hits(rec, store, kind, want):
 def title_key(q):
     """A title query's words as a title holds them: up to an ellipsis, which marks words left out."""
     return norm(record_tool.ELLIPSIS.split(q.strip())[0]) if record_tool.ELLIPSIS.search(q) else norm(q)
+
+
+TITLES = {'titles:': 'F', 'positions-titles:': 'P'}
+
+
+def find_titles(rec, q, prefix):
+    """titles:HEADING and positions-titles:HEADING: each entry's number and title,
+    without its body, under its section's heading, in file order; the index of
+    FACTS.md or POSITIONS.md. With no HEADING, every section; with one, the
+    sections whose heading holds it, a `## ` section with the `### ` sections
+    inside it."""
+    kind = TITLES[prefix]
+    path = rec.facts if kind == 'F' else rec.positions
+    name = os.path.basename(path)
+    f = Found(q)
+    if not os.path.isfile(path):
+        f.bad, f.missing = True, 'no such file: ' + rec.rel(path)
+        return f
+    rf = record_tool.RecordFile(kind, path)
+    top_of, over = {}, None               # each heading's line, to the line of the `## ` heading over it
+    for i, level, title in rf.headings:
+        over = i if level == 2 else over
+        top_of[i] = over if level == 3 else i
+    want = norm(q[len(prefix):])
+    if want:
+        hits = [h for h in rf.headings if want in norm(h[2])]
+        lines = {h[0] for h in hits}
+        hits = [h for h in hits if top_of[h[0]] == h[0] or top_of[h[0]] not in lines]
+        if not hits:
+            f.bad, f.missing = True, 'no %s heading holds it; its headings: %s' % (
+                name, '; '.join('"%s"' % h[2] for h in rf.headings))
+            return f
+        f.bad = len(hits) > 1
+        lines = {h[0] for h in hits}
+        chosen = [e for e in rf.entries if e.heading and (e.heading[0] in lines or top_of[e.heading[0]] in lines)]
+    else:
+        hits, chosen = [], rf.entries
+    # Each section's run of entries under the context an entry's own query
+    # prints, in pieces of about a quarter of a part, as find_doc splits a long
+    # section, so that parts fill evenly.
+    runs = []
+    for e in chosen:
+        if not runs or runs[-1][0] != e.heading:
+            runs.append((e.heading, e.top, []))
+        runs[-1][2].append(('%s %s' % (e.key, e.title)) if e.key else e.title)
+    for heading, top, titles in runs:
+        sec = '' if not heading else (', ## %s, ### %s' % (top, heading[2]) if top else ', ## %s' % heading[2])
+        piece = []
+        for t in titles:
+            if piece and nbytes('\n'.join(piece + [t])) > PAGE_BYTES // 4:
+                f.blocks.append(('== %s%s' % (rec.rel(path), sec), '\n'.join(piece)))
+                piece = []
+            piece.append(t)
+        f.blocks.append(('== %s%s' % (rec.rel(path), sec), '\n'.join(piece)))
+    where = '; '.join('%s:%d %s' % (name, h[0] + 1, h[2]) for h in hits) if hits else name
+    f.where = '%s, %d entries in %d section%s' % (where, len(chosen), len(runs), '' if len(runs) == 1 else 's')
+    return f
 
 
 # ---------------------------------------------------------------- the gap ledger
@@ -721,7 +790,10 @@ def main(argv):
         found.append(f)
 
     for q in queries:
-        if q.startswith('section:'):
+        prefix = next((p for p in TITLES if q.startswith(p)), None)
+        if prefix:
+            f = find_titles(rec, q, prefix)
+        elif q.startswith('section:'):
             f = Found(q)
             want = norm(q[len('section:'):])
             hits = [s for s in sections if want and want in norm(s[1])]
