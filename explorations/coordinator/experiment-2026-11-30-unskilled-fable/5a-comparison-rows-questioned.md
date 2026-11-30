@@ -26,3 +26,66 @@ Row 1 should be **same**. My "partial" was wrong. Answers from the passages I re
 - One rule does send a reader to the archive routinely, by pointer: the coordinator reads an entry's history "before any claim about the entry's reasons".
 
 The tally becomes 2 same, 1 same but not enforced, 1 stronger, 19 partial, 2 opposite. The verdict on the claim stands on rows 3, 10 and 13, not on row 1.
+
+## Row 2, 2026-11-30 15:06: the comparison worker
+
+Row 2 stays "partial" as a measure of likeness to the design. But I worded it as a failing, and that was wrong.
+
+**Does the design enforce strict limits?** Yes. "A script enforces size caps", so that "adding a line to a full file means removing or merging another". When a finding does not fit, "the agent deletes nothing true and lists the finding in the report as unplaced", and two of those in a week trigger a split of the file. So it does not assume that everything compresses. But its numbers were set blind: "Every cap is a guess."
+
+**What do the project's rules say?** `record.md`, "What an entry is": "This is a check, not a cap, and no reason to split: an entry may pass it if a question below keeps a sentence." "The pass", step 5: "Report each entry over 600 characters, with the question that keeps its extra sentence." The check asks for a reason, not for a length.
+
+**Why "partial"?** The verdicts say how like the design the system is, not which is right. The design caps each file and the whole, and refuses. The project checks one entry, softly, and by decision sets no budget on a file or the whole. My words "twice the check" treated a deliberate soft limit as a miss. By the project's own rule it is not one.
+
+**Did I weigh the owner's reason?** Yes, but only in the notes: "It chose fidelity, and the design chose a budget." It belonged in the row.
+
+**What does 311 of 348 show?** That passing 600 is the normal case, so the number guides almost nothing. It does not show that the entries are too long. The three I read in full were dense, not padded. The post-mortem of 24 November bears on it more: workers' drafts stayed as written, "No batch stage ran that pass", and the coordinator saw the list of long entries and "acted on none". So for much of the text, nobody asked whether the entry needed its length.
+
+**What I would write now.** "Partial, on purpose. The design caps files and the whole, and refuses. The project lets an entry pass 600 with a reason, and sets no budget. The reason was often not asked."
+
+**Which is better founded?** The project's. It tried size targets and dropped them on experience. The design guessed without seeing the work, and itself predicts that full files "invite merging entries into vague ones". The soft check's weak point is not softness: it depends on a pass that was not run.
+
+## Row 2: the clean session that wrote the design
+
+The curator's question was also put to the session that had proposed the hard limits. What it was told:
+
+> A question from the owner of the project your design was written for. He has read your design and disputes its size limits. Same rules: no tools, answer from what you have. You still have not seen the project; what follows is all you are told.
+>
+> His arrangement has soft limits, not hard ones: a check of 600 characters on one entry of the main file of findings, which the rules call "a check, not a cap", and no limit on a file or on the whole. Measured today, 311 of that file's 348 entries are over the check, and the median entry is 1,198 characters.
+>
+> His words: "Does the proposed design enforce strict size limits? I have soft limits because the complexity of the work simply could not be expressed in those hard limits, and they would be just cargo cult tokens with no value. So the limit is soft, and when the entry requires it, it can go over the limit. Was the design proposed thinking in ideal terms where every information is infinitely compressible to a predetermined size limit? What was going on in your head?"
+>
+> Answer him directly and plainly:
+>
+> 1. Are your limits hard, and what did you intend to happen to knowledge that does not fit one?
+> 2. Where did the numbers come from: 40, 60 and 80 words for an entry, 8,000 tokens for a sheet, 200,000 for the whole?
+> 3. Were you assuming that any finding compresses to a fixed size? If not, what were you assuming instead, and does that assumption survive what he says about the complexity of the work?
+> 4. What do his numbers tell you, and what do they not tell you?
+> 5. Knowing this, would you keep hard limits, drop them, or change them into something else? Say which and why, and say what you would need to see in his entries before you could be confident.
+>
+> Do not defend the design for its own sake, and do not give way just because he is displeased. Write for him: he has your two earlier answers but not this message, so restate each point before answering it. Plain sentences, at most 350 words.
+
+Its answer:
+
+**1. Are the limits hard, and what happens to what does not fit?**
+Yes, hard: a script rejects the commit. Overflow was meant to go into a test, a code comment or a decision record, and otherwise be reported as unplaced. I gave no home to explanation that is none of those, which is a real hole.
+
+**2. Where did the numbers come from?**
+From arithmetic on the context window, not from your material. I fixed about 40,000 tokens at start, divided downward to get 8,000 per sheet, and multiplied up to get 200,000. The 40, 60 and 80 words were my guess at "one claim plus a citation". None of it was measured.
+
+**3. Was I assuming any finding compresses to a fixed size?**
+No. I assumed something weaker: that a finding splits into a short claim and detail that lives elsewhere, and that anything longer is several findings or a story. That only partly survives. It fails when the detail is the mechanism or the conditions under which the claim holds, because that is neither a test nor a comment on one file.
+
+**4. What do your numbers tell me?**
+My 60 words is about 400 characters, so my cap would reject roughly nine in ten of your entries. A limit that fails 89% of real entries describes the work wrongly; here you are right.
+
+They also show that your own check is exceeded 311 times in 348 and so constrains nothing. That one file is roughly 100,000 tokens and has no ceiling, which is the first failure in your brief.
+
+They do not tell me whether the extra 600 characters are mechanism and conditions or history and narrative. They also do not show whether agents act differently with them.
+
+**5. Keep, drop or change?**
+Change. I would drop the hard cap on an entry and keep a hard limit only on what is loaded at start, because that limit comes from how the model degrades.
+
+Each entry gets a first line of at most 300 characters, holding the claim and a pointer. Only the first lines are loaded. The body is free length and fetched on demand.
+
+Before trusting this, I would take 30 of your over-length entries and label every sentence as claim, condition, mechanism, evidence or history. I would then test whether an agent given only the first lines makes the same choices as one given the full entries.
