@@ -3126,6 +3126,8 @@ trait Matrix[\T extends { Number, MultiplicativeRing[\T\] }, nat s0, nat s1\]
         cast[\Matrix[\T,s0,s1\]\](ivmap[\T\](fn (i:(ZZ32,ZZ32),e:T):T => e - v.get(i)))
     opr -(self): Matrix[\T,s0,s1\] = cast[\Matrix[\T,s0,s1\]\](map[\T\](fn (e:T):T => - e))
     scale(t1: T): Matrix[\T,s0,s1\] = cast[\Matrix[\T,s0,s1\]\](map[\T\](fn (e:T):T => t1 e))
+    pmul(v: Matrix[\T,s0,s1\]): Matrix[\T,s0,s1\] =
+        cast[\Matrix[\T,s0,s1\]\](ivmap[\T\](fn (i:(ZZ32,ZZ32), e:T):T => e v.get(i)))
     mul[\ nat s2 \](other: Matrix[\T,s1,s2\]): Matrix[\T,s0,s2\] = do
         res = matrix[\T,s0,s2\]()
         mma(a:ZZ32,i:ZZ32,b:ZZ32,j:ZZ32,c:ZZ32,k:ZZ32):() =
