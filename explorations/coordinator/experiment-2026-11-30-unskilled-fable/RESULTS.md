@@ -31,6 +31,16 @@ At the curator's word the Opus worker of file 4 wrote its session into `probes/r
 
 The curator then closed the question of a gated test for row 59, which the worker's report had left to him: no test now. His words: "I don't think we need to do this with the ledger 59 with the row 59. Like we are not fixing it now. We just wanted to make sure the other form we discovered is stored together with the rest. So I don't think that point is open anymore."
 
+## Why the comparison of file 5 went wrong: what has been ruled out
+
+The curator questioned five of the comparison's 25 rows, and the worker withdrew or reworded all five (file 5a). Checked since:
+
+- **How the first run read and wrote.** It read the two design files first, then `fortress-repo/SKILL.md`, `coordinator/SKILL.md`, the coordinator's parts, then `fortress-repo`'s parts: 23 files, about 80,000 tokens, in 26 seconds. It wrote all 25 verdicts in one message two minutes after its last tool call, and never opened `climb-batch-workflow.md`, which holds the rung's briefing. The curator judged that order of the two main files to be the right one.
+- **The questioning.** Two rows that nobody disputed were questioned in the same manner, and both changed too. Seven rows questioned, seven changed: a verdict of that report moves when it is questioned that way, so its verdict words are not evidence either way. The quotations in its corrections were checked and are in the files.
+- **The reading order.** A second Fable run of the same brief, with the parts of `fortress-repo` read before the coordinator skill, made four of the first run's five checkable errors again: that a worker does not get the decisions (row 3), that the area notes have no fixed sections (row 4), that no rule fixes the parts of a rung's brief (row 8), and it too never opened `climb-batch-workflow.md`. It did not repeat "searched by default" (row 1). Its verdict words differ from the first run's on 4 rows of 25. It also read the 23 files in about half a minute and wrote the report in one message. So the order is not the cause, and the errors are not chance: they come from the brief or from the model.
+
+The brief's own faults, as the session that wrote it sees them: a verdict scale with no "differs on purpose"; 25 rows and four sections in 2,500 words; a nudge that a clear "no" is as useful as a "yes"; and no pointer to the workflow documents under `explorations/coordinator/`.
+
 ## Not decided
 
 - Whether reading the skills in full makes a worker's writing for the curator worse. No test was run.
