@@ -1,0 +1,4 @@
+tests=ChooseZZOutOfRangeCompiled
+link
+run
+run_out_contains=PASS

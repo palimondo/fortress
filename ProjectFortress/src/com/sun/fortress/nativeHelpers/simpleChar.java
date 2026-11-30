@@ -14,7 +14,9 @@ package com.sun.fortress.nativeHelpers;
 public class simpleChar {
 
     public static String charToString(int x) {
-	// This implementation is incorrect for supplementary characters!
+        if (Character.isValidCodePoint(x)) {
+            return new String(Character.toChars(x));
+        }
         return Character.toString((char)x);
     }
 

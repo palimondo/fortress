@@ -691,16 +691,19 @@ public class ExprFactory {
 	    // use U+FFFD REPLACEMENT CHARACTER.
 	    return makeCharLiteralExpr(span, false, Option.<Type>none(),
 				       s, 0xFFFD);
-	} else if (n == 1) {
+	} else if (s.codePointCount(0, n) == 1) {
+	    // One character, which a surrogate pair writes past U+FFFF.
 	    return makeCharLiteralExpr(span, false, Option.<Type>none(),
-				       s, s.charAt(0));
+				       s, s.codePointAt(0));
 	} else {
 	    // If not a single character, then it should be a hex string
 	    // or a character, a space, and a hex string (which have already
 	    // been checked by the parser to see that they match).
-	    if (s.charAt(1) == ' ') {
+	    int first = s.codePointAt(0);
+	    int width = Character.charCount(first);
+	    if (n > width && s.charAt(width) == ' ') {
 		return makeCharLiteralExpr(span, false, Option.<Type>none(),
-					   s, s.charAt(0));
+					   s, first);
 	    } else {
 		return makeCharLiteralExpr(span, false, Option.<Type>none(),
 					   s, Integer.parseInt(s, 16));

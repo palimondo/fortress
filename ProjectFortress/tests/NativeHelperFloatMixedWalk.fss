@@ -54,8 +54,8 @@ run():() = do
   assert(flatConcat("ab", char(99)), "abc", "flatConcat at a Char")
   assert(flatConcat("", char(931)), "Σ", "flatConcat at a Char past U+00FF")
   assert(("ab" || char(99)).size, 3, "|| at a Char")
-  assert(flatConcat("a", char(66560)) = ("a" || char(1024).asString), true,
-         "row 872: flatConcat at U+10400 appends U+0400, its low 16 bits")
+  assert(flatConcat("a", char(66560)) = ("a" || char(66560).asString), true,
+         "flatConcat at U+10400 appends the whole character")
 
   e32: ZZ32 = 10
   n2: ZZ32 = -2

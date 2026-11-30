@@ -1,5 +1,5 @@
 (* ZZ's CHOOSE gives 0 where k is negative or above a natural n, as the binomial coefficient's zero rule says; basic-integers.tex, section "Integers", opr CHOOSE. *)
-component XXXChooseZZOutOfRangeWalk
+component ChooseZZOutOfRangeWalk
 export Executable
 
 run():() = do

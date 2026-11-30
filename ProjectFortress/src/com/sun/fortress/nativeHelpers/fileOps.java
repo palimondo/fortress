@@ -103,7 +103,11 @@ public class fileOps {
     }
 
     public static void jbwWriteChar(FortressBufferedWriter w, int c) throws FException {
-	w.write(c);
+        if (Character.isValidCodePoint(c)) {
+            w.write(new String(Character.toChars(c)));
+        } else {
+            w.write(c);
+        }
     }
 
     public static void jbwWriteString(FortressBufferedWriter w, String s) throws FException {

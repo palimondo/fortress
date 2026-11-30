@@ -18,6 +18,9 @@ public class simpleConcatenate {
     }
 
     public static String nativeConcatenateChar(String s, int c) {
+        if (Character.isValidCodePoint(c)) {
+            return s + new String(Character.toChars(c));
+        }
         return s + String.valueOf((char) c);
     }
 

@@ -1,0 +1,13 @@
+(* On the compiled path, a character literal past U+FFFF written as itself, alone or followed by its code, and a short name that begins with two hexadecimal digits read as their characters. *)
+component CharLiteralSupplementaryCompiled
+export Executable
+
+run():() = do
+  assert('😀'.codePoint, 128512, "a character past U+FFFF written as itself")
+  assert('😀 1f600'.codePoint, 128512, "a character past U+FFFF followed by its code")
+  assert('BETA'.codePoint, 914, "the short name BETA")
+  assert('delta'.codePoint, 948, "the short name delta")
+  println("PASS")
+end
+
+end

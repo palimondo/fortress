@@ -1,5 +1,5 @@
 (* A character past U+FFFF written as itself in a character literal, alone or followed by a space and its code, reads as that character. *)
-component XXXCharLiteralSupplementary
+component CharLiteralSupplementary
 export Executable
 
 run():() = do

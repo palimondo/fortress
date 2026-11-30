@@ -370,16 +370,17 @@ public final class Fortress extends ParserBase {
     Result fEscapeSequence;
     Result fCharLiteralContent;
     Result f$$Shared55;
+    Result fSupplementaryCharacter;
     Result fUnicodeCharLiteralContent;
     Result fUnicodeHexChar;
     Result fUnicodeHexChar$$Plus1;
     Result fUnicodeHexChar$$Plus2;
     Result fUnicodeHexChar$$Plus3;
-    Result fBlockElems;
   }
 
   /** Chunk 23 of memoized results. */
   static final class Chunk23 {
+    Result fBlockElems;
     Result fBlockElemCollection;
     Result f$$Shared56;
     Result fLocalFnDecl;
@@ -389,11 +390,11 @@ public final class Fortress extends ParserBase {
     Result fVarWoType;
     Result fNoNewlineVarWTypeOrPattern;
     Result fUnpasting;
-    Result fUnpastingElems;
   }
 
   /** Chunk 24 of memoized results. */
   static final class Chunk24 {
+    Result fUnpastingElems;
     Result fCaseClause;
     Result fReserved;
     Result fId;
@@ -403,11 +404,11 @@ public final class Fortress extends ParserBase {
     Result fBindIdList$$Plus2;
     Result fBindIdOrBindIdTuple;
     Result fSimpleName;
-    Result fidOrKeyword;
   }
 
   /** Chunk 25 of memoized results. */
   static final class Chunk25 {
+    Result fidOrKeyword;
     Result fidOrKeyword$$Star1;
     Result fAPIName;
     Result fAPIName$$Star1;
@@ -417,11 +418,11 @@ public final class Fortress extends ParserBase {
     Result fLeftEncloser;
     Result fRightEncloser;
     Result fExponentOp;
-    Result fEncloserPair;
   }
 
   /** Chunk 26 of memoized results. */
   static final class Chunk26 {
+    Result fEncloserPair;
     Result fOpName;
     Result fOp;
     Result fmultiOp;
@@ -43786,16 +43787,6 @@ public final class Fortress extends ParserBase {
 
     // Alternative 2.
 
-    yyResult = pUnicodeCharLiteralContent(yyStart);
-    yyError  = yyResult.select(yyError);
-    if (yyResult.hasValue()) {
-      yyValue = yyResult.semanticValue();
-
-      return yyResult.createValue(yyValue, yyError);
-    }
-
-    // Alternative 3.
-
     yyC = character(yyStart);
     if (-1 != yyC) {
       yyIndex = yyStart + 1;
@@ -51554,7 +51545,46 @@ public final class Fortress extends ParserBase {
       }
     }
 
+    // Alternative 3.
+
+    yyResult = pUnicodeCharLiteralContent(yyStart);
+    yyError  = yyResult.select(yyError);
+    if (yyResult.hasValue()) {
+      yyValue = yyResult.semanticValue();
+
+      return yyResult.createValue(yyValue, yyError);
+    }
+
     // Alternative 4.
+
+    yyResult = pSupplementaryCharacter(yyStart);
+    yyError  = yyResult.select(yyError);
+    if (yyResult.hasValue()) {
+      String a1 = yyResult.semanticValue();
+
+      yyBase = yyResult.index;
+      yyC    = character(yyBase);
+      if (' ' == yyC) {
+        yyIndex = yyResult.index + 1;
+
+        yyResult = pUnicodeCharLiteralContent(yyIndex);
+        yyError  = yyResult.select(yyError);
+        if (yyResult.hasValue()) {
+          String a2 = yyResult.semanticValue();
+
+          if (Integer.parseInt(a2, 16) == a1.codePointAt(0)) {
+
+            yyValue = a1 + " " + a2;
+
+            return yyResult.createValue(yyValue, yyError);
+          }
+        }
+      } else {
+        yyError = yyError.select("\" \" expected", yyBase);
+      }
+    }
+
+    // Alternative 5.
 
     yyResult = p$$Shared55(yyStart);
     yyError  = yyResult.select(yyError);
@@ -51585,15 +51615,14 @@ public final class Fortress extends ParserBase {
 
     // Alternative <ErrorProduction1>.
 
-    yyC = character(yyStart);
-    if (-1 != yyC) {
-      yyIndex = yyStart + 1;
-      char a1 = (char)yyC;
+    yyResult = pCharLiteralContent$$Choice2(yyStart);
+    yyError  = yyResult.select(yyError);
+    if (yyResult.hasValue()) {
 
-      yyBase = yyIndex;
+      yyBase = yyResult.index;
       yyC    = character(yyBase);
       if (' ' == yyC) {
-        yyIndex = yyIndex + 1;
+        yyIndex = yyResult.index + 1;
 
         yyResult = pUnicodeCharLiteralContent(yyIndex);
         yyError  = yyResult.select(yyError);
@@ -51611,7 +51640,17 @@ public final class Fortress extends ParserBase {
       }
     }
 
-    // Alternative 6.
+    // Alternative 7.
+
+    yyResult = pSupplementaryCharacter(yyStart);
+    yyError  = yyResult.select(yyError);
+    if (yyResult.hasValue()) {
+      yyValue = yyResult.semanticValue();
+
+      return yyResult.createValue(yyValue, yyError);
+    }
+
+    // Alternative 8.
 
     yyResult = p$$Shared55(yyStart);
     yyError  = yyResult.select(yyError);
@@ -51634,7 +51673,7 @@ public final class Fortress extends ParserBase {
    * Parse synthetic nonterminal com.sun.fortress.parser.Fortress.$$Shared55.
    * This nonterminal represents the duplicate productions 
    * com.sun.fortress.parser.Fortress.CharLiteralContent$$Choice1 
-   * and com.sun.fortress.parser.Fortress.CharLiteralContent$$Choice2.
+   * and com.sun.fortress.parser.Fortress.CharLiteralContent$$Choice3.
    *
    * @param yyStart The index.
    * @return The result.
@@ -51682,6 +51721,109 @@ public final class Fortress extends ParserBase {
 
     // Done.
     yyError = yyError.select(" expected", yyStart);
+    return yyError;
+  }
+
+  // =========================================================================
+
+  /**
+   * Parse synthetic nonterminal 
+   * com.sun.fortress.parser.Fortress.CharLiteralContent$$Choice2.
+   *
+   * @param yyStart The index.
+   * @return The result.
+   * @throws IOException Signals an I/O error.
+   */
+  private Result pCharLiteralContent$$Choice2(final int yyStart) 
+    throws IOException {
+
+    int        yyC;
+    int        yyIndex;
+    Result     yyResult;
+    Void       yyValue;
+    ParseError yyError = ParseError.DUMMY;
+
+    // Alternative 1.
+
+    yyResult = pSupplementaryCharacter(yyStart);
+    yyError  = yyResult.select(yyError);
+    if (yyResult.hasValue()) {
+
+      yyValue = null;
+
+      return yyResult.createValue(yyValue, yyError);
+    }
+
+    // Alternative 2.
+
+    yyC = character(yyStart);
+    if (-1 != yyC) {
+      yyIndex = yyStart + 1;
+
+      yyValue = null;
+
+      return new SemanticValue(yyValue, yyIndex, yyError);
+    }
+
+    // Done.
+    yyError = yyError.select("char literal content expected", yyStart);
+    return yyError;
+  }
+
+  // =========================================================================
+
+  /**
+   * Parse nonterminal Literal.SupplementaryCharacter.
+   *
+   * @param yyStart The index.
+   * @return The result.
+   * @throws IOException Signals an I/O error.
+   */
+  private Result pSupplementaryCharacter(final int yyStart) 
+    throws IOException {
+
+    FortressColumn yyColumn = (FortressColumn)column(yyStart);
+    if (null == yyColumn.chunk22) yyColumn.chunk22 = new Chunk22();
+    if (null == yyColumn.chunk22.fSupplementaryCharacter) 
+      yyColumn.chunk22.fSupplementaryCharacter = pSupplementaryCharacter$1(yyStart);
+    return yyColumn.chunk22.fSupplementaryCharacter;
+  }
+
+  /** Actually parse Literal.SupplementaryCharacter. */
+  private Result pSupplementaryCharacter$1(final int yyStart) 
+    throws IOException {
+
+    int        yyC;
+    int        yyIndex;
+    String     yyValue;
+    ParseError yyError = ParseError.DUMMY;
+
+    // Alternative 1.
+
+    yyC = character(yyStart);
+    if (-1 != yyC) {
+      yyIndex = yyStart + 1;
+      char a1 = (char)yyC;
+
+      if (('\ud800' <= a1) && (a1 <= '\udbff')) {
+
+        yyC = character(yyIndex);
+        if (-1 != yyC) {
+          yyIndex = yyIndex + 1;
+          char a2 = (char)yyC;
+
+          if (('\udc00' <= a2) && (a2 <= '\udfff')) {
+
+            yyValue = String.valueOf(a1) + String.valueOf(a2);
+
+            return new SemanticValue(yyValue, yyIndex, yyError);
+          }
+        }
+      }
+    }
+
+    // Done.
+    yyError = yyError.select("supplementary character expected", yyStart);
     return yyError;
   }
 
@@ -53689,10 +53831,10 @@ public final class Fortress extends ParserBase {
    */
   private Result pBlockElems(final int yyStart) throws IOException {
     FortressColumn yyColumn = (FortressColumn)column(yyStart);
-    if (null == yyColumn.chunk22) yyColumn.chunk22 = new Chunk22();
-    if (null == yyColumn.chunk22.fBlockElems) 
-      yyColumn.chunk22.fBlockElems = pBlockElems$1(yyStart);
-    return yyColumn.chunk22.fBlockElems;
+    if (null == yyColumn.chunk23) yyColumn.chunk23 = new Chunk23();
+    if (null == yyColumn.chunk23.fBlockElems) 
+      yyColumn.chunk23.fBlockElems = pBlockElems$1(yyStart);
+    return yyColumn.chunk23.fBlockElems;
   }
 
   /** Actually parse LocalDecl.BlockElems. */
@@ -55996,10 +56138,10 @@ public final class Fortress extends ParserBase {
    */
   private Result pUnpastingElems(final int yyStart) throws IOException {
     FortressColumn yyColumn = (FortressColumn)column(yyStart);
-    if (null == yyColumn.chunk23) yyColumn.chunk23 = new Chunk23();
-    if (null == yyColumn.chunk23.fUnpastingElems) 
-      yyColumn.chunk23.fUnpastingElems = pUnpastingElems$1(yyStart);
-    return yyColumn.chunk23.fUnpastingElems;
+    if (null == yyColumn.chunk24) yyColumn.chunk24 = new Chunk24();
+    if (null == yyColumn.chunk24.fUnpastingElems) 
+      yyColumn.chunk24.fUnpastingElems = pUnpastingElems$1(yyStart);
+    return yyColumn.chunk24.fUnpastingElems;
   }
 
   /** Actually parse LocalDecl.UnpastingElems. */
@@ -58382,10 +58524,10 @@ public final class Fortress extends ParserBase {
    */
   private Result pidOrKeyword(final int yyStart) throws IOException {
     FortressColumn yyColumn = (FortressColumn)column(yyStart);
-    if (null == yyColumn.chunk24) yyColumn.chunk24 = new Chunk24();
-    if (null == yyColumn.chunk24.fidOrKeyword) 
-      yyColumn.chunk24.fidOrKeyword = pidOrKeyword$1(yyStart);
-    return yyColumn.chunk24.fidOrKeyword;
+    if (null == yyColumn.chunk25) yyColumn.chunk25 = new Chunk25();
+    if (null == yyColumn.chunk25.fidOrKeyword) 
+      yyColumn.chunk25.fidOrKeyword = pidOrKeyword$1(yyStart);
+    return yyColumn.chunk25.fidOrKeyword;
   }
 
   /** Actually parse Identifier.idOrKeyword. */
@@ -58970,10 +59112,10 @@ public final class Fortress extends ParserBase {
    */
   private Result pEncloserPair(final int yyStart) throws IOException {
     FortressColumn yyColumn = (FortressColumn)column(yyStart);
-    if (null == yyColumn.chunk25) yyColumn.chunk25 = new Chunk25();
-    if (null == yyColumn.chunk25.fEncloserPair) 
-      yyColumn.chunk25.fEncloserPair = pEncloserPair$1(yyStart);
-    return yyColumn.chunk25.fEncloserPair;
+    if (null == yyColumn.chunk26) yyColumn.chunk26 = new Chunk26();
+    if (null == yyColumn.chunk26.fEncloserPair) 
+      yyColumn.chunk26.fEncloserPair = pEncloserPair$1(yyStart);
+    return yyColumn.chunk26.fEncloserPair;
   }
 
   /** Actually parse Symbol.EncloserPair. */

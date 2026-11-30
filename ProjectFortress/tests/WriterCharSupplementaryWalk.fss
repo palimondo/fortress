@@ -1,11 +1,11 @@
 (* A Char past U+FFFF written to a file Writer is the whole character when the file is read back (lexical-structure.tex, "Character Literals"). *)
-component XXXWriterCharSupplementaryWalk
+component WriterCharSupplementaryWalk
 import File.{...}
 import Writer.{...}
 export Executable
 
 run():() = do
-  name = "XXXWriterCharSupplementaryWalk.out"
+  name = "WriterCharSupplementaryWalk.out"
   w = Writer(name)
   w.write(char(128512))
   w.write('\n')

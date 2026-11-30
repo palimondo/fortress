@@ -1,0 +1,12 @@
+(* On the compiled path, a Character's asString past U+FFFF answers the one-character string of that whole character. *)
+component CharAsStringSupplementaryCompiled
+export Executable
+
+run():() = do
+  assert(makeCharacter(66560).asString, "𐐀", "asString of U+10400 is that character")
+  assert(makeCharacter(128512).asString, "😀", "asString of U+1F600 is that character")
+  assert(makeCharacter(1024).asString, "Ѐ", "asString of U+0400 is that character")
+  println("PASS")
+end
+
+end

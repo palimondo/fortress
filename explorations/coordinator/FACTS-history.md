@@ -10676,3 +10676,31 @@ pointers to F-360 rewritten to F-379 in: F-361
 ### F-419
 
 2026-11-30 06:47Z · added · from `explorations/compile-ladder/rung-walk-load-coercion-spawn/REPORT.md`, "What changed and why" · by climb batch 37b gather: rung L, row 372
+
+### F-329
+
+2026-11-30 06:48Z · rewritten · from `explorations/compile-ladder/rung-characters-past-ffff/REPORT.md`, "What changed and why" · by climb batch 37b gather: rung U closes row 924
+
+- F-329 **A `Char`'s `asExprString` writes one text on both paths, which the parser reads back at every code point.** Walk's binding and the prelude's name `nativeHelpers/simpleChar.charToExprString` (P-163): `'\"'`, `'\\'`, the five escapes, the code alone for the other controls, U+201C, U+201D, U+2028, U+2029, the surrogates and past U+FFFF, else the character, a space and its code, `'é 00e9'`. The parser reads codes of four to six digits in either case (`parser/Literal.rats:460-466`). A character past U+FFFF written as itself does not parse (row 924). Test: `tests/NativeHelperFamilyCharWalk`, `compiler_tests/NativeHelperFamilyCharCompiled`, `tests/CharExprStringReadBack`; `tests/XXXCharLiteralSupplementary`. Detail: `compile-ladder/rung-char-expr-string/REPORT.md`, "Old against new: every code point in six forms".
+
+### F-323
+
+2026-11-30 06:48Z · rewritten · from `explorations/compile-ladder/rung-characters-past-ffff/REPORT.md`, "What changed and why" · by climb batch 37b gather: rung U closes row 872
+
+- F-323 **The floats' natives over `Number` and `AnyIntegral` are declared at `RR64` or convert in Fortress, and six others name one-line helpers.** `random`, `RR64`'s `atan2`, `printThreadInfo` and `RR64`'s `^` take an `RR64`, which coercion reaches from a `ZZ32`, an `RR32` or a numeral; another number type writes the conversion with its getter, `x.asRR64` (P-165). `RR64`'s power over `AnyIntegral` converts its exponent by each type's own getter `asRR64` around a public bare `^` at `ZZ32` on `simpleDoubleArith.doublePowInt` (P-162). `RR64`'s and `RR32`'s mixed powers, `RR64`'s floor and ceiling brackets, and `FlatString`'s `=` and `flatConcat` at a `Char` name new helpers that compute as their glue did, `flatConcat` past U+FFFF keeping the low 16 bits (row 872). `printThreadInfo` at `RR64` is Fortress through `asString`, so a numeral prints as a float, `3.0`. F-299 and F-32 give the library's counts of bindings. Test: `tests/NativeHelperFloatMixedWalk`, `tests/NativeHelperRationalArgumentWalk`, `compiler_tests/NativeHelperFamilyFloatMixedCompiled`. Detail: `compile-ladder/rung-natives-float-number/REPORT.md`, sections 1, 5 and 6.
+
+### F-314
+
+2026-11-30 06:48Z · rewritten · from `explorations/compile-ladder/rung-characters-past-ffff/REPORT.md`, "What changed and why" · by climb batch 37b gather: rung U closes row 887
+
+- F-314 **Under walk, `GCD` and `LCM` on the five integer types, `partitionL` on the four fixed widths, `CHOOSE` on `NN64` and `ZZ`, `ZZ`'s `cmp` and `nanoTime` name 18 new helpers of `nativeHelpers/`, which keep every value the glue classes gave and share no state.** It builds P-58, P-70 and P-73. The helpers stand at the ends of `simpleIntArith`, `simpleLongArith`, `simpleUnsignedIntArith`, `simpleUnsignedLongArith` and `simpleArbitraryPrecisionArith`, and the fixed widths' helpers share one unsigned Euclid's algorithm, `simpleUnsignedLongArith.unsignedLongGcd`. `nanoTime` answers `ZZ64` through a `long`, which the compiled checker reads as `ZZ64` (row 75). `ZZ`'s `CHOOSE` keeps the 1 of walk's former glue `BigNum.choose` at `k < 0` or `k > n`, where the specification gives 0 (row 887). Test: `tests/NativeHelperFamilyDivisorsWalk.fss`, `compiler_tests/NativeHelperFamilyDivisorsCompiled`. Detail: `compile-ladder/rung-natives-divisors/REPORT.md`, "1. What changed and why", whose table gives each string's line and its helper, and "5. Old against new".
+
+### F-316
+
+2026-11-30 06:48Z · rewritten · from `explorations/compile-ladder/rung-characters-past-ffff/REPORT.md`, "What changed and why" · by climb batch 37b gather: rung U closes row 887
+
+- F-316 **Under walk, `GCD` and `LCM` are nonnegative, `0 LCM 0` is 0, and on the four fixed widths `n CHOOSE k` answers 0 for `k < 0` or `k > n`.** `GCD` and `LCM` hold this on the four fixed widths and on `ZZ`. On `ZZ`, `CHOOSE` answers 1 for `k < 0` or `k > n`, where the specification gives 0 (row 887, `tests/XXXChooseZZOutOfRangeWalk.fss`). A `GCD`, `LCM` or `CHOOSE` result that its type cannot hold, such as a fixed width's `MIN GCD 0`, raises `IntegerOverflow` (F-132). `LCM` carries no sign, so code that takes a direction from it must compute the sign itself. The team's `tests/RangePrototype.fss` does so with `(a DIV (a GCD b)) DOT b`, `DOT` being multiplication. The library's ranges do not depend on that sign. Gated by `tests/IntSemanticsRungI.fss` for `GCD` and `LCM` (rows 334 and 385, fixed), and by `tests/PowChooseLcmRungE.fss` for `CHOOSE` (row 337, fixed). Detail: `compile-ladder/rung-int-semantics-walk/REPORT.md` sections 4.2 and 7.
+
+### F-420
+
+2026-11-30 06:48Z · added · from `explorations/compile-ladder/rung-characters-past-ffff/REPORT.md`, "What changed and why" · by climb batch 37b gather: rung U, rows 925, 924, 872, 915 and 927
