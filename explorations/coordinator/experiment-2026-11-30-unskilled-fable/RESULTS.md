@@ -29,7 +29,8 @@ He means to do this work in a normal session, not in this one: "I will reboot in
 
 At the curator's word the Opus worker of file 4 wrote its session into `probes/reduction/REPORT.md` and filed its gaps with `ledger.py`: row 59 rewritten to name the `+=` form, with a reproducer where it had none; row 1173, new, for the one library's array factory dying at load when compiled; row 1174, new, for the compiled checker refusing `a[p,q] := v` on an unsized rank-2 array. No test was added. The curator decided that the programs and the report stay in this experiment's folder: "I think they need to go into the experiment folder."
 
+The curator then closed the question of a gated test for row 59, which the worker's report had left to him: no test now. His words: "I don't think we need to do this with the ledger 59 with the row 59. Like we are not fixing it now. We just wanted to make sure the other form we discovered is stored together with the rest. So I don't think that point is open anymore."
+
 ## Not decided
 
-- Whether row 59 gets a gated test. The worker's report gives three options under "Decisions not taken": an `XXX` test at four threads that asserts the exact sum, which a lucky run would turn red; a test of `atomic` and `SUM` only; or the row alone, which is what holds today.
 - Whether reading the skills in full makes a worker's writing for the curator worse. No test was run.
