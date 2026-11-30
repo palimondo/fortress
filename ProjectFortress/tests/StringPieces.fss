@@ -71,8 +71,10 @@ run() = do
     assert(sub CASE_INSENSITIVE_CMP "AABCD", EqualTo, "the substring compares equal to AABCD ignoring case")
     assert('b' IN sub, true, "b is in the substring")
     assert('z' IN sub, false, "z is not in the substring")
-    assert('a' IN sub, false, "pins today's answer, false: a flat string's rangeContains finds only the first occurrence of the character, and the two a's of the substring aabcd lie past the first a of its flat half")
-    assert("abca".rangeContains(3#1, 'a'), false, "pins today's answer, false: a flat string's rangeContains finds only the first occurrence of the character, so the a of abca at 3 is not found in 3#1")
+    assert('a' IN sub, true, "a is in the substring aabcd, whose a's lie past the first a of its flat half (Library/FortressLibrary.fsi, trait Generator, opr IN)")
+    assert("abca".rangeContains(3#1, 'a'), true, "the a of abca at 3 is in the range 3#1, past the first a (Library/FortressLibrary.fsi, trait Generator, opr IN)")
+    cat2 = "abcdefghijklmnopqrsa" || "ABCDEFGHIJKLMNOPQRST"
+    assert(cat2.rangeContains(10#10, 'a'), true, "the a at 19 of the concatenated string is in the range 10#10, past the first a of its left half (Library/FortressLibrary.fsi, trait Generator, opr IN)")
     assert(sub.balanced(), "aabcd", "the substring balanced is aabcd")
     assert("abcdef"[0:4:2], "ace", "abcdef at the strided range 0:4:2 is its characters at 0, 2 and 4, ace (ranges.tex, section Ranges)")
     assert(cs[20:30:2], "bdfhjl", "the concatenated string at 20:30:2 is its characters at every second index from 20 to 30, bdfhjl (ranges.tex, section Ranges)")

@@ -112,7 +112,7 @@ object FlatString extends { String, DelegatedIndexed⟦Char, ZZ32⟧ }
 
     opr ∈(c:Char, self): Boolean = self.javaIndexOf(c) ≠ -1
 
-    rangeContains(r: Range⟦ZZ32⟧, c: Char):Boolean = self.javaIndexOf(c) ∈ self.bounds[r]
+    rangeContains(r: Range⟦ZZ32⟧, c: Char):Boolean = BIG ∨ [i ← self.bounds[r]] (self.get(i) = c)
 
     (** The operator %||% with at least one String argument converts to string and
         concatenates **)
