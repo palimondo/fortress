@@ -1,4 +1,4 @@
-component XXXDuplicateExtendsEntry
+component DuplicateExtendsEntry
 export Executable
 
 (* An object whose extends clause lists one trait twice extends that trait (traits.tex, section "Trait Declarations": the clause is a set of trait references). *)
@@ -13,7 +13,6 @@ trOrNot(x: Any): String =
     end
 
 run(): () = do
-    println("REACHED")
     assert(trOrNot(Twice), "a Tr", "object Twice extends { Tr, Tr }")
     println("PASS")
 end
