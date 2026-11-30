@@ -2,6 +2,10 @@
 
 # Held list
 
+## Held in chat (2026-11-30)
+
+- 04:2x **For the skill writer, the worker skill's `references/committing.md`, "Pushing", and the coordinator's skill:** his rule, in his words: "Workers should commit. You push." He asked what the skills teach; they teach the opposite for a worker: "If it says nothing, commit on your current branch, and push it" and "Push after every commit", with the rule to push only one's own commits on `main` and to push nothing where another agent's commit waits. On 2026-11-29 and 2026-11-30 workers on `main` blocked each other by that rule, and the session's permission check refused a worker's push three times. Until the skills hold it, each brief of the coordinator's says: commit by named paths, do not push; the coordinator pushes. The coordinator's reading, not his words: the rule covers the workers that the coordinator launches by hand; the batch workflow's commit stage and the record-landing workflow's Land stage push from inside their scripts and stay as they are. This replaces the line of 2026-11-24 15:2x below where that says "commits and pushes".
+
 ## Held in chat (2026-11-24)
 
 - 15:2x **For the skill writer, `references/delegating.md`, "What a brief holds":** a worker commits and pushes its own report, and a brief never tells it to commit nothing. His words: "The workers should not waste coordinators' time on commits. Like, that's a busy work that does not belong to the coordinating session. Token budget." and, on where the sentence goes if the habit is the model's own: "maybe it needs to be added to the coordinator skills briefing section." The coordinator searched the `coordinator` skill: nothing in it says "commit nothing", and the worker skill's committing part says that a worker commits and pushes when its brief says nothing; the habit was the coordinator's own.
