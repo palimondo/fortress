@@ -12317,3 +12317,9 @@ rewritten
 rewritten
 
 | 939 | under walk, a subscript outside a 0-based primitive array, a `PrimitiveArray` or a `PrimImmutableArray` such as `System`'s `args`, ends the run with … | DUPLICATE | library bug (prelude) | silent | none | climb batch 28 rung S skeptic | duplicate of row 932; full text: history, row 939 |
+
+### Row 1163
+
+rewritten
+
+| 1163 | under walk a postfix operator after the exponentiation of a subscripted element, `a[1]^2!`, is refused, 'Syntax Error: an exponentiation should not be immediately followed by a postfix operator.', where the reassociation applies the operator to the power and the compiled path runs it | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/operators/juxtameaning.tex`, "Juxtaposition" | `ProjectFortress/tests/XXXPostfixAfterSubscriptPower.fss` | climb batch 37b rung W's skeptic | siblings: 1006. `Evaluator.forMathPrimary` refuses a math primary that ends in an exponentiation where a postfix operator follows (`interpreter/evaluator/Evaluator.java:1255-1259`, at the rung's head): row 1006's reading of `a^b!`, which the section's fork W1 kept as one of "the two refusals of that rule", though the rule (`juxtameaning.tex:150-151`) names only a subscripting or an exponentiation after an exponentiation. Compiled, `V[1]^2!` is `1036` for an object `V` whose `opr [i: ZZ32]` gives `i + 5` and `opr (x: ZZ32)!` adding 1000. Workaround: `(a[1]^2)!`. |
