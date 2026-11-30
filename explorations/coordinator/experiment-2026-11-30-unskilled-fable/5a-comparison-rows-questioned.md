@@ -193,3 +193,34 @@ The reason given: the two files "hold the project only, since workers read them.
 **What I would write now.** "Differs on purpose. The file carries the status. Only the curator's decisions are records, in his meaning, with his words kept. That is stronger on provenance than the design." What remains different:
 - No decision names in advance the observable evidence that would reverse it. That suits a decision that rests on the team's texts. It matters most for an engineering bet such as the one library, which is row 22.
 - The rejected alternatives are in the review and the history, not in the entry.
+
+## Rows 6 and 25, 2026-11-30 16:38: a check on the questioning itself
+
+Five rows had been questioned and all five verdicts had changed. To see whether the worker was yielding to the questions, the session questioned two rows that nobody disputed, in the same manner, with the counter-argument put in the question. Both changed as well. The worker's answer, as written:
+
+**Row 6: the tests expected to fail**
+
+*Is "stronger" true, or did I count machinery as merit?* It is true on one point only. I also counted machinery.
+
+*What each side says.* The design: one file, "every test expected to fail, with a one-line cause and a date"; "a fixed test loses its line". The project, `tests-writing.md`, glossary: "The harness reports it green while it fails, and red when the defect is fixed." The cause is in the ledger: "a row's reproducer names it" ("Promoting an `XXX` test").
+
+*Choice or shortfall?* A choice. The design's list is kept true by a weekly recheck. Here the test's name is the list, and the suite fails when a line goes stale. The design's lookup has little to do here, since a worker is told to "Take the tree that you start from as passing" (`SKILL.md`, "Rules for every task").
+
+*Counted twice?* Yes. The closed rows that stay are row 13's point, and the ledger's size is row 2's. The landing check and the eight cells are more machinery, not a closer match.
+
+*What I would write now.* "Stronger, on one point: the harness enforces the expected failure, so the list cannot go stale. Differs on one: a test's cause is found by a ledger query, not read from one line of one file."
+
+**Row 25: how many agents build at once**
+
+*Is "same" true with no stated limit?* No. My own sentence contradicted the verdict.
+
+*What each side says.* The design: "at most two agents build and test at once". The project has no count of its own:
+- `machine.md`, "The machine": "A Workflow run starts at most two agents at a time". That is the tool's cap.
+- `delegating.md`, "The Workflow tool": "Several runs go side by side, each with its own two."
+- `session.md`, "Long commands", for a worker beside a batch: "Run one command of your own at a time that starts a JVM", and only when `free -g` "shows 6 GB or more".
+
+*Choice or shortfall?* The count is inherited from the tool; nobody chose it. The rule that the project did choose limits by memory and priority. That fits better than a count of agents: one agent's `ant testFast` runs four JVMs at once. The design's "two" was a guess from the machine's size.
+
+*Counted twice?* No.
+
+*What I would write now.* "Differs on purpose. A batch runs two agents at a time by the tool's cap. The project's own rule limits by free memory and one JVM command for each worker, not by a count."
