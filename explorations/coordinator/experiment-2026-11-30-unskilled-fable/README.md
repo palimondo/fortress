@@ -22,5 +22,6 @@ is in the transcript backup.
 | `6-reduction-impact-on-microgpt.md` | The same Opus worker's answer to the curator's follow-up: whether the lost updates of file 4 touch the microGPT program, and whether fixing them is on its critical path. |
 | `7-what-the-reports-are-made-of.md` | A worker's description of reports 4, 5 and 6 by kind of content, lifetime and size, and what the clean design's placement rule would do with them. |
 | `8-is-600-the-wrong-number.md` | A Sonnet worker's answer, from the post-mortems of the record's compression, to whether the 600-character check on a FACTS entry is the wrong number. |
+| `9-what-facts-entries-are-made-of.md` | A Sonnet worker's labelling of the sentences in 30 long FACTS entries by kind, and whether the bold opening alone is enough to act on or to know when the body is needed. |
 
 Files 4, 5 and 6 were lifted by script from the workers' replies; the session that ran the experiment at first received only their short verdicts. It read file 5 after the curator found the list of 25 rows unreadable, and rewrote that list so that each row says which part of the design it is about. The first version is in git (`ad43998a5`).
