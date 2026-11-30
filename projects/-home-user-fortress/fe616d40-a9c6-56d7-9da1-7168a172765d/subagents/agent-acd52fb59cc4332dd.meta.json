@@ -1,1 +1,1 @@
-{"agentType":"general-purpose","isBuiltIn":true,"description":"Comparison, reduced load, seven verdicts","toolUseId":"toolu_019sQYT91RZM8N1tF1W84H13","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"fable","pickedEffortModel":"claude-fable-5-2"}
+{"agentType":"general-purpose","isBuiltIn":true,"description":"Comparison, reduced load, seven verdicts","toolUseId":"toolu_019sQYT91RZM8N1tF1W84H13","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"fable","pickedEffortModel":"claude-fable-5-2","finished":true}
