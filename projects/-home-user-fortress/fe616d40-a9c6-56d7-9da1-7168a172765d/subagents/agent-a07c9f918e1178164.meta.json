@@ -1,1 +1,1 @@
-{"agentType":"general-purpose","isBuiltIn":true,"description":"Settle the 600-character question","toolUseId":"toolu_01XBG5aYgfKNJmXDc1cUFsF5","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-fable-5-2"}
+{"agentType":"general-purpose","isBuiltIn":true,"description":"Settle the 600-character question","toolUseId":"toolu_01XBG5aYgfKNJmXDc1cUFsF5","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-fable-5-2","finished":true}
