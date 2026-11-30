@@ -10,6 +10,7 @@ He may compact the session and say not to load the skills. His words at about 10
 
 - If his message says not to load the skills, do not load them. His word replaces the boot that the compaction hook and `CLAUDE.md` ask for. Then this note is the whole boot: read it, read `explorations/coordinator/HELD.md`'s first section, and say that you did. Read nothing else until the work needs it.
 - If he says nothing about it, boot as the hook says.
+- He may use `/clear` in place of a compaction, so that the app puts no cut copies of the skills back. Then nothing of the conversation is carried over, and `CLAUDE.md` still asks for the skills: his first message decides. After a `/clear` the transcript goes on in a new file with a new ID. The transcript up to then is `/root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d.jsonl`, with its agents in the folder of the same name, and the scratchpad named at the end of this note keeps its files. The transcript backup copies every session's file and does not depend on the ID.
 
 ## The rules that hold with or without the skills
 
