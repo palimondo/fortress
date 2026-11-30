@@ -38,7 +38,8 @@ import CovariantCollection.{...}
     complexity, but return a %List% in cases (such as %map% and
     %filter%) where it will.  Indexing on lists operates from the
     left, and ordering is lexicographic reading from the left. *)
-trait List[\E\] extends { Equality[\E\], ZeroIndexed[\E\] }
+trait List[\E\] extends { ZeroIndexed[\E\],
+                          LexicographicOrder[\List[\E\],E\] where { E extends StandardTotalOrder[\E\] } }
         excludes { Number, HasRank, String }
   (** %left% and %extractLeft% return the leftmost element in the list
       (and in the latter case, the remainder of the list without its
@@ -72,7 +73,6 @@ trait List[\E\] extends { Equality[\E\], ZeroIndexed[\E\] }
   (** %split% splits the list into two smaller lists.  If %|l| > 1%
       both lists will be non-empty. *)
   split(): (List[\E\], List[\E\])
-  zip[\F\](other: List[\F\]): Generator[\(E,F)\]
   filter(p: E -> Boolean): List[\E\]
   (** %concatMap% is an in-place version of the %nest% method from
       %Generator%; it flattens the result into an actual list, rather than
