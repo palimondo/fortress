@@ -1,0 +1,24 @@
+(* On the compiled path, a character past U+FFFF written through fileOps.jbwWriteChar is the whole character when the file is read back. *)
+component WriterCharSupplementaryCompiled
+export Executable
+
+wOpen(name:JavaString):JavaBufferedWriter = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwOpen")
+wChar(w:JavaBufferedWriter, c:ZZ32):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwWriteChar")
+wClose(w:JavaBufferedWriter):() = builtinPrimitive("com.sun.fortress.nativeHelpers.fileOps.jbwClose")
+
+run():() = do
+  name = "WriterCharSupplementaryCompiled.out"
+  f = wOpen(name.asJavaString)
+  wChar(f, 128512)
+  wChar(f, 10)
+  wChar(f, 1024)
+  wChar(f, 10)
+  wClose(f)
+  r = makeJavaBufferedReader(name)
+  assert(r.readLine() = "😀", "the character U+1F600 read back")
+  assert(r.readLine() = "Ѐ", "the character U+0400 read back")
+  r.close()
+  println("PASS")
+end
+
+end
