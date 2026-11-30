@@ -3,12 +3,12 @@
 The curator ran one conversation after a `/clear` with no skill loaded and no
 boot, to hear how the model talks and works without them, and to ask how it
 would organize work in this repository if it did not know the present way.
-These are the raw answers the conversation collected. The conversation itself
+These are the raw answers the conversation collected: the experiment's working files, kept as evidence for its report, `../REPORT.md`. The conversation itself
 is in the transcript backup.
 
 | File | What it is |
 |---|---|
-| `RESULTS.md` | What the curator decided from the experiment, in his words, and what each decision rests on. Read this first. |
+| `../REPORT.md` | The experiment's report: what the curator decided from it, in his words, and what each decision rests on. Read this first. |
 | `1-in-repo-worker-brief.md` | The brief given to a fresh Fable 5.2 worker started inside this repository. It names nothing of the record or the skills, but the worker could still see CLAUDE.md and the skill descriptions. It also carries a clause about Scala and Haskell that came from CLAUDE.md, not from the curator. |
 | `1-in-repo-worker-answer.md` | That worker's design, in full, with its own list of what it could see. |
 | `2-clean-run-brief.md` | The same brief without that clause, given to `claude -p` in an empty directory with tools and skills off. |
@@ -18,7 +18,7 @@ is in the transcript backup.
 | `facts-size-by-commit.tsv` | The size and shape of `explorations/coordinator/FACTS.md` at each of its 613 commits, newest first. No content, only counts. |
 | `4-reduction-variables-report.md` | An Opus worker's check, with the project's skills, of one invented Fortress example in the follow-up answer (`s += a[i,j]` in a `for` loop). |
 | `4a-opus-worker-short-answers.md` | Every short answer that worker sent back, in order. Two of the later ones correct report 4; the report itself is left as written. |
-| `probes/reduction/` | That worker's full report in the project's form (`REPORT.md`) and the eight programs it ran. Gap-ledger rows 59, 1173 and 1174 name these programs as their reproducers. The curator decided that they stay in this folder. |
+| `../probes/reduction/` | That worker's full report in the project's form (`REPORT.md`) and the eight programs it ran. Gap-ledger rows 59, 1173 and 1174 name these programs as their reproducers. The curator decided that they stay in this folder. |
 | `5-comparison-with-clean-design.md` | A worker's comparison of the present system (CLAUDE.md, the skills, the hooks, the record's layout) with the clean run's design, on 25 elements. |
 | `5a-comparison-rows-questioned.md` | That worker's answers when the curator disputed its verdicts. On row 1 it withdrew "partial" for "same". On row 2 it kept "partial" as a measure of likeness only and called the project's soft check the better founded; the clean session that had proposed the hard limits answers there too and drops its cap on an entry. On row 3 it changed "partial" to "differs on purpose" and withdrew its statement that a worker does not get the decisions. On row 4 it changed "partial" to "differs on purpose" and withdrew "no fixed sections". Asked what joins the pieces for one task, it named the rung's briefing, said its comparison had missed it, and changed row 8 to stronger. On row 5 it changed "partial" to "differs on purpose": the file an item is in carries its status. Rows 6 and 25, which nobody disputed, were then questioned in the same manner as a check, and both changed too. |
 | `6-reduction-impact-on-microgpt.md` | The same Opus worker's answer to the curator's follow-up: whether the lost updates of file 4 touch the microGPT program, and whether fixing them is on its critical path. |

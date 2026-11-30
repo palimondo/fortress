@@ -1,4 +1,8 @@
+<!-- The report of the curator's experiment of 2026-11-30, one conversation with Fable 5.2 and no skill loaded: what it found about the skills, the record and the briefing of workers, and the decisions it led to (the FACTS openings as the coordinator's index, gap-ledger rows 59, 1173 and 1174). -->
+
 # What came out of the experiment
+
+The numbered files that this report cites are the experiment's working files, in `evidence/`; `evidence/README.md` lists them. The Opus worker's probe of reduction variables, with the programs that ledger rows cite, is in `probes/reduction/`.
 
 Kept as the experiment went on, with a summary written at its end. A line marked as the curator's is his decision, in his words as he dictated them; the rest is what the session measured or was told by a worker, with the file that holds it.
 
