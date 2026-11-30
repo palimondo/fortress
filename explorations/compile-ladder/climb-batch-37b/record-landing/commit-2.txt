@@ -1,0 +1,9 @@
+PLAN and review queue after climb batch 37b's landing: its line added, the rows it closed taken out, its items for the curator settled
+
+- PLAN "Where we stand": runs, the last gate, landed and next brought to climb batch 37b (d56b64bcb0).
+- PLAN phase 4: climb batch 37b's line added, with its open rows 1162 to 1166, the three promoted tests owed a compiled run and the postfix case owed.
+- PLAN phase 4: rows 872, 915, 927, 881, 938, 920, 1135 and 579's api half taken out of their lines; row 1163's ground is P-26 with the team's dates.
+- PLAN parked and review groups: rows 456, 457, 1022, 1024, 1019, 1065, 1068 and 761 taken out; climb batch 25's row 887 line and climb batch 28's row 431 line moved to PLAN-history.
+- PLAN "Climb batch 37b, listed for his review": its three items settled (W.skeptic.1 by P-26, N.judge.1 as landed, L.skeptic.1 with P-174's sentence cut) and the group moved to PLAN-history.
+- Review queue: item 409 moved to (a), answered by c94f7cefc; items 592 and 593 narrowed, still open.
+- The run's folder: the sort, the evidence, the writers' files and reports, the checks and diff.md.
