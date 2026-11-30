@@ -13,6 +13,13 @@
 \seclabel{threads-parallelism}
 
 \note{Reduction variables and deferred exceptions are not yet supported.}
+\revision{revival-supported}{The interpreter supports deferred exceptions: a
+spawned thread that completes abruptly is ready, its \VAR{wait} returns, and
+its \VAR{val} throws the deferred exception
+(\nolinkurl{ProjectFortress/tests/SpawnAbruptCompletionWalk.fss}).
+On the compiled path a spawned thread has no methods (row~82 of the
+revival's gap ledger).
+Reduction variables are not supported.}
 
 \note{Thread fairness guarantee (Jan's email titled ``Re: Clarifying fairness guarantees'' sent on 14 Mar 2007)}
 

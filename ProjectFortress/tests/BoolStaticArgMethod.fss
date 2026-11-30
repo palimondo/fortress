@@ -1,4 +1,4 @@
-component XXXBoolStaticArgMethod
+component BoolStaticArgMethod
 export Executable
 
 (* An object's method whose parameter type has a bool static argument applies, with a bool static parameter of its own written at the call or with none; trait-parameters.tex, section "Bool Parameters". *)

@@ -2416,9 +2416,8 @@ A generic functional method that a trait declares and an object inherits beside
 a plain functional method of its own was not chosen where only it applies: the
 call found no overload (row~765), until 18~October 2026.
 It still stops at load on an object or trait that declares a generic dotted
-method beside a plain one of the same name (row~760) and on an object or
-trait whose method has a parameter type with a \KWD{bool} static argument
-(row~761); it stops on an object that extends a generic trait whose dotted
+method beside a plain one of the same name (row~760); it stops on an object
+that extends a generic trait whose dotted
 method has a static parameter of its own bounded by the trait's, at load or at a
 generic object's first instance (row~762); and a dotted call that writes
 static arguments to a method name that its receiver overloads by a plain and a
@@ -2721,10 +2720,11 @@ the arrow type of the parameter that receives it, of a function or of a
 constructor, of a local variable declared with an arrow type, and of a
 variable of arrow type at an assignment
 (\nolinkurl{ProjectFortress/tests/GenericFunctionAsValueWalk.fss},
-\nolinkurl{GenericFunctionAssignedWalk.fss}); an immutable top-level variable
-of arrow type keeps the generic function (row~1019), as does a declared
+\nolinkurl{GenericFunctionAssignedWalk.fss}), and since 30~November 2026 of a
+top-level variable declared with an arrow type
+(\nolinkurl{GenericFunctionTopLevelVariableWalk.fss}); a declared
 return type of arrow type and the field of an object declared with one
-(row~1036), a function is refused at
+keep the generic function (row~1036), a function is refused at
 an arrow type over a type parameter of the function called that only another
 argument's value fixes (row~1018), and a reference that no arrow type
 receives, or whose arrow type leaves a static parameter open, is not refused:
@@ -5531,10 +5531,9 @@ without a prefix \EXP{-}, and a folded constant at a type of a program's own
 without a coercion from the constant's default type.
 It refuses when it loads a program a numeral type written as a type that an
 object or a trait extends, as a type that a trait's \KWD{comprises} clause
-lists, as a static argument, or in a return type or the type of a variable or
-of a field, an object's value parameters among the fields; it loads one
-written as a static parameter's bound or as a \KWD{typecase} arm's type
-(row~1135).
+lists, as a static argument, as a static parameter's bound, as a
+\KWD{typecase} arm's type, or in a return type or the type of a variable or
+of a field, an object's value parameters among the fields.
 It converts a
 numeral at a parameter of the declaration that a call chooses, at a variable or
 a field of a declared type and at a declared return type, but not one passed
@@ -6537,8 +6536,8 @@ except as constituents of compound components.
 
 \begin{description}
 \item[Affected sections] The preface; the section ``Fortress in a Nutshell''
-of \chapref{intro}.
-\item[Change] Three passages.
+of \chapref{intro}; \secref{threads-parallelism}.
+\item[Change] Four passages.
 In the preface, the sentence that had lost words reads ``(perhaps with
 additional modification and evolution of their design) and any language
 changes since then''.
@@ -6551,13 +6550,16 @@ An item that does not work stands as it was.
 In the introduction, the sentence on keyword parameters and variable size
 argument lists no longer names keyword parameters, and says ``under the
 interpreter''.
+In \secref{threads-parallelism}, a box beside the team's draft note that
+reduction variables and deferred exceptions are not yet supported says that
+the interpreter supports deferred exceptions; the note stands.
 Each passage has a box.
 \item[Rationale] This change does not follow from route~A; it follows the
 decision of 16~November 2026, of the curator of the revival, that the
 revival's edition of this specification describes the implementation as it is.
 The team wrote the list on 9~November 2009 and last changed its items two days
 later.
-Of its items, sixteen work today whole or in part, eight of them by the team's
+Of its items, seventeen work today whole or in part, eight of them by the team's
 own later work; the list said of each that it is not supported.
 The words that the sentence of the preface had lost are those of the preface
 of the Fortress Language Specification, Version 1.0, which the same file keeps
@@ -6596,9 +6598,12 @@ under a \KWD{where} clause without that clause's bound, so it refuses an
 whose parameter type is the bound over one whose parameter type is the
 clause's static parameter (row~1107).
 Nothing checks \KWD{io}, and nothing reads \KWD{atomic} on a function.
+The interpreter defers the exception of a spawned thread that completes
+abruptly, and its \VAR{val} throws it; on the compiled path a spawned
+thread has no methods (row~82).
 An underscore before a digit is read as a radix (row~15).
 Of the static parameters that are not types, \KWD{nat} and \KWD{int} are
-built; \KWD{bool} is not usable (rows~307 and~761), and the interpreter
+built; \KWD{bool} is not usable (row~307), and the interpreter
 stops on an object whose \KWD{opr} static parameter names an operator method
 of that object (row~1157).
 A function with the modifier \KWD{test} runs; a test with generators and a

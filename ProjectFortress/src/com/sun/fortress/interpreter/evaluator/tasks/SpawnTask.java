@@ -25,6 +25,8 @@ public class SpawnTask extends BaseTask {
     SingleFcn fcn;
     Evaluator eval;
     private volatile FValue val;
+    /* The exception with which the thread completed abruptly, or null. */
+    private volatile Throwable deferred;
     private volatile Boolean resultIsReady;
 
     public void compute() {
@@ -32,7 +34,13 @@ public class SpawnTask extends BaseTask {
         List<FValue> args = new ArrayList<FValue>();
         HasAt site = new HasAt.FromString("SpawnTask");
         Environment e = eval.e;
-        val = fcn.functionInvocation(args, site);
+        try {
+            val = fcn.functionInvocation(args, site);
+        } catch (RuntimeException ex) {
+            deferred = ex;
+        } catch (Error ex) {
+            deferred = ex;
+        }
         resultIsReady = true;
         fcn = null;
         eval = null;
@@ -57,6 +65,9 @@ public class SpawnTask extends BaseTask {
         while (!resultIsReady) {
             ;
         }
+        Throwable t = deferred;
+        if (t instanceof RuntimeException) throw (RuntimeException) t;
+        if (t instanceof Error) throw (Error) t;
         return val;
     }
 

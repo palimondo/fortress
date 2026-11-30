@@ -1,4 +1,4 @@
-component XXXGenericFunctionTopLevelVariableWalk
+component GenericFunctionTopLevelVariableWalk
 export Executable
 
 (* A top-level variable of arrow type receives a generic function at that type, so a call of it at another size is refused (var-ref.tex, section "Identifier References"). *)

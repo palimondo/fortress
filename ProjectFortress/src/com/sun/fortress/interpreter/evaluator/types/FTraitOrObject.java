@@ -221,7 +221,7 @@ abstract public class FTraitOrObject extends FTraitOrObjectOrGeneric {
     private List<FType> traitsSortedBySpecificity() {
         ArrayList<TopSortItemImpl<FType>> unsorted = new ArrayList<TopSortItemImpl<FType>>();
         HashMap<FType, TopSortItemImpl<FType>> toItems = new HashMap<FType, TopSortItemImpl<FType>>();
-        visitTrait(this, unsorted, toItems);
+        visitTrait(this, unsorted, toItems, new HashSet<FType>());
         List<TopSortItemImpl<FType>> sorted = TopSort.<TopSortItemImpl<FType>>breadthFirst(unsorted);
         ArrayList<FType> l = new ArrayList<FType>(sorted.size());
         for (TopSortItemImpl<FType> x : sorted) {
@@ -237,11 +237,18 @@ abstract public class FTraitOrObject extends FTraitOrObjectOrGeneric {
      * @param t        Input, the trait to add to the relation.
      * @param unsorted Output, an unsorted list of items (traits)
      * @param toItems  Working storage, used to keep track of trait-to-item mapping.
+     * @param onPath   Working storage, the traits whose extends are being visited
+     *                 on the path to t; a trait met again on it is a cycle.
      * @return
      */
     private static TopSortItemImpl<FType> visitTrait(FType t,
                                                      ArrayList<TopSortItemImpl<FType>> unsorted,
-                                                     HashMap<FType, TopSortItemImpl<FType>> toItems) {
+                                                     HashMap<FType, TopSortItemImpl<FType>> toItems,
+                                                     Set<FType> onPath) {
+        if (!onPath.add(t)) {
+            String msg = "Cyclic type hierarchy: Type " + t + " transitively extends itself.";
+            return t instanceof FTraitOrObject ? error(((FTraitOrObject) t).getAt(), msg) : error(msg);
+        }
         TopSortItemImpl<FType> tsi = toItems.get(t);
         if (tsi == null) {
             tsi = new TopSortItemImpl<FType>(t);
@@ -250,9 +257,10 @@ abstract public class FTraitOrObject extends FTraitOrObjectOrGeneric {
         }
         for (FType e : t.getExtends()) {
             if (e instanceof FType) {
-                tsi.edgeTo(visitTrait((FType) e, unsorted, toItems));
+                tsi.edgeTo(visitTrait((FType) e, unsorted, toItems, onPath));
             }
         }
+        onPath.remove(t);
         return tsi;
     }
 

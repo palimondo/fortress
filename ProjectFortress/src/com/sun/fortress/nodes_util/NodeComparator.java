@@ -334,6 +334,18 @@ public class NodeComparator {
 	else return 0;
     }
 
+    static int compare(BoolArg left, BoolArg right) {
+	return subtypeCompareTo(left.getBoolArg(), right.getBoolArg());
+    }
+
+    static int subtypeCompareTo(BoolExpr left, BoolExpr right) {
+	if (left instanceof BoolBase && right instanceof BoolBase)
+	    return Boolean.compare(((BoolBase)left).isBoolVal(),
+				   ((BoolBase)right).isBoolVal());
+	/* bool names and constraints */
+	else return 0;
+    }
+
     public static int compare(Indices left, Indices right) {
 	return extentRangeListComparer
 	    .compare(left.getExtents(), right.getExtents());
@@ -409,7 +421,7 @@ public class NodeComparator {
 
     private static int subtypeCompareTo(StaticArg left, StaticArg right) {
 	if (left instanceof BoolArg) {
-	    //return compare((BoolArg) left, (BoolArg) right);
+	    return compare((BoolArg) left, (BoolArg) right);
 	} else if (left instanceof DimArg) {
 	    //return compare((DimArg) left, (DimArg) right);
 	} else if (left instanceof IntArg) {

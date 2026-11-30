@@ -343,7 +343,7 @@ public final class Coercions {
         FType ft;
         try {
             ft = new EvalType(e).evalType(t);
-            if (ft.typeMatch(v)) return v;
+            if (ft.typeMatch(v)) return Fcn.received(ft, v);
         }
         catch (FortressException ex) {
             return v;
