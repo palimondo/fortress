@@ -1,0 +1,12 @@
+(* A postfix operator after a subscripted element's exponentiation applies to the power (juxtameaning.tex, section "Juxtaposition"). *)
+component XXXPostfixAfterSubscriptPower
+export Executable
+
+opr (x: ZZ32)! : ZZ32 = x + 1000
+
+run(): () = do
+    a: ZZ32[2] = [5 6]
+    assert(a[1]^2!, 1036, "a[1]^2!")
+end
+
+end
