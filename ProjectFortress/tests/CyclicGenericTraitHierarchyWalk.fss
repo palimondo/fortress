@@ -1,0 +1,11 @@
+(* Two generic traits that extend each other's instances are refused at load as a cyclic type hierarchy once an object extends one. *)
+component CyclicGenericTraitHierarchyWalk
+export Executable
+
+trait X[\T\] extends Y[\T\] end
+trait Y[\T\] extends X[\T\] end
+object O extends X[\ZZ32\] end
+
+run(): () = println("REACHED: a cyclic generic trait hierarchy loads")
+
+end
