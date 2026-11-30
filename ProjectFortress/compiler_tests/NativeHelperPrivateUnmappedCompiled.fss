@@ -1,0 +1,12 @@
+(* A builtinPrimitive binding of a helper whose class also holds a private method of an unmapped Java type compiles and runs. *)
+component NativeHelperPrivateUnmappedCompiled
+export Executable
+
+twice(x: ZZ32): ZZ32 = builtinPrimitive("com.sun.fortress.nativeHelpers.privateHelperOps.twice")
+
+run(): () = do
+  assert(twice(21), 42, "twice(21)")
+  println("PASS")
+end
+
+end
