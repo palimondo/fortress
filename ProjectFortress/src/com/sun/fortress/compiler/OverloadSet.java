@@ -1909,13 +1909,15 @@ nameTemp + "\n" +
                 for (StaticArg sa : args) {
                     if (sa instanceof TypeArg) {
                         generateRTTIfromStaticType(mv, ((TypeArg) sa).getTypeArg());
+                    } else if (sa instanceof IntArg && ((IntArg) sa).getIntVal() instanceof IntBase) {
+                        MethodInstantiater.sizeReference(mv, sa.accept(NamingCzar.spkTagger(null)).getB());
                     } else {
                         throw new CompilerError("Expected TypeArg for RTTI generation");
                     }
                 }
                 //find component for type and call factory
-                String typeName = NamingCzar.jvmTypeDesc(t, this.ifNone, false);
-                mv.visitMethodInsn(Opcodes.INVOKESTATIC, typeName + Naming.RTTI_CLASS_SUFFIX,Naming.RTTI_FACTORY, Naming.rttiFactorySig(args.size()));
+                String typeName = CodeGen.stemFromId(((TraitType) t).getName(), packageAndClassName);
+                mv.visitMethodInsn(Opcodes.INVOKESTATIC, Naming.stemClassToRTTIclass(typeName),Naming.RTTI_FACTORY, Naming.rttiFactorySig(args.size()));
             } else {
                 //find component for type and grab singleton RTTI
                 String typeName = NamingCzar.jvmTypeDesc(t, this.ifNone, false);
@@ -1936,6 +1938,8 @@ nameTemp + "\n" +
                 for (StaticArg arg : args) {
                     if (arg instanceof TypeArg) {
                         if (isGeneric(((TypeArg) arg).getTypeArg())) return true;
+                    } else if (arg instanceof IntArg) {
+                        if (((IntArg) arg).getIntVal() instanceof IntRef) return true;
                     } else {
                         throw new CompilerError("Expecting a TypeArg when checking genericity");
                     }
