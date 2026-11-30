@@ -15,4 +15,7 @@ is in the transcript backup.
 | `3-clean-run-followup-question.md` | The follow-up put to the same clean session: how each file is organized, what questions it answers, and the rule for placing one finding. |
 | `3-clean-run-followup-answer.md` | Its answer, with six invented findings walked through the rule. |
 | `facts-size-by-commit.tsv` | The size and shape of `explorations/coordinator/FACTS.md` at each of its 613 commits, newest first. No content, only counts. |
-| `4-reduction-variables-report.md` | An Opus worker's check, with the project's skills, of one invented Fortress example in the follow-up answer (`s += a[i,j]` in a `for` loop). Added when the worker finished. |
+| `4-reduction-variables-report.md` | An Opus worker's check, with the project's skills, of one invented Fortress example in the follow-up answer (`s += a[i,j]` in a `for` loop). |
+| `5-comparison-with-clean-design.md` | A worker's comparison of the present system (CLAUDE.md, the skills, the hooks, the record's layout) with the clean run's design, on 25 elements. |
+
+Files 4 and 5 were lifted by script from the workers' replies. The session that ran the experiment received only their short verdicts and has not read them.
