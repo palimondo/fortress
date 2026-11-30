@@ -126,7 +126,7 @@ The candidates: the programs of `ProjectFortress/tests/` that `explorations/comp
     tests/XXXCoercionTupleOverloadRungC.fss	one	listed	PASS
     tests/XXXWhereVariableScopeWalk.fss	one	listed	PASS
 
-These five now run under the one library in the gate's list (c6ce27eb19). Which change made them pass there is not attributed: the stops of 2026-11-24 are on older code, and the base was not run again for a comparison. The three others fail as before (`GenericFBoundsMeetWalk`: 'Unable to read serialized data for GenericFBoundsMeetWalk?$\=f{...'; `OverloadTwoBoundsClosedTraitExclusionWalk`: 'compiled, not refused as its .test names'; `simpleBig`: prelude 'File simpleBig.fss has 12 errors.', one 'java.lang.ClassCastException'). The stages, the count and the distance, ran neither, as the section says (STAGE_BLIND below).
+These five now run under the one library in the gate's list (c6ce27eb19). No change of this rung made them pass there: the skeptic compiled and ran each of the five under the one library on the base's code (`old-fortress.sh` with `FORTRESS_LIBRARY=one`, its one library compiled by `one_library_tests/OneLibraryComponents.test`, 'OK (14 tests)'), and each passed there too; the list's prelude entries predate them, from the stops of 2026-11-24 on older code. The three others fail as before (`GenericFBoundsMeetWalk`: 'Unable to read serialized data for GenericFBoundsMeetWalk?$\=f{...'; `OverloadTwoBoundsClosedTraitExclusionWalk`: 'compiled, not refused as its .test names'; `simpleBig`: prelude 'File simpleBig.fss has 12 errors.', one 'java.lang.ClassCastException'). The stages, the count and the distance, ran neither, as the section says (STAGE_BLIND below).
 
 ## 7. Programs run old against new
 
