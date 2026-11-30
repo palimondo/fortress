@@ -1,0 +1,10 @@
+component VecLitC
+export Executable
+
+run(): () = do
+    r = array[\ZZ32\](20000).fill(1)
+    expected: ZZ32 = SUM[j <- 0#20000] r[j]
+    println("SUM[j <- 0#20000] r[j] = " expected)
+end
+
+end

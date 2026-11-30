@@ -1,0 +1,11 @@
+component RowSumLitC
+export Executable
+
+run(): () = do
+    i: ZZ32 = 3
+    a = array[\ZZ32\](2000, 2000).fill(1)
+    expected: ZZ32 = SUM[j <- 0#2000] a[i,j]
+    println("SUM[j <- 0#2000] a[i,j] = " expected)
+end
+
+end

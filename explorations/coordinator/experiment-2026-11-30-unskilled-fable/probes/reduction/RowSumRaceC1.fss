@@ -1,0 +1,19 @@
+component RowSumRaceC1
+export Executable
+
+run(): () = do
+    n: ZZ32 = 20000
+    r = array[\ZZ32\](n).fill(0)
+    for q <- 0#n do r[q] := q end
+    expected: ZZ32 = SUM[j <- 0#n] r[j]
+    println("SUM[j <- 0#n] r[j] = " expected)
+    for trial <- seq(1#5) do
+        s: ZZ32 := 0
+        for j <- 0#n do s += r[j] end
+        t: ZZ32 := 0
+        for j <- 0#n do atomic do t += r[j] end end
+        println("trial " trial ": plain += gives " s ", atomic += gives " t ", SUM gives " expected)
+    end
+end
+
+end

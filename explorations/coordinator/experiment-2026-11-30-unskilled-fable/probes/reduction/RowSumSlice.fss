@@ -1,0 +1,14 @@
+component RowSumSlice
+export Executable
+
+run(): () = do
+    n: ZZ32 = 400
+    i: ZZ32 = 3
+    a = array[\ZZ64\](n, n).fill(0)
+    for p <- 0#n, q <- 0#n do a[p,q] := 1000 p + q end
+    viaGen: ZZ64 = SUM[j <- 0#n] a[i,j]
+    viaRow: ZZ64 = SUM a[i,:]
+    println("SUM[j <- 0#n] a[i,j] = " viaGen ", SUM a[i,:] = " viaRow)
+end
+
+end

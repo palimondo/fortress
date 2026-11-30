@@ -18,6 +18,7 @@ is in the transcript backup.
 | `facts-size-by-commit.tsv` | The size and shape of `explorations/coordinator/FACTS.md` at each of its 613 commits, newest first. No content, only counts. |
 | `4-reduction-variables-report.md` | An Opus worker's check, with the project's skills, of one invented Fortress example in the follow-up answer (`s += a[i,j]` in a `for` loop). |
 | `4a-opus-worker-short-answers.md` | Every short answer that worker sent back, in order. Two of the later ones correct report 4; the report itself is left as written. |
+| `probes/reduction/` | That worker's full report in the project's form (`REPORT.md`) and the eight programs it ran. Gap-ledger rows 59, 1173 and 1174 name these programs as their reproducers. The curator decided that they stay in this folder. |
 | `5-comparison-with-clean-design.md` | A worker's comparison of the present system (CLAUDE.md, the skills, the hooks, the record's layout) with the clean run's design, on 25 elements. |
 | `5a-comparison-rows-questioned.md` | That worker's answers when the curator disputed its verdicts. On row 1 it withdrew "partial" for "same". On row 2 it kept "partial" as a measure of likeness only and called the project's soft check the better founded; the clean session that had proposed the hard limits answers there too and drops its cap on an entry. |
 | `6-reduction-impact-on-microgpt.md` | The same Opus worker's answer to the curator's follow-up: whether the lost updates of file 4 touch the microGPT program, and whether fixing them is on its critical path. |

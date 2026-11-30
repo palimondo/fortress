@@ -1,0 +1,15 @@
+component RowSumRaceC2
+export Executable
+
+run(): () = do
+    n: ZZ32 = 2000
+    i: ZZ32 = 3
+    a = array[\ZZ32\](n, n).fill(1)
+    expected: ZZ32 = SUM[j <- 0#n] a[i,j]
+    println("SUM[j <- 0#n] a[i,j] = " expected)
+    s: ZZ32 := 0
+    for j <- 0#n do s += a[i,j] end
+    println("plain += gives " s)
+end
+
+end

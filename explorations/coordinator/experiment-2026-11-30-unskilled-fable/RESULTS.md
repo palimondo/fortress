@@ -25,7 +25,11 @@ He means to do this work in a normal session, not in this one: "I will reboot in
 - Claude Code's own memory works this way on a local machine: `MEMORY.md` is an index of which only the first 200 lines or 25 KB load at the start of a session, and the topic files are read when needed. It is local to the machine and does not reach a cloud session (`code.claude.com/docs/en/memory`, read on 2026-11-30).
 - The clean session that proposed hard size limits withdrew its cap on an entry when the curator objected, and proposed this in its place: load a first line of each entry, fetch the body on demand. File 5a, row 2.
 
+## Filed in the gap ledger, 2026-11-30
+
+At the curator's word the Opus worker of file 4 wrote its session into `probes/reduction/REPORT.md` and filed its gaps with `ledger.py`: row 59 rewritten to name the `+=` form, with a reproducer where it had none; row 1173, new, for the one library's array factory dying at load when compiled; row 1174, new, for the compiled checker refusing `a[p,q] := v` on an unsized rank-2 array. No test was added. The curator decided that the programs and the report stay in this experiment's folder: "I think they need to go into the experiment folder."
+
 ## Not decided
 
-- Three changes to the gap ledger that the Opus worker of file 4 identified: an addition to row 307, a new row beside 1161, and a line in row 59 that the `+=` form was run and loses updates. File 4a.
+- Whether row 59 gets a gated test. The worker's report gives three options under "Decisions not taken": an `XXX` test at four threads that asserts the exact sum, which a lucky run would turn red; a test of `atomic` and `SUM` only; or the row alone, which is what holds today.
 - Whether reading the skills in full makes a worker's writing for the curator worse. No test was run.
