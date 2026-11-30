@@ -1,5 +1,5 @@
 (* A pure list's range subscript at stride 2 answers a list of the list's own element type, also where every element is an object of one extender of that type. *)
-component XXXPureListStridedSubscriptObjectsWalk
+component PureListStridedSubscriptObjectsWalk
 import PureList.{...}
 export Executable
 

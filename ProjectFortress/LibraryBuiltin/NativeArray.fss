@@ -14,9 +14,9 @@ export NativeArray
 
 object PrimitiveArray[\T, nat s0\]() extends Array1[\T,0,s0\]
   mem: JavaArrayStore = makeJavaArrayStore(s0)
-  opr [i:ZZ32]:T = self.get(i)
+  opr [i:ZZ32]:T = self.get(offset(i))
   get(i:ZZ32):T = cast[\T\](mem.get(i))
-  opr [i:ZZ32] := (v:T) : () = self.put(i,v)
+  opr [i:ZZ32] := (v:T) : () = self.put(offset(i), v)
   put(i:ZZ32, v:T):() = mem.put(i, v)
   init00(i:ZZ32, v:T):Boolean = mem.init(i, v)
   (* We used to validate the result of init00, but that doesn't work if
@@ -26,7 +26,7 @@ end
 
 object PrimImmutableArray[\T, nat s0\]() extends ImmutableArray1[\T,0,s0\]
   mem: JavaArrayStore = makeJavaArrayStore(s0)
-  opr [i:ZZ32]:T = self.get(i)
+  opr [i:ZZ32]:T = self.get(offset(i))
   get(i:ZZ32):T = cast[\T\](mem.get(i))
   init00(i:ZZ32, v:T):Boolean = mem.init(i, v)
   (* We used to validate the result of init00, but that doesn't work if
@@ -36,7 +36,7 @@ end
 
 object PrimImmutableRR64Array[\nat s0\]() extends ImmutableArray1[\RR64,0,s0\]
   mem: JavaRR64ArrayStore = makeJavaRR64ArrayStore(s0)
-  opr [i:ZZ32]:RR64 = self.get(i)
+  opr [i:ZZ32]:RR64 = self.get(offset(i))
   get(i:ZZ32):RR64 = mem.get(i)
   init00(i:ZZ32, v:RR64):Boolean = mem.init(i, v)
   (* We used to validate the result of init00, but that doesn't work if

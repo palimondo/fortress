@@ -1,4 +1,4 @@
-(* The vector and matrix operations, factories, columns and rows answer their declared array types with the right elements at each of the eight number types. *)
+(* The vector and matrix operations, their elementwise products among them, factories, columns and rows answer their declared array types with the right elements at each of the eight number types. *)
 component VectorMatrixCastsWalk
 export Executable
 
@@ -86,6 +86,11 @@ matrixOps[\T extends { Number, MultiplicativeRing[\T\] }\](x: T, y: T, z: T, n0:
     assert(c[0,0], y x, name, ": m.scale(y)[0,0]; Library/FortressLibrary.fsi, trait Matrix, scale")
     assert(c[1,0], y z, name, ": m.scale(y)[1,0]; Library/FortressLibrary.fsi, trait Matrix, scale")
 
+    p = m.pmul(m)
+    assert(instanceOf[\Matrix[\T,2,2\]\](p), true, name, ": pmul answers a Matrix; Library/FortressLibrary.fsi, trait Matrix, pmul")
+    assert(p[0,1], y y, name, ": m.pmul(m)[0,1]; Library/FortressLibrary.fsi, trait Matrix, pmul")
+    assert(p[1,0], z z, name, ": m.pmul(m)[1,0]; Library/FortressLibrary.fsi, trait Matrix, pmul")
+
     f = matrix[\T,2,2\]().fill(z)
     assert(instanceOf[\Matrix[\T,2,2\]\](f), true, name, ": fill answers a Matrix; Library/FortressLibrary.fsi, trait Matrix")
     assert(f[0,1], z, name, ": fill(z)[0,1]; Library/FortressLibrary.fsi, trait Matrix")
@@ -135,6 +140,9 @@ nonSquare[\T extends { Number, MultiplicativeRing[\T\] }\](x: T, y: T, z: T, n0:
     c = w.scale(y)
     assert(instanceOf[\Matrix[\T,2,3\]\](c), true, name, ": a 2 by 3 scale answers a Matrix of 2 by 3; Library/FortressLibrary.fsi, trait Matrix, scale")
     assert(c[0,2], y z, name, ": m.scale(y)[0,2] of a 2 by 3; Library/FortressLibrary.fsi, trait Matrix, scale")
+    p = w.pmul(w)
+    assert(instanceOf[\Matrix[\T,2,3\]\](p), true, name, ": a 2 by 3 pmul answers a Matrix of 2 by 3; Library/FortressLibrary.fsi, trait Matrix, pmul")
+    assert(p[1,2], z z, name, ": m.pmul(m)[1,2] of a 2 by 3; Library/FortressLibrary.fsi, trait Matrix, pmul")
     f = matrix[\T,2,3\]().fill(z)
     assert(instanceOf[\Matrix[\T,2,3\]\](f), true, name, ": a 2 by 3 fill answers a Matrix of 2 by 3; Library/FortressLibrary.fsi, trait Matrix")
     r = w.rmul(vector[\T,3\](y))

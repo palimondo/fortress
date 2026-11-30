@@ -2250,7 +2250,7 @@ trait Indexed[\E, I extends Index\] extends Generator[\E\]
         other choices of lower bounds.  The easiest way to write the
         index by ranges operation for an instance of Indexed is to
         take advantage of indexing on the ranges themselves by writing
-        (self.bounds)[r] in order to narrow and bounds check the range r
+        self.bounds.narrowToRange(r) in order to narrow and bounds check the range r
         and obtain a closed range of indices on the underlying
         data. **)
     opr[r:Range[\I\]] : Indexed[\E,I\]
@@ -3080,7 +3080,7 @@ object SubArray2[\T, nat b0, nat s0, nat b1, nat s1,
     subarray[\nat bo0, nat so0, nat bo1, nat so1, nat on0, nat on1\]
             (mn0:ZZ32,mn1:ZZ32): Array2[\T,bo0,so0,bo1,so1\] = do
         boundsCheck = self.bounds.narrowToRange( (on0,on1)::(mn0,mn1)#(so0,so1) )
-        (o0', o1') = index(on0 - bo0, on1 - bo1)
+        (o0', o1') = index(on0 - b0, on1 - b1)
         SubArray2[\T,bo0,so0,bo1,so1,bu0,su0,bu1,su1\](mem,mn0,o0',mn1,o1')
       end
 end
@@ -3126,6 +3126,8 @@ trait Matrix[\T extends { Number, MultiplicativeRing[\T\] }, nat s0, nat s1\]
         cast[\Matrix[\T,s0,s1\]\](ivmap[\T\](fn (i:(ZZ32,ZZ32),e:T):T => e - v.get(i)))
     opr -(self): Matrix[\T,s0,s1\] = cast[\Matrix[\T,s0,s1\]\](map[\T\](fn (e:T):T => - e))
     scale(t1: T): Matrix[\T,s0,s1\] = cast[\Matrix[\T,s0,s1\]\](map[\T\](fn (e:T):T => t1 e))
+    pmul(v: Matrix[\T,s0,s1\]): Matrix[\T,s0,s1\] =
+        cast[\Matrix[\T,s0,s1\]\](ivmap[\T\](fn (i:(ZZ32,ZZ32), e:T):T => e v.get(i)))
     mul[\ nat s2 \](other: Matrix[\T,s1,s2\]): Matrix[\T,s0,s2\] = do
         res = matrix[\T,s0,s2\]()
         mma(a:ZZ32,i:ZZ32,b:ZZ32,j:ZZ32,c:ZZ32,k:ZZ32):() =
@@ -4579,6 +4581,7 @@ object SimpleMappedSeqIndexed[\E,F,I extends Index\](g0: Indexed[\E,I\], f0: E->
         g0.indexValuePairs.map[\(I,F)\](fn (i:I, e:E):(I,F) => (i, f0(e)))
     getter indices(): Generator[\I\] = g0.indices
     getter asString(): String = "mapped(" (self asif SequentialGenerator[\F\]).asString ")"
+    getter reverse(): Indexed[\F,I\] = SimpleMappedIndexed[\E,F,I\](g0.reverse, f0)
     opr |self| : ZZ32 = |g0|
     opr[i:I] : F = f0(g0[i])
     opr[r:Range[\I\]] : Indexed[\F,I\] = SimpleMappedIndexed[\E,F,I\](g0[r], f0)

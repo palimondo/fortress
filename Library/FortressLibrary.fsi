@@ -1443,7 +1443,7 @@ trait Indexed[\E, I extends Index\] extends Generator[\E\]
         other choices of lower bounds.  The easiest way to write the
         index by ranges operation for an instance of %Indexed% is to
         take advantage of indexing on the ranges themselves by writing
-        %(bounds())[r]% in order to narrow and bounds check the range %r%
+        %self.bounds.narrowToRange(r)% in order to narrow and bounds check the range %r%
         and obtain a closed range of indices on the underlying
         data. **)
     abstract opr[r:Range[\I\]] : Indexed[\E,I\]
@@ -1897,6 +1897,7 @@ trait Matrix[\T extends { Number, MultiplicativeRing[\T\] }, nat s0, nat s1\]
     opr -(self, v:Matrix[\T,s0,s1\]): Matrix[\T,s0,s1\]
     opr -(self): Matrix[\T,s0,s1\]
     scale(t1: T): Matrix[\T,s0,s1\]
+    pmul(v: Matrix[\T,s0,s1\]): Matrix[\T,s0,s1\]
     mul[\ nat s2 \](other: Matrix[\T,s1,s2\]): Matrix[\T,s0,s2\]
     rmul(v: Vector[\T,s1\]): Vector[\T,s0\]
     lmul(v: Vector[\T,s0\]): Vector[\T,s1\]
@@ -2567,6 +2568,7 @@ object SimpleMappedSeqIndexed[\E,F,I extends Index\](g0: Indexed[\E,I\], f0: E->
     getter bounds(): CompactFullRange[\I\]
     getter indexValuePairs(): Indexed[\(I,F),I\]
     getter indices(): Generator[\I\]
+    getter reverse(): Indexed[\F,I\]
     opr |self| : ZZ32
     opr[i:I] : F
     opr[r:Range[\I\]] : Indexed[\F,I\]

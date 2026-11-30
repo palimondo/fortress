@@ -1,0 +1,13 @@
+(* A program that imports PureList and builds, reads and subscripts a list compiles under the one library's selection. *)
+component OneLibraryPureListImport
+import PureList.{...}
+export Executable
+
+run(): () = do
+    l: List[\ZZ32\] = <|[\ZZ32\] 1, 2, 3 |>
+    assert(|l|, 3, "the pure list holds three elements")
+    assert(l[1], 2, "the pure list's element 1 is 2")
+    println("PASS")
+end
+
+end

@@ -1,0 +1,3 @@
+# The program that imports PureList and uses a list compiles under the one library's selection.
+tests=OneLibraryPureListImport
+compile
