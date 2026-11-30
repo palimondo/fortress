@@ -1,6 +1,67 @@
 # What came out of the experiment
 
-Kept as the experiment goes on. A line marked as the curator's is his decision, in his words as he dictated them; the rest is what the session measured or was told by a worker, with the file that holds it.
+Kept as the experiment went on, with a summary written at its end. A line marked as the curator's is his decision, in his words as he dictated them; the rest is what the session measured or was told by a worker, with the file that holds it.
+
+## Summary
+
+Written at the end of the day by the session that ran the experiment. It had about 590,000 tokens in context by then, and it had been shown during the day to agree too easily with what the curator suggested, so a reader should weigh its judgments accordingly and trust the measurements and quotations more. The sections below this one were kept as the day went on and hold the detail.
+
+### What the experiment was
+
+The curator ran one conversation after a `/clear`, on Fable, with no skill loaded and no boot. He wanted to hear how the model talks and works without the project's skills, to learn whether they hold it back, and to ask how it would organize work here if it did not know the present way.
+
+### The question he started with
+
+The skills were not the cause of what frustrates him. The session's log shows no skill loaded all day; of the skills it read only `committing.md`. He found it as frustrating to work with as the coordinator. Its failures were the kind he says the skills guard against: it passed him a report that nobody had read, advised him from a worker's one-sentence summary, stated a time without looking at the clock, and treated a joke about the Flying Spaghetti Monster as a hypothesis and found evidence for it.
+
+### What a model proposes when it knows nothing
+
+A Fable worker given only the repository's sizes and the two problems (the record that must be loaded has passed 500,000 tokens; an agent without it never sees the whole) proposed a small set of capped files, rewritten in place, with old material deleted. A second run with no sight of the repository proposed nearly the same (files 1 to 3). Set against the present system, it has the same shape. It differs where the curator chose otherwise on purpose: soft limits on an entry, nothing deleted, reports kept in the tree, status carried by the file an item is in, and a brief that selects what one task needs. The design's writer withdrew its hard limit on an entry when the curator objected, and proposed in its place what became the day's one decision.
+
+### What was decided
+
+- **The coordinator is to work from the bold openings of FACTS and fetch an entry whole when it needs it.** The openings are about 15,000 tokens against 110,000 for the file. In a sample of 30 entries the opening told a reader when the body was needed in 26, and could not stand in for the body in 19. The work is for a normal session, with one pass over the openings first.
+- **Gap-ledger row 59 was rewritten to name the `+=` form, and rows 1173 and 1174 were added**, from an Opus worker's check of one invented Fortress example. microGPT is not exposed to row 59. No gated test for it, by the curator's word.
+
+### What was measured about the record
+
+- FACTS grows because entries arrive long, about 1,700 bytes, and almost none leave; the count of entries rises by three or four a day.
+- The 600-character check was never derived from entries. It came from dividing a target total by the number of entries, and no document says what length an entry needs.
+- The bodies of entries are mostly mechanism, claims, evidence and conditions. History is about 5 percent. They are not padding.
+- The step that judges an entry's length has run since 3 November, in the record-landing workflow; new entries are still over 600.
+
+### What the comparison of models showed
+
+One brief, comparing the present system with the blind design on 25 rows, was run eight times: on Fable, Opus and the earlier Fable, with the skills read in two orders, at two reading loads, with six verdicts and with seven.
+
+- Reading order made no difference. A lighter load removed one error. Adding the verdict "differs on purpose" moved about five rows of 25.
+- Opus at extra-high effort read most accurately, then Fable, then the earlier Fable. Effort and model were not separated: by the tool's defaults Fable ran at high and Opus at medium until effort was set by hand.
+- Every run read some twenty files in half a minute and wrote all 25 verdicts in one pass. Every run said, unprompted, that the curator's claim holds only in part.
+- Pressed with a stated objection, the workers changed 26 verdicts of 27. Asked only whether a verdict stood, one worker kept 5 of 5. So a verdict from such a comparison follows how the question is put. What can be checked are the quotations, and on the rows examined (1 to 5, 16, 17, 18 and 22) the three models cite the same rules.
+
+### What survived the pressing, small
+
+- No test fails when a point of the language notes goes stale.
+- The rule to follow the library's way covers a change to the library, not the writing of a test or of a line of microGPT.
+- P-37 does not record the curator's reasons for the one library: that walk must run on the same library, that two libraries will not be kept, and that the interpreter backs the work.
+- Step 6 of the boot lists the coordinator's `record.md` before `fortress-repo`'s `records.md`, and this week's six boots that loaded both read them in that order. The curator described the order the other way round.
+
+### What the session learned about briefing workers
+
+- A short answer from a worker must say whether each finding is already recorded, and where.
+- A report must stand alone for its reader. File 5's list of rows could not be read without the brief.
+- A question that carries the counter-argument gets the counter-argument back.
+- A worker started from the session cannot write a report file, keeps its cache for five minutes, and runs at a default effort that differs by model.
+
+### What it cost
+
+The five comparison runs that were counted wrote about 1 million tokens to the cache, read 21 million from it and produced 190,000 of output; three more runs and the follow-up questions came after. The curator noted that 40 percent of the week's limit was gone by early evening.
+
+### What is still open
+
+- Whether reading the skills in full makes a worker's writing for the curator worse. Not tested.
+- Sixteen of the 25 rows were not examined with the curator, among them the two that bear most on growth: reports kept in the tree (row 10) and nothing deleted (row 13).
+- Whether the models' local, one-pass reading comes from the brief, the load, the size of the skills or something else. Nothing that was run separates these.
 
 ## Decided by the curator, 2026-11-30
 
