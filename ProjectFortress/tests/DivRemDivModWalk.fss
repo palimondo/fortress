@@ -35,6 +35,14 @@ run():() = do
   table(-p8, p3, -2, -2, -3, 1)
   table(p8, -p3, -2, 2, -3, -1)
   table(-p8, -p3, 2, -2, 2, -2)
+  mn: ZZ32 = -2147483648
+  mx: ZZ32 = 2147483647
+  table(mn, p3, -715827882, -2, -715827883, 1)
+  table(mx, -two, -1073741823, 1, -1073741824, -1)
+  m64: ZZ64 = -9223372036854775808
+  (q64, r64) = m64 DIVMOD widen(p3)
+  assert(q64, -3074457345618258603, "ZZ64's least value DIVMOD 3 has the floor quotient, which fits; opr-overview.tex, section \"Multiplication, Division, Modulo, and Remainder Operators\"")
+  assert(r64, widen(1), "ZZ64's least value DIVMOD 3 has the remainder 1; opr-overview.tex, section \"Multiplication, Division, Modulo, and Remainder Operators\"")
   assert(dividesByZero(fn () => m DIVREM zero), "ZZ32 -7 DIVREM 0 throws DivisionByZero; opr-overview.tex, section \"Multiplication, Division, Modulo, and Remainder Operators\"")
   assert(dividesByZero(fn () => m DIVMOD zero), "ZZ32 -7 DIVMOD 0 throws DivisionByZero; opr-overview.tex, section \"Multiplication, Division, Modulo, and Remainder Operators\"")
 end
