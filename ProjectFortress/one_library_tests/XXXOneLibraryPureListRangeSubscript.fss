@@ -1,0 +1,13 @@
+(* Under the one library's selection, a pure list's range subscript answers a List of the list's element type, as its component declares. *)
+component XXXOneLibraryPureListRangeSubscript
+import PureList.{...}
+export Executable
+
+run(): () = do
+    l: List[\ZZ32\] = <|[\ZZ32\] 1, 2, 3, 4, 5 |>
+    evens: List[\ZZ32\] = l[0:4:2]
+    assert(|evens|, 3, "the pure list at 0:4:2 holds three elements")
+    println("PASS")
+end
+
+end
