@@ -18,6 +18,7 @@ is in the transcript backup.
 | `4-reduction-variables-report.md` | An Opus worker's check, with the project's skills, of one invented Fortress example in the follow-up answer (`s += a[i,j]` in a `for` loop). |
 | `4a-opus-worker-short-answers.md` | Every short answer that worker sent back, in order. Two of the later ones correct report 4; the report itself is left as written. |
 | `5-comparison-with-clean-design.md` | A worker's comparison of the present system (CLAUDE.md, the skills, the hooks, the record's layout) with the clean run's design, on 25 elements. |
+| `5a-comparison-rows-questioned.md` | That worker's answers when the curator disputed its verdicts. On row 1 it withdrew "partial" for "same". |
 | `6-reduction-impact-on-microgpt.md` | The same Opus worker's answer to the curator's follow-up: whether the lost updates of file 4 touch the microGPT program, and whether fixing them is on its critical path. |
 | `7-what-the-reports-are-made-of.md` | A worker's description of reports 4, 5 and 6 by kind of content, lifetime and size, and what the clean design's placement rule would do with them. |
 
