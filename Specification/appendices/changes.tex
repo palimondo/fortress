@@ -1309,7 +1309,8 @@ The reasoning is in
 in the revival's repository.
 The compiled path's own library declares $\sum$ and
 \EXP{\OPR{BIG}\:\OPR{MAX}} for \EXP{\mathbb{Z}32} alone, with no static
-parameter (\nolinkurl{Library/CompilerLibrary.fsi}, lines 180--184), and
+parameter (\nolinkurl{Library/CompilerLibrary.fsi}, the declarations of
+\EXP{\OPR{BIG}\:+} and \EXP{\OPR{BIG}\:\OPR{MAX}}), and
 refuses \EXP{\sum\llbracket\mathbb{Z}32\rrbracket [j \gets 0\#4]\: j}
 (\nolinkurl{explorations/compile-ladder/rung-spec-numbers/probes/skeptic/SkSumClauseTyped.t1.txt}).
 \item[Effect] None beyond the box: the forms without a generator clause list need
@@ -1422,8 +1423,8 @@ compiled type checker refused that code wherever it converted a numeral to the
 range's integer type, since a numeral does not convert to a type named by a
 type parameter (\secref{using-coercion}).
 The compiled path's own smaller library declares its ranges over
-\EXP{\mathbb{Z}32} alone (\nolinkurl{Library/CompilerLibrary.fsi}, lines
-173--174), and on the Java Virtual Machine, which runs Fortress, an array holds
+\EXP{\mathbb{Z}32} alone (\nolinkurl{Library/CompilerLibrary.fsi}, the
+declarations of the operators \texttt{:} and \texttt{\#}), and on the Java Virtual Machine, which runs Fortress, an array holds
 at most $2^{31}-1$ elements, so a range of \EXP{\mathbb{Z}32} values indexes any
 of them.
 With every range over \EXP{\mathbb{Z}32}, no range is over two different
@@ -1634,7 +1635,7 @@ of them extends at itself, stands between them unlisted, as the team's
 comment on the declaration records (``not yet: comprises
 \EXP{\TYP{Integral}\llbracket{}I\rrbracket} where
 \EXP{\llbracket{}I\rrbracket}'', \nolinkurl{Library/FortressLibrary.fsi},
-line 434).
+the comment after the declaration of \TYP{AnyIntegral}).
 \TYP{Integral} has a static parameter that \TYP{AnyIntegral} does not have,
 so it can be listed only at particular static arguments, and every value of it is a value of one of the five.
 The full reasoning is in
@@ -1648,8 +1649,8 @@ listed for the curator's review.
 as a comment, with the reading that a function taking an
 \EXP{N\llbracket{}n\rrbracket} may be passed a \TYP{NatParam}, and ``within
 that function n becomes a static nat parameter''
-(\nolinkurl{ProjectFortress/LibraryBuiltin/NatReflect.fss}, lines 15--26, in
-the revival's repository).
+(\nolinkurl{ProjectFortress/LibraryBuiltin/NatReflect.fss}, the comment on
+the declaration of \TYP{NatParam}, in the revival's repository).
 The sentence of 28~September followed the Types chapter's rule by which one
 generic type determines another, which does not consider \KWD{where}-clause
 variables; \secref{where-clauses} allows a declaration to introduce them.
@@ -1659,7 +1660,8 @@ equal to a size written elsewhere.
 The team wrote the same form at a type \KWD{where}-clause variable as a comment
 on \TYP{AnyList} (``Not yet: comprises
 \EXP{\TYP{List}\llbracket{}E\rrbracket} where \EXP{\llbracket{}E\rrbracket}'',
-\nolinkurl{Library/List.fsi}, line 56, in the revival's repository); the
+\nolinkurl{Library/List.fsi}, inside the declaration of \TYP{AnyList} until
+the revival built that clause, in the revival's repository); the
 revival decided on 16~October 2026 to build the forms of \KWD{where} clause the
 team wrote down, that comment among them.
 The full reasoning of the amendment is in
@@ -1668,7 +1670,7 @@ The full reasoning of the amendment is in
 repository.
 \item[Effect] The compiled type checker accepts the declaration of
 \TYP{AnyIntegral} in \library\ as written
-(\nolinkurl{Library/FortressLibrary.fsi}, lines 433--436).
+(\nolinkurl{Library/FortressLibrary.fsi}, the declaration of \TYP{AnyIntegral}).
 No example of this specification changes: \TYP{ExclusiveMolecule}, which
 has no static parameters, is still not allowed.
 The compiled type checker enforces the requirement on a trait with static
@@ -1805,7 +1807,8 @@ operators.
 \VAR{narrow} truncates too, and that \EXP{\mathbb{Z}32}'s shifts take a count of any
 integer type.
 \Library\ declare \OPR{LSHIFT} and \OPR{RSHIFT} on every integer type with a count of
-any integer type (\nolinkurl{Library/FortressLibrary.fsi}, lines 459--460), and
+any integer type (\nolinkurl{Library/FortressLibrary.fsi}, the declarations of
+\OPR{LSHIFT} and \OPR{RSHIFT} on \TYP{Integral}), and
 \VAR{narrow} on \EXP{\mathbb{Z}64}, \EXP{\mathbb{N}64} and, until
 \secref{revival-int-conversions} removed it, \EXP{\mathbb{Z}}
 (lines 506, 594 and 608), and this working draft said nothing of them.
@@ -1918,7 +1921,9 @@ clauses \EXP{\mathbb{Z}64} neither excludes \EXP{\mathbb{Z}128} nor rejects it.
 The clauses added are those the definition and the Meet Rule of
 \secref{more-specific-rule} need, spelled as \library\ spell the exclusions of
 their integer types, each type excluding the wider ones
-(\nolinkurl{Library/FortressLibrary.fsi}, lines 510--511 and 552--553).
+(\nolinkurl{Library/FortressLibrary.fsi}, the declarations of \EXP{\mathbb{Z}32}
+and \EXP{\mathbb{Z}64} when this change was made; each integer type is now a
+value object, which excludes every type that it does not extend).
 The team's later Types chapter says the same of an \KWD{excludes} clause: an
 instantiation of the declared trait ``excludes every type in this set''
 (\nolinkurl{Documentation/Specification/Prose/Language/types.tick}, lines 344--351,
@@ -1959,14 +1964,14 @@ not hold where \EXP{0/0} or an infinity takes part.
 \item[Rationale] The number chapters describe the number types that \library\
 declare (\secref{revival-numbers}).
 \Library\ declare these four traits on \EXP{\mathbb{Q}}
-(\nolinkurl{Library/FortressLibrary.fsi}, lines 387--388), and their sums and
+(\nolinkurl{Library/FortressLibrary.fsi}, the declaration of \TYP{QQ}), and their sums and
 products over \EXP{\mathbb{Q}} rely on the group and the ring (the bounds of its
-\OPR{SUM} and \OPR{PROD}, lines 1898--1909); the revision of the number chapters had left the listing
+\OPR{SUM} and \OPR{PROD}, in the same file); the revision of the number chapters had left the listing
 extending \TYP{Number} alone,
 because \EXP{0/0} breaks the laws of a group and a ring
 (\secref{revival-rationals}).
 \Library\ declare the same four traits on \EXP{\mathbb{R}64}, whose NaN breaks them
-likewise (lines 291--292), and \secref{opr-properties} already says that the
+likewise (the declaration of \EXP{\mathbb{R}64} in the same file), and \secref{opr-properties} already says that the
 algebraic properties of the rationals are obeyed exactly and those of floating-point
 numbers only approximately.
 \item[Effect] None on programs, since \library\ already declare the traits; the
@@ -2819,13 +2824,14 @@ exact in \EXP{\mathbb{R}64}.
 \Library\ now declare \EXP{\mathbb{R}32} extending \TYP{Number} and the four
 algebraic traits at its own type, as they declare \EXP{\mathbb{R}64}, and
 \EXP{\mathbb{R}64}'s coercion from it
-(\nolinkurl{ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi}, lines 47--48;
-\nolinkurl{Library/FortressLibrary.fsi}, lines 291--296).
+(\nolinkurl{ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi}, the declaration
+of \EXP{\mathbb{R}32}; \nolinkurl{Library/FortressLibrary.fsi}, the declaration
+of \EXP{\mathbb{R}64} and its coercion from \EXP{\mathbb{R}32}).
 The team's own compiler library has declared the two types siblings since its
 change of 31~August 2009, whose message says ``RR32 is NOT a subtype of RR64''
 and ``this would be a good time to get coercion working''; it declares the same
 coercion today (\nolinkurl{ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi},
-lines 433--435 and 475).
+the declarations of \EXP{\mathbb{R}64} and \EXP{\mathbb{R}32}).
 The example of \secref{widening} computes an \EXP{\mathbb{R}32} with an
 \EXP{\mathbb{R}64} by the declaration on \EXP{\mathbb{R}64} after a coercion from
 \EXP{\mathbb{R}32}, which is what the library now does.
@@ -2896,8 +2902,8 @@ each of the library's number types keeps its own \VAR{asFloat}, and on
 23~November 2026 that the conversion is the getter \VAR{asRR64}, in place of
 \VAR{asFloat}.
 The team's later compiler library declares \TYP{Number} with nothing in it
-(\nolinkurl{ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss}, lines
-510--511, in the revival's repository), and declares its conversion into
+(\nolinkurl{ProjectFortress/LibraryBuiltin/CompilerBuiltin.fss}, the
+declaration of \TYP{Number}, in the revival's repository), and declares its conversion into
 \EXP{\mathbb{R}64} on each of its number types, not on a shared trait, by the
 name \VAR{asRR64} (\nolinkurl{ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi},
 the value objects \EXP{\mathbb{Z}32} and \EXP{\mathbb{N}32}); the name
@@ -3942,12 +3948,13 @@ checker.
 \Library\ declared their numeral type an object extending \EXP{\mathbb{Z}32},
 its arithmetic withheld by the comment ``Do not enable these until coercion is
 implemented; doing so will cause all our arithmetic to occur on IntLiterals.''
-(\nolinkurl{ProjectFortress/LibraryBuiltin/FortressBuiltin.fss}, lines
-495--496 before this change, in the revival's repository).
+(\nolinkurl{ProjectFortress/LibraryBuiltin/FortressBuiltin.fss}, the comment
+after the comparisons of the object \TYP{IntLiteral} before this change, in
+the revival's repository).
 Coercion is implemented on both paths now, and \library\ declare the type as
 the compiled path's own library does
-(\nolinkurl{ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi}, lines
-390--431): beside the number types under \TYP{Number}, with the arithmetic that
+(\nolinkurl{ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi}, the
+declarations of \TYP{Numeral} and the numeral types below it): beside the number types under \TYP{Number}, with the arithmetic that
 comment withheld, each integer type declaring a coercion from it.
 \EXP{\mathbb{Q}} and \EXP{\mathbb{R}64}, which that library does not declare from
 a numeral, coerce from it too, since \EXP{\mathbb{Q}} coerces from every integer
@@ -4524,7 +4531,8 @@ and implicitly has the type of the enclosing trait or object.
 \end{quote}
 \item[Route C] Under route~C a self-typed trait is read by a \KWD{comprises}
 clause that lists its static parameter, as the compiled path's own library
-declares its orders (\nolinkurl{Library/CompilerAlgebra.fsi}, lines 16 and 24,
+declares its orders (\nolinkurl{Library/CompilerAlgebra.fsi}, the declarations of
+\TYP{StandardTotalOrder} and \TYP{Equality},
 in the revival's repository); under such a clause the self-type idiom of
 \secref{idn-ref} types \KWD{self}, and this rule is not reached.
 A return to that form would need the clause on the self-typed traits of
@@ -4804,8 +4812,8 @@ does wherever the two conflict.
 The compiler's own library declares, in its \apiN, the abstract methods of its
 trait \TYP{GeneratorZZ32}, such as \VAR{loop}, and restates each of them in its
 component without a body
-(\nolinkurl{Library/CompilerLibrary.fsi}, lines 110--120, and
-\nolinkurl{Library/CompilerLibrary.fss}, lines 301--312, in the revival's
+(\nolinkurl{Library/CompilerLibrary.fsi} and \nolinkurl{Library/CompilerLibrary.fss},
+the declaration of \TYP{GeneratorZZ32} in each, in the revival's
 repository).
 The team's compiled type checker compared every member of an exported trait
 with the component's: in 2009 member by member, an abstract method matched
@@ -5005,7 +5013,8 @@ expression, which stays a call of \VAR{builtinPrimitive} and does not compile
 (row~865 of the revival's gap ledger); \library\ has no binding in either.
 \item[Original text] The comment is typeset from the file
 \nolinkurl{ProjectFortress/LibraryBuiltin/FortressBuiltin.fsi} of the revival's
-repository, lines 14--29, unchanged from the team's last commit until this
+repository, the comment on \VAR{builtinPrimitive} at its head, unchanged from
+the team's last commit until this
 revision; \nolinkurl{Specification-1.0-frozen/} holds no copy of it, since
 \nolinkurl{Specification-1.0-frozen/library/default-libraries.tex}, line 39,
 inputs a file \nolinkurl{library/apis/FortressBuiltin.tex} that the

@@ -1,4 +1,4 @@
-(* DIVREM and DIVMOD on ZZ32 return the quotient and the remainder of the truncating and of the floor division, and throw DivisionByZero at a zero divisor; opr-overview.tex, section "Multiplication, Division, Modulo, and Remainder Operators", and the examples of basic-integers.tex, section "Integers", opr DIVMOD. *)
+(* DIVREM and DIVMOD on ZZ32 return the quotient and the remainder of the truncating and of the floor division, and throw DivisionByZero at a zero divisor; opr-overview.tex, section "Multiplication, Division, Modulo, and Remainder Operators", and the examples of basic-integers.tex, section "Integers", opr DIV, REM, MOD, DIVREM and DIVMOD. *)
 component DivRemDivModWalk
 export Executable
 
