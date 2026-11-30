@@ -6,7 +6,8 @@
       "Bash(git push origin main:blinded-fable)",
       "Bash(git push -q origin main)",
       "Bash(git push -q origin main:claude/worker-brief-fable-vnnuv8)",
-      "Bash(git push -q origin main:blinded-fable)"
+      "Bash(git push -q origin main:blinded-fable)",
+      "Bash(git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable)"
     ]
   },
   "hooks": {
