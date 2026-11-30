@@ -139,3 +139,32 @@ Row 4 should read "differs on purpose". "No fixed sections" was wrong, and I tre
 **Did I count it twice?** Yes. "Three files" is the same point as row 23 and as my closing remark that placement adds.
 
 **What I would write now.** "Differs on purpose. The design puts one area's knowledge in one capped sheet. The project splits it by kind: how to work, what holds, what is missing. Each kind has its own form and tool, and the row's form is checked by machine, which is stronger than the design's." What remains different: an agent in one area reads a part whole and queries two files, and the parts have no common outline.
+
+## What joins the pieces for one task, 2026-11-30 16:21
+
+The curator held that how the coordinator briefs a worker is what connects the separate pieces, and wanted to see whether the worker would find it. The worker was asked only what brings the split pieces together for one task, and to trace one worker's task; the briefing was not named to it. Its answer, as written:
+
+What brings the pieces together is the rung's briefing, built by a planner, plus queries keyed on the worker's own files. My comparison missed it.
+
+**The trace of one rung, step by step.**
+- Before the worker: "An Opus planning worker drafts `CLIMB-BATCH-<n>.md`". Per rung, the manifest gives the `section` and the `briefing`: "the `facts-extract.sh` keys the worker reads first, with `reasons`, one line per key" (`climb-batch-workflow.md`, "The manifest and the scatter").
+- Start: the worker has `CLAUDE.md`, its section and the keys. It loads the skill and picks the parts: "Load the parts below that your task touches" (`SKILL.md`, "The parts").
+- Second step: "The worker reads its rung's whole briefing".
+- During work: "Before you edit a file of the original tree, list the ledger rows that cite it" (`records.md`, "Reading the record").
+- Hand-back: the report of "What every report holds", and draft entries that the gather folds in.
+
+**How each kind reaches this worker.**
+- How to work: the skill's parts, chosen by the worker.
+- What holds and what was decided: the briefing's keys, "the decisions and earlier rulings it rests on". Also `revival-changes.md`, read whole, and `positions:WORDS`.
+- What is missing: the briefing's ledger rows, `ledger.py find --cites FILE` and `ledger-find:`.
+- Where the detail is: an entry's pointer, printed with `doc:PATH#HEADING`.
+
+**Who selects, and what the selector needs.** The planner selects, by "what the rung's section cites". Each key is checked, "every key matching exactly one place". For this it reads `--common`: the map's shape, PLAN's phases and `repo-internals.md`, about 40K tokens. Above the planner, the coordinator chooses the rungs and needs the decisions.
+
+**When the selection is wrong.** The worker is told: "If the record does not settle a question that your work meets, switch to exploring" (`SKILL.md`). Afterwards the skeptic checks "against the library's way, the ledger, sibling sites and the decisions on record". The landing check and the post-batch review follow; the review must "measure misses by kind". Misses are on record: in batch 10 workers "named none of the 87 POSITIONS and FACTS keys"; on row 932, the boot note says, "no stage of the batch asked whether the team meant the behaviour".
+
+**Where the design does this job.** In the brief's line "sheets to load" and its "up to five starting pointers". The selection is by area, made once, when a finding is placed in a sheet. Nobody has to hold the whole to brief a task.
+
+**Did the comparison give it its due?** No. It bears on rows 1, 3, 4, 7, 8 and 23.
+- Row 8 changes. The rung's brief has fixed parts, and "The script refuses at load a rung without its required fields". That is stronger than the design, with no length limit. I was also wrong that what to load is left to the worker: only the skill's parts are.
+- My closing section should say this: the project selects for each task, more exactly than the design. The price is a selector that holds the whole. That is the planner's 40K tokens and the coordinator's boot, which is the first of the two problems.
