@@ -197,7 +197,6 @@ private String EscapeSequence =
 
 private String CharLiteralContent =
      EscapeSequence
-   / UnicodeCharLiteralContent
    / "ALPHA" { yyValue = "\u0391"; }
    / "BETA" { yyValue = "\u0392"; }
    / "GAMMA" { yyValue = "\u0393"; }
@@ -444,6 +443,7 @@ private String CharLiteralContent =
    / "NOTIN" { yyValue = "\u2209"; }
    / "NOT" { yyValue = "\u00AC"; }
    / "XOR" { yyValue = "\u22BB"; }
+   / UnicodeCharLiteralContent
    / a1:(!InvalidCharLiteralContent _) " " a2:UnicodeCharLiteralContent &{ Integer.parseInt(a2, 16) == ((int) a1) }
      { yyValue = a1 + " " + a2; }
    / <ErrorProduction1> a1:_ " " a2:UnicodeCharLiteralContent

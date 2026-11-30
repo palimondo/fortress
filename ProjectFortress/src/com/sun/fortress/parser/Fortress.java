@@ -43786,16 +43786,6 @@ public final class Fortress extends ParserBase {
 
     // Alternative 2.
 
-    yyResult = pUnicodeCharLiteralContent(yyStart);
-    yyError  = yyResult.select(yyError);
-    if (yyResult.hasValue()) {
-      yyValue = yyResult.semanticValue();
-
-      return yyResult.createValue(yyValue, yyError);
-    }
-
-    // Alternative 3.
-
     yyC = character(yyStart);
     if (-1 != yyC) {
       yyIndex = yyStart + 1;
@@ -51552,6 +51542,16 @@ public final class Fortress extends ParserBase {
       default:
         /* No match. */
       }
+    }
+
+    // Alternative 3.
+
+    yyResult = pUnicodeCharLiteralContent(yyStart);
+    yyError  = yyResult.select(yyError);
+    if (yyResult.hasValue()) {
+      yyValue = yyResult.semanticValue();
+
+      return yyResult.createValue(yyValue, yyError);
     }
 
     // Alternative 4.
