@@ -4871,7 +4871,11 @@ strToInt(s: String): ZZ32 = strToInt(s,10)
 
 
 strToFloat(s: String): RR64 = do   (*) Quick and dirty implementation
-  (i0, neg) = if |s| > 0 AND: s[0] = '-' then (1, true) else (0, false) end
+  (i0, neg) =
+      if |s| = 0 then (0, false)
+      elif s[0] = '-' then (1, true)
+      elif s[0] = '+' then (1, false)
+      else (0, false) end
   intpart = s.upto('.')
   frac = s.beyond('.')
   both = intpart || frac

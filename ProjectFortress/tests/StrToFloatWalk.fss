@@ -9,6 +9,8 @@ run(): () = do
   assert(strToFloat(long), 12345678901234567.0, "strToFloat of a 17-digit whole mantissa")
   longFrac: String = "1234567890.1234567"
   assert(strToFloat(longFrac), 1234567890.1234567, "strToFloat of a 17-digit mantissa with a fraction")
+  plus: String = "+1.5"
+  assert(strToFloat(plus), 1.5, "strToFloat of +1.5, its leading plus read as the sign, as strToInt reads it")
   pos: String = "3.25"
   assert(strToFloat(pos), 3.25, "strToFloat of 3.25")
 end
