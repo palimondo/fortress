@@ -1,0 +1,28 @@
+component TupleLocalVarCompiled
+export Executable
+
+(* A local mutable variable of tuple type holds the tuple last assigned to it. *)
+
+trait Wide
+  getter big(): ZZ32
+end
+object WideOf(b: ZZ32) extends Wide
+  getter big(): ZZ32 = b
+end
+
+bigOf(p: (Wide, ZZ32)): ZZ32 = do (w, k) = p; w.big end
+countOf(p: (Wide, ZZ32)): ZZ32 = do (w, k) = p; k end
+
+run(): () = do
+    var m: (Wide, ZZ32) = (WideOf(0), 0)
+    m := (WideOf(4), 5)
+    (a, b) = m
+    assert(a.big, 4, "variables.tex, section \"Local Variable Declarations\": the first element assigned")
+    assert(b, 5, "variables.tex, section \"Local Variable Declarations\": the second element assigned")
+    (c, d) = (bigOf(m), countOf(m))
+    assert(c, 4, "variables.tex, section \"Local Variable Declarations\": the first element, read in a forked argument")
+    assert(d, 5, "variables.tex, section \"Local Variable Declarations\": the second element, read in a forked argument")
+    println("PASS")
+end
+
+end
