@@ -1,0 +1,18 @@
+# Experiment, 2026-11-30: Fable 5.2 without the project's skills
+
+The curator ran one conversation after a `/clear` with no skill loaded and no
+boot, to hear how the model talks and works without them, and to ask how it
+would organize work in this repository if it did not know the present way.
+These are the raw answers the conversation collected. The conversation itself
+is in the transcript backup.
+
+| File | What it is |
+|---|---|
+| `1-in-repo-worker-brief.md` | The brief given to a fresh Fable 5.2 worker started inside this repository. It names nothing of the record or the skills, but the worker could still see CLAUDE.md and the skill descriptions. It also carries a clause about Scala and Haskell that came from CLAUDE.md, not from the curator. |
+| `1-in-repo-worker-answer.md` | That worker's design, in full, with its own list of what it could see. |
+| `2-clean-run-brief.md` | The same brief without that clause, given to `claude -p` in an empty directory with tools and skills off. |
+| `2-clean-run-answer.md` | The clean run's design. It reports seeing nothing of the project. |
+| `3-clean-run-followup-question.md` | The follow-up put to the same clean session: how each file is organized, what questions it answers, and the rule for placing one finding. |
+| `3-clean-run-followup-answer.md` | Its answer, with six invented findings walked through the rule. |
+| `facts-size-by-commit.tsv` | The size and shape of `explorations/coordinator/FACTS.md` at each of its 613 commits, newest first. No content, only counts. |
+| `4-reduction-variables-report.md` | An Opus worker's check, with the project's skills, of one invented Fortress example in the follow-up answer (`s += a[i,j]` in a `for` loop). Added when the worker finished. |
