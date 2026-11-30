@@ -1,0 +1,3 @@
+# The program whose try ignores a pair-valued call links under the one library's selection.
+tests=XXXOneLibraryTryIgnorePair
+link

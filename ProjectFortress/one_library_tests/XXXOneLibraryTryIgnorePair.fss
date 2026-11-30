@@ -1,0 +1,22 @@
+(* Under the one library's selection, a try whose block ignores a pair-valued call and whose catch clause names DivisionByZero runs. *)
+component XXXOneLibraryTryIgnorePair
+export Executable
+
+divides(f: () -> (ZZ32, ZZ32)): Boolean =
+  try
+    ignore(f())
+    true
+  catch e
+    DivisionByZero => false
+  end
+
+run(): () = do
+  m: ZZ32 = 7
+  z: ZZ32 = 0
+  println("REACHED")
+  deny(divides(fn () => (m DIV z, m REM z)), "the pair's DIV by zero throws DivisionByZero")
+  assert(divides(fn () => (m DIV m, m REM m)), "the pair's DIV by 7 returns")
+  println("PASS")
+end
+
+end
