@@ -1,0 +1,27 @@
+(* An object expression in a trait's method may declare a var field, as an object may (object.tex, section "Object Expressions"). *)
+component ObjectExprVarFieldInTraitWalk
+export Executable
+
+trait Ctr
+  getter count(): ZZ32
+  bump(): ()
+end
+
+trait Maker
+  make(): Ctr =
+    object extends Ctr
+      var n: ZZ32 := 5
+      getter count(): ZZ32 = n
+      bump(): () = do n := n + 1 end
+    end
+end
+
+object M extends Maker end
+
+run(): () = do
+  c = M.make()
+  c.bump()
+  assert(c.count, 6, "the var field of an object expression in a trait's method")
+end
+
+end

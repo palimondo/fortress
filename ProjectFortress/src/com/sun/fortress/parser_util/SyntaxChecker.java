@@ -168,11 +168,14 @@ public final class SyntaxChecker extends NodeDepthFirstVisitor_void {
     }
 
     public void forObjectExpr(ObjectExpr that) {
+        boolean oldInTrait = inTrait;
         boolean oldInObject = inObject;
         boolean oldInBlock = inBlock;
+        inTrait = false;
         inObject = true;
         inBlock = false;
         super.forObjectExpr(that);
+        inTrait = oldInTrait;
         inObject = oldInObject;
         inBlock = oldInBlock;
     }
