@@ -168,3 +168,28 @@ What brings the pieces together is the rung's briefing, built by a planner, plus
 **Did the comparison give it its due?** No. It bears on rows 1, 3, 4, 7, 8 and 23.
 - Row 8 changes. The rung's brief has fixed parts, and "The script refuses at load a rung without its required fields". That is stronger than the design, with no length limit. I was also wrong that what to load is left to the worker: only the skill's parts are.
 - My closing section should say this: the project selects for each task, more exactly than the design. The price is a selector that holds the whole. That is the planner's 40K tokens and the coordinator's boot, which is the first of the two problems.
+
+## Row 5, 2026-11-30 16:26
+
+Row 5 should read "differs on purpose". I presented the missing status as a lack, and it is not one.
+
+**What the design's record holds.** "A title that states the decision as a sentence; status and date; the decision; the reason; rejected alternatives; the observable evidence that would reverse it; what it replaces." An agent reads it when "about to contradict a map line". An agent may also write one, "with status open".
+
+**What a POSITIONS entry holds.** "What the curator decided about the project, and why, in one or two sentences; where it applies; and what it requires of the work" (`record.md`, "What an entry is"). Only the curator's decisions enter: "A choice that a worker made and landed without the curator's word is a fact about the tree." The dictated words "go to the history, with their time". A worker reads one through `positions:WORDS`, "before you choose among ways to do something" (`records.md`).
+
+**How status is told apart.** By the file an item is in.
+- Open: the review queue, "the one home of each question that waits for the curator's word" (`coordinator` `SKILL.md`).
+- In force: being in POSITIONS. "An entry states the present ... It holds no plan and no status."
+- Replaced: the tool "copies the earlier line to the history".
+
+The reason given: the two files "hold the project only, since workers read them. They state the present". The project also has a fourth state that the design lacks: landed with a default, then asked.
+
+**What would reverse a decision.** One general rule stands in place of a test for each decision. "Evidence is new only if the decision did not use it. Your own view of the evidence that it used is not new evidence" (`fortress-repo` `SKILL.md`, "When to explore"). Such evidence goes to the curator as "a decision not taken" (`exploring.md`). This is a choice about who decides: "The curator settles every conflict and every question about a decision of the curator."
+
+**Evidence that a decision stood too long, or was contradicted.** I have none for want of a status or a reversal test. The failures on record are of provenance: on 8 November the coordinator "wrote its own proposal into the held list as his decision" (the reminder hook's header). The project answered with the history files, the mining workflow and that hook. The design has nothing like these.
+
+**Did I count something twice?** Yes. The entry's length is row 2's point, and who reads it is row 3's.
+
+**What I would write now.** "Differs on purpose. The file carries the status. Only the curator's decisions are records, in his meaning, with his words kept. That is stronger on provenance than the design." What remains different:
+- No decision names in advance the observable evidence that would reverse it. That suits a decision that rests on the team's texts. It matters most for an engineering bet such as the one library, which is row 22.
+- The rejected alternatives are in the review and the history, not in the entry.
