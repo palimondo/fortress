@@ -1,1 +1,1 @@
-{"agentType":"general-purpose","isBuiltIn":true,"description":"Compare experiment sample to sorting map","toolUseId":"toolu_019VVywQfgmbAoBgGCcm6B3P","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","pickedEffortModel":"claude-opus-5-5"}
+{"agentType":"general-purpose","isBuiltIn":true,"description":"Compare experiment sample to sorting map","toolUseId":"toolu_019VVywQfgmbAoBgGCcm6B3P","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","pickedEffortModel":"claude-opus-5-5","finished":true}
