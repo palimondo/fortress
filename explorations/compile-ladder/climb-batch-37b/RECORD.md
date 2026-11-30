@@ -237,7 +237,7 @@ Every point below is reversible and holds no push (`holdsPush` false, `cannotBeU
 
 ### The reserved points filed
 
-Each landed with its default, as landed, by the coordinator's rule for a reversible reserved point; none is consequential (no model line, no line of the library that microGPT calls), and each is listed for his review in `PLAN.md` beside the items of its rung (below).
+Each landed with its default, as landed, by the coordinator's rule for a reversible reserved point; none is consequential (no model line, no line of the library that microGPT calls), so none is an entry of `PLAN.md` of its own; N.reserved.1 is named in N.judge.1's entry (below; the review's correction).
 
 - W.reserved.1: the team's `tests/compoundArray.fss` at the base's text binds a 2x4 literal at `RR64[2,2]` in a block, which walk now refuses (row 1022's check, `ProjectFortress/src/com/sun/fortress/interpreter/evaluator/LHSEvaluator.java:205-217`); the skeptic's `OldCompoundArray`, rc=0 on the base and rc=1 on the head. The batch respells the declaration `RR64[2,4]` (`ProjectFortress/tests/compoundArray.fss:33`), its printed values unchanged. Default: as landed.
 - L.reserved.1: the team's `tests/NonValueOfValue.fss`, respelled at `:18`, is refused at load for its own check, 'O: non-value subtype of value type T' (`ProjectFortress/tests/NonValueOfValue.fss:21-22`; `NonValueOfValue.test:1`), where the base stopped at 'Variable f is not defined.' and the team's `XXX` test passed on any failure. Default: as landed.
@@ -249,12 +249,12 @@ Each was read against POSITIONS, FACTS, its ledger row, the batch record's forks
 
 | Items | Where | Entry, by its opening words |
 |---|---|---|
-| W.skeptic.1 | settled by P-180; on the list for the batch after, `PLAN.md`, "Phase 4. The switch-over", climb batch 37's line | "Climb batch 37b's gather adds to that list, each by what settles it": row 1163 |
+| W.skeptic.1 | "Off the path, parked", "Climb batch 37b, listed for his review" (the review's correction: fork W1 keeps the refusal by name, so P-180 alone does not settle it); row 1163 stays on the list for the batch after as the default | "W.skeptic.1 of climb batch 37b's rung W (row 1163)" |
 | N.worker.1, N.skeptic.2 (its first half) | settled by P-180 and fork X3; the same line | the same sentence: row 579's numeral half |
-| N.worker.2, N.skeptic.2 (its second half) | "Off the path, parked", "Climb batch 37b, listed for his review" | "N.worker.2 and N.skeptic.2 of climb batch 37b's rung N (row 881, closed by the batch)" |
+| N.worker.2, N.skeptic.2 (its second half) | already held (the review's correction): row 792, `CONTESTED`, with its route on record, `DivisionByZero` written into the listing by the next edit of the chapter, and `PLAN.md`'s entry under "Climb batch 20, listed for his review"; the gather's new entry, which said "No default on record", is taken out | "I.worker.1 and I.skeptic.1 of climb batch 20's rung I" |
 | N.judge.1, N.reserved.1 | the same group | "N.judge.1 of climb batch 37b's rung N, with N.reserved.1 (row 140, closed by the batch)" |
 | L.skeptic.1 | the same group | "L.skeptic.1 of climb batch 37b's rung L (row 1135, closed by the batch)" |
-| W.reserved.1, L.reserved.1 | the same group | "W.reserved.1 and L.reserved.1, the reserved points of rungs W and L" |
+| W.reserved.1, L.reserved.1 | not filed (the review's correction): neither is consequential, so each lands at its default and is named in the landing's one line, from "The reserved points filed" above (`coordinator/climb-batch-workflow.md`, "Reserved points."); the gather's entry is taken out | not filed |
 | N.skeptic.1 | settled by fork N1 (`coordinator/CLIMB-BATCH-37.md:504`), taken at its default on his go: its `DIVREM` and `DIVMOD` take "the bodies of their definitions in the operators chapter", which defines `m DIVMOD n` as the floor of m/n with `m MOD n` (`Specification/basic/operators/opr-overview.tex:139-140`) and raises `IntegerOverflow` only for a result that does not fit (`:155`); the skeptic's body computes that definition, where the section's step-1 body did not at a fixed width's edge. No work owed. | not filed |
 | L.worker.1, L.skeptic.2 | done in `7ae58b5efe`: no textual conflict arose in `suite-compiled.tsv`, since W does not edit it, and L's edit stands whole ("Conflicts", above) | not filed |
 | L.worker.2 | done in `c94f7cefc4`: the entry "The features not yet supported" was checked at the merge; U's and N's hunks lie at other entries and applied cleanly | not filed |
@@ -282,6 +282,8 @@ Each rung's "Revival change" section, both its parts word for word, from its rec
 ### Rung W, `rung-walk-evaluator-small-defects`: a postfix operator after a power, typecase tuple patterns by position, a block's array literal and its var, a tuple under asif, a bare ensures
 
 **The change.** The team's walk refused a postfix operator after an exponentiation, `n^2!` (`Evaluator.java` at `39d7718690`, `:974-977`); bound a `typecase` tuple pattern's names from the first element, skipping no type-only element (`:1535-1563`); bound a block's array literal at its own size, immutable (`LHSEvaluator.java` at `39d7718690`, `:204-206`); refused to take apart a tuple under `asif` (`BuildLetEnvironments.java:105-106` at `39d7718690`); and crashed on an `ensures` without `provided` (`DesugarerVisitor.java:1594-1598` at `39d7718690`). The tree now applies the operator to the power (`tests/PostfixAfterExponentiation.fss`), binds tuple patterns by position (`tests/TypecaseTypeOnlyElementWalk.fss`), refuses a block literal of another size and binds a `var` mutable (`tests/BlockArrayLiteralSize.fss`, `tests/ArrayLiteralLocalVar.fss`), takes the assumed tuple apart (`tests/AsIfTupleWalk.fss`), and checks a bare `ensures` (`tests/EnsuresWithoutProvidedWalk.fss`). Reason: `juxtameaning.tex:150-151` refuses only an exponentiation followed by a subscripting or an exponentiation; the compiled path runs `n^2!` and binds a typecase element by position; the top-level binding already checked a literal's size; `variables.tex`, "Local Variable Declarations", makes a `var` mutable; `functions.tex`'s grammar lets `provided` be omitted. The skill's sentence in `interpreter.md` that a block's `var` bound to an array literal is immutable no longer holds.
+
+(The review's note: walk still refuses a postfix operator after the exponentiation of a subscripted element, `a[1]^2!`, `Evaluator.java:1255-1259` on the merged tree, row 1163; only the operator after a plain power, `n^2!`, now applies.)
 
 **Provenance.** Rows 1006, 1068, 1065, 1022, 1024, 920 and 119; the defaults of fork W1 of `CLIMB-BATCH-37.md`, "Forks the batch takes"; climb batch 37b, rung W.
 
@@ -320,3 +322,18 @@ Provenance:
 - The team's interpreter library's `strToFloat` read a leading `-` as a digit and overflowed past nine digits; it reads a leading `-` or `+` and any mantissa (tests/StrToFloatWalk.fss). Reason: the measured -28.5 for "-1.5".
 
 **Provenance.** Ledger rows 456, 457, 881, 332 and 140; the batch's fork N1, its default ("so"); climb batch 37b, rung N.
+
+## The review's corrections
+
+Made by the merged-diff review, in its commit "Fold the review's corrections".
+
+- `PLAN.md`, "Climb batch 37b, listed for his review": the gather's entry for N.worker.2 and N.skeptic.2 taken out, since row 792 and the entry "I.worker.1 and I.skeptic.1 of climb batch 20's rung I" already hold the question with its default, `DivisionByZero` written into the integer chapter's listing; the entry for W.reserved.1 and L.reserved.1 taken out, since neither is consequential (`coordinator/climb-batch-workflow.md`, "Reserved points."); an entry for W.skeptic.1 added, since fork W1 (`coordinator/CLIMB-BATCH-37.md:501`) keeps the refusal at `Evaluator.java:1255-1259` by name, so P-180 alone does not settle it; row 1163 stays on the list for the batch after as its default.
+- The candidates of the gate's step 7 that failed (9 programs, each under both libraries, by the gate's verdicts), routed. Under the prelude each fails at a declaration the compiler's prelude lacks until the switch-over (`strToFloat`, `Array`, `Range`, `Char`, `Generator2`, `Thread`'s methods; row 82), or as under the one library. Under the one library:
+  - `EnsuresWithoutProvidedWalk`: 'Variable 'outcome' not found.', row 1162.
+  - `ExclusionRemainderRungH`: 'No such method Maybe[\ZZ32\].getDefault.' at `:89`, new row 1167; the numerals' array literal at `:93`, row 1151; 'Generator2[\ZZ32\] has no getter called p' at `:102`, an assertion that the specification refuses too, review-routed.1.
+  - `GenZZPerturbWalk`: `QuickCheck` refused by the checker, new row 1168 (row 1095 holds `Random`'s getters and has no room for a note).
+  - `NativeHelperFloatMixedWalk`: `flatConcat` at a string literal, a `String`, where `FlatString` is declared (`:54-57`), review-routed.2.
+  - `SpawnAbruptCompletionWalk`: 'Can't compile Spawn', row 82.
+  - `StrToFloatWalk`: 'AbstractMethodError ... CompactFullParScalarRange ... left()' at run time, row 1149, which names `strToFloat`.
+  - `TypecaseTupleArmMixedBinderWalk`: the clause `(first, ZZ32)` at an `Any` selector 'is unreachable', row 1064 (`CONTESTED`).
+  - `XXXPostfixAfterSubscriptPower` and the team's `compoundArray`: the numerals' array literal at a declared array type, row 1151.
