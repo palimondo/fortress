@@ -781,6 +781,8 @@ trait Integral[\I extends Integral[\I\]\] extends { StandardTotalOrder[\I\], Mul
     opr GCD(self,b:I):I
     opr LCM(self,b:I):I
     opr DIVIDES(self,b:I):Boolean = self =/= self.zero AND: (b MOD self) = self.zero
+    opr DIVREM(self,b:I):(I,I) = (self DIV b, self REM b)
+    opr DIVMOD(self,b:I):(I,I) = ((self - (self MOD b)) DIV b, self MOD b)
     opr CHOOSE(self,b:I):I
     opr BITAND(self,b:I):I
     opr BITOR(self,b:I):I

@@ -488,6 +488,8 @@ trait Integral[\I extends Integral[\I\]\] extends { StandardTotalOrder[\I\], Mul
     abstract opr GCD(self,b:I):I
     abstract opr LCM(self,b:I):I
     opr DIVIDES(self,b:I):Boolean
+    opr DIVREM(self,b:I):(I,I)
+    opr DIVMOD(self,b:I):(I,I)
     abstract opr CHOOSE(self,b:I):I
     abstract opr BITAND(self,b:I):I
     abstract opr BITOR(self,b:I):I

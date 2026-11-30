@@ -1,5 +1,5 @@
-(* DIVREM and DIVMOD on ZZ32 return the quotient and the remainder of the truncating and of the floor division, and throw DivisionByZero at a zero divisor; opr-overview.tex, section "Multiplication, Division, Modulo, and Remainder Operators". *)
-component XXXDivRemDivModWalk
+(* DIVREM and DIVMOD on ZZ32 return the quotient and the remainder of the truncating and of the floor division, and throw DivisionByZero at a zero divisor; opr-overview.tex, section "Multiplication, Division, Modulo, and Remainder Operators", and the examples of basic-integers.tex, section "Integers", opr DIVMOD. *)
+component DivRemDivModWalk
 export Executable
 
 dividesByZero(f: () -> (ZZ32, ZZ32)): Boolean =
@@ -9,6 +9,15 @@ dividesByZero(f: () -> (ZZ32, ZZ32)): Boolean =
   catch e
     DivisionByZero => true
   end
+
+table(a: ZZ32, b: ZZ32, tq: ZZ32, tr: ZZ32, fq: ZZ32, fr: ZZ32): () = do
+  (q, r) = a DIVREM b
+  assert(q, tq, "DIVREM's quotient of " a " and " b)
+  assert(r, tr, "DIVREM's remainder of " a " and " b)
+  (fq1, fr1) = a DIVMOD b
+  assert(fq1, fq, "DIVMOD's quotient of " a " and " b)
+  assert(fr1, fr, "DIVMOD's remainder of " a " and " b)
+end
 
 run():() = do
   m: ZZ32 = -7
@@ -20,6 +29,12 @@ run():() = do
   (fq, fr) = m DIVMOD two
   assert(fq, -4, "ZZ32 -7 DIVMOD 2 has the quotient -4; opr-overview.tex, section \"Multiplication, Division, Modulo, and Remainder Operators\"")
   assert(fr, 1, "ZZ32 -7 DIVMOD 2 has the remainder 1; opr-overview.tex, section \"Multiplication, Division, Modulo, and Remainder Operators\"")
+  p8: ZZ32 = 8
+  p3: ZZ32 = 3
+  table(p8, p3, 2, 2, 2, 2)
+  table(-p8, p3, -2, -2, -3, 1)
+  table(p8, -p3, -2, 2, -3, -1)
+  table(-p8, -p3, 2, -2, 2, -2)
   assert(dividesByZero(fn () => m DIVREM zero), "ZZ32 -7 DIVREM 0 throws DivisionByZero; opr-overview.tex, section \"Multiplication, Division, Modulo, and Remainder Operators\"")
   assert(dividesByZero(fn () => m DIVMOD zero), "ZZ32 -7 DIVMOD 0 throws DivisionByZero; opr-overview.tex, section \"Multiplication, Division, Modulo, and Remainder Operators\"")
 end
