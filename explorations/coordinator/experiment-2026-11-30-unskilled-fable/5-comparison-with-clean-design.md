@@ -8,33 +8,82 @@ Of the 25 rows: 1 same, 1 same but not enforced, 1 stronger, 20 partial, 2 oppos
 
 ## The 25 rows
 
-The rows are a list, not a table, so that they read on a phone. Each gives the verdict, where the counterpart lives, and the difference.
+The rows are the parts of the clean run's design (files 2 and 3 in this folder). Each row states the design's part first, then the verdict, then what this project has and where it differs. This section was rewritten after the curator found the first version unreadable: it gave the verdicts without saying what each row was. The findings are the worker's and are unchanged.
 
-1. **Partial.** `CLAUDE.md` and `fortress-repo`'s `SKILL.md` (every agent); the parts and `facts-extract.sh` (by need); the history files and the reports (detail). The archive is on `main` and is searched by default ("search the record", `index:`), and the coordinator loads the middle layer whole.
-2. **Partial.** `coordinator`, `references/record.md`, "What an entry is"; `records.md`, "The gap ledger". The only limits are for one entry (600 characters, "a check, not a cap") and one ledger row (1,200). No file and no whole has one. 311 of 348 FACTS entries pass 600, and the median is 1,198, twice the check.
-3. **Partial.** `CLAUDE.md`; `fortress-repo`'s `SKILL.md`. Every agent gets the goal, how a program runs and where each part is. It does not get the state of each area, what microGPT still needs, or the decisions in a line each. Those are in PLAN, the boot note and POSITIONS, which only the coordinator reads.
-4. **Partial.** `fortress-repo`'s `interpreter.md`, `compiler.md`, `library.md` and `specification.md`; FACTS's seven sections; the ledger's fifteen. One area's knowledge is in three files with no fixed sections. The citing is stronger than the design's: an entry names its test and its report section.
-5. **Partial.** `POSITIONS.md`, 107 entries, one line each; `POSITIONS-history.md`. An entry gives the decision, why, and what it requires, at about 1.1K characters. By rule it holds no status. What would reverse a decision is written only for a change of the specification (Appendix I, `decision-record.md`).
-6. **Stronger.** `tests-writing.md`, "How `XXX` works"; the gap ledger; `ledger.py landing-check`. The harness turns an `XXX` test red when its defect is fixed, and the landing check ties tests, rows and commits. But closed rows stay: 523 of 1,171, in a file of 888K characters.
-7. **Partial.** `fortress-repo`'s `SKILL.md`, "The parts"; `coordinator`'s `SKILL.md`, "The boot". A worker on walk loads about 150K characters of skill, near 38K tokens, the design's upper end. The coordinator's light boot is about 330K characters by my count, and the full boot 590K tokens.
-8. **Partial.** `references/delegating.md`, "What a brief holds"; the rung sections of `CLIMB-BATCH-<N>.md`. The rules say what a brief holds and withholds. It has no fixed parts and no length limit, and what to load is left to the worker on purpose.
-9. **Partial.** `references/batch.md` (a rung has its own worker, worktree and `wip/` branch); `SKILL.md`, "The boot". Workers match. The coordinating session is the reverse: one long session, compacted, with a boot after each compaction that a hook checks. No agent has a token stop.
-10. **Opposite.** `records.md`, "What every report holds" and "Writing to the record"; `explorations/compile-ladder/`. The report is a file in the tree and the home of the detail: a FACTS entry points to its report section. 213 rung folders and 56 batch folders are kept, 48 MB.
-11. **Same, not enforced.** `record.py check --base`, run before every commit (`record.md`, "Reading and writing"); `ledger.py`. The script lists the entries over 600 and exits 0; its source says "reported, never refused". Only the ledger's tool refuses. No git hook checks a size.
-12. **Partial.** `fortress-repo`'s `SKILL.md`, "Rules for every task"; `tests-writing.md`, "How a defect is recorded"; `committing.md`. The test comes first, as in the design. The comment at the code is ruled out ("not in source comments"). The prose is added to the test, not written only where no test can hold the fact.
-13. **Opposite.** `record.md`, "A consolidation"; `records.md`, "The gap ledger"; the history files. A pass runs at each landing, but its dispositions are keep, reword, reorganize and investigate. None deletes. A fixed row is marked `FIXED` and kept, numbers are permanent, and the history is in the tree.
-14. **Partial.** `records.md`, "POSITIONS and FACTS"; `record.py set`. The wrong entry is rewritten in place and carries no "corrected" note, as in the design. The tool copies the old line and its provenance to the history file in the same commit, on purpose.
-15. **Partial.** `INDEX.md`, 718 lines; `record.md`, "A consolidation"; the branch `transcripts-blinded`. The index exists, at about 560 characters a line. The distilling is repeated, not done once, and only the transcripts have left `main`.
-16. **Partial.** `SKILL.md`, "Fortress as a language"; `references/revival-changes.md`, kept by the orientation workflow. This is the nearest match to the Fortress card. It is about 10K tokens against 6K. It cites P entries and ledger rows, not one test for each point. It mixes the language's rules with this tree's departures, which the card excludes.
-17. **Partial.** `references/library.md`, "Designing a change". The habit is a rule: "study how the library already does the same kind of thing". No index by construct exists, and some of the team's tests and examples are marked "do not copy".
-18. **Partial.** The `doc:` and `map:` queries of `facts-extract.sh`; `map/spec-to-implementation.md`; `research/extracts/`. The specification is read by heading with a tool, and ten extracts of papers and talks are written by hand. Nothing is generated, and the library has no index of declarations.
-19. **Partial.** `SKILL.md`, "Rules for every task"; `tests-writing.md`, "The order". Running before reporting is stronger here: test first, seen to fail, seen to pass, through the harness. The second half is the reverse on purpose: walk has no static types, and the reference is the specification and the curator's decisions, never walk's output.
-20. **Partial.** `references/batch.md`, "The roles" and "The landing", step 3. A skeptic checks every rung "against the library's way", among other checks, and fixes. No agent reviews idiom only, and a changed model line goes to the curator.
-21. **Partial.** `coordinator`'s `SKILL.md`, "The curator's role and decisions", "An ask" and "Pages"; the gate's `summary.txt`; the revival page. The curator gets one line for each landed decision, one ask at a time, and a gate table by suite. There is no reading target and no weekly page. The curator decides only consequential decisions; the rest land with a default and wait in the review queue, now 384K characters.
-22. **Partial.** POSITIONS P-37; `batch.md`, "The checker count and the distance"; the ladder in `plan-38/probes/ladder.md`. The decision has measures, reported at each gate, and since 30 November the ladder: 8 of 53 programs run compiled. No test that would reverse it is written.
-23. **Partial.** `records.md`, "What every report holds"; `tests-writing.md`, "How a defect is recorded"; `record.md`, the six questions; `coordinator`'s `SKILL.md`, the sorting of findings. The rules route a finding, but in four files and two roles, and to several homes at once. "Write nothing" is not an outcome, and only a ledger row can be full.
-24. **Partial.** `record.md`, "A consolidation" (its quiz); the orientation workflow's regression quiz; cold reads; `batch.md`, "The landing", step 3. These test a rewrite of a text or one batch. Nothing tests the arrangement, and `analysis.md` says: "Design no elaborate evaluation."
-25. **Same.** `cloud-container`, `references/machine.md`; `session.md`, "Long commands". A Workflow run starts two agents at a time. A worker beside a batch runs one JVM command at a time and waits for 6 GB free. This is the tool's limit and a memory check, not a stated limit.
+**1. Knowledge in three layers: a small one that every agent loads, a second fetched by area, and an archive that is not searched by default.** *Partial.*
+The first two exist: `CLAUDE.md` and the `fortress-repo` skill's main file for every agent, then the skill's parts and `facts-extract.sh` by need. The third differs: the history files and the reports are on `main` and are searched by default, and the coordinator loads the middle layer whole.
+
+**2. A stated size limit on each knowledge file and on the whole.** *Partial.*
+There is a limit for one entry (600 characters, called "a check, not a cap") and for one ledger row (1,200), in `coordinator/references/record.md` and `records.md`. No file and no whole has one. 311 of 348 FACTS entries are over 600, and the median is 1,198.
+
+**3. One short project map that every agent loads: the goal, what microGPT still needs, each area's state, each decision in a line, and which directory belongs to which area.** *Partial.*
+Every agent gets the goal, how a program runs and where each part is, from `CLAUDE.md` and the `fortress-repo` skill. It does not get where the project stands: each area's state, what microGPT still needs, the decisions in a line each. Those are in PLAN, the boot note and POSITIONS, which only the coordinator reads.
+
+**4. Notes divided by area of the system, each with fixed sections, each line citing a file or a test.** *Partial.*
+The areas exist: the skill's `interpreter.md`, `compiler.md`, `library.md` and `specification.md`, FACTS's seven sections, and the ledger's fifteen. But one area's knowledge is spread over those three places, with no fixed sections. The citing is stronger than the design's: an entry names its test and its report section.
+
+**5. One short record for each decision, saying what evidence would reverse it and whether it is open, in force or replaced.** *Partial.*
+`POSITIONS.md` has 107 entries, one line each of about 1,100 characters, giving the decision, why, and what it requires, with `POSITIONS-history.md` beside it. By rule an entry holds no status. What would reverse a decision is written only for a change of the specification (Appendix I, `decision-record.md`).
+
+**6. A machine-readable list of the tests expected to fail, each with its cause, consulted when a test fails.** *Stronger.*
+The `XXX` tests, the gap ledger and `ledger.py landing-check`. The harness turns an `XXX` test red when its defect is fixed, and the landing check ties tests, rows and commits together. The design has neither. One thing the design does and this project does not: closed rows leave. 523 of 1,171 rows are closed and kept, in a file of 888K characters.
+
+**7. An agent starts with 25,000 to 40,000 tokens in its context.** *Partial.*
+A worker on walk loads about 38K tokens of skill, the design's upper end. The coordinator is far above that: its light boot is about 330K characters by the worker's count, and the full boot 590K tokens.
+
+**8. A task brief with fixed parts and a length limit: the goal, the test that shows it done, what to load, what is out of scope, when to stop.** *Partial.*
+`delegating.md`, "What a brief holds", and the rung sections of `CLIMB-BATCH-<N>.md` say what a brief holds and withholds. A brief has no fixed parts and no length limit, and what to load is left to the worker on purpose.
+
+**9. One task for each session, worktree and branch; a session stops near 250,000 tokens and hands over instead of being compacted.** *Partial.*
+Workers match: a rung has its own worker, worktree and `wip/` branch (`batch.md`). The coordinating session is the reverse: one long session, compacted, with a boot after each compaction that a hook checks. No agent has a token stop.
+
+**10. A short session report that is not kept in the tree: its findings go to their homes and the report is dropped.** *Opposite.*
+The report is a file in the tree and the home of the detail: a FACTS entry points to its report section (`records.md`, "What every report holds" and "Writing to the record"). 213 rung folders and 56 batch folders are kept under `explorations/compile-ladder/`, 48 MB.
+
+**11. Size limits checked by a script at each commit, which refuses a file over its limit.** *Same, not enforced.*
+`record.py check --base` runs before every commit. It lists the entries over 600 and exits 0; its source says "reported, never refused". Only the ledger's tool refuses. No git hook checks a size.
+
+**12. An order of preference for where a fact lives: a test, then a comment at the code, then an area note, then the map.** *Partial.*
+The test comes first here too (`tests-writing.md`, "How a defect is recorded"). A comment at the code is ruled out ("not in source comments"). And the prose is written as well as the test, not only where no test can hold the fact.
+
+**13. A regular recheck that deletes what no longer holds; a solved problem is deleted, not marked solved; git history is the only archive.** *Opposite.*
+A consolidation pass runs at each landing, but its outcomes are keep, reword, reorganize and investigate. None deletes. A fixed ledger row is marked `FIXED` and kept, row numbers are permanent, and the history is in the tree.
+
+**14. A correction replaces the wrong entry in the same commit and leaves no trail of the old belief.** *Partial.*
+The wrong entry is rewritten in place and carries no "corrected" note, as in the design. But `record.py set` copies the old line and its provenance to the history file in the same commit, on purpose.
+
+**15. The old material distilled once, checked against the code, then moved off the main branch, leaving an index with one line for each file.** *Partial.*
+The index exists: `INDEX.md`, 718 lines at about 560 characters a line. The distilling is repeated at each consolidation, not done once. Only the transcripts have left `main`, for the branch `transcripts-blinded`.
+
+**16. A short card of Fortress mistakes, each with a wrong form, a right form and a test that keeps it true.** *Partial.*
+The nearest match is the skill's "Fortress as a language" and `revival-changes.md`, kept by the orientation workflow. It is about 10K tokens against the card's 6K. It cites P entries and ledger rows, not one test for each point. It mixes the language's rules with this tree's departures, which the card would leave out.
+
+**17. An index of the original team's code by language construct, to copy from before writing Fortress.** *Partial.*
+The habit is a rule in `library.md`, "Designing a change": "study how the library already does the same kind of thing". No index by construct exists, and some of the team's tests and examples are marked "do not copy".
+
+**18. Generated indexes: the library's declarations, the specification by section, the papers as text with summaries.** *Partial.*
+The `doc:` and `map:` queries of `facts-extract.sh`, `map/spec-to-implementation.md` and `research/extracts/`. The specification is read by heading with a tool, and ten extracts of papers and talks were written by hand. Nothing is generated, and the library has no index of declarations.
+
+**19. Every Fortress program is type checked and run in the interpreter before it is reported, and the interpreter's output is the reference for compiled output.** *Partial.*
+The first half is stronger here: test first, seen to fail, seen to pass, through the harness. The second half is the reverse on purpose: walk has no static types, and the reference is the specification and the curator's decisions, never walk's output.
+
+**20. A second agent that reviews Fortress code for idiom only.** *Partial.*
+A skeptic checks every rung "against the library's way", among other checks, and fixes (`batch.md`, "The roles" and "The landing", step 3). No agent reviews idiom only, and a changed model line goes to the curator.
+
+**21. What the human reads: a short report and a table of the tests that changed for each landed task, one page a week, a daily reading target. The human decides the order of tasks, every decision and every change to the map.** *Partial.*
+The curator gets one line for each landed decision, one ask at a time, and a gate table by suite. There is no reading target and no weekly page. The curator decides only consequential decisions; the rest land with a default and wait in the review queue, now 384K characters.
+
+**22. The library decision (the full library with the compiler, or a ported subset) carries a written test that would reverse it, tracked weekly.** *Partial.*
+P-37 has measures, reported at each gate, and since 30 November the ladder in `plan-38/probes/ladder.md`: 8 of 53 programs run compiled. No test that would reverse the decision is written.
+
+**23. One procedure for placing a finding: ordered yes-or-no questions that end in exactly one home, or in "write nothing".** *Partial.*
+The rules route a finding, but they are in four files and two roles, and they send it to several homes at once. "Write nothing" is not an outcome, and only a ledger row can be full.
+
+**24. A way to measure whether the organization itself works: a quiz of known answers, seeded trap tasks, paired real tasks.** *Partial.*
+Quizzes and cold reads exist (`record.md`, "A consolidation"; the orientation workflow), but they test a rewrite of one text or one batch. Nothing tests the arrangement, and `analysis.md` says: "Design no elaborate evaluation."
+
+**25. A limit on how many agents build and test at once.** *Same.*
+A Workflow run starts two agents at a time. A worker beside a batch runs one JVM command at a time and waits for 6 GB free. This is the tool's limit and a memory check, not a stated limit.
 
 ## Notes on the rows
 
