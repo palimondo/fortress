@@ -2,47 +2,16 @@
 
 # Boot note
 
-**State at 10:49 UTC on 2026-11-30** (11:49 his time). Written whole because he asked about a compaction. Nothing runs. No check-in is armed. Everything is pushed (`714d3fd50c` and this note's commit). The session's process last started at 05:15 UTC, so the platform's next stop comes at about 18:13 UTC.
+**State at 11:24 UTC on 2026-11-30** (12:24 his time). Nothing runs. No check-in is armed. Everything is pushed. The session's process last started at 05:15 UTC, so the platform's next stop comes at about 18:13 UTC. Boot by the `coordinator` skill's section "The boot", every step.
 
-## How to boot
+## His experiment, and the last chance
 
-He may compact the session and say not to load the skills. His words at about 10:45 UTC: "I think I want to try booting you without the skills. Is that an option? Can I get a pure Fable 5.2 without any skills loaded on the next run? Can I just like compact you and tell you not to load anything?"
+At about 11:20 UTC he said: "I just want to talk to raw Fable 5.2 to see whether my skills and all the craft we load at the start is making you dumb as shit. So I would prefer if you kept the boot note regular. Maybe you can leave yourself a note that I'm doing this experiment, but this is the last chance I'm giving Fable 5.2 as a coordinator."
 
-- If his message says not to load the skills, do not load them. His word replaces the boot that the compaction hook and `CLAUDE.md` ask for. Then this note is the whole boot: read it, read `explorations/coordinator/HELD.md`'s first section, and say that you did. Read nothing else until the work needs it.
-- If he says nothing about it, boot as the hook says.
-- He may use `/clear` in place of a compaction, so that the app puts no cut copies of the skills back. Then nothing of the conversation is carried over, and `CLAUDE.md` still asks for the skills: his first message decides. After a `/clear` the transcript goes on in a new file with a new ID. The transcript up to then is `/root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d.jsonl`, with its agents in the folder of the same name, and the scratchpad named at the end of this note keeps its files. The transcript backup copies every session's file and does not depend on the ID.
-
-## The rules that hold with or without the skills
-
-**Talking to him**
-- He reads on a phone, often by listening. Plain short sentences. Lists, never tables. One question to him in a message, in chat, never with the AskUserQuestion tool.
-- Say the concrete thing: the program, the error message, the line, the number. He called a list of labels "a summary of a summary" with "no real meaning". Define each term where it is used.
-- Read the clock, in a call of its own, before writing any time. Give UTC and his time (UTC+1).
-- When he is right, say so and do the thing. No defence, no closing offer.
-
-**Before any claim to him**
-- Before saying that something is unknown, not measured, new or next: search the record and cite the file. `explorations/coordinator/tools/facts-extract.sh 'index:WORDS'` finds notes, `'F-87'` and `'P-48'` print entries, `'ledger:N'` a ledger row, `'ledger-find:WORDS'` rows by words.
-- When he remembers a thing differently from the record or from you: take neither side, have a Sonnet scout fetch the exact words from the transcript and the commits, then report them. He was right each time on 2026-11-30.
-- Read a source before you defend what a report says about it.
-
-**Doing what he says**
-- Do what he ordered and nothing more. On 2026-11-30 he said "remove the fix", and the coordinator put a second fix in its place.
-- Code that the team wrote on purpose is not a defect. Before a row of the gap ledger is fixed, ask whether the team meant the behaviour.
-- A batch starts only on his explicit go. A probe or an Opus worker may start without it, but not now: see "Where the talk with him stands".
-- A change to a tool of the record, or to a skill's rule on how he and the coordinator work, needs his yes to its exact words.
-
-**Workers**
-- Opus writes every report and every text of the record. Sonnet only fetches exact words. A Fable worker needs his go, except the review of a batch record.
-- A brief gives the problem, the question, what the answer is for and where the sources are. It does not give the expected answer.
-- A report for him: no marks in parentheses after statements, no file and line inside sentences, sources in a list at the end of each section.
-- An Agent-tool worker keeps each wait under 240 seconds.
-
-**Commits and pushes** (read `.claude/skills/fortress-repo/references/committing.md` before the first commit; it is 50 lines)
-- Commit by named paths only: `git add -- PATHS` for a new file, then `git commit -m MSG -- PATHS`.
-- End each message with exactly these two lines, with no model name: `Co-Authored-By: Claude <noreply@anthropic.com>` and `Claude-Session: https://claude.ai/code/session_01AmiXNpJxQ6TBwec4vJZHDB`.
-- Check `git log origin/main..main`, then push with exactly `git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable`, alone in its call, with no pipe.
-- Never delete a branch on GitHub, never ask him about one, create and push no new branch.
-- The permission check still refuses some workers' pushes, with the allow rule of `c455506e49` in place. When a worker reports that, check `git log origin/main..main` and push. Why the rule does not cover workers is not found yet, and he is owed the answer.
+- He runs `/clear` and talks to Fable 5.2 with no skill loaded and no boot. That conversation is his experiment. It is not a coordinating session, and this note is not for it.
+- If you read this note, he has asked for a regular boot after the experiment. Boot regularly. Ask him nothing about the experiment; he tells you what he found if he wants to.
+- A `/clear` gives the conversation a new ID and a new transcript file. The coordinating session's transcript up to the clear is `/root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d.jsonl`, with its agents in the folder of the same name. The experiment's conversation is another file beside it. The cloud session, its container, the commit footer and the push command do not change. The transcript backup copies every conversation's file.
+- "The last chance" is about what the section "What went wrong on 2026-11-30" lists. Read it before your first reply to him.
 
 ## Where the work stands
 
@@ -74,7 +43,7 @@ What he has been told, and what he answered:
 2. **One change to his approved order.** His decisions put the move of the compiler's 1,907 tests and the deletion of the prelude before "microGPT compiles", and bring the array questions back only after them. The coordinator recommends to do them after microGPT compiles, since microGPT does not depend on them. Explained twice; no answer yet. It needs his word.
 3. **The landing workflow.** His words: "I agree you need to restore the record landing workflow to one workflow that works." So the cut into two runs comes out, and merge, split and the other approved items stay. Not started. With it goes the catch-up of the worker skill for the landings of climb batches 36b, 37 and 37b, which the coordinator proposed and he has not answered in his own words. How the cut came about is in the held list under 2026-11-30, 09:17.
 4. **His ruling on the native arrays** has no entry in POSITIONS yet. The coordinator's draft, shown to him twice with no answer: "**The native arrays' subscript is unchecked, as the team wrote it.** `PrimitiveArray`, `PrimImmutableArray` and `PrimImmutableRR64Array` read and write by `get` and `put` with no bounds check. They are the store under every other array, and the arrays' speed rests on them. The library's other arrays check an index before it reaches them, so an index out of bounds there shows a fault elsewhere, and the JVM's own exception reports it. No check is added to them, in the library or in their store." One fact he was told and has not answered: `array[\String\](2)` hands a program the native array itself, so a program's own bad index ends with the Java exception, in the team's tree too.
-5. **Owed to him:** why the allow rule does not stop the refusals of workers' pushes.
+5. **The refused pushes of workers, found.** The allow rule matches only the bare push command, and workers added `; echo rc=$?` or a pipe, because the worker skill said that a refusal shows "as a non-zero exit". At his word that sentence is struck from the committing part (`d4a0405705`), and nothing was added. If a worker that runs the bare command is still refused, the rule does not reach workers: tell him.
 
 ## What went wrong on 2026-11-30, so that it is not repeated
 
@@ -82,6 +51,10 @@ What he has been told, and what he answered:
 - It widened his words. "Skip the skill updates" for the consolidation's runs became "the landing leaves out the skill's update", and then a change to the landing workflow that it told him was his.
 - It chose the rows of a fix batch by how small the fix was, not by what the fix buys for the goal.
 - It defended a fix against him before it had read the row that the fix was for.
+- It did more than he ordered. He said "remove the fix", and it put a second fix in its place.
+- It took code that the team wrote on purpose for a defect, and no stage of the batch asked whether the team meant the behaviour.
+- It wrote him lists of labels. His words: "You are hiding behind a summary of a summary, and you are communicating no real meaning." Say the concrete thing: the program, the error message, the line, the number.
+- It made small things heavy: a numbered ask for a one-line ledger correction, and a longer skill passage where one sentence had to be struck.
 
 ## Also open, each with its home
 
