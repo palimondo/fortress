@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 # spend.py <since-epoch> <file-or-dir>...: tokens written (input + cache creation) and read, per transcript, deduplicated by message id
-# the coordinating session's own transcript (fe616d40) is left out; agents: <session-dir>/subagents/*.jsonl or a task output file; claude -p runs: the project directory
+# the coordinating session's own transcripts (fe616d40, and the current conversation by CLAUDE_CODE_SESSION_ID, which changes at a /clear) are left out; agents: <session-dir>/subagents/*.jsonl or a task output file; claude -p runs: the project directory
 import json, os, sys, glob
 since=float(sys.argv[1]); files=[]
+OWN=("fe616d40", os.environ.get("CLAUDE_CODE_SESSION_ID") or "fe616d40")
 for a in sys.argv[2:]:
     files += [a] if os.path.isfile(a) else glob.glob(os.path.join(a,'*.jsonl'))
 tw=tr=0; n=0
 for f in sorted(set(files)):
-    if os.path.getmtime(f) < since or os.path.basename(f).startswith("fe616d40"): continue
+    if os.path.getmtime(f) < since or os.path.basename(f).startswith(OWN): continue
     seen={}; 
     for line in open(f, errors='replace'):
         try: r=json.loads(line)

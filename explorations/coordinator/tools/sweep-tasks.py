@@ -18,7 +18,8 @@ deletion does, so that new ids do not repeat old ones.
 """
 import argparse, collections, glob, json, os, sys
 
-SESSION = 'fe616d40-a9c6-56d7-9da1-7168a172765d'
+# The conversation's ID: it changes at a /clear, so it is read from the environment; the constant is the session's first conversation.
+SESSION = os.environ.get('CLAUDE_CODE_SESSION_ID') or 'fe616d40-a9c6-56d7-9da1-7168a172765d'
 
 
 def main():
