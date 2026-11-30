@@ -28,10 +28,13 @@ tests/BuiltinBound.fss	prelude
 tests/CharAsStringSupplementaryWalk.fss	one
 tests/CharCodePointOutOfRangeWalk.fss	one
 tests/CharExprStringReadBack.fss	one
+tests/CharLiteralShortName.fss	one
+tests/CharLiteralSupplementary.fss	one
 tests/ChooseHelperWalk.fss	prelude
 tests/ChooseHelperZZ64Walk.fss	one
 tests/ChooseZZ32Walk.fss	prelude
 tests/ChooseZZ64Walk.fss	one
+tests/ChooseZZOutOfRangeWalk.fss	one
 tests/CoercionBindRungC.fss	one
 tests/CoercionGenericFnRungC.fss	one
 tests/CoercionGenericTraitRungC.fss	prelude
@@ -45,6 +48,7 @@ tests/ComprisesEligibleExtenders.fss	one
 tests/ComprisesMeetViaExclusion.fss	prelude
 tests/ComprisesMeetWalk.fss	prelude
 tests/ConcatAnyOnLeftWalk.fss	one
+tests/ConcatenateCharSupplementaryWalk.fss	one
 tests/ConditionalOpTruncation.fss	prelude
 tests/DispatchCrossingMeetWalk.fss	prelude
 tests/DispatchDeclaredDomain.fss	prelude
