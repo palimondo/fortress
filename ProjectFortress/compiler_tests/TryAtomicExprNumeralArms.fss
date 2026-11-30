@@ -1,4 +1,4 @@
-(* A tryatomic expression over an if whose arms are numerals has its body's value at a declared return type: the checker accepts it. *)
+(* A tryatomic expression over an if whose arms are numerals has its body's value at a declared return type, and over an if whose arms are tuples of numerals the numerals' defaults at names without declared types: the checker accepts both. *)
 component TryAtomicExprNumeralArms
 export Executable
 
@@ -8,6 +8,9 @@ pick(): ZZ32 = tryatomic if g > 0 then 1 else 0 end
 
 run(): () = do
   assert(pick(), 1, "numeral arms of a tryatomic if")
+  (a, b) = tryatomic if g > 0 then (1, 2) else (3, 4) end
+  c: ZZ32 = a
+  assert(c + b, 3, "tuple arms of a tryatomic if at their defaults")
   println("PASS")
 end
 

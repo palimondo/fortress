@@ -1404,6 +1404,10 @@ trait Functionals { self: STypeChecker with Common =>
         tupleJoin(es.last).flatMap(l => typed(l).map(ty => SBlock(SExprInfo(sp, p, Some(ty)), loc, at, wd, es.init :+ l)))
       case SDo(SExprInfo(sp, p, _), List(front)) =>
         block(front).flatMap(f => typed(f).map(ty => SDo(SExprInfo(sp, p, Some(ty)), List(f))))
+      case SAtomicExpr(SExprInfo(sp, p, _), body) =>
+        tupleJoin(body).flatMap(b => typed(b).map(ty => SAtomicExpr(SExprInfo(sp, p, Some(ty)), b)))
+      case STryAtomicExpr(SExprInfo(sp, p, _), body) =>
+        tupleJoin(body).flatMap(b => typed(b).map(ty => STryAtomicExpr(SExprInfo(sp, p, Some(ty)), b)))
       // a block's last element after a local declaration is the declaration's body
       case SLocalVarDecl(SExprInfo(sp, p, _), body, lhs, rhs) if !body.getExprs.isEmpty =>
         block(body).flatMap(b => typed(b).map(ty => SLocalVarDecl(SExprInfo(sp, p, Some(ty)), b, lhs, rhs)))
