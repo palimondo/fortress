@@ -1,4 +1,4 @@
-component XXXPostfixAfterExponentiation
+component PostfixAfterExponentiation
 export Executable
 
 (* A postfix operator after an exponentiation applies to the power, under walk: juxtameaning.tex, section "Juxtaposition". *)

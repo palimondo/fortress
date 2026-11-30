@@ -919,15 +919,6 @@ public class Evaluator extends EvaluatorBase<FValue> {
     //        return getOp(op);
     //    }
 
-    private boolean isExponentiation(OpExpr expr) {
-        FunctionalRef ref = expr.getOp();
-
-        IdOrOp name = ref.getOriginalName();
-        if (!(name instanceof Op)) return false;
-        else return (((Op) name).getText().equals("^") || OprUtil.isPostfix((Op) name));
-    }
-
-
     // This method is not necessary in the long run. These nodes will
     // be removed by the static end. For now, since we are not
     // correctly rebuilding the AST in all cases, some are getting
@@ -963,18 +954,12 @@ public class Evaluator extends EvaluatorBase<FValue> {
         if (op instanceof Op && OprUtil.isPostfix((Op) op) && args.size() == 1) {
             // It is a static error if a function argument is immediately followed
             // by a non-expression element.  For example, f(x)!
-            // It is a static error if an exponentiation is immediately followed
-            // by a non-expression element.  For example, a^b!
             // An operand that stands in parentheses is one expression element,
             // whatever it holds: (f(x))!, (a^b)! and (f(x))^T are operator
             // applications to its value.
             Expr arg = args.get(0);
             if (NodeUtil.isParenthesized(arg)) {
                 vargs = evalExprListParallel(args);
-            } else if (arg instanceof OpExpr && isExponentiation((OpExpr) arg)) { // a^b!
-                vargs = error(arg,
-                              "Syntax Error: an exponentiation should not be " +
-                              "immediately followed by a non-expression " + "element.");
             } else if (arg instanceof Juxt && ((Juxt) arg).isTight()) { // f(x)!
                 vargs = Useful.list(forTightJuxt((Juxt) arg, true));
             } else if (arg instanceof MathPrimary) { // f(x)^y! y[a](x)!
