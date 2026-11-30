@@ -10,14 +10,14 @@ Marks: **checked**, I read it at its source; **shown**, a file in `evidence/` sh
 - The rung that moved the arrays onto a new store filed the row on 2026-11-08. It compared the subscript with a vector's and wrote its own fix into the row (checked).
 - Every later stage took that fix as its task. No rule asks whether the team meant a behaviour (checked), and no brief did (shown).
 - On 2026-11-23 the review queue's triage settled the row's item with "P-180 answers it: ... the row's own fix" (checked).
-- On 2026-11-30 the coordinator changed its answer four times: the team's design (04:38), keep the fix (05:08), the fix stays (05:16), the revival broke it, so repair the store (05:19). It first read the row at 05:16 (checked).
+- On 2026-11-30 the coordinator held two positions, each twice: replace the fix by a conversion of the JVM's error, at the helper (04:38) or the store (05:19); keep the fix (05:08, 05:16). It never said the raw exception is no defect. It first read the row at 05:16 (checked).
 - In the running run 2, row 1006 needs the curator's word: its fix deletes a refusal that a team comment states as a rule (checked).
 
 ## 2. What happened, in order
 
 - 2026-11-08 07:37, `a6c884cd80`, climb batch 28, rung A: the arrays' elements move into a Java-backed store (the store), in place of walk's glue classes (walk's Java classes for the native objects). Its brief kept the team's subscript lines (`CLIMB-BATCH-28.md:561`) and asked for a test "subscripted out of bounds" (`:570`) (checked).
 - The same commit files row 932: an out-of-bounds subscript "ends the run with a raw `java.lang.ArrayIndexOutOfBoundsException`, which no catch sees ..., where a vector's subscript raises `FailCalled`". Its notes call `get` "the api's unchecked indexing", say "At 157323e5 the immutable array's glue checked the index" (the glue sentence), and end "Fix: subscript through `offset(i)`" (checked, ledger line 756 at `a6c884cd80`).
-- 08:48: the batch's points reach the coordinator (checked, line 2728). Its plan asks "Subscript through `offset(i)` in a later rung, or restore a located error in `ArrayOps` now? Default: as landed" (checked, `PLAN-history.md:2116`).
+- 08:48: the batch's points reach the coordinator (checked, line 2728); its plan asks only where to repair (checked, `PLAN-history.md:2116`).
 - 2026-11-23 08:48: P-180, a defect is fixed as the work goes. 11:50: the queue's triage settles item 417, row 932's, by P-180 (checked, `14fc69873f`, `review-queue.md:890`).
 - 2026-11-29 17:11: the curator's go for "low-hanging fruit" (shown). 17:27: the triage classes row 932 `small` (checked, `plan-37/triage/slice-5.md:72`). 18:33: the Fable check, the review of the batch record before launch, finds "No decision" (checked, `climb-batch-37-review.md:28`).
 - 2026-11-30 00:30: rung A's worker edits the lines; 02:02: `b465ba04a` lands; 02:10: the row closes (checked). 04:00: the post-batch review calls it "not consequential" (checked, `batch-37-review.md:111`).
@@ -52,16 +52,15 @@ Why (inference): each brief asked whether a fix was small and needed no decision
 
 ## 5. The coordinator on 2026-11-30
 
-- 04:24:10: it called the fix a gain, "the same bounds check as a vector's", without having read the row (checked, line 38511).
+- 04:24:10: it told the curator the fix was a gain, without having read the row (checked, line 38511).
 - 04:38:09: its brief for the bounds review (`explorations/reviews/native-array-bounds-check-2026-11-30.md`) said the team "wrote the unchecked subscript explicitly" and asked for its intent. It also asked for "the ways to get the right error", which assumes the raw exception is wrong, and gave no row text (checked, line 38622). The reviewer never read the row's text (shown).
-- 04:38:31: it told the curator "The team wrote the native array's subscript without a check, on purpose", before any evidence. It promised "one ask: take the fix back, or replace it", expecting a way that keeps the team's lines (checked, line 38631).
-- 05:05:31: the compaction. Its summary kept the promise and the expected way (checked, line 38755). It lost nothing that the evidence shows.
-- Then the review: "keep `b465ba04a` as landed". It read the team's 2011 commit that made all three native objects unchecked as no sign of intent, since it "says nothing of bounds or speed" (checked, line 38796).
-- 05:08:01: the ask, recommending option 1, "Keep the fix"; the team's lines, option 3, "brings a defect back" (checked, line 38906). It dropped its own promise and its 04:38 reading. A failure to weigh: the review's evidence, a later team commit alike on all three objects and the api's "non-bounds-checked", fits the ruling, and the coordinator took the review's conclusion (inference).
-- 05:16:51: to "Is that even a question?": "It was not a question, and the fix stays. The positions settle it", by P-26, the library's way and P-180 (checked, line 38990). A failure to read: 2.4 s later the curator asked "why was that in the gap ledger to begin with?" (checked, line 38993); his question was whether the row was a gap (inference). P-180 assumes a defect and cannot settle that. "On three arrays only" passes over that the three are all the native objects (inference).
-- 05:16:58: its first read of row 932 (checked, line 38995). 05:17:24: "half of the defect was made by that same rung"; the glue "raised a Fortress error"; "As a defect, yes" (checked, line 39004). The glue raised walk's internal `InterpreterBug` (checked, `PrimImmutableArray.java:69` at `157323e5`), and walk's `try` catches only `FortressError` (checked, `a874948ac:.../Evaluator.java:1323`). The glue sentence led it to "the revival broke it".
-- 05:17:28: the curator ordered the fix removed. 05:19:06: the coordinator launched an Opus worker to remove it and also repair the store (checked, line 39017), and told him "What gets repaired instead: the store" (checked, line 39025). That went beyond the order. At 05:34 it briefed this report in the same frame. After the ruling it stopped the worker (05:39:17) and deleted its tree (05:39:37); nothing of it lands (checked, lines 39167, 39187).
-- By cause: not reading the row until asked is a failure to read; taking the review over its own note and the curator's question is a failure to weigh. The batch 28 points were in this session 32 compactions before (checked, line 2728).
+- 04:38:31: it told the curator "The team wrote the native array's subscript without a check, on purpose", before any evidence. In the same message its "way that I expect to be right" was to "keep the team's unchecked subscript, and turn the JVM's own out-of-bounds error into the library's error where the native helper is called", and it promised "one ask: take the fix back, or replace it" (checked, line 38631). The ruling refuses that way too.
+- 05:05:31: the compaction. Its summary kept the promise and the "expected right way", the same conversion (checked, line 38755). It lost nothing that the evidence shows; what it kept was wrong by the ruling.
+- 05:08:01: after the review's "keep `b465ba04a` as landed" (checked, line 38796), the ask: option 1, "Keep the fix", recommended; option 2, the conversion in the helpers; option 3, the team's lines, which "brings a defect back" (checked, line 38906). It turned from its own way to the review's. A failure to weigh: the review's evidence, a later team commit alike on all three objects and the api's "non-bounds-checked", fits the ruling, and the coordinator took the review's conclusion (inference).
+- 05:16:51: to "Is that even a question?": "It was not a question, and the fix stays. The positions settle it", by P-26, the library's way and P-180; taking the fix back "should never have been on the list" (checked, line 38990). A failure to read: 2.4 s later the curator asked "why was that in the gap ledger to begin with?" (checked, line 38993); his question was whether the row was a gap (inference). P-180 assumes a defect and cannot settle that.
+- 05:16:58: its first read of row 932 (checked, line 38995). 05:17:24: "half of the defect was made by that same rung"; the glue "raised a Fortress error"; "As a defect, yes" (checked, line 39004). The glue raised walk's internal `InterpreterBug` (checked, `PrimImmutableArray.java:69` at `157323e5`), which walk's `try` does not catch (checked, `Evaluator.java:1323` at `a874948ac`). The glue sentence led it to "the revival broke it".
+- 05:17:28: the curator ordered the fix removed. 05:19:06: the coordinator launched an Opus worker to remove it and also repair the store (checked, line 39017), and told him the store "will raise a Fortress error" (checked, line 39025): its 04:38 conversion again, moved to the store. That went beyond the order. At 05:34 it briefed this report in the same frame. After the ruling it stopped the worker (05:39:17) and deleted its tree (05:39:37); nothing of it lands (checked, lines 39167, 39187).
+- By cause: not reading the row until asked is a failure to read; taking the review over the curator's question is a failure to weigh. In each position it treated the raw exception as a defect (checked, lines 38631, 38906, 38990, 39025).
 
 ## 6. How far the same fault reaches
 
@@ -81,8 +80,8 @@ The audits read git only and reproduced no defect on the team's tree (shown). Th
    - (a) Land it as planned: `n^2!` runs; the team's comment and branch go. Cost: none now; a revert if he rules for the team.
    - (b) Hold row 1006's commit out of the landing and keep the row open for his ruling. Cost: one commit dropped; its test stays `XXX`.
 2. **The reach of the ruling.** It says the exception "should never occur if all the other checks are correct". For a program's own subscript of an array that `array` makes at a type that is no number type, of `args` or of a varargs list, no check comes first: the factory hands back the native object, in the team's tree as today (checked, `a874948ac:Library/FortressLibrary.fss:2240-2243`; row 939). He was shown `array[\String\](2)[5]` at 04:24 (checked).
-   - (a) The ruling stands as given: such a program ends with Java's exception, as in the team's tree. Cost: none.
-   - (b) The ruling stands, and a ledger row records that these arrays reach programs unchecked. Cost: one row, and a decision later.
+   - (a) As given: such a program ends with Java's exception, as in the team's tree. Cost: none.
+   - (b) As given, plus a ledger row that these arrays reach programs unchecked. Cost: one row, and a decision later.
 
 **The others.**
 
