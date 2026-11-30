@@ -89,3 +89,26 @@ Change. I would drop the hard cap on an entry and keep a hard limit only on what
 Each entry gets a first line of at most 300 characters, holding the claim and a pointer. Only the first lines are loaded. The body is free length and fetched on demand.
 
 Before trusting this, I would take 30 of your over-length entries and label every sentence as claim, condition, mechanism, evidence or history. I would then test whether an agent given only the first lines makes the same choices as one given the full entries.
+
+## Row 3, 2026-11-30 16:12
+
+Row 3 should read "differs on purpose", not "partial". I got one fact wrong and treated a choice as a shortfall.
+
+**What the design's map holds.** "The goal and the state of each area in one paragraph"; "an ordered list of what the microGPT port still needs"; "one line per decision in force"; a table of "which directories belong to which area". It answers: "how far along is it?", "Which sheet covers the directory I am about to touch?", "Has what I am about to do been ruled out?"
+
+**What every agent gets here.** The owner is right that this is the main skill.
+- The goal: `CLAUDE.md`, "measured by one program, microGPT".
+- Directory to area: `CLAUDE.md`'s list, and `fortress-repo` `SKILL.md`, "The parts".
+- The standing state: `SKILL.md`, "How a program runs" ("Each path has its own library today"; "The switch-over waits for walk's natives").
+
+**The parts I called missing.** I wrote that a worker does not get the decisions. That was wrong. `revival-changes.md` is read whole, and "A sentence that names a POSITIONS entry (P-N) states a decision of the curator." `records.md`, "Reading the record", adds `positions:WORDS`: "Run it before you choose among ways to do something." A rung's briefing holds "the decisions and earlier rulings it rests on, its ledger rows" (`climb-batch-workflow.md`). What a worker does not get is the moving state: PLAN's phases and what microGPT still needs. `facts-extract.sh --common` prints those, about 40K tokens, and its help says "no role of the batch script reads them whole, and a planner reads them".
+
+**Is it on purpose?** Yes. `delegating.md`, "What a brief holds": "Give the readings that the task needs and no more"; "Each extra reading costs your context". The project guards the worker's context and its independence. The design guards against an agent that repeats a ruled-out step unknowingly.
+
+**Has a worker been shown to need the whole?** I have no evidence that one has. The evidence points the other way: in batch 10 "the workers named none of the 87 POSITIONS and FACTS keys before their fix edits". The failures in the boot note are the coordinator's.
+
+**Did I count it twice?** Yes: "only the coordinator reads" also weighed on rows 1 and 7 and on my closing section.
+
+**What I would write now.** "Differs on purpose. The skill is the map's stable half: goal, areas, parts, decisions as rules. The moving half, where the work stands and what microGPT still needs, goes to the planner and reaches a worker as its brief." What remains different: no agent other than the coordinator and the planner sees that moving half.
+
+On INDEX.md: it matches another design element, the one-line-per-file index of the archive (row 15). The design's map does not list reports.
