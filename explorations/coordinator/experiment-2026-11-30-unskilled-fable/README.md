@@ -36,5 +36,6 @@ is in the transcript backup.
 | `16-comparison-fable-5-1.md` | File 14's brief on the earlier Fable, at high effort, run from the command line in the live tree. As written. |
 | `16a-fable-5-1-rows-pressed.md` | That worker pressed, one row at a time, on rows 1, 3, 4 and 5. It changed row 1 to "same" and the other three to "differs on purpose". |
 | `17-what-a-worker-has-for-fortress-idiom.md` | A Sonnet worker's check of whether the project has an index of the team's code by construct or of the library's declarations. It has rules and a query that fetches a declaration by name, and neither index. |
+| `18-three-models-pressed-on-four-more-rows.md` | Fable, Opus at extra-high effort and the earlier Fable each pressed on rows 16, 17, 18 and 22 with the same four questions. Eleven of twelve verdicts changed to "differs on purpose"; Opus kept "partial" on row 18. |
 
 Files 4, 5 and 6 were lifted by script from the workers' replies; the session that ran the experiment at first received only their short verdicts. It read file 5 after the curator found the list of 25 rows unreadable, and rewrote that list so that each row says which part of the design it is about. The first version is in git (`ad43998a5`).
