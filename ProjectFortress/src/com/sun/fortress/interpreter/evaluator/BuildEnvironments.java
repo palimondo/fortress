@@ -1227,6 +1227,18 @@ public class BuildEnvironments extends NodeAbstractVisitor<Boolean> {
                 }
 
                 @Override
+                public void forStaticParam(StaticParam that) {
+                    for (BaseType t : that.getExtendsClause()) refuseNumeralTypesIn(t);
+                    super.forStaticParam(that);
+                }
+
+                @Override
+                public void forTypecaseClause(TypecaseClause that) {
+                    refuseNumeralTypesIn((Node) that.getMatchType());
+                    super.forTypecaseClause(that);
+                }
+
+                @Override
                 public void forTraitDecl(TraitDecl that) {
                     if (that.getComprisesClause().isSome()) {
                         for (NamedType t : that.getComprisesClause().unwrap()) refuseNumeralType(t);

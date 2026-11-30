@@ -1,5 +1,5 @@
 (* A numeral type is written only as a parameter's type: one written as a static parameter's bound is refused at load, whether or not a call meets it. *)
-component XXXNumeralTypeBoundWalk
+component NumeralTypeBoundWalk
 export Executable
 
 bnd[\T extends NaturalNumeral[\1, 10, 3\]\](x: ZZ32): ZZ32 = x
