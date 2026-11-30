@@ -1,0 +1,12 @@
+(* On the compiled path, || of a string and a Character past U+FFFF appends the whole character, two code points in all. *)
+component ConcatenateCharSupplementaryCompiled
+export Executable
+
+run():() = do
+  s: String = "x"
+  assert(s || makeCharacter(128512), "x😀", "|| of a string and U+1F600")
+  assert(s || makeCharacter(66560), "x𐐀", "|| of a string and U+10400")
+  println("PASS")
+end
+
+end

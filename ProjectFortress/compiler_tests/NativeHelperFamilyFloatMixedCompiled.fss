@@ -71,8 +71,8 @@ run():() = do
   low: ZZ32 = 1024
   assert(sConcatChar("ab".asJavaString, c) = "abc", "nativeConcatenateChar")
   assert(sConcatChar("".asJavaString, sigma) = "Σ", "nativeConcatenateChar past U+00FF")
-  assert(sEquals(sConcatChar("a".asJavaString, longI), sConcatChar("a".asJavaString, low)),
-         "nativeConcatenateChar past U+FFFF appends the low 16 bits, as the glue does")
+  assert(NOT sEquals(sConcatChar("a".asJavaString, longI), sConcatChar("a".asJavaString, low)),
+         "nativeConcatenateChar past U+FFFF appends the whole character, not its low 16 bits")
   assert(sEquals(sConcatChar("a".asJavaString, longI), sConcat("a".asJavaString, cToString(longI))),
          "nativeConcatenateChar past U+FFFF appends what charToString gives")
   println("PASS")
