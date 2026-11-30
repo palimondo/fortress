@@ -1,5 +1,5 @@
 (* An assumption on a tuple is the tuple, which a binding takes apart (type-annotation.tex, section "Type Assumption"). *)
-component XXXAsIfTupleWalk
+component AsIfTupleWalk
 export Executable
 
 trait Named

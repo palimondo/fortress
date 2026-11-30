@@ -17,6 +17,7 @@ import static com.sun.fortress.exceptions.ProgramError.errorMsg;
 import com.sun.fortress.interpreter.env.IndirectionCell;
 import com.sun.fortress.interpreter.evaluator.types.FType;
 import com.sun.fortress.interpreter.evaluator.types.FTypeTop;
+import com.sun.fortress.interpreter.evaluator.values.FAsIf;
 import com.sun.fortress.interpreter.evaluator.values.FTuple;
 import com.sun.fortress.interpreter.evaluator.values.FValue;
 import com.sun.fortress.interpreter.evaluator.values.FunctionClosure;
@@ -101,6 +102,8 @@ public class BuildLetEnvironments extends NodeAbstractVisitor<FValue> {
                 lhs.get(0).accept(lhs_eval);
             } else {
                 FValue val = rhs.unwrap().accept(new_eval);
+                // a tuple under a type assumption binds its plain elements
+                if (val instanceof FAsIf) val = ((FAsIf) val).getValue();
 
                 if (!(val instanceof FTuple)) {
                     error(x, containing, errorMsg("RHS does not yield a tuple"));
