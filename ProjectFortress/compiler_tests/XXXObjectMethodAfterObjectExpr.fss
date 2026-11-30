@@ -1,0 +1,14 @@
+(* An object's method without a body is refused also where it follows a method whose body is an object expression. *)
+component XXXObjectMethodAfterObjectExpr
+export Executable
+
+trait T end
+
+object O
+  m(): T = object extends T end
+  n(): ZZ32
+end
+
+run(): () = println("PASS")
+
+end

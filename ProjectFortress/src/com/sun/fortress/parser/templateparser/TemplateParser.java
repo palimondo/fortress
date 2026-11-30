@@ -18512,16 +18512,18 @@ public final class TemplateParser extends ParserBase {
                 log(span, a1 + " is not a valid dimension name.");
                 dimId = NodeFactory.bogusId(span);
               }
-              Id unitId;
-              if ( a3 instanceof Id ) {
-                unitId = (Id)a3;
+              Option<Id> unitId;
+              if ( a3 == null ) {
+                unitId = Option.<Id>none();
+              } else if ( a3 instanceof Id ) {
+                unitId = Option.<Id>some((Id)a3);
               } else {
                 log(span, a3 + " is not a valid unit name.");
-                unitId = NodeFactory.bogusId(span);
+                unitId = Option.<Id>some(NodeFactory.bogusId(span));
               }
               yyValue = Useful.list((DimUnitDecl)NodeFactory.makeDimDecl(span, dimId,
               Option.<Type>wrap(a2),
-              Option.<Id>wrap(unitId)));
+              unitId));
 
               return new SemanticValue(yyValue, yyOption1, yyError);
             } // End scope for a3.

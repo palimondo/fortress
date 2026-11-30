@@ -1,0 +1,13 @@
+(* A local function is checked as one also after a nested block of its own block: private cannot modify it (concrete-syntax.tex, section "Local Declarations"). *)
+component XXXLocalFnModifierAfterNestedBlock
+export Executable
+
+run(): () = do
+  do
+    println("inner")
+  end
+  private f(): ZZ32 = 3
+  println("PASS " f())
+end
+
+end

@@ -168,9 +168,16 @@ public final class SyntaxChecker extends NodeDepthFirstVisitor_void {
     }
 
     public void forObjectExpr(ObjectExpr that) {
+        boolean oldInTrait = inTrait;
+        boolean oldInObject = inObject;
+        boolean oldInBlock = inBlock;
+        inTrait = false;
         inObject = true;
+        inBlock = false;
         super.forObjectExpr(that);
-        inObject = false;
+        inTrait = oldInTrait;
+        inObject = oldInObject;
+        inBlock = oldInBlock;
     }
 
     public void forLocalVarDeclOnly(LocalVarDecl that) {
@@ -338,9 +345,10 @@ public final class SyntaxChecker extends NodeDepthFirstVisitor_void {
     }
 
     public void forBlock(Block that) {
+        boolean oldInBlock = inBlock;
         inBlock = true;
         super.forBlock(that);
-        inBlock = false;
+        inBlock = oldInBlock;
     }
 
 }

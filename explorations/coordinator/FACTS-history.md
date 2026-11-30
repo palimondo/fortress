@@ -10360,3 +10360,13 @@ pointers to F-360 rewritten to F-379 in: F-361
 ### F-415
 
 2026-11-30 02:01Z · added · from `explorations/compile-ladder/rung-library-arrays-strings/REPORT.md`, "1. What changed, row by row" · by climb batch 37 gather: rung A's record.md, FACTS
+
+### F-403
+
+2026-11-30 02:02Z · rewritten · from `explorations/compile-ladder/rung-front-end-build/REPORT.md`, "What changed and why, row by row" · by climb batch 37 gather: rung P's record.md, "Sentences of FACTS entries that the change makes false"
+
+- F-403 **The one library declares `EQV` (`≡`) and `NEQV` (`≢`) over two booleans, as top-level operators beside `<->`; walk and the compiled path under the one library run them, and on a program's own objects each is a type error.** `EQV`'s body is `if a then b else NOT b end`, which calls no `=`, and `NEQV`'s is `NOT (a EQV b)`, the specification's definition of `≢` (`Specification/basic-lib/Fortress.NegatedOperators.tex`). The specification and the compiler's prelude write both as methods of `Boolean`; the one library keeps its own form, top-level operators, for the boolean operators, within P-37; that form is a default of the batch's plan, which the curator has not decided. Under walk `a ≡ b` for two objects of a program's type stops at the call, 'Unification error: Closure/Constructor for EQV param 1 (a:Boolean) got arg Pt of type Pt', and compiled it is refused, 'Could not check call to operator EQV'. Under walk, a program that imports the APL experiments' `AplCore` gets its infix `≡` and prefix `≢` over `RR64` and arrays in one overload set with the library's two: its own calls give the values that they gave without the library's two, and `t ≡ f` and `t ≢ f` of two booleans print `false` and `true`. No gated program and no line of microGPT imports `AplCore`. That one overload set is the one that P-181 asks: every visible declaration of the name. Under walk an equivalence operator that nothing declares, as `APPROX`, still loads and stops at its call with an internal error (row 1118). Tests: `tests/BooleanEquivalenceWalk.fss`, `one_library_tests/OneLibraryBooleanEquivalence.test`. Detail: `compile-ladder/rung-boolean-equivalence/REPORT.md`, "What changed and why" and "Row 184's own program, and the other programs".
+
+### F-416
+
+2026-11-30 02:02Z · added · from `explorations/compile-ladder/rung-front-end-build/REPORT.md`, "What changed and why, row by row" · by climb batch 37 gather: rung P's record.md, "FACTS entry"

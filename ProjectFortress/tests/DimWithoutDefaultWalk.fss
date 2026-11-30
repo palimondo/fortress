@@ -1,0 +1,11 @@
+(* A dim declaration without its default clause is accepted, and the program runs. *)
+component DimWithoutDefaultWalk
+export Executable
+
+dim Length
+
+run(): () = do
+  println("dim Length declared without a default unit")
+end
+
+end

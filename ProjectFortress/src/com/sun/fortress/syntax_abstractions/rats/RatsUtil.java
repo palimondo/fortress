@@ -137,7 +137,11 @@ public abstract class RatsUtil {
 
     public static String getTempDir() {
         try {
-            return IOUtil.createAndMarkTempDirectory("fortress", "rats").getCanonicalPath() + SEP;
+            final File dir = IOUtil.createAndMarkTempDirectory("fortress", "rats");
+            Runtime.getRuntime().addShutdownHook(new Thread() {
+                public void run() { IOUtil.deleteRecursively(dir); }
+            });
+            return dir.getCanonicalPath() + SEP;
         }
         catch (IOException e) {
             return System.getProperty("java.io.tmpdir") + SEP;

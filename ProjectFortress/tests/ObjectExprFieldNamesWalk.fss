@@ -1,0 +1,29 @@
+(* The fields of object expressions are their own: two object expressions may each declare a field data, beside a top-level variable data. *)
+component ObjectExprFieldNamesWalk
+export Executable
+
+trait Hd
+  getter num(): ZZ32
+end
+
+data: ZZ32 = 100
+
+one(): Hd =
+  object extends Hd
+    data: ZZ32 = 1
+    getter num(): ZZ32 = data
+  end
+
+two(): Hd =
+  object extends Hd
+    data: ZZ32 = 2
+    getter num(): ZZ32 = data
+  end
+
+run(): () = do
+  assert(one().num, 1, "the first object expression reads its own field data")
+  assert(two().num, 2, "the second object expression reads its own field data")
+  assert(data, 100, "the top-level variable data")
+end
+
+end
