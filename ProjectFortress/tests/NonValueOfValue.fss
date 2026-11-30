@@ -9,13 +9,13 @@
 
  ******************************************************************************)
 
-component XXXNonValueOfValue
+component NonValueOfValue
 
 export Executable
 
 value trait T
     getter f(): ZZ32
-    g(self, other:ZZ32): ZZ32 = other + f()
+    g(self, other:ZZ32): ZZ32 = other + self.f
 end
 
 object O(x:ZZ32) extends T
