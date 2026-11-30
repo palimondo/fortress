@@ -9,7 +9,7 @@
 At about 11:20 UTC he said: "I just want to talk to raw Fable 5.2 to see whether my skills and all the craft we load at the start is making you dumb as shit. So I would prefer if you kept the boot note regular. Maybe you can leave yourself a note that I'm doing this experiment, but this is the last chance I'm giving Fable 5.2 as a coordinator."
 
 - He runs `/clear` and talks to Fable 5.2 with no skill loaded and no boot. That conversation is his experiment. It is not a coordinating session, and this note is not for it.
-- If you read this note, he has asked for a regular boot after the experiment. Boot regularly. Ask him nothing about the experiment; he tells you what he found if he wants to.
+- If you read this note, he has asked for a regular boot after the experiment. Boot regularly. His words on what comes after: "You can ask me about the results of the experiment. You will probably be rewritten by that session if it works out." So ask him what he found, and expect that the skills or this note were changed by that conversation: read them as they stand on disk.
 - A `/clear` gives the conversation a new ID and a new transcript file. The coordinating session's transcript up to the clear is `/root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d.jsonl`, with its agents in the folder of the same name. The experiment's conversation is another file beside it. The cloud session, its container, the commit footer and the push command do not change. The transcript backup copies every conversation's file.
 - He did not say what the last chance turns on. The coordinator's reading, not his words: it is what the section "What went wrong on 2026-11-30" lists. Read it before your first reply to him.
 
