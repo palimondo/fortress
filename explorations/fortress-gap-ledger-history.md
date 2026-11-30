@@ -12305,3 +12305,15 @@ closed by c94f7cefc
 closed by c94f7cefc
 
 | 905 | Appendix I cites the library's apis by line in nine places, and at least five of its seven citations of `Library/FortressLibrary.fsi` name other declarations than their sentences claim: lines 459--460, cited for `LSHIFT` and `RSHIFT` on every integer type, hold `DOT` and `TIMES` | NEGATIVE-VERIFIED | implementation gap (specification) | `appendices/changes.tex`, "Changes Made by the 2026 Revival to the Working Draft" | none | climb batch 27's planner | Read at 551b02858 (`Specification/appendices/changes.tex:1613`, `:1749`, `:1861`, `:1902`, `:2684`): 433--436, cited for `AnyIntegral`, hold `QQ`'s `^`, `floor` and `ceiling`; 510--511, for the integers' exclusions, `NN64`'s `-` and `DOTMINUS`; 387--388, for `QQ`'s four traits, `RR64`'s `MAXNUM`; 291--296, for `RR64`'s coercion from `RR32`, `Number`'s `asFloat` and `=`. Each library edit shifts them. A fix cites the declaration by name, as the tests cite the specification by section. |
+
+### Row 932
+
+rewritten
+
+| 932 | under walk, a subscript out of the bounds of a `PrimitiveArray` or a `PrimImmutableArray` ends the run with a raw … | FIXED | library bug (prelude) | silent | `ProjectFortress/tests/NativeArraySubscriptBoundsWalk.fss` | climb batch 28 rung A | fixed `b465ba04a`; full text: history, row 932 |
+
+### Row 939
+
+rewritten
+
+| 939 | under walk, a subscript outside a 0-based primitive array, a `PrimitiveArray` or a `PrimImmutableArray` such as `System`'s `args`, ends the run with … | DUPLICATE | library bug (prelude) | silent | none | climb batch 28 rung S skeptic | duplicate of row 932; full text: history, row 939 |
