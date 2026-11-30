@@ -134,6 +134,7 @@ trait TotalComparison
     opr MAX(self, other:TotalComparison): TotalComparison
     opr MINMAX(self, other:TotalComparison): (TotalComparison,TotalComparison)
     opr LEXICO(self, other:TotalComparison): TotalComparison
+    opr LEXICO(self, other:Unordered): Comparison
     opr LEXICO(self, other:()->TotalComparison): TotalComparison
     opr LEXICO(self, other:()->Comparison): Comparison
     abstract opr INVERSE(self): TotalComparison
@@ -166,6 +167,7 @@ object EqualTo extends TotalComparison
     opr <(self, other:GreaterThan): Boolean
     opr <(self, other:TotalComparison): Boolean
     opr LEXICO(self, other:TotalComparison): TotalComparison
+    opr LEXICO(self, other:Unordered): Comparison
     opr LEXICO(self, other:()->TotalComparison): TotalComparison
     opr LEXICO(self, other:()->Comparison): Comparison
     opr SYMMETRIC_PARTIAL(self, other: Comparison): Comparison

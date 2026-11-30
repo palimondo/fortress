@@ -1,0 +1,13 @@
+(* A total comparison LEXICO Unordered is the total comparison, and EqualTo LEXICO Unordered is Unordered, as the LEXICO table of comparison.tex gives. *)
+component LexicoUnorderedWalk
+export Executable
+
+run() = do
+    println("REACHED")
+    assert(LessThan LEXICO Unordered, LessThan, "advanced-lib/comparison.tex, trait Fortress.Standard.Comparison, opr LEXICO: LEXICO returns its left argument unless it is EqualTo")
+    assert(GreaterThan LEXICO Unordered, GreaterThan, "advanced-lib/comparison.tex, trait Fortress.Standard.Comparison, opr LEXICO: LEXICO returns its left argument unless it is EqualTo")
+    assert(EqualTo LEXICO Unordered, Unordered, "advanced-lib/comparison.tex, trait Fortress.Standard.Comparison, opr LEXICO: LEXICO returns its right argument if the left is EqualTo")
+    println("PASS")
+  end
+
+end
