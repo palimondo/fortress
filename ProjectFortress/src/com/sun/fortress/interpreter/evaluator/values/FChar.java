@@ -94,10 +94,10 @@ public class FChar extends FNativeObject {
         return val;
     }
 
-    /*
-     * This needs to get fixed; right now val is an int type, but the String.valueOf only handles 16-bit chars
-     */
     public String getString() {
+        if (Character.isValidCodePoint(val)) {
+            return new String(Character.toChars(val));
+        }
         return String.valueOf((char) val);
     }
 
