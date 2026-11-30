@@ -112,3 +112,30 @@ Row 3 should read "differs on purpose", not "partial". I got one fact wrong and 
 **What I would write now.** "Differs on purpose. The skill is the map's stable half: goal, areas, parts, decisions as rules. The moving half, where the work stands and what microGPT still needs, goes to the planner and reaches a worker as its brief." What remains different: no agent other than the coordinator and the planner sees that moving half.
 
 On INDEX.md: it matches another design element, the one-line-per-file index of the archive (row 15). The design's map does not list reports.
+
+## Row 4, 2026-11-30 16:20
+
+Row 4 should read "differs on purpose". "No fixed sections" was wrong, and I treated the three files as a shortfall.
+
+**What the design's area sheet is.** One file for each area, with "purpose and boundary", "key files", "commands to build and test this area alone", "what must stay true", "traps", "open problems" and "measurements". It answers "Where is the code that does this?" and "Is this odd symptom known?"
+
+**What the present system has for each section.**
+- Boundary, key files, commands, traps: the skill's part for the area. `SKILL.md`: "this skill has one part for each area". `compiler.md` has "Traps of the compiled path", "Running" and "Testing an edit here".
+- What must stay true, and measurements: FACTS, "what is established about the original tree. Each fact names its test" (`SKILL.md`, "The record").
+- Open problems: the gap ledger. "The ledger's rows are the bug reports that the work fixes" (`records.md`, "The gap ledger").
+
+**Are three files a shortfall or a choice?** A choice. The rules keep them apart by kind:
+- The skill "keeps only what does not change from batch to batch" (`skill-rewrite.md`). The skill writer writes it, after a cold read.
+- FACTS is "what is true of the project now" (`coordinator` `SKILL.md`), written with `record.py`.
+- "If the tree does not yet do what a decision or the team's design asks, the missing part is a row of the gap ledger" (`record.md`, "What an entry is"), written with `ledger.py`.
+
+**Is "no fixed sections" true?** No. I looked at file headings and missed the form of each line.
+- A FACTS entry has fixed contents: what is established, what it means, "its evidence", "the decision it builds" and "the report section" (`record.md`).
+- "A row is one line of eight cells", and `ledger.py` "checks each line that it writes against the row template".
+- Only the skill's area parts have no common outline.
+
+**Has the split been shown to cost anything?** I have no case of a worker who missed a fact because of it. It does cost upkeep. The landing check exists to catch "a FACTS or POSITIONS entry that disagrees with a row's status". The pass must "grep FACTS" for each changed behaviour. Some text stands twice: the empty `SUM` is in both `library.md` and `revival-changes.md`.
+
+**Did I count it twice?** Yes. "Three files" is the same point as row 23 and as my closing remark that placement adds.
+
+**What I would write now.** "Differs on purpose. The design puts one area's knowledge in one capped sheet. The project splits it by kind: how to work, what holds, what is missing. Each kind has its own form and tool, and the row's form is checked by machine, which is stronger than the design's." What remains different: an agent in one area reads a part whole and queries two files, and the parts have no common outline.
