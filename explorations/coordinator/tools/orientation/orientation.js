@@ -15,8 +15,9 @@ export const meta = {
 // on Fable, at medium effort where it ran on Opus and at low effort where it ran on Sonnet. The phases above keep
 // each role's usual tier. Set FABLE_WEEK to false to go back.
 const FABLE_WEEK = false
-const OPUS = FABLE_WEEK ? { model: 'fable', effort: 'medium' } : { model: 'opus' }
-const SONNET = FABLE_WEEK ? { model: 'fable', effort: 'low' } : { model: 'sonnet' }
+const FABLE_MODEL = 'claude-fable-5-1'   // Fable 5.1 wherever a script runs Fable, by the curator's rule of 2026-11-30, until a newer Fable is released; then 'fable' again
+const OPUS = FABLE_WEEK ? { model: FABLE_MODEL, effort: 'medium' } : { model: 'opus' }
+const SONNET = FABLE_WEEK ? { model: FABLE_MODEL, effort: 'low' } : { model: 'sonnet' }
 
 // args: { mode: 'consolidate' | 'update', out: '/abs/folder/', stream: 'name', concepts: ['/abs/concepts.md', ...] (consolidate),
 //         facts: ['F-261', 'P-153', ...] (update: the FACTS and POSITIONS entries the landing added or changed) }

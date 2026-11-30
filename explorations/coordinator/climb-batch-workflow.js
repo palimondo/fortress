@@ -50,8 +50,9 @@ export const meta = {
 // on Fable, at medium effort where it ran on Opus; the disk check keeps its low effort, and a judge's second
 // ruling runs at high effort, so that it stays above the first. Set FABLE_WEEK to false to go back.
 const FABLE_WEEK = false
-const OPUS = FABLE_WEEK ? 'fable' : 'opus'   // every agent but a judge's second ruling
-const FABLE = 'fable' // a judge's second ruling on the same rung or tree
+const FABLE_MODEL = 'claude-fable-5-1'   // Fable 5.1 wherever a script runs Fable, by the curator's rule of 2026-11-30, until a newer Fable is released; then 'fable' again
+const OPUS = FABLE_WEEK ? FABLE_MODEL : 'opus'   // every agent but a judge's second ruling
+const FABLE = FABLE_MODEL // a judge's second ruling on the same rung or tree
 const judgeTier = (priorRuling) => priorRuling ? (FABLE_WEEK ? { model: FABLE, effort: 'high' } : { model: FABLE }) : { model: OPUS }
 const BASE = args && args.base
 if (!BASE) throw new Error('args.base is required: the commit every wip/ branch is cut from')

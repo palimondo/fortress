@@ -28,7 +28,7 @@ status() {
   done
   # shellcheck disable=SC1090
   ( . "$tiers"; printf '%-8s %s (WRITER_MODEL=%s WRITER_EFFORT=%s)\n' \
-      "$([ "$WRITER_MODEL" = fable ] && echo fable || echo regular)" "tiers.sh" "$WRITER_MODEL" "${WRITER_EFFORT:-}" )
+      "$([ "$WRITER_MODEL" != opus ] && echo fable || echo regular)" "tiers.sh" "$WRITER_MODEL" "${WRITER_EFFORT:-}" )
 }
 
 set_mode() {
@@ -48,7 +48,7 @@ set_mode() {
 
 case "${1:-status}" in
   status)  status ;;
-  fable)   set_mode true fable medium ;;
+  fable)   set_mode true claude-fable-5-1 medium ;;   # Fable 5.1, by the curator's rule of 2026-11-30
   regular) set_mode false opus "" ;;
   *) echo "usage: tier-mode.sh status|fable|regular" >&2; exit 2 ;;
 esac
