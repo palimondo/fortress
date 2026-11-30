@@ -1,0 +1,21 @@
+(* On the compiled path, the ZZ helper simpleArbitraryPrecisionArith.choose gives 0 where k is negative or above a natural n; basic-integers.tex, section "Integers", opr CHOOSE. *)
+component ChooseZZOutOfRangeCompiled
+export Executable
+
+chooseZ(a:ZZ, b:ZZ):ZZ = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.choose")
+big64(a:ZZ64):ZZ = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.makeZZfromZZ64")
+negZ(a:ZZ):ZZ = builtinPrimitive("com.sun.fortress.nativeHelpers.simpleArbitraryPrecisionArith.neg")
+
+run():() = do
+  n0: ZZ = big64(0)
+  n1: ZZ = big64(1)
+  n3: ZZ = big64(3)
+  n5: ZZ = big64(5)
+  assert(chooseZ(n3, n5).asString, "0", "ZZ 3 CHOOSE 5 is 0")
+  assert(chooseZ(n0, n1).asString, "0", "ZZ 0 CHOOSE 1 is 0")
+  assert(chooseZ(n5, negZ(n1)).asString, "0", "ZZ 5 CHOOSE -1 is 0")
+  assert(chooseZ(n5, n3).asString, "10", "ZZ 5 CHOOSE 3 is 10")
+  println("PASS")
+end
+
+end
