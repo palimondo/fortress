@@ -1,0 +1,4 @@
+# The syntax check refuses a modifier of a local function that follows a nested block.
+tests=XXXLocalFnModifierAfterNestedBlock
+compile
+compile_err_contains=private cannot modify a local function, f
