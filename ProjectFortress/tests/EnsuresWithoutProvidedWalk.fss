@@ -10,7 +10,7 @@ run(): () = do
     m: ZZ32 = -4
     violated: Boolean := false
     try
-        positive(m)
+        ignore(positive(m))
     catch e
         CalleeViolation => violated := true
     end
