@@ -1,5 +1,5 @@
 (* Under walk, a name of a typecase clause's tuple pattern beside an element given by its type alone is bound to its own element, not to the whole tuple (typecase.tex, section "Typecase Expressions"). *)
-component XXXTypecaseTypeOnlyElementWalk
+component TypecaseTypeOnlyElementWalk
 export Executable
 
 tag(x: String): String = "string " || x

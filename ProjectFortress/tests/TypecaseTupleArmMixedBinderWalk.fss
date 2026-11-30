@@ -1,4 +1,4 @@
-(* Under walk, a typecase arm that is a tuple of a name and a type binds the name to the whole selector, and a tuple of two names binds each element. *)
+(* A typecase arm that is a tuple of a name and a type binds the name to its element, and a tuple of two names binds each element. *)
 component TypecaseTupleArmMixedBinderWalk
 export Executable
 
@@ -15,7 +15,7 @@ bothOf(p: Any): Any =
   end
 
 run(): () = do
-    assert(firstOf(("s", 3)) SEQV ("s", 3), "the name beside a type takes the whole selector")
+    assert(firstOf(("s", 3)) SEQV "s", "the name beside a type takes its element")
     assert(bothOf(("s", 3)) SEQV (3, "s"), "two names take one element each")
     println "PASS"
   end

@@ -1482,6 +1482,40 @@ public class Evaluator extends EvaluatorBase<FValue> {
         return ids;
     }
 
+    private boolean isTuplePattern(TypeOrPattern t) {
+        return t instanceof Pattern && ((Pattern) t).getName().isNone() &&
+               ((Pattern) t).getPatterns().getPatterns().size() > 1;
+    }
+
+    /* Binds each name of a tuple pattern to the element at its position;
+       an element given by its type alone binds no name. */
+    private void bindByPosition(Pattern p, FTuple val, Evaluator ev, Expr expr) {
+        List<PatternBinding> pbs = p.getPatterns().getPatterns();
+        List<FValue> vals = val.getVals();
+        for (int i = 0; i < pbs.size() && i < vals.size(); i++) {
+            PatternBinding pb = pbs.get(i);
+            FValue v = vals.get(i);
+            if (pb instanceof PlainPattern) {
+                PlainPattern that = (PlainPattern) pb;
+                String name = that.getName().getText();
+                if (isShadow(expr, name)) ev.e.putValueRaw(name, v);
+                else ev.e.putValue(name, v);
+                if (that.getIdType().isSome() && that.getIdType().unwrap() instanceof Pattern)
+                    bindNested((Pattern) that.getIdType().unwrap(), v, ev, expr);
+            } else if (pb instanceof NestedPattern) {
+                bindNested(((NestedPattern) pb).getPat(), v, ev, expr);
+            }
+        }
+    }
+
+    private void bindNested(Pattern p, FValue v, Evaluator ev, Expr expr) {
+        if (isTuplePattern(p) && v instanceof FTuple) bindByPosition(p, (FTuple) v, ev, expr);
+        else {
+            List<Id> ids = collectIds(p);
+            if (ids.size() == 1) ev.e.putValue(ids.get(0).getText(), v);
+        }
+    }
+
     private Type getType(TypeOrPattern t) {
         if (t instanceof Type) return (Type)t;
         else {
@@ -1517,7 +1551,9 @@ public class Evaluator extends EvaluatorBase<FValue> {
             FType matchTy = EvalType.getFType(typ, ev.e);
             List<Id> ids = collectIds(match);
             if (resTy.subtypeOf(matchTy) || matchTy == BottomType.OPEN) {
-                if (c.getName().isSome() || ids.size() == 1) {
+                if (c.getName().isNone() && isTuplePattern(match) && val instanceof FTuple) {
+                    bindByPosition((Pattern) match, (FTuple) val, ev, expr);
+                } else if (c.getName().isSome() || ids.size() == 1) {
                     String name;
                     if (c.getName().isSome()) name = c.getName().unwrap().getText();
                     else name = ids.get(0).getText();
