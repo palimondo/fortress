@@ -185,7 +185,7 @@ object LessThan extends TotalComparison
     getter asString(): String = "LessThan"
     opr =(self, other:LessThan): Boolean = true
     opr CMP(self, other:LessThan): TotalComparison = EqualTo
-    opr CMP(self, other:TotalComparison): TotalComparison = GreaterThan
+    opr CMP(self, other:TotalComparison): TotalComparison = LessThan
     opr <(self, other:LessThan): Boolean = false
     opr <(self, other:TotalComparison): Boolean = true
     opr SYMMETRIC_PARTIAL(self, other:LessThan): LessThan = LessThan
@@ -197,7 +197,7 @@ object GreaterThan extends TotalComparison
     getter asString(): String = "GreaterThan"
     opr =(self, other:GreaterThan): Boolean = true
     opr CMP(self, other:GreaterThan): TotalComparison = EqualTo
-    opr CMP(self, other:TotalComparison): TotalComparison = LessThan
+    opr CMP(self, other:TotalComparison): TotalComparison = GreaterThan
     opr <(self, other:TotalComparison): Boolean = false
     opr SYMMETRIC_PARTIAL(self, other:GreaterThan): GreaterThan = GreaterThan
     opr SYMMETRIC_PARTIAL(self, other:EqualTo): GreaterThan = GreaterThan
