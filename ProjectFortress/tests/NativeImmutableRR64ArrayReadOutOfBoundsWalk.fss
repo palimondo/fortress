@@ -1,0 +1,11 @@
+(* Reading index 5 of an immutable native array of two RR64 stops with the library's subscript failure, FailCalled, not a Java exception. *)
+component NativeImmutableRR64ArrayReadOutOfBoundsWalk
+import NativeArray.{...}
+export Executable
+
+a: ImmutableArray1[\RR64, 0, 2\] = PrimImmutableRR64Array[\2\]()
+stopped = a[5]
+
+run() = println("PASS")
+
+end

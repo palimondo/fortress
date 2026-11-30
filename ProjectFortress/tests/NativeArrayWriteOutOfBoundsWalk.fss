@@ -1,0 +1,11 @@
+(* Writing index 5 of a native array of two strings stops with the library's subscript failure, FailCalled, not a Java exception. *)
+component NativeArrayWriteOutOfBoundsWalk
+import NativeArray.{...}
+export Executable
+
+a = array[\String\](2).fill("x")
+stopped = do a[5] := "y" end
+
+run() = println("PASS")
+
+end
