@@ -94,7 +94,7 @@ All seven are in the compiled checker (`explorations/coordinator/map/modules-and
 
 ## Programs run old against new
 
-- `tmp/.../probe/TryAfterDecl.fss` and `TryAfterDecl2.fss` (row 1074's second form, block and one-line): old code `compile rc=1`, 'Error trying to close method scope.'; new code `compile rc=0`, run 'PASS'.
+- Two probe programs of row 1074's second form, the block form and the one-line form `x = do k: ZZ32 = 3; try 4 catch e Exception => 5 end end`: old code `compile rc=1`, 'Error trying to close method scope.'; new code `compile rc=0`, run 'PASS'.
 - The gated tests above, through the harness, each on both.
 - `fortress compile tests/TopLevelArrayLiteralElement.fss` on the new code: three located errors, 'Unbound type: CompilerLibrary.Array1', 'Unknown type: CompilerLibrary.Array1', 'Type CompilerLibrary.Array is not available.'; on the base the record holds 'head of empty list' (row 1129).
 
@@ -102,14 +102,14 @@ All seven are in the compiled checker (`explorations/coordinator/map/modules-and
 
 Both stages ran once on the final code, e331d24c28 (no change of code followed either start). Comparand: `explorations/compile-ladder/climb-batch-36b/gate/checker-count.txt` and `distance.txt` (the newest landed gate, `git log -1 --name-only -- 'explorations/compile-ladder/climb-batch-*/gate/summary.txt'` at c1e4e30855) and `explorations/compile-ladder/gate/distance-sites.tsv`.
 
-- Count: `diff explorations/compile-ladder/climb-batch-36b/gate/checker-count.txt tmp/rung-checker-small-defects/checker-count-postedit.txt` prints nothing: '#total 0', '#locations 0', '#crash none'.
-- Distance: `explorations/coordinator/tools/distance/compare.sh ... distance-postedit.txt` prints 'DISTANCE SAME   0'; the tables differ only in `#seconds` (188 against 265) and `#machine` (the load). `dist-post/errors.tsv` and the per-site list hold their header only: no site moved. So no object of the library names a value parameter in its api otherwise than in its component, and row 839 stays small (fork K1).
-- The checker's time (P-148; compiler.md, "The checker's time"): `time explorations/coordinator/tools/checker-count/run.sh` on the base build (from `/home/user/fortress-base37`, its output in this tree's `tmp/`) before the first edit, `real 1m55.636s` (load at start 1.96), and on the final code, `real 2m11.211s` (load at start 13.72, other agents running); nproc 4, Intel(R) Xeon(R) Processor @ 2.10GHz, 2100 MHz, OpenJDK 25.0.4.1, FORTRESS_THREADS=1. The two tables are equal (`diff` prints nothing), and the two `run.txt` files are equal once each tree path and scratch path is replaced by one word. The difference is within the load's noise.
+- Count: `diff explorations/compile-ladder/climb-batch-36b/gate/checker-count.txt <this run's table>` prints nothing: '#total 0', '#locations 0', '#crash none'.
+- Distance: `explorations/coordinator/tools/distance/compare.sh ... distance-postedit.txt` prints 'DISTANCE SAME   0'; the tables differ only in `#seconds` (188 against 265) and `#machine` (the load). This run's `errors.tsv` and the per-site list hold their header only: no site moved. So no object of the library names a value parameter in its api otherwise than in its component, and row 839 stays small (fork K1).
+- The checker's time (P-148; compiler.md, "The checker's time"): `time explorations/coordinator/tools/checker-count/run.sh` on the base build (from `/home/user/fortress-base37`, its output in this tree's scratch) before the first edit, `real 1m55.636s` (load at start 1.96), and on the final code, `real 2m11.211s` (load at start 13.72, other agents running); nproc 4, Intel(R) Xeon(R) Processor @ 2.10GHz, 2100 MHz, OpenJDK 25.0.4.1, FORTRESS_THREADS=1. The two tables are equal (`diff` prints nothing), and the two `run.txt` files are equal once each tree path and scratch path is replaced by one word. The difference is within the load's noise.
 - The second pass: a JFR profile (`settings=profile`) of one count run on the final code, 7928 execution samples. Top frames: `Walker.walkCases7$` 508, `walkCases0` 404, `walkCases4` 384, `walkCases2` 349, `walkCases1` 304, `walkCases3` 303, `walkCases5` 272, `List.prependedAll` 227, `walkCases6` 222, `Statics.anyHash` 200, `BoxesRunTime.equals2` 199, `ASTGenHelper$.scalaify` 191. The rung's members appear in 12 samples in all (`numeralResult` 2, `tupleJoin` 2, the export check's comparisons 8). So the pass shows no gain to take and changed no code; `change`'s results stand for `pass`'s, and neither the count nor testQuick ran again.
 
 ## The interpreter's suite on the compiled path
 
-`tmp/rung-checker-small-defects/suite-list.tsv`: the 64 programs of `tests/` outside `explorations/compile-ladder/gate/suite-compiled.tsv` whose typecheck stopped in `explorations/compile-ladder/suite-compiled-2026-11-24/programs.tsv` and that hold `atomic`, `tryatomic` or `try`, each under both libraries (128 lines); array literals were left out, since under the prelude every array literal is refused and under the one library row 1129's crash did not occur. `explorations/coordinator/tools/suite-compiled/run.sh <list> - tmp/.../suite tmp/.../suite-out`: 128 FAIL, 0 PASS (`awk -F'\t' '{print $4}' suite-out/verdicts.tsv | sort | uniq -c`). So no program is added to the list.
+The candidate list held the 64 programs of `tests/` outside `explorations/compile-ladder/gate/suite-compiled.tsv` whose typecheck stopped in `explorations/compile-ladder/suite-compiled-2026-11-24/programs.tsv` and that hold `atomic`, `tryatomic` or `try`, each under both libraries (128 lines); array literals were left out, since under the prelude every array literal is refused and under the one library row 1129's crash did not occur. `explorations/coordinator/tools/suite-compiled/run.sh <list> - <work> <out>`: 128 FAIL, 0 PASS (`awk -F'\t' '{print $4}' <out>/verdicts.tsv | sort | uniq -c`). So no program is added to the list.
 
 ## Sentences of the specification made false
 
@@ -164,5 +164,5 @@ Two entries, in `record.md`, "For FACTS"; and six sentences of FACTS that the ch
 
 ## Commands worked out
 
-- `tmp/rung-checker-small-defects/liborder.sh`: the five library compiles of build-and-caches.md, "The library order", in one script, after each build (each build emptied the caches).
+- A script of the five library compiles of build-and-caches.md, "The library order", in one script, after each build (each build emptied the caches).
 - The profile: a copy of `checker-count/run.sh` with `-XX:StartFlightRecording=filename=...,settings=profile` after its `java`, then `jfr print --events jdk.ExecutionSample` and a count of each sample's top frame.
