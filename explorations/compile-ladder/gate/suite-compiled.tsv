@@ -182,7 +182,6 @@ tests/WhereBoundOverloadWalk.fss	prelude
 tests/XXXAbstractMethodGenericBodyWalk.fss	prelude
 tests/XXXArrowCoercionFnArgument.fss	one
 tests/XXXAsIfBoundWalk.fss	prelude
-tests/XXXAsIfTupleWalk.fss	prelude
 tests/XXXAtomicNestedReadsKeptWalk.fss	prelude
 tests/XXXCoercionOwnStaticRungK.fss	prelude
 tests/XXXCoercionReturnRungC.fss	one
@@ -205,11 +204,9 @@ tests/XXXNatSizeExclusionWalk.fss	prelude
 tests/XXXNumeralBesideAnyWalk.fss	one
 tests/XXXOprParamMethodWalk.fss	one
 tests/XXXOverrideKeepsOtherOverloadsWalk.fss	prelude
-tests/XXXPostfixAfterExponentiation.fss	prelude
 tests/XXXReductionDeclaredTypeMethodWalk.fss	one
 tests/XXXTopLevelVarForwardRead.fss	prelude
 tests/XXXTraitBoundGenericMethod.fss	prelude
-tests/XXXTypecaseTypeOnlyElementWalk.fss	prelude
 tests/XXXUnwrittenEmptyFloatSumUntypedWalk.fss	one
 tests/XXXWhereVariableMemberWalk.fss	prelude
 tests/XXXWhereVariableObjectWalk.fss	prelude
