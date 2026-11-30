@@ -11969,3 +11969,159 @@ rewritten
 rewritten
 
 | 837 | the compiled checker refuses an object's field declared without a type, 'Must provide type for initializer', and the distance stage, which goes on past the error, then leaves the object unchecked ('Cannot handle (LValue ...'), where the grammar's `FldDecl` lets a field leave out its type | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/objects.tex`, "Field Declarations" | `ProjectFortress/compiler_tests/XXXObjectFieldWithoutType.test` | climb batch 22c rung L | Thrown by `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/Thunker.scala:91` (the team's) for an object's `SVarDecl` whose lvalue has no type. `XXXObjectFieldWithoutType`, `object Pair(a: ZZ32, b: ZZ32)` with `sz = a + b`: 'Must provide type for initializer List(sz)' at the field; under walk the program prints PASS, so only the compiled path shows it. The distance stage's 'Cannot handle (LValue ...' was met on `Append` in `Library/CovariantCollection.fss` (row 828), whose field now has its type. Workaround: write the field's type, as `sz: ZZ32 = \|a\| + \|b\|` (`Library/CovariantCollection.fss:135`). |
+
+### Row 842
+
+closed by bdee2a4c6
+
+| 842 | the compiled export check refuses a component's trait whose getter stands for its api's field: an api `trait T x: ZZ32 end` met by a component `trait T getter x(): ZZ32 end` is refused 'different field x', where the export rule takes a getter declaration for a field | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/source-code.tex`, "Export Statements" | `ProjectFortress/compiler_tests/XXXExportFieldByGetter.test` | climb batch 22c rung A's skeptic | `equalMember` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:875-889`) matches an api field only by a component field, and `equalAbstractMember` (`:860-872`) takes a component field for an api's abstract getter, not a getter for a field; the text: "A field declaration is satisfied by a (possibly implicit) getter and/or setter declaration". The harness: 'due to different field x', 'Saw expected failure'. Workaround: declare the field in the component's trait. |
+
+### Row 768
+
+closed by bdee2a4c6
+
+| 768 | the compiled export check never matches a declaration whose parameter type has a `bool` static argument: `f(x: Flag[\true\]): ZZ32` in an api and the same declaration in its component are refused, 'does not define all declarations', where walk runs the program | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/source-code.tex`, "Export Statements" | `ProjectFortress/compiler_tests/XXXExportBoolStaticArg.test` | climb batch 17 rung C's skeptic | siblings: 406, 836. `ExportChecker.equalStaticArgs` (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:671-678` at c124c6b65) is true only for two type or two size arguments, as the team's header lists BoolArg, OpArg, DimArg and UnitArg 'ignored for now' (`:73-78`); the opr, dim and unit cases by reading. A component declaration with such a parameter type that leaves out its return type takes none from the api, since one is taken only from the api declaration whose parameter types are equal by the same `equalTypes`; the export check refuses it either way. Identity of types: `basic/types-vals-vars.tex`, "Types". Workaround: none on the compiled path. |
+
+### Row 839
+
+closed by bdee2a4c6
+
+| 839 | the compiled export check never compares an object's value parameter names: an api's `object Np(a: ZZ32)` is satisfied by a component's `object Np(z: ZZ32)`, and a client's `Np(3).a` dies at run time with `NoSuchMethodError`; swapped names, `Tq(b: ZZ32, a: ZZ32)` for `Tq(a: ZZ32, b: ZZ32)`, pass too | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/components/source-code.tex`, "Export Statements" | none | climb batch 22c rung L's skeptic | siblings: 844, 800, 801, 829. `equalParams` binds both parameters' names and compares neither (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/ExportChecker.scala:690-702` at c124c6b65), for an object's parameters through `equalOptListParams` (`:372-374`, `:710`). Both pairs compile rc 0; `Tq(1, 2).a` is 2, compiled and under walk; walk refuses `Np(3).a`, 'Cannot find definition for method a given receiver Np'. A function's parameter names do not count; an object's do, as they name its fields. Reproduce: `bin/fortress compile` an api's `Np(a: ZZ32)`, a component's `Np(z: ZZ32)` and a client's `Np(3).a`; `bin/fortress run` the client. Workaround: name them as the api does. |
+
+### Row 1074
+
+closed by bdee2a4c6
+
+| 1074 | compiled, a `try` whose block and catch clause end in numerals, at a binding without a declared type, keeps a numeral type and the compile refuses it: `x = try 4 catch e Exception => 5 end`, 'NaturalNumeral cannot be written in a program except as a parameter's type.' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/compiler_tests/XXXNumeralEndsUntypedTryCompiled.test` | climb batch 33 rung C | siblings: 1060, 1075. The default at a place that fixes no type (`defaultNumeral`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:1259`, at 89819a591d) finds a join's numerals through `joinNumerals` (`:1323-1338`), which has no case for a `try`, though `numeralResult` (`:1315`) and `joinInto` (`:1363`) have one. At a declared type the numerals convert. Walk runs the program and prints PASS. After a local declaration, `x = do k: ZZ32 = 3; try 4 catch e Exception => 5 end end`, the code generator stops instead: 'Error trying to close method scope.', on the base too. Workaround: declare the binding's type, as `x: ZZ32 = try ...`. |
+
+### Row 1075
+
+closed by bdee2a4c6
+
+| 1075 | compiled, a tuple binding without declared types whose right side is a `case` or a `try` whose branches are numeral tuples is refused: `(a, b) = case k of 1 => (1, 2) else => (3, 4) end`, 'Right-hand side has type OR((NaturalNumeral[\1,10,3\], …), …), but left-hand side is a tuple of 2 variables.' | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/literals.tex`, "Literals" | `ProjectFortress/compiler_tests/XXXNumeralTupleBranchesUntypedCompiled.test` | climb batch 33 rung C | siblings: 1074, 1060. The default of a join whose results are tuples (`tupleJoin`, `ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Functionals.scala:1277-1303`, at 03b3698ca7) has cases for a block, a `do`, a local declaration, a local function and an `if`, none for a `case` or a `try`, so the branches keep their numeral types and their join is no tuple type; the same at 1609258002. An `if` with such branches converts. Walk prints 3 for the `case` form. Workaround: declare the names' types, as `(a, b): (ZZ32, ZZ32) = case ...`. |
+
+### Row 1043
+
+closed by bdee2a4c6
+
+| 1043 | the compiled checker does not carry a declared type into the body of an atomic expression: `f(): ZZ32 = atomic if c then 1 else 0 end` is refused, 'NaturalNumeral cannot be written in a program except as a parameter's type.', and `atomic 1` there compiles to a class that fails verification | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/atomic.tex`, "Atomic Expressions" | `ProjectFortress/compiler_tests/XXXAtomicExprNumeralArms.test` | climb batch 31 rung A | siblings: 322. The checker's join of numerals in result positions has cases for a block, `do`, `if`, `case` and `try` and none for `AtomicExpr` (`scala_src/typechecker/impls/Functionals.scala:1304-1356`, `impls/Misc.scala:451-454`, at c1ce2a35e1), so numeral arms keep their numeral types, and a lone numeral is converted outside the expression: the coercion's function is on the stack when the transaction starts, row 322's cause (`compiler_tests/XXXAtomicExprNumeralBody.test`, `VerifyError: Inconsistent stackmap frames at branch target 3`). `atomic do … end` over the same bodies compiles and runs; walk runs all four. Workaround: write the `do` block. |
+
+### Row 1129
+
+closed by bdee2a4c6
+
+| 1129 | under the compiler's prelude, the compiled checker crashes, 'head of empty list', on an array literal whose element fails to check, where the one library gives a located refusal: 22 programs of `tests/`, such as `TopLevelArrayLiteralElement` and `AbstractMethodCoveredWalk` | NEGATIVE-BOUNDED | implementation gap (checker) | silent | TopLevelArrayLiteralElement | suite-compiled probe | `scala_src/typechecker/impls/Misc.scala:907` takes `dims.head` after `failed = true` with no element checked, at `4b0e3abd6a`; the 22 are in `compile-ladder/suite-compiled-2026-11-24/analysis.txt`, "head of empty list"; siblings: 604 |
+
+### Row 790
+
+closed by e0b8983db
+
+| 790 | on the compiled path an object whose `extends` clause lists one trait twice compiles and links, and its class fails to load: `object Twice extends { Tr, Tr } end` dies with `ClassFormatError` 'Duplicate interface name', where walk runs it as a `Tr` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/traits.tex`, "Trait Declarations" | `ProjectFortress/compiler_tests/XXXDuplicateExtendsEntry.test` | climb batch 19 rung S's skeptic | siblings: 414. The clause is "a set of trait references" (`Specification/basic/traits.tex`, "Trait Declarations"). `NamingCzar.extendsClauseToInterfaces` writes one JVM interface for each entry and does not check for a repeat (`ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java:779-803` at c124c6b65). `extends { Any, Any }` once died so ('Duplicate interface name "fortress/AnyType$Any"'); the pre-disambiguation desugaring (`compiler/desugarer/PreDisambiguationDesugaringVisitor.java`) now gives that clause `{Object}`. Workaround: list each trait once. |
+
+### Row 396
+
+closed by e0b8983db
+
+| 396 | on the compiled path, a local mutable variable declared with a tuple type fails at class load: `var m: (Wide, ZZ32) = (WideOf(0), 0); m := (WideOf(4), 5)` inside `run()` compiles, then `fortress run` dies with `ClassFormatError: Illegal class name "LTcLocalVar$Wide;"` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/variables.tex`, "Local Variable Declarations" | `ProjectFortress/compiler_tests/XXXTupleLocalVarCompiledRungC.test` | climb batch 4 rung C | `LocalMutableVar.pushValue` casts the cell's value with `CHECKCAST NamingCzar.jvmTypeDesc(fortressType, ifNone, false)` (`ProjectFortress/src/com/sun/fortress/compiler/codegen/VarCodeGen.java:547`); for a tuple type the unboxed branch of `forTupleType` returns element descriptors (`compiler/NamingCzar.java:1454-1466`), so the operand is `LTcLocalVar$Wide;`. `MutableTaskVarCodeGen.pushValue` has the same pattern (`VarCodeGen.java:730`). No coercion is involved, and walk prints the value. An immutable tuple-typed local, a nested tuple, an immutable tuple field, a top-level `var` of tuple type and a tuple-typed parameter run. full text: history, row 396 |
+
+### Row 413
+
+closed by e0b8983db
+
+| 413 | a dispatched overload arm whose static parameter has a concrete generic bound fails compiled: the sized form stops the compile, "Expecting a TypeArg when checking genericity", the type form dies at load, "Unable to read serialized data"; walk runs both | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/overloading.tex`, "Applicability to Named Functional Calls"; "Overloading Resolution" | `ProjectFortress/compiler_tests/XXXNatBoundDisp.test` | climb batch 5 rung Z | siblings: 537. The sized form stops in `OverloadSet.isGeneric` (`OverloadSet.java:1873` at `052a7c3fe`); the type form (`XXXTypeBoundDisp`, `TypeBoundDispLink`) dies because `generateRTTIfromStaticType` names the instantiated class's descriptor where the stem's factory is meant (`:1850-1851`). A six-line fix of those two methods, shown on both forms and not landed, is `explorations/compile-ladder/rung-size-runtime/probes/xxx-red-demo-fix.patch`, in the parent of `ab067d9b6`. A size bound beside a plain declaration reaches the same site: `g[\nat n, Y extends Arr[\n\]\](x: Arr[\n\], y: Y)` beside `g(x: Arr[\3\], y: Sub3)`. full text: history, row 413 |
+
+### Row 889
+
+closed by e0b8983db
+
+| 889 | the code generator crashes with a `NullPointerException` on a trait or object whose `extends` clause gives a generic trait a tuple static argument that holds `Any`, as `object PairHolder extends Holder[\(Any, ZZ32)\]`, which the checker accepts | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/traits.tex`, "Trait Declarations" | `ProjectFortress/compiler_tests/XXXExtendsGenericAtTupleOfAny.test` | climb batch 25 rung C | siblings: 820. `generateTypeReference`'s tuple branch passes an element that is neither a trait type nor a type variable back to itself with a null name (`ProjectFortress/src/com/sun/fortress/compiler/codegen/CodeGen.java:6024` at c124c6b65), which `NamingCzar.repairedApiName` dereferences (`ProjectFortress/src/com/sun/fortress/compiler/NamingCzar.java:1720`): 'Cannot invoke "com.sun.fortress.nodes.IdOrOp.getApiName()" because "id_or_op" is null'. The arrow branch makes the same call (`CodeGen.java:6760`), not measured. Workaround: a named trait in place of `Any` in the tuple. |
+
+### Row 366
+
+closed by e0b8983db
+
+| 366 | **a generic object with an `opr` static parameter cannot be instantiated on the compiled path**: for `object Op[\opr ODOT\]() end`, `println(Op[\+\]())` compiles and dies at run time with `NoSuchMethodError` on `Op❮+❯$RTTIc.factory()`; walk prints `Op[\+\]` | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification/basic/trait-parameters.tex`, "Operator Parameters" | `ProjectFortress/compiler_tests/XXXOprParamRungS.test` | climb batch 3 rung S's skeptic | `MethodInstantiater.rttiReference` drops the `opr` parameters into the stem's name and then calls `factory()` whatever is left (`ProjectFortress/src/com/sun/fortress/runtimeSystem/MethodInstantiater.java:119-132` at c124c6b65); with no parameter left, the RTTI class has only `ONLY` and no factory. Three lines that take `ONLY` there, as the non-generic branch does, ran the program printing `Op[\+\]`; the gated test was not run with them (F-39; `explorations/perf-probes/nat/size-probes.md` section 5). The test asserts walk's spelling (POSITIONS, "What an object with no `asString` prints"). full text: history, row 366 |
+
+### Row 808
+
+closed by b465ba04a
+
+| 808 | under walk, a range subscript of a shifted `Array2` reads the wrong elements, where a plain one reads right, and a shift of a slice, column, row or shifted `Array2` ends in `ArrayIndexOutOfBoundsException`: for `s = a.shift((1,1))`, `s[1,2]` is `a[0,1]`, but `(s[(1,2)#(2,2)])[0,0]` is `a[1,2]` | NEGATIVE-VERIFIED | library bug (library) | `basic/expressions/ranges.tex`, "Ranges" | `ProjectFortress/tests/XXXArray2ShiftedSlice.fss` | climb batch 21 rung N | `SubArray2.subarray` subtracts the output base, `index(on0 - bo0, on1 - bo1)`, where its own base belongs (`Library/FortressLibrary.fss:3083` at 5657631793), as `__SimpleSubArray1.subarray` subtracts its own `b0` (`:2763`); the team's. `Array2.shift` makes such a view (`:2982-2989`); `Array1.shift` of a `Col` or `Row` (`:2696-2700`) asks it for an output based above zero: `(m[:,1]).shift(5)` raises 'Index -11 out of bounds for length 6'. `Array3` has no such override. With `index(on0 - b0, on1 - b1)` the test passes. Workaround: slice the unshifted array; shift a `copy()` of a view. |
+
+### Row 607
+
+closed by b465ba04a
+
+| 607 | **`FlatString.rangeContains` finds only the first occurrence of the character**: under walk `"abca".rangeContains(3#1, 'a')` answers `false`, and so do `'a' IN` a substring whose `a`s lie past the string's first `a` and a `CatString`'s `rangeContains` through its flat halves | NEGATIVE-VERIFIED | library bug (library) | silent | `ProjectFortress/tests/StringPieces.fss` | climb batch 9 rung S | `self.javaIndexOf(c) ∈ self.bounds[r]` (`Library/FlatString.fss:117`, at c124c6b65) misses a later occurrence in `r`: `'a' IN sub` is `false` for the substring `aabcd` of `("a"^20) \|\| "bcdefghijklmnopqrstu"` at `18#5`, through SubString's `∈` (`Library/String.fss:426-436`), and `cat.rangeContains(10#10, 'a')` for `"abcdefghijklmnopqrsa" \|\| "ABCDEFGHIJKLMNOPQRST"`, through CatString's (`:128-133`). Expected, `true`: Generator's comment (`Library/FortressLibrary.fsi:854-855`). `StringPieces.fss` pins two `false`s. Fix: `BIG ∨ [i ← self.bounds[r]] (self.get(i) = c)`, the curator's choice (`explorations/compile-ladder/rung-string-slips/JUDGE.md` section 2). full text: history, row 607 |
+
+### Row 603
+
+closed by b465ba04a
+
+| 603 | `SimpleMappedSeqIndexed`, the map of the full sequential ranges, is not a `MappedGenerator`, so its `reverse` is `Indexed`'s: `seq(0:6:2).map(fn x => x + 1).reverse.asString` prints `SimpleReversedIndexed(mapped(seq(1,3,5,7)))`, no longer `mapped(7,5,3,1)` | NEGATIVE-VERIFIED | library bug (library) | silent | `ProjectFortress/tests/RangeDeclarations.fss` | climb batch 9 rung R's skeptic | The object (`Library/FortressLibrary.fss:4319-4320` at c124c6b65) lacks `MappedGenerator`'s `reverse`, `reduce`, `g` and `f` (`:3751-3762`): the api does not export `MappedGenerator`, and the export check compares extends clauses (`ExportChecker.scala:733-734`). Its parallel twin `SimpleMappedIndexed` (`Library/FortressLibrary.fss:3771-3772`) extends it and prints `mapped(6,4,2,0)` for `(0#4).map(f).reverse`. Elements and order are right; the test pins today's string (`ProjectFortress/tests/RangeDeclarations.fss:58`). Workaround: compare elements. Repair: export and extend `MappedGenerator`, or declare `reverse` as `SimpleMappedIndexed[\E,F,I\](g0.reverse, f0)`. full text: history, row 603 |
+
+### Row 109
+
+closed by b465ba04a
+
+| 109 | `Matrix` has no elementwise product, though `Vector` has `pmul` | NEGATIVE-VERIFIED | library gap vs spec (library) | silent | none | run-b | siblings: 293. `Matrix` (`Library/FortressLibrary.fsi:1757-1770`) declares no `pmul`, where `Vector` does (`:1652`; top-level `pmul` at `:1683`): `u.pmul(v) = [0#2][ 3.0 8.0 ]`, then `Cannot find definition for method pmul given receiver __DefaultMatrix[\RR64,2,2\]`. `opr-overview.tex` promises no Hadamard product either. Row 293 is why no `×` reaches a matrix. Workaround: a top-level `ODOT` (⊙, row 161), or `ivmap`. APL's elementwise `×`, `÷` and `*` cost three declarations each, `(M,M)`, `(s,M)`, `(M,s)`, while `m + n` needs none (`explorations/apl/rung-3/t01_ops.fss`, case (e)). Probe `explorations/gap-ledger-probes/g23.fss`, in the parent of `e879b6a44`. full text: history, row 109 |
+
+### Row 824
+
+closed by b465ba04a
+
+| 824 | under walk, a pure list's range subscript at a stride other than 1 answers a list of its elements' run-time types: for `l = <\|[\Shape\] Circle, Circle, Circle, Circle, Circle \|>` of `PureList`, `l[0:4:2]` is a `PureList[\Circle\]`, which a binding declared `List[\Shape\]` refuses | NEGATIVE-VERIFIED | library bug (library) | `basic/expressions/comprehensions.tex`, "Comprehensions" | `ProjectFortress/tests/XXXPureListStridedSubscriptObjectsWalk.fss` | climb batch 22 rung R | siblings: 20, 717, 731, 825. Its comprehension `<\| self[i] \| i <- r \|>` (`Library/PureList.fss:73`) writes no static argument, and a method's return type does not direct it under walk (F-228), so it takes the join of the elements' run-time types: 'RHS expression type PureList[\Circle\] is not assignable to LHS type List[\Shape\]'. A value of the five native number objects or the four string objects is read at its trait (`LanguageTypes.java`), so lists of `ZZ32` or `String` answer at their element type (`tests/PureListStridedSubscriptWalk`). `List`'s subscript writes it, `<\|[\E\] self[i] \| i <- r \|>` (`Library/List.fss:151`). Workaround: write `[\E\]` the same way. |
+
+### Row 674
+
+closed by b465ba04a
+
+| 674 | the api's advice for an `Indexed`'s range subscript, `(bounds())[r]` "to narrow and bounds check the range r", reads `r` as positions from 0: with bounds `5#3`, `(5#3)[5#2]` stops walk ("[5,6] right outside bounds [0,1,2]") and `(5#3)[0#2]` is `[5,6]`, where `narrowToRange` takes indices | NEGATIVE-VERIFIED | library bug (library) | silent | `ProjectFortress/tests/RangeSubscriptPositions.fss` | climb batch 13 rung G's skeptic | The advice is `Library/FortressLibrary.fsi:1336` (`.fss:2022`). The library's own range subscripts narrow with `narrowToRange` (`Library/FortressLibrary.fss:2398`, `:2456`, `:2691`, `:3117`, and `SimpleIndexValuePairs` at `:3799`); the advice's two uses subscript a string's bounds, which start at 0 (`Library/FlatString.fss:115`, `Library/String.fss:309`). A program's `Indexed` that follows the advice with bounds above 0 refuses a range of its own indices. Workaround: narrow with `self.bounds.narrowToRange(r)`. The test asserts today's behaviour. |
+
+### Row 932
+
+closed by b465ba04a
+
+| 932 | under walk, a subscript out of the bounds of a `PrimitiveArray` or a `PrimImmutableArray` ends the run with a raw `java.lang.ArrayIndexOutOfBoundsException`, which no catch sees: `array[\String\](2)[5]`, where a vector's subscript raises `FailCalled` | NEGATIVE-VERIFIED | library bug (prelude) | silent | none | climb batch 28 rung A | Their `opr [i:ZZ32]` and `opr [i:ZZ32] :=` call `get` and `put`, the api's unchecked indexing (`Library/FortressLibrary.fsi:1561`), not `offset` (`ProjectFortress/LibraryBuiltin/NativeArray.fss:17`, `:19`, `:29`, at fe19fdad); `Array1`'s subscript checks in `offset` (`Library/FortressLibrary.fss:2535-2539`), as the api asks (`.fsi:1436`). At 157323e5 the immutable array's glue checked the index: 'Array index 7 out of bounds, length=3' at the subscript (`interpreter/glue/prim/PrimImmutableArray.java:64-70`). Fix: subscript through `offset(i)`. No gated test passes while the run dies: `array[\String\](2).fill("x")[5]` prints 'Index 5 out of bounds for length 2' at 157323e5 and fe19fdad. |
+
+### Row 27
+
+closed by e3623bfec
+
+| 27 | `dim X` without a `default` clause is refused at parse, "null is not a valid unit name.", though the grammar makes the clause optional: the parser takes the absent clause's `null` for a unit name | NEGATIVE-VERIFIED | implementation gap (parser) | `Specification-1.0-frozen/advanced/defining-dimensions.tex:23-25, 97-100`, "Dimension and Unit Declarations" | none | ours | In the `dim` rule the optional `default` clause, `a3`, is `null` when absent; it fails `a3 instanceof Id` and is logged as a bad unit name, and the rule wraps a bogus id as the default unit where the absent case needs none (`ProjectFortress/src/com/sun/fortress/parser/OtherDecl.rats:75-83` at c124c6b65). Workaround: none recorded; dimensions are not built past the parser. Probe `explorations/alias-units-probes/q3_bare_dim.fss` (`dim Length`), in the parent of `e879b6a44`. |
+
+### Row 128
+
+closed by e3623bfec
+
+| 128 | a getter declared in an object expression that sits inside a `do` block is rejected as a local function declaration | NEGATIVE-VERIFIED | implementation gap (parser) | `basic/expressions/object.tex`, "Object Expressions" | none | run-b2 | `getter cannot modify a local function, data`. `SyntaxChecker` sets `inBlock` for the duration of any `Block` (`ProjectFortress/src/com/sun/fortress/parser_util/SyntaxChecker.java:340-344`, at c124c6b65) and then rejects modifiers outside `LocalFnMod` on every `FnDecl` it meets (`:285-288`), without consulting the `inObject` flag it keeps for object expressions. Workaround: drop the `do` block, or use plain methods. Probes, in the parent of `22ea0cd90`: `explorations/run-b2/probes/g4b_capture.fss` (fails), `explorations/run-b2/probes/g4b_capture2.fss`, `explorations/run-b2/probes/g4b_methodonly.fss` (work); full text: history, row 128 |
+
+### Row 127
+
+closed by e3623bfec
+
+| 127 | the fields of an object expression are registered as top-level names, so two object expressions declaring the same field name collide, and so does such a field with a top-level variable | NEGATIVE-VERIFIED | implementation gap (checker) | `basic/expressions/object.tex`, "Object Expressions" | none | run-b2 | `Top-level variable data is already declared.` `ExprDisambiguator`'s `SVarDecl` case (`ProjectFortress/src/com/sun/fortress/scala_src/disambiguator/ExprDisambiguator.scala:308-313`, at c124c6b65) adds each variable declared outside a trait or object to `topVars`, and its `SObjectExpr` case (`:329-348`), unlike `SObjectDecl` (`:185-190`), never sets `inTraitOrObject`. The specification makes the field local. Workaround: distinct field names in each object expression. Probes, in the parent of `22ea0cd90`: `explorations/run-b2/probes/g4b_two_same.fss`, `explorations/run-b2/probes/g4b_pollute.fss`, `explorations/run-b2/probes/g4b_one.fss` (one alone works); full text: history, row 127 |
+
+### Row 1118
+
+closed by e3623bfec
+
+| 1118 | walk loads a program that applies, as a link of a chain, an operator that no declaration defines, as `x APPROX y`, and a call stops in `getOp` with an **InterpreterBug**, '** bug! Expect all oprefs to be top level APPROX'; the compiled path refuses it statically, 'Operator APPROX is not defined.' | NEGATIVE-VERIFIED | implementation gap (walk) | `basic/declarations.tex`, "Reach and Scope of Declarations" | ProjectFortress/tests/XXXUndeclaredChainOperatorWalk.fss | climb batch 35b rung E | siblings: 184. Walk turns the chain desugaring off (`ProjectFortress/src/com/sun/fortress/Shell.java:286-288,491-492`); the disambiguator checks the operator of an `OpExpr` (`ProjectFortress/src/com/sun/fortress/scala_src/disambiguator/ExprDisambiguator.scala:498-503`), not a chain's links; `forChainExpr` (`.../interpreter/evaluator/Evaluator.java:437-469`) calls `getOp` (`:893-909`), at 5a59551554. Probe: `println(a APPROX b)` for two `Pt(1)` objects, exit 1. The compiled path desugars the chain first (`compiler/PreDisambiguationDesugarer.java:96-97`) and refuses it against either library. Workaround: declare the operator. |
+
+### Row 1116
+
+closed by e3623bfec
+
+| 1116 | the team's sweep `testUntil`, and `testCruiseControl`, which `testNightly` runs, take every `*JUTest` class without the one library's selection, so each reports one failure of `OneLibraryJUTest`, which `testFast`'s misc track leaves out | NEGATIVE-VERIFIED | packaging (tests) | silent | none | climb batch 33 rung S | `build.xml:1318-1353` (`testUntil`) and `:1391-1430` (`testCruiseControl`) include `**/*JUTest.class` and set no `FORTRESS_LIBRARY`; the misc track excludes the class (`build.xml:1295`), at `e03ad90feb`. Without the selection the class's suite is one test that fails, 'one_library_tests runs only where FORTRESS_LIBRARY=one selects the one library, as ant testOneLibrary does' (`ProjectFortress/src/com/sun/fortress/tests/unit_tests/OneLibraryJUTest.java:23-28`). By reading, not run; no gate step runs the two sweeps. Repair: one `<exclude name="**/OneLibraryJUTest.class"/>` in each. |
+
+### Row 702
+
+closed by e3623bfec
+
+| 702 | every run that imports a grammar leaves its generated Rats! parser, a 5.8 MB `fortress<random>rats` directory in `java.io.tmpdir`, and never deletes it, so a series of such runs fills the disk allowance | NEGATIVE-VERIFIED | implementation gap (parser) | silent | none | disk-full incident, experiment/env.sh | `RatsUtil.getTempDir` (`ProjectFortress/src/com/sun/fortress/syntax_abstractions/rats/RatsUtil.java:138-145` at 7e4fcb562) makes it with plt's `IOUtil.createAndMarkTempDirectory`, which marks only the directory `deleteOnExit` (javap of `ProjectFortress/third_party/plt/plt.jar`); the files generated in it are not marked, and a directory holding files is not deleted. 723 of them once filled the allowance (`explorations/experiment/env.sh:9`). Workarounds: `env.sh` removes the stale ones (`:13-21`); `explorations/compile-ladder/rung-inference-walk/harness-one.sh:37` names a private `java.io.tmpdir`. FACTS, "The disk allowance fills with parser-generation temp directories ...". |
+
+### Row 355
+
+closed by b465ba04a
+
+| 355 | `Library/PureList.fsi:41` declares `trait List[\E\] extends { Equality[\E\], ZeroIndexed[\E\] }`, which is ill formed: "The static argument E does not satisfy the corresponding bound Equality[\E\]", and by the self-type rule (F-225) "PureList.List[\E\] is not a subtype of E" | NEGATIVE-VERIFIED | library bug (library) | `Specification/basic/trait-parameters.tex`, "Type Parameters"; `Specification/advanced/overloading.tex`, "Principles of Overloading" | none | climb batch 3, rung L | The component's header differs: `Library/PureList.fss:41-42` extends `ZeroIndexed[\E\]` and `LexicographicOrder[\List[\E\],E\] where { E extends StandardTotalOrder[\E\] }`; `Library/List.fsi:69-70` adds `AnyList` and `Equality[\List[\E\]\]`. The error masks `Library/PureList.fsi:75`, `zip[\F\](other: List[\F\]): Generator[\(E,F)\]`, which neither the component nor `Library/List.fsi` has (derived, not measured). Fix: `:41` as the component's, and delete `:75`. Walk's `tests/PureListQuick.fss` and `ListNullPointer.fss` import it; no compiled test. Capture `explorations/compile-ladder/rung-library-defects/probes/purelist-api-run.txt`, in the parent of ab067d9b6. full text: history, row 355 |
