@@ -1,0 +1,3 @@
+# The program that takes the floor and ceiling brackets and round of a ZZ32 variable compiles under the one library's selection.
+tests=OneLibraryIntegralBrackets
+compile

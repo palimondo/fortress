@@ -10704,3 +10704,7 @@ pointers to F-360 rewritten to F-379 in: F-361
 ### F-420
 
 2026-11-30 06:48Z · added · from `explorations/compile-ladder/rung-characters-past-ffff/REPORT.md`, "What changed and why" · by climb batch 37b gather: rung U, rows 925, 924, 872, 915 and 927
+
+### F-421
+
+2026-11-30 06:48Z · added · from `explorations/compile-ladder/rung-library-numbers-comparisons/REPORT.md`, "What changed and why, row by row" · by climb batch 37b gather: rung N, rows 881, 456, 457 and 332; DIVMOD's body as its skeptic's fix 933c2d5238 left it

@@ -1,0 +1,4 @@
+# The program whose try ignores a pair-valued call runs under the one library's selection: today its function fails the JVM's verification, 'Inconsistent stackmap frames', before run() prints.
+tests=XXXOneLibraryTryIgnorePair
+run
+run_out_does_not_contain=REACHED

@@ -1,0 +1,17 @@
+(* Under the one library's selection, a numeral reaches Integral's floor and ceiling brackets, truncate and even at its default ZZ32. *)
+component XXXOneLibraryIntegralNumeral
+export Executable
+
+run(): () = do
+  fl: ZZ32 = |\7/|
+  ce: ZZ32 = |/7\|
+  tr: ZZ32 = truncate(7)
+  ev: Boolean = even(7)
+  assert(fl, 7, "the floor of a numeral")
+  assert(ce, 7, "the ceiling of a numeral")
+  assert(tr, 7, "truncate of a numeral")
+  assert(NOT ev, "even of a numeral")
+  println("PASS")
+end
+
+end

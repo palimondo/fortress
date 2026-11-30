@@ -1,0 +1,32 @@
+(* genZZ's perturb reaches the generator with every 32-bit part of a large ZZ: 2^40+7 and 2^50+7 perturb to different states, and 2^70+7 perturbs without an IntegerOverflow. *)
+component GenZZPerturbWalk
+import QuickCheck.{...}
+import Random.{...}
+export Executable
+
+seedOf(a: AnySeededRandomGen): ZZ64 =
+  typecase a of
+    m: MersenneTwisterInit => m.random()
+    else => -1
+  end
+
+after(z: ZZ): ZZ64 = seedOf(genZZ.perturb(z, MersenneTwisterInit(1)))
+
+overflows(z: ZZ): Boolean =
+  try
+    ignore(after(z))
+    false
+  catch e
+    IntegerOverflow => true
+  end
+
+run(): () = do
+  a40: ZZ = big(1099511627783)
+  a50: ZZ = big(1125899906842631)
+  a70: ZZ = 1180591620717411303431
+  assert(after(a40) =/= after(a50), "2^40+7 and 2^50+7 perturb to different states")
+  deny(overflows(a70), "2^70+7 perturbs without an IntegerOverflow")
+  assert(after(a70) =/= after(a40), "2^70+7 and 2^40+7 perturb to different states")
+end
+
+end

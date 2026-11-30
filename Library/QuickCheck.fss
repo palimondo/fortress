@@ -319,7 +319,7 @@ object genZZ extends Gen[\ZZ\]
         if -2147483648 <= obj < 2147483648 then
             g.perturbed(0, obj.asZZ32)
         else
-            perturb(big(obj.asZZ64 LSHIFT 32),
+            perturb(obj RSHIFT 32,
                     g.perturbed(1, ((obj BITAND 4294967295 (* 2^32-1 *)) -
                                     2147483648 (* 2^31 *)).asZZ32))
         end

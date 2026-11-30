@@ -99,6 +99,7 @@ tests/InferredStringStaticArgWalk.fss	prelude
 tests/InheritedMethod.fss	one
 tests/InheritedOverload2.fss	one
 tests/InitOrderWithMutable.fss	one
+tests/LexicoUnorderedWalk.fss	one
 tests/LineTerminatingComments.fss	one
 tests/LocalFunctionCallWalk.fss	prelude
 tests/LocalFunctionCaptureWalk.fss	prelude
@@ -106,6 +107,7 @@ tests/LocalFunctionGenericContextWalk.fss	prelude
 tests/LocalFunctionRecursiveWalk.fss	prelude
 tests/LocalFunctionValueWalk.fss	prelude
 tests/MapExprTest.fss	one
+tests/MaybeIsNothingWalk.fss	one
 tests/MethodStaticArgInference.fss	one
 tests/MethodStaticArgInheritedGeneric.fss	prelude
 tests/NatReflectTest.fss	one

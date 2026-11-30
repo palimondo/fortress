@@ -176,6 +176,7 @@ trait TotalComparison
     opr MINMAX(self, other:TotalComparison): (TotalComparison,TotalComparison) =
         if other < self then (other, self) else (self, other) end
     opr LEXICO(self, other:TotalComparison): TotalComparison = self
+    opr LEXICO(self, other:Unordered): Comparison = self
     opr LEXICO(self, other:()->TotalComparison): TotalComparison = self
     opr LEXICO(self, other:()->Comparison): Comparison = self
     opr INVERSE(self): TotalComparison
@@ -185,7 +186,7 @@ object LessThan extends TotalComparison
     getter asString(): String = "LessThan"
     opr =(self, other:LessThan): Boolean = true
     opr CMP(self, other:LessThan): TotalComparison = EqualTo
-    opr CMP(self, other:TotalComparison): TotalComparison = GreaterThan
+    opr CMP(self, other:TotalComparison): TotalComparison = LessThan
     opr <(self, other:LessThan): Boolean = false
     opr <(self, other:TotalComparison): Boolean = true
     opr SYMMETRIC_PARTIAL(self, other:LessThan): LessThan = LessThan
@@ -197,7 +198,7 @@ object GreaterThan extends TotalComparison
     getter asString(): String = "GreaterThan"
     opr =(self, other:GreaterThan): Boolean = true
     opr CMP(self, other:GreaterThan): TotalComparison = EqualTo
-    opr CMP(self, other:TotalComparison): TotalComparison = LessThan
+    opr CMP(self, other:TotalComparison): TotalComparison = GreaterThan
     opr <(self, other:TotalComparison): Boolean = false
     opr SYMMETRIC_PARTIAL(self, other:GreaterThan): GreaterThan = GreaterThan
     opr SYMMETRIC_PARTIAL(self, other:EqualTo): GreaterThan = GreaterThan
@@ -211,6 +212,7 @@ object EqualTo extends TotalComparison
     opr <(self, other:GreaterThan): Boolean = true
     opr <(self, other:TotalComparison): Boolean = false
     opr LEXICO(self, other:TotalComparison): TotalComparison = other
+    opr LEXICO(self, other:Unordered): Comparison = other
     opr LEXICO(self, other:()->TotalComparison): TotalComparison = other()
     opr LEXICO(self, other:()->Comparison): Comparison = other()
     opr SYMMETRIC_PARTIAL(self, other: Comparison): Comparison = other
@@ -781,6 +783,12 @@ trait Integral[\I extends Integral[\I\]\] extends { StandardTotalOrder[\I\], Mul
     opr GCD(self,b:I):I
     opr LCM(self,b:I):I
     opr DIVIDES(self,b:I):Boolean = self =/= self.zero AND: (b MOD self) = self.zero
+    opr DIVREM(self,b:I):(I,I) = (self DIV b, self REM b)
+    opr DIVMOD(self,b:I):(I,I) = do
+        r = self MOD b
+        q = self DIV b
+        (if r = (self REM b) then q else q - self.one end, r)
+      end
     opr CHOOSE(self,b:I):I
     opr BITAND(self,b:I):I
     opr BITOR(self,b:I):I
@@ -1822,6 +1830,7 @@ just(t:Any):AnyMaybe = Just(t)
 value trait Maybe[\T\]
         extends { AnyMaybe, Condition[\T\], UniqueItem[\T\] }
         comprises { Nothing[\T\], Just[\T\] }
+    getter isNothing(): Boolean = NOT self.holds
     opr SQCAP(self, o: Maybe[\T\]): Maybe[\T\] = Nothing[\T\]    (*) semilattice "meet" operator
     opr |self|: ZZ32 = if self.holds then 1 else 0 end
     opr [i:ZZ32]:T throws NotFound = if i=0 then self.get else throw NotFound end
@@ -4862,11 +4871,17 @@ strToInt(s: String): ZZ32 = strToInt(s,10)
 
 
 strToFloat(s: String): RR64 = do   (*) Quick and dirty implementation
+  (i0, neg) =
+      if |s| = 0 then (0, false)
+      elif s[0] = '-' then (1, true)
+      elif s[0] = '+' then (1, false)
+      else (0, false) end
   intpart = s.upto('.')
   frac = s.beyond('.')
   both = intpart || frac
-  ten: ZZ32 = 10
-  ((SUM[\ZZ32\][k <- 0 # |both|] ten^k (both[|both| - 1 - k].codePoint - '0'.codePoint))/(ten^(|frac|))).asRR64
+  ten: ZZ = 10
+  q = (SUM[\ZZ\][k <- 0 # (|both| - i0)] ten^k big(both[|both| - 1 - k].codePoint - '0'.codePoint))/(ten^(|frac|))
+  (if neg then -q else q end).asRR64
 end
 
 

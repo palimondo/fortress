@@ -134,6 +134,7 @@ trait TotalComparison
     opr MAX(self, other:TotalComparison): TotalComparison
     opr MINMAX(self, other:TotalComparison): (TotalComparison,TotalComparison)
     opr LEXICO(self, other:TotalComparison): TotalComparison
+    opr LEXICO(self, other:Unordered): Comparison
     opr LEXICO(self, other:()->TotalComparison): TotalComparison
     opr LEXICO(self, other:()->Comparison): Comparison
     abstract opr INVERSE(self): TotalComparison
@@ -166,6 +167,7 @@ object EqualTo extends TotalComparison
     opr <(self, other:GreaterThan): Boolean
     opr <(self, other:TotalComparison): Boolean
     opr LEXICO(self, other:TotalComparison): TotalComparison
+    opr LEXICO(self, other:Unordered): Comparison
     opr LEXICO(self, other:()->TotalComparison): TotalComparison
     opr LEXICO(self, other:()->Comparison): Comparison
     opr SYMMETRIC_PARTIAL(self, other: Comparison): Comparison
@@ -488,6 +490,8 @@ trait Integral[\I extends Integral[\I\]\] extends { StandardTotalOrder[\I\], Mul
     abstract opr GCD(self,b:I):I
     abstract opr LCM(self,b:I):I
     opr DIVIDES(self,b:I):Boolean
+    opr DIVREM(self,b:I):(I,I)
+    opr DIVMOD(self,b:I):(I,I)
     abstract opr CHOOSE(self,b:I):I
     abstract opr BITAND(self,b:I):I
     abstract opr BITOR(self,b:I):I
@@ -502,6 +506,9 @@ trait Integral[\I extends Integral[\I\]\] extends { StandardTotalOrder[\I\], Mul
     floor(self): I
     ceiling(self): I
     truncate(self): I
+    opr |\self/|: I
+    opr |/self\|: I
+    round(self): I
     opr MINNUM(self, other:I):I
     opr MAXNUM(self, other:I):I
     odd(self): Boolean
@@ -1071,6 +1078,7 @@ just(t:Any):AnyMaybe
 value trait Maybe[\T\]
         extends { AnyMaybe, Condition[\T\], UniqueItem[\T\] }
         comprises { Nothing[\T\], Just[\T\] }
+    getter isNothing(): Boolean
     opr SQCAP(self, o: Maybe[\T\]): Maybe[\T\]
     opr |self| : ZZ32
     opr [i:ZZ32]:T throws NotFound

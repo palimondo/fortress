@@ -1,0 +1,50 @@
+(* DIVREM and DIVMOD on ZZ32 return the quotient and the remainder of the truncating and of the floor division, and throw DivisionByZero at a zero divisor; opr-overview.tex, section "Multiplication, Division, Modulo, and Remainder Operators", and the examples of basic-integers.tex, section "Integers", opr DIV, REM, MOD, DIVREM and DIVMOD. *)
+component DivRemDivModWalk
+export Executable
+
+dividesByZero(f: () -> (ZZ32, ZZ32)): Boolean =
+  try
+    ignore(f())
+    false
+  catch e
+    DivisionByZero => true
+  end
+
+table(a: ZZ32, b: ZZ32, tq: ZZ32, tr: ZZ32, fq: ZZ32, fr: ZZ32): () = do
+  (q, r) = a DIVREM b
+  assert(q, tq, "DIVREM's quotient of " a " and " b)
+  assert(r, tr, "DIVREM's remainder of " a " and " b)
+  (fq1, fr1) = a DIVMOD b
+  assert(fq1, fq, "DIVMOD's quotient of " a " and " b)
+  assert(fr1, fr, "DIVMOD's remainder of " a " and " b)
+end
+
+run():() = do
+  m: ZZ32 = -7
+  two: ZZ32 = 2
+  zero: ZZ32 = 0
+  (tq, tr) = m DIVREM two
+  assert(tq, -3, "ZZ32 -7 DIVREM 2 has the quotient -3; opr-overview.tex, section \"Multiplication, Division, Modulo, and Remainder Operators\"")
+  assert(tr, -1, "ZZ32 -7 DIVREM 2 has the remainder -1; opr-overview.tex, section \"Multiplication, Division, Modulo, and Remainder Operators\"")
+  (fq, fr) = m DIVMOD two
+  assert(fq, -4, "ZZ32 -7 DIVMOD 2 has the quotient -4; opr-overview.tex, section \"Multiplication, Division, Modulo, and Remainder Operators\"")
+  assert(fr, 1, "ZZ32 -7 DIVMOD 2 has the remainder 1; opr-overview.tex, section \"Multiplication, Division, Modulo, and Remainder Operators\"")
+  p8: ZZ32 = 8
+  p3: ZZ32 = 3
+  table(p8, p3, 2, 2, 2, 2)
+  table(-p8, p3, -2, -2, -3, 1)
+  table(p8, -p3, -2, 2, -3, -1)
+  table(-p8, -p3, 2, -2, 2, -2)
+  mn: ZZ32 = -2147483648
+  mx: ZZ32 = 2147483647
+  table(mn, p3, -715827882, -2, -715827883, 1)
+  table(mx, -two, -1073741823, 1, -1073741824, -1)
+  m64: ZZ64 = -9223372036854775808
+  (q64, r64) = m64 DIVMOD widen(p3)
+  assert(q64, -3074457345618258603, "ZZ64's least value DIVMOD 3 has the floor quotient, which fits; opr-overview.tex, section \"Multiplication, Division, Modulo, and Remainder Operators\"")
+  assert(r64, widen(1), "ZZ64's least value DIVMOD 3 has the remainder 1; opr-overview.tex, section \"Multiplication, Division, Modulo, and Remainder Operators\"")
+  assert(dividesByZero(fn () => m DIVREM zero), "ZZ32 -7 DIVREM 0 throws DivisionByZero; opr-overview.tex, section \"Multiplication, Division, Modulo, and Remainder Operators\"")
+  assert(dividesByZero(fn () => m DIVMOD zero), "ZZ32 -7 DIVMOD 0 throws DivisionByZero; opr-overview.tex, section \"Multiplication, Division, Modulo, and Remainder Operators\"")
+end
+
+end

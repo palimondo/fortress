@@ -1,0 +1,4 @@
+# The program that takes the brackets, truncate and even of the numeral 7 compiles under the one library's selection; today the checker refuses the brackets as an ambiguous coercion between QQ's and RR32's.
+tests=XXXOneLibraryIntegralNumeral
+compile
+compile_err_contains=Ambiguous coercion in call to operator |\\_/|
