@@ -43,10 +43,10 @@ Push after every commit.
 - If you work on `main`, other agents commit to it too. Push only your own commits:
   1. Run `git log origin/main..main`. Your commits are those whose hashes your own `git commit` printed.
   2. If it lists another agent's commit, run the command again shortly: that agent pushes right after it commits. If the commit stays, push nothing, and say so in your report.
-  3. If it lists only your commits, push the three refs with this command as the whole Bash call, and wait for it to end:
+  3. If it lists only your commits, push the three refs with this one command, and wait for it to end:
 
          git push --atomic origin main main:claude/worker-brief-fable-vnnuv8 main:blinded-fable
 
-     With `--atomic`, the three refs update together or not at all. Put nothing before the command and nothing after it in that call: no `cd`, no `timeout`, no pipe and no `; echo`. The repository's settings allow this exact call, and any other form goes to the automatic permission check, which can refuse it. A pipe also hides a refusal. A refusal shows as a line that starts with `!`, and the Bash tool reports a non-zero exit by itself. The platform rebuilds a lost container from `blinded-fable`.
+     With `--atomic`, the three refs update together or not at all. Do not pipe the command into another command, since a pipe hides a refusal. The platform rebuilds a lost container from `blinded-fable`.
 - Push no branch that this section does not name, unless your brief names it.
 - If a push is refused, push nothing more, and do not run it again. Report the refused ref and git's message.
