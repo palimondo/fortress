@@ -3080,7 +3080,7 @@ object SubArray2[\T, nat b0, nat s0, nat b1, nat s1,
     subarray[\nat bo0, nat so0, nat bo1, nat so1, nat on0, nat on1\]
             (mn0:ZZ32,mn1:ZZ32): Array2[\T,bo0,so0,bo1,so1\] = do
         boundsCheck = self.bounds.narrowToRange( (on0,on1)::(mn0,mn1)#(so0,so1) )
-        (o0', o1') = index(on0 - bo0, on1 - bo1)
+        (o0', o1') = index(on0 - b0, on1 - b1)
         SubArray2[\T,bo0,so0,bo1,so1,bu0,su0,bu1,su1\](mem,mn0,o0',mn1,o1')
       end
 end
