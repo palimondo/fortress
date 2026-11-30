@@ -1,0 +1,20 @@
+(* A function contract's ensures clause without a provided part is checked at every call. *)
+component EnsuresWithoutProvidedWalk
+export Executable
+
+positive(x: ZZ32): ZZ32 ensures { outcome > 0 } = x
+
+run(): () = do
+    n: ZZ32 = 4
+    assert(positive(n), 4, "an ensures without provided returns the outcome")
+    m: ZZ32 = -4
+    violated: Boolean := false
+    try
+        positive(m)
+    catch e
+        CalleeViolation => violated := true
+    end
+    assert(violated, "an ensures without provided refuses a false outcome")
+end
+
+end
