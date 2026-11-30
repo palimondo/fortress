@@ -55,7 +55,9 @@ run() = do
     assert(inOrder(seq(0#4).map[\ZZ32\](fn (x:ZZ32):ZZ32 => 2 x)), "0,2,4,6,", "seq(0#4) doubled generates 0, 2, 4, 6 in order")
     assert(seq(0:8:2).map[\ZZ32\](fn (x:ZZ32):ZZ32 => x + 1).asString, "mapped(seq(1,3,5,7,9))", "seq(0:8:2) plus one is the sequential mapped generator of 1, 3, 5, 7, 9")
     assert(inOrder(seq(0:8:2).map[\ZZ32\](fn (x:ZZ32):ZZ32 => x + 1)), "1,3,5,7,9,", "seq(0:8:2) plus one generates 1, 3, 5, 7, 9 in order")
-    assert(seq(0#4).map[\ZZ32\](fn (x:ZZ32):ZZ32 => 2 x).reverse.asString, "SimpleReversedIndexed(mapped(seq(0,2,4,6)))", "today's value: seq(0#4) doubled and reversed is written as a reversed indexed generator over the sequential mapped generator")
+    assert(seq(0#4).map[\ZZ32\](fn (x:ZZ32):ZZ32 => 2 x).reverse.asString, "mapped(6,4,2,0)", "seq(0#4) doubled and reversed is the mapped generator of 6, 4, 2, 0, as (0#4) doubled and reversed is")
+    assert(seq(0:6:2).map[\ZZ32\](fn (x:ZZ32):ZZ32 => x + 1).reverse.asString, "mapped(7,5,3,1)", "seq(0:6:2) plus one and reversed is the mapped generator of 7, 5, 3, 1")
+    assert(inOrder(seq(0:6:2).map[\ZZ32\](fn (x:ZZ32):ZZ32 => x + 1).reverse), "7,5,3,1,", "seq(0:6:2) plus one and reversed generates 7, 5, 3, 1 in order")
     assert(inOrder(seq(0#4).map[\ZZ32\](fn (x:ZZ32):ZZ32 => 2 x).reverse), "6,4,2,0,", "seq(0#4) doubled and reversed generates 6, 4, 2, 0 in order")
 
     assert((Just[\ZZ32\](3) SQCAP Nothing[\ZZ32\]).asString, "Nothing", "Just(3) meet Nothing is Nothing")

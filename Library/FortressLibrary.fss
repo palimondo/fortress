@@ -4579,6 +4579,7 @@ object SimpleMappedSeqIndexed[\E,F,I extends Index\](g0: Indexed[\E,I\], f0: E->
         g0.indexValuePairs.map[\(I,F)\](fn (i:I, e:E):(I,F) => (i, f0(e)))
     getter indices(): Generator[\I\] = g0.indices
     getter asString(): String = "mapped(" (self asif SequentialGenerator[\F\]).asString ")"
+    getter reverse(): Indexed[\F,I\] = SimpleMappedIndexed[\E,F,I\](g0.reverse, f0)
     opr |self| : ZZ32 = |g0|
     opr[i:I] : F = f0(g0[i])
     opr[r:Range[\I\]] : Indexed[\F,I\] = SimpleMappedIndexed[\E,F,I\](g0[r], f0)

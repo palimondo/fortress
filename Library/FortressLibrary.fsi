@@ -2567,6 +2567,7 @@ object SimpleMappedSeqIndexed[\E,F,I extends Index\](g0: Indexed[\E,I\], f0: E->
     getter bounds(): CompactFullRange[\I\]
     getter indexValuePairs(): Indexed[\(I,F),I\]
     getter indices(): Generator[\I\]
+    getter reverse(): Indexed[\F,I\]
     opr |self| : ZZ32
     opr[i:I] : F
     opr[r:Range[\I\]] : Indexed[\F,I\]
