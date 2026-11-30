@@ -153,7 +153,7 @@ const ATOMIC_PUSH = 'git push --atomic origin main main:claude/worker-brief-fabl
 const SPEC_ONLY = ['Specification/appendices/changes.tex', 'explorations/compile-ladder/climb-batch-x/REPAIR-review.md']
 
 // after: the agents after the scatter, in order. agentsPrefix: every agent, in order (S<n> is the n-th rung of the
-// scatter). landed, held, items, states: the result.
+// scatter). landed, held, items, states: the result; inPlan: whether each item named counts as routed.
 const SCEN = [
   { name: 'R1 every agent approves; no skill text, no cold read', over: {}, after: 'gather, gate, review, commit', landed: true, states: { R0: 'approved', R1: 'approved' }, itemsLack: ['microgpt-walk.1', 'skill-touched.1'],
     // climb batch 36's review, process findings 1 to 5: step 7's failing candidates listed by the gate and routed by the
@@ -162,10 +162,14 @@ const SCEN = [
     // climb batch 36b's review, process findings 1 to 7: the count stage after step 7, and F-240's figure with what ran
     // beside it; probes under timeout; the rules before CONTESTED and before a widening rewrite; routed work on the list
     // for the batch after; a FACTS entry's detail at SKEPTIC.md; a one-library run test with its compile test
+    // climb batch 37's review, process findings 2, 3 and 5: an item that the record settles or that asks for work done is
+    // filed for him under no heading; the FACTS citations the batch's hunks moved re-mapped at the gather; a routed step's owner named
     promptHas: { gate: ['whose kind is candidate and whose verdict is FAIL', 'Start it only once step 7\'s log has printed EXIT=', 'under timeout at 120 s or less'],
-      review: ['Return each in candidatesRouted', 'no stage of the gate reads Specification/', 'never under a heading "listed for his review"', 'find --open on the new words'],
+      review: ['Return each in candidatesRouted', 'no stage of the gate reads Specification/', 'never under a heading "listed for his review"', 'find --open on the new words',
+        'the section "settled by <the entry>"', 'where it gives the item as settled or done', 'its owner by name', 'each FACTS citation of a line that the batch\'s hunks moved'],
       commit: ['step 7 ran beside the stage'],
-      gather: ['gives way first', 'never a whole track, ant testOneLibrary among them', 'points to the section of SKEPTIC.md', 'each run test after the compile or link test'],
+      gather: ['gives way first', 'never a whole track, ant testOneLibrary among them', 'points to the section of SKEPTIC.md', 'each run test after the compile or link test',
+        'the section "settled by <the entry>"', 'give it the section "done in <the commit>"', 'First the FACTS citations that the batch\'s own edits moved'],
       ['skeptic:' + R(0)]: ['run fortress typecheck once on the test', 'Each row that record.md or you file CONTESTED'], ['rung:' + R(0)]: ['run fortress typecheck on it once with your build', 'Before a row is filed CONTESTED'] } },
   { name: 'M1 the microGPT walk check fails one program: listed, the push not held', over: { commit: (p) => ({ mainHead: 'h', pushed: ['main'], pushHeld: false, microgptWalk: MG_PASS.split('\n')[0] + '\nVERDICT: 6 PASS, 1 FAIL of 7 -- FAILED\nrc=0', summary: 's' }) },
     after: 'gather, gate, review, commit', landed: true, items: ['microgpt-walk.1'] },
@@ -226,6 +230,9 @@ const SCEN = [
   { name: 'K1 the disk under its floor: the run stops before the scatter', over: { disk: () => ({ dfOutput: DF_LOW }) }, agents: 'disk', threwWith: 'under the floor of' },
   { name: 'K2 the disk check returns nothing three times: the run stops before the scatter', over: { disk: nul }, agents: 'disk, disk:attempt2, disk:attempt3', threwWith: 'returned no line of df -P' },
   // The merged tree's paths, as the earlier checker had them.
+  { name: 'R3 the gather gives one item as settled by an entry and one as done: both routed, neither in PLAN.md',
+    over: { gather: gatherStub({ forCurator: ['a point P-180 settles', 'a rewording made'], curatorItems: [{ id: 'gather.1', section: 'settled by P-180', entry: 'P-180' }, { id: 'gather.2', section: 'done in abc1234', entry: 'abc1234' }] }) },
+    after: 'gather, gate, review, commit', landed: true, items: ['gather.1', 'gather.2'], inPlan: { 'gather.1': true, 'gather.2': true } },
   { name: 'R2 the review routes a tests-only finding, no judge', over: { review: review({ routed: ['XXXFoo owed'] }) }, after: 'gather, gate, review, commit', landed: true, items: ['review-routed.1'] },
   { name: 'R5 a code finding, its repair changes a checker source: the gate runs again', over: Object.assign({}, codeFinding, { 'repair:review': repairStub(CODE, [RUN_OK]) }), after: 'gather, gate, review, judge:review, repair:review, gate:after-review, commit', landed: true },
   { name: 'A5 a red gate the judge cannot answer (stop)', over: { gate: red(), 'judge:gate': () => ({ decision: 'stop', forCurator: ['fork'], instructions: [], ruling: 'r', kind: 'gate', summary: 's' }) },
@@ -415,6 +422,7 @@ function check(sc, out) {
   if (sc.notLanded) { const g = calls.find(c => c.label === 'gather'); for (const k of sc.notLanded) if (!g || g.prompt.indexOf('"rung": "' + subst(k) + '"') < 0 || g.prompt.indexOf('"Not landed"') < 0) probs.push('the gather\'s prompt does not fold ' + subst(k) + ' as not landed') }
   if (sc.items) { const ids = (result && result.forCurator || []).map(i => i.id); for (const id of sc.items) if (!ids.includes(subst(id))) probs.push('item ' + subst(id) + ' not in the result (' + ids.join(', ') + ')') }
   if (sc.itemsLack) { const ids = (result && result.forCurator || []).map(i => i.id); for (const id of sc.itemsLack) if (ids.includes(subst(id))) probs.push('item ' + subst(id) + ' is in the result, where it should not be') }
+  for (const [id, v] of Object.entries(sc.inPlan || {})) { const it = (result && result.forCurator || []).find(i => i.id === subst(id)); if (!it || !!it.inPlan !== v) probs.push('item ' + subst(id) + ' routed ' + (it && it.inPlan) + ' (expected ' + v + ')') }
   for (const [id, t] of Object.entries(sc.itemText || {})) { const it = (result && result.forCurator || []).find(i => i.id === subst(id)); if (!it || String(it.text).indexOf(t) < 0) probs.push('item ' + subst(id) + ' does not say ' + JSON.stringify(t) + ': ' + JSON.stringify(it && it.text)) }
   if (sc.logHas && !logs.some(l => l.indexOf(sc.logHas) >= 0)) probs.push('no log line says ' + JSON.stringify(sc.logHas))
   if (sc.gateJudgeTier) { const j = calls.find(c => c.label === 'judge:gate'); if (!j || String(j.opts.model) !== sc.gateJudgeTier) probs.push('judge:gate model ' + (j && j.opts.model) + ' (expected ' + sc.gateJudgeTier + ')') }
