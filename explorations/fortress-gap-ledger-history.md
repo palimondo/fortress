@@ -12353,3 +12353,39 @@ rewritten
 rewritten
 
 | 1173 | compiled against the one library, a program that makes an array with the library's factory, as `array[\ZZ32\](20000)` or `array[\ZZ32\](2000, 2000)`, links and dies at load, 'NoClassDefFoundError: n#75$RTTIc', with a numeral size and with a `ZZ32` variable alike | NEGATIVE-VERIFIED | implementation gap (runtime) | `library/default-libraries.tex`, "FortressLibrary" | explorations/coordinator/experiment-2026-11-30-unskilled-fable/probes/reduction/VecLitC.fss | unskilled-fable experiment | siblings: 305, 307. The cause is 'Resource not found : n#75$RTTIc.class' in `InstantiatingClassloader.readResource`. `array[\E\](x)` is `__arr1(__thrower[\E\], reflect(x))` (`Library/FortressLibrary.fss:2499-2503` at ad43998a5), so every size passes `reflect`, a size known only at run time, which row 307 records as not running compiled (there `NatReflectTest`, another message). Run with `FORTRESS_LIBRARY=one` and a copy of `caches-one`; `RowSumLitC.fss` (rank 2, `n#76$RTTIc`), `RowSumRaceC1.fss` and `RowSumRaceC2.fss` beside it die alike. Walk runs the factory (`RowSumRace.fss`). Not row 307's `NatReflectTest` cause but its `XXXNatOpenRun` one: an opened size in bytecode, `__arr1⟦E,n#75⟧` |
+
+### Row 1173
+
+rewritten
+
+| 1173 | compiled against the one library, a program that makes an array with the library's factory, as `array[\ZZ32\](20000)` or `array[\ZZ32\](2000, 2000)`, links and dies at load, 'NoClassDefFoundError: n#75$RTTIc', with a numeral size and with a `ZZ32` variable alike | NEGATIVE-VERIFIED | implementation gap (runtime) | `library/default-libraries.tex`, "FortressLibrary" | explorations/coordinator/experiment-2026-11-30-unskilled-fable/probes/reduction/VecLitC.fss | unskilled-fable experiment | siblings: 305, 307. The cause is 'Resource not found : n#75$RTTIc.class' in `InstantiatingClassloader.readResource`. `array[\E\](x)` is `__arr1(__thrower[\E\], reflect(x))` (`Library/FortressLibrary.fss:2499-2503` at ad43998a5), so every size passes `reflect`, whose `NatParam` the checker opens at the call of `__arr1`. Run with `FORTRESS_LIBRARY=one` and a copy of `caches-one`; `RowSumLitC.fss` (rank 2, `n#76$RTTIc`), `RowSumRaceC1.fss` and `RowSumRaceC2.fss` beside it die alike. Walk runs the factory (`RowSumRace.fss`). Not row 307's `NatReflectTest` cause but its `XXXNatOpenRun` one: an opened size in bytecode, `__arr1⟦E,n#75⟧` |
+
+### Row 1173
+
+rewritten
+
+| 1173 | compiled, **a call that opens a value of a `comprises { N[\n\] } where [\nat n\]` trait to its size dies at load**: the code generator writes the checker's opened size name into the call's classes. Cases: the factory `array[\ZZ32\](20000)`, `XXXNatOpenRun`, `size(reflect(t))` | NEGATIVE-VERIFIED | implementation gap (codegen) | `Specification/basic/trait-parameters.tex`, "Nat and Int Parameters" | explorations/coordinator/experiment-2026-11-30-unskilled-fable/probes/reduction/VecLitC.fss | unskilled-fable experiment | siblings: 25, 305, 307, 867. The checker opens the value to a fresh size `n#k` (`Formula.openedSizeName`, F-270), which the code generator writes as a static argument (at a4bca9f38): `__arr1⟦E,n#75⟧` in `FortressLibrary`'s `array` template (`Library/FortressLibrary.fss:2499-2503`), `size⟦n#3⟧` in `XXXNatOpenRun$Opener`. Where it is read sets the message: 'NoClassDefFoundError: n#75$RTTIc' (one library; rank 2 and a `ZZ32` size alike); a `VerifyError`, `NatParamT` not assignable to `Nt⟦n#3⟧`; 'NumberFormatException: n#1' in `MethodInstantiater`. Test: `compiler_tests/XXXNatOpenRun.test`. Walk runs the factory. full text: history, row 1173 |
+
+### Row 307
+
+rewritten
+
+| 307 | **the compiled checker refuses by name to infer a `bool`, `dim` or `unit` static parameter** | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/trait-parameters.tex`, "Bool Parameters", "Nat and Int Parameters"; `Specification/basic/inference.tex`, "Type Inference" | `ProjectFortress/compiler_tests/XXXNatBoolChecker.test` | ours (prelude probe) | siblings: 25, 761, 763, 764, 867, 1173. `makeInferenceArg` throws '… bool static parameter b is not supported …' (`STypesUtil.scala:585-606` at `63e420a33`) at the declaration, not the call, hiding other errors; `nat`, `int` are inferred. Walk does not unify a `bool` one. A trait whose `comprises` binds a `where` size compiles; a call opening its value to the size: `VerifyError` (`XXXNatOpenRun.test`); row 1173 is that size, `n#75`, in bytecode. A size `reflect` makes at run time runs compiled: at a4bca9f38, with the `NatReflect` jar, `NatReflectTest` prints OK twice on both libraries; its old 'Unable to read serialized data for NatReflect$N??' is a missing jar. full text: history, row 307 |
+
+### Row 307
+
+rewritten
+
+| 307 | **the compiled checker refuses by name to infer a `bool`, `dim` or `unit` static parameter** | NEGATIVE-VERIFIED | implementation gap (checker) | `Specification/basic/trait-parameters.tex`, "Bool Parameters"; `Specification/basic/inference.tex`, "Type Inference" | `ProjectFortress/compiler_tests/XXXNatBoolChecker.test` | ours (prelude probe) | siblings: 25, 761, 763, 764, 867. `makeInferenceArg` throws '… bool static parameter b is not supported by the type checker.' (`STypesUtil.scala:585-606` at `63e420a33`) at the declaration's parameter, not the call, hiding the component's other errors; `nat` and `int` ones are inferred. Walk does not unify a `bool` one. The row's former half on sizes is gone: a size `reflect` makes at run time runs compiled (F-129), and a call that opens such a size is row 1173. full text: history, row 307 |
+
+### Row 25
+
+rewritten
+
+| 25 | a `nat` static argument cannot be a run-time value: `vector[\RR64,n\](1.0)` with `n` a variable is `n is undefined.`; the escape is `reflect(n)`, a `NatParam` that binds `n` where it is passed to a generic's `N[\n\]` parameter | NEGATIVE-VERIFIED | design limit (specification) | `basic/trait-parameters.tex`, "Nat and Int Parameters" (a `nat` is a *static* parameter) | none | ours | siblings: 150, 304, 307. A static argument resolves in the type namespace. `NatParam` comprises `N[\n\] where [\ nat n \]` (`ProjectFortress/LibraryBuiltin/NatReflect.fsi:22-31`). Used by `array[\E\](x) = __arr1(__thrower[\E\], reflect(x))` (`Library/FortressLibrary.fss:2259` at `c124c6b65`). Compiled, it type checks (`compiler_tests/NatOpenChecker`) and does not run (row 307). `__refl'` is top-level, generic local functions being incomplete (`NatReflect.fss:33-35`); `:38-40` ask to build it in. Probes `explorations/libvector-probes/p09_runtime_size.fss` and `explorations/libvector-probes/p22_runtime_sized.fss`, parent of `e879b6a44`. full text: history, row 25 |
+
+### Row 867
+
+rewritten
+
+| 867 | compiled, a call of a function or method whose own `where` clause introduces a `where`-clause variable links and dies, `NoClassDefFoundError` ('wrong name'): `g(O, P)` for `g[\U, V\](u: U, v: V): String where [\nat n\]{U extends {X[\n\]}, V extends {Y[\n\]}}` | NEGATIVE-VERIFIED | implementation gap (codegen) | `basic/trait-parameters.tex`, "Where Clauses" | `ProjectFortress/compiler_tests/XXXWhereVariableCallCompiled.test` | climb batch 24 rung G's skeptic | siblings: 701, 307. The call names the instance at the checker's static arguments, `O`, `P` and the inferred `n`, `1`; the template carries the declaration's own static parameters only (`ProjectFortress/src/com/sun/fortress/compiler/codegen/FnNameInfo.java:99` at c124c6b65), so the class loader names the class it makes at `O` and `P`. A method, `Q.m(O)` for `m[\U\](u: U): String where [\nat n\]{U extends {X[\n\]}}` in `object Q`, does the same. Walk runs the function, 'OP'; the method, row 868. Link test: `WhereVariableCallCompiledLink.test`. Workaround: none known. full text: history, row 867 |
