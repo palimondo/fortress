@@ -1,0 +1,16 @@
+(* strToFloat reads a leading minus as the sign and a 17-digit mantissa as its value. *)
+component StrToFloatWalk
+export Executable
+
+run(): () = do
+  neg: String = "-1.5"
+  assert(strToFloat(neg), -1.5, "strToFloat of -1.5")
+  long: String = "12345678901234567"
+  assert(strToFloat(long), 12345678901234567.0, "strToFloat of a 17-digit whole mantissa")
+  longFrac: String = "1234567890.1234567"
+  assert(strToFloat(longFrac), 1234567890.1234567, "strToFloat of a 17-digit mantissa with a fraction")
+  pos: String = "3.25"
+  assert(strToFloat(pos), 3.25, "strToFloat of 3.25")
+end
+
+end

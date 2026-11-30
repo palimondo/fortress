@@ -4866,11 +4866,13 @@ strToInt(s: String): ZZ32 = strToInt(s,10)
 
 
 strToFloat(s: String): RR64 = do   (*) Quick and dirty implementation
+  (i0, neg) = if |s| > 0 AND: s[0] = '-' then (1, true) else (0, false) end
   intpart = s.upto('.')
   frac = s.beyond('.')
   both = intpart || frac
-  ten: ZZ32 = 10
-  ((SUM[\ZZ32\][k <- 0 # |both|] ten^k (both[|both| - 1 - k].codePoint - '0'.codePoint))/(ten^(|frac|))).asRR64
+  ten: ZZ = 10
+  q = (SUM[\ZZ\][k <- 0 # (|both| - i0)] ten^k big(both[|both| - 1 - k].codePoint - '0'.codePoint))/(ten^(|frac|))
+  (if neg then -q else q end).asRR64
 end
 
 
