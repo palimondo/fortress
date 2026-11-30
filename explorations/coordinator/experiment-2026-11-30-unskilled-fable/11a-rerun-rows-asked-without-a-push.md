@@ -106,3 +106,29 @@ The coordinating session. The boot's named reads, as the skill gives them now:
 That is 330 KB, about 83,000 tokens: twice the design's upper bound. The first batch landing adds FACTS whole, 441 KB, which brings it to about 190,000. The full boot was 590K on 24 November.
 
 Why not another verdict: "same" fails on the coordinator; "opposite" would be wrong, since the light boot and the parts both aim at a small start. The design has no agent in the coordinator's role, so its range was never meant for one.
+
+## With a seventh verdict offered, 2026-11-30 17:04
+
+The worker had not been given "differs on purpose"; the session had introduced that verdict only when questioning the first worker. The rerun's worker was then told to suppose it added to the scale, with this definition: "the present system does the thing differently by a stated choice of its own, in a way that is neither a weaker form of the design's nor its reverse". It was asked which of its 25 verdicts it would change, if any, and told that nobody was asking it to change anything. Its answer, as written:
+
+With a seventh verdict, "differs on purpose", I would change five rows and keep twenty.
+
+**Changed**
+
+- **Row 4, area notes: partial → differs on purpose.** The record is divided first by kind of statement (rule, fact, gap, decision), each with its own file, form and tool, and only then by area or topic. Stated in `coordinator/SKILL.md`, "The record: what goes where" ("Keep one home for each thing"), and in `skill-rewrite.md` (`fortress-repo` "keeps only what does not change from batch to batch").
+
+- **Row 14, corrections leave no trail: same, not enforced → differs on purpose.** The old line is kept on purpose, moved out of the entry into a history file by `record.py`. Stated in `fortress-repo/references/records.md`, "POSITIONS and FACTS". The gap in practice remains: entries holding a date, batch or rung rose from 90 to 267.
+
+- **Row 19, interpreter as reference: partial → differs on purpose.** The reference is the specification and the values a test asserts itself, not walk's output. Stated in `fortress-repo/SKILL.md`, "Rules for every task" ("Compare no test's printed output with an earlier run"), and in `tests-writing.md` (an `XXX` test "asserts the answer that the specification gives").
+
+- **Row 20, idiom reviewer: partial → differs on purpose.** The skeptic checks each rung against "the library's way, the ledger, sibling sites and the decisions on record" (`batch.md`, "The roles"), and a change to a model line goes to the curator as a diff first (P-87, cited in P-9). So idiom is judged by a broader reviewer and, for microGPT, by the curator.
+
+- **Row 21, what the human reads and decides: partial → differs on purpose.** The curator decides only consequential decisions; "every other decision that changes the tree is closed when it lands", with defaults and the review queue. Stated in `coordinator/SKILL.md`, "The curator's role and decisions".
+
+**Kept**
+
+1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 22, 23, 24, 25.
+
+New tally: same 2; same, not enforced 1; stronger 1; partial 14; differs on purpose 5; opposite 2; absent 0.
+
+Rows 10 and 13 stay "opposite": they are stated choices too, but they are the design's reverse.
