@@ -1078,6 +1078,7 @@ just(t:Any):AnyMaybe
 value trait Maybe[\T\]
         extends { AnyMaybe, Condition[\T\], UniqueItem[\T\] }
         comprises { Nothing[\T\], Just[\T\] }
+    getter isNothing(): Boolean
     opr SQCAP(self, o: Maybe[\T\]): Maybe[\T\]
     opr |self| : ZZ32
     opr [i:ZZ32]:T throws NotFound

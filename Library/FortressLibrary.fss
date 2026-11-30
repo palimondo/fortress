@@ -1826,6 +1826,7 @@ just(t:Any):AnyMaybe = Just(t)
 value trait Maybe[\T\]
         extends { AnyMaybe, Condition[\T\], UniqueItem[\T\] }
         comprises { Nothing[\T\], Just[\T\] }
+    getter isNothing(): Boolean = NOT self.holds
     opr SQCAP(self, o: Maybe[\T\]): Maybe[\T\] = Nothing[\T\]    (*) semilattice "meet" operator
     opr |self|: ZZ32 = if self.holds then 1 else 0 end
     opr [i:ZZ32]:T throws NotFound = if i=0 then self.get else throw NotFound end

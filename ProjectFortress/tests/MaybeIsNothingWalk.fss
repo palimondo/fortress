@@ -1,0 +1,12 @@
+(* Maybe's isNothing is false for a Just and true for a Nothing; convenience.tex, section "Convenience Types". *)
+component MaybeIsNothingWalk
+export Executable
+
+run(): () = do
+  j: Maybe[\ZZ32\] = Just[\ZZ32\](7)
+  n: Maybe[\ZZ32\] = Nothing[\ZZ32\]
+  assert(j.isNothing, false, "Just(7).isNothing")
+  assert(n.isNothing, true, "Nothing.isNothing")
+end
+
+end
