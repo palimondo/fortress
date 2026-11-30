@@ -1,5 +1,5 @@
 (* A local var declared with an array type and bound to an array literal is mutable; variables.tex, section "Local Variable Declarations". *)
-component XXXArrayLiteralLocalVar
+component ArrayLiteralLocalVar
 export Executable
 
 run(): () = do

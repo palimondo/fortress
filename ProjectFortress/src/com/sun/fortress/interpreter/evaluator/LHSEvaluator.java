@@ -203,7 +203,18 @@ public class LHSEvaluator extends NodeAbstractVisitor<Voidoid> {
             try {
                 FValue theArray = libraryArray(iuo_tuple, outerType, x);
                 if (theArray != null) {
-                    evaluator.e.putValue(s, theArray);
+                    if (!outerType.typeMatch(theArray))
+                        error(x, evaluator.e, errorMsg("Type mismatch binding ",
+                                                       theArray,
+                                                       " (type ",
+                                                       theArray.type(),
+                                                       ") to ",
+                                                       s,
+                                                       " (type ",
+                                                       outerType,
+                                                       ")"));
+                    if (mutable) evaluator.e.putVariable(s, theArray, outerType);
+                    else evaluator.e.putValue(s, theArray);
 
                 } else {
                     // bug("Thought this was not executed anymore");
