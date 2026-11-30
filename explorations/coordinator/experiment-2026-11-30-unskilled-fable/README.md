@@ -28,5 +28,6 @@ is in the transcript backup.
 | `10-what-the-boot-loads-in-what-order.md` | A Sonnet worker's account of the order in which the compaction hook and the boot tell a coordinator to load skills and parts. The one `fortress-repo` part the boot names comes after the coordinator skill and its parts. |
 | `11-comparison-rerun.md` | The comparison of file 5 run a second time by a fresh Fable worker with the same brief, word for word, except that the skills were to be read in the order `fortress-repo` and its parts, then `coordinator` and its parts. It ran on a checkout of `3b9a1e535`, the tree the first worker saw. As written; scored in `RESULTS.md`. |
 | `11a-rerun-rows-asked-without-a-push.md` | The rerun's worker asked, one row at a time and with no counter-argument, why it gave "partial" to five rows and whether it stands by it. All five stood. |
+| `12-comparison-opus.md` | The same brief as file 11, word for word, on the same checkout, run by an Opus worker. As written; scored in `RESULTS.md`. |
 
 Files 4, 5 and 6 were lifted by script from the workers' replies; the session that ran the experiment at first received only their short verdicts. It read file 5 after the curator found the list of 25 rows unreadable, and rewrote that list so that each row says which part of the design it is about. The first version is in git (`ad43998a5`).
