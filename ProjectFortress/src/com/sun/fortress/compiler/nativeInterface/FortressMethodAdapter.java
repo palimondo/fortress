@@ -259,6 +259,9 @@ public class FortressMethodAdapter extends ClassVisitor {
         // Don't know how to do these, or if we need them...
         if (name.equals("<init>") || name.equals("<clinit>"))
             Debug.debug(Debug.Type.COMPILER, 1, "Don't visit Method ", name);
+        else if ((access & Opcodes.ACC_PRIVATE) != 0)
+            // No wrapper can call another class's private method.
+            Debug.debug(Debug.Type.COMPILER, 1, "Don't visit private Method ", name);
         else if (SignatureParser.unsayable(desc))
             Debug.debug(Debug.Type.COMPILER, 1,
                     "Don't visit Method with unsayable desc", name);

@@ -128,6 +128,12 @@ public class MethodInstantiater extends MethodVisitor {
 
             //call the factory
             String stem_rtti = Naming.stemClassToRTTIclass(stem);
+            if (parameters.size() == 0) {
+                // every static argument was an opr, annotated onto the stem:
+                // its RTTI class has no factory, only the singleton, as below
+                mv.visitFieldInsn(Opcodes.GETSTATIC, stem_rtti, Naming.RTTI_SINGLETON, Naming.RTTI_CONTAINER_DESC);
+                return;
+            }
             String fact_sig = Naming.rttiFactorySig(parameters.size());
             mv.visitMethodInsn(Opcodes.INVOKESTATIC, stem_rtti, Naming.RTTI_FACTORY, fact_sig);
         } else if (isSizeLiteral(owner)) {

@@ -26,6 +26,7 @@ import com.sun.fortress.nodes.APIName;
 import com.sun.fortress.nodes.AbstractNode;
 import com.sun.fortress.nodes.IdOrOp;
 import com.sun.fortress.nodes.StaticArg;
+import com.sun.fortress.nodes.TupleType;
 import com.sun.fortress.nodes.Type;
 import com.sun.fortress.nodes_util.NodeFactory;
 // import com.sun.fortress.nodes_util.NodeUtil;
@@ -451,6 +452,15 @@ public abstract class VarCodeGen {
 
     }
 
+    /* A cell holds its value as Any: cast it to the variable's type, a tuple to its boxed class,
+       as CodeGen casts a tuple. */
+    static void castCellValue(MethodVisitor mv, Type fortressType, APIName ifNone) {
+        if (fortressType instanceof TupleType)
+            InstantiatingClassloader.generalizedCastTo(mv, NamingCzar.jvmBoxedTypeName(fortressType, ifNone));
+        else
+            mv.visitTypeInsn(Opcodes.CHECKCAST, NamingCzar.jvmTypeDesc(fortressType, ifNone, false));
+    }
+
     public static class LocalMutableVar extends VarCodeGen {
         // LocalMutableVar's must be MutableFValues
         int offset;
@@ -547,7 +557,7 @@ public abstract class VarCodeGen {
                                "getValue",
                                "()" + NamingCzar.descFortressAny);
             mv.visitLabel(end);
-            mv.visitTypeInsn(Opcodes.CHECKCAST, NamingCzar.jvmTypeDesc(fortressType, ifNone, false));
+            castCellValue(mv, fortressType, ifNone);
         }
 
         public String toString() {
@@ -730,7 +740,7 @@ public abstract class VarCodeGen {
                                "getValue",
                                "()" + NamingCzar.descFortressAny);
             mv.visitLabel(end);
-            mv.visitTypeInsn(Opcodes.CHECKCAST, NamingCzar.jvmTypeDesc(fortressType, ifNone, false));
+            castCellValue(mv, fortressType, ifNone);
 
         }
 

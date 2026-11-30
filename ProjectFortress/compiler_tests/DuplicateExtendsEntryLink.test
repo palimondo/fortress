@@ -1,2 +1,2 @@
-tests=XXXDuplicateExtendsEntry
+tests=DuplicateExtendsEntry
 link

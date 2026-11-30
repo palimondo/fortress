@@ -1,0 +1,5 @@
+tests=ExtendsGenericAtTupleOfAny
+compile
+link
+run
+run_out_contains=PASS

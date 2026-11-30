@@ -20,6 +20,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -910,7 +911,9 @@ public class NamingCzar {
                the one library's private objects below JavaArrayStore and JavaBufferedReader. */
             result[i] = specialFortressTypes.containsKey(parentType) ? s1 : s2;
         }
-        return result;
+        // The clause is a set of trait references: a repeated interface is written once, at its first place.
+        LinkedHashSet<String> distinct = new LinkedHashSet<String>(Arrays.asList(result));
+        return distinct.toArray(new String[distinct.size()]);
     }
 
     /**

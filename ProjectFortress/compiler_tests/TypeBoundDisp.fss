@@ -1,0 +1,21 @@
+(* A dispatched arm whose static parameter is bounded by a generic instantiation applies to values of that instantiation only. *)
+component TypeBoundDisp
+export Executable
+
+trait Vt[\T, U\] end
+object Ar[\T, U\](x: T) extends Vt[\T,U\] end
+object Three end
+object Four end
+
+f[\A extends Vt[\ZZ32,Three\]\](a: A): String = "bounded"
+f(x: Any): String = "other"
+
+run(): () = do
+    a: Any = Ar[\ZZ32,Three\](7)
+    b: Any = Ar[\ZZ32,Four\](7)
+    assert(f(a), "bounded", "a dispatched arm whose static parameter is bounded by a generic instantiation applies to a value of that type")
+    assert(f(b), "other", "and not to a value of another instantiation")
+    println("PASS")
+  end
+
+end

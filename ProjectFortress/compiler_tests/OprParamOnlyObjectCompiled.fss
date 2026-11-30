@@ -1,0 +1,18 @@
+(* An object whose only static parameter is an opr is instantiated, prints with its operator argument, and runs the method that the opr names. *)
+component OprParamOnlyObjectCompiled
+export Executable
+
+object Op[\opr ODOT\]() end
+
+object Opv[\opr ODOT\](v: ZZ32)
+  opr ODOT(self, other: Opv[\ODOT\]): ZZ32 = v
+end
+
+run(): () = do
+    o = Op[\+\]()
+    assert(o.asString, "Op[\\+\\]", "trait-parameters.tex, section \"Operator Parameters\": Op[\\+\\]")
+    assert(Opv[\+\](3) + Opv[\+\](4), 3, "trait-parameters.tex, section \"Operator Parameters\": the method that ODOT names is a +")
+    println("PASS")
+  end
+
+end

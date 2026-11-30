@@ -54,7 +54,7 @@ tests/DispatchSwappedGenericArmWalk.fss	prelude
 tests/DispatchSymmetricSortedWalk.fss	prelude
 tests/DivPrecedence.fss	prelude
 tests/ExclusionArrayScalarLibraryShapeWalk.fss	one
-tests/ExclusionVectorScalarWalk.fss	prelude
+tests/ExclusionVectorScalarWalk.fss	one
 tests/ExitOutOfAtomicWalk.fss	prelude
 tests/ExtendsGenericAtAnyWalk.fss	prelude
 tests/FixedWidthOverflowRungB.fss	prelude
@@ -68,11 +68,11 @@ tests/GS3.fss	one
 tests/GenericBesidePlainEveryInstanceWalk.fss	prelude
 tests/GenericBesidePlainObjectNoReturnTypeWalk.fss	prelude
 tests/GenericBesidePlainObjectValidWalk.fss	one
-tests/GenericBesidePlainOverlapShapes.fss	prelude
+tests/GenericBesidePlainOverlapShapes.fss	one
 tests/GenericBesidePlainReturnParam.fss	one
 tests/GenericBesidePlainTupleReturnWalk.fss	prelude
 tests/GenericBesidePlainTwoBounds.fss	prelude
-tests/GenericBesideTraitMethodInsideWalk.fss	prelude
+tests/GenericBesideTraitMethodInsideWalk.fss	one
 tests/GenericFunctionAssignedWalk.fss	prelude
 tests/GenericMethodBesideConditionedMethodWalk.fss	one
 tests/GenericMethodOverloadArity.fss	prelude
@@ -177,7 +177,7 @@ tests/XXXCoercionOwnStaticRungK.fss	prelude
 tests/XXXCoercionReturnRungC.fss	one
 tests/XXXCoercionStaticNarrowRungC.fss	prelude
 tests/XXXCoercionStaticRungC.fss	prelude
-tests/XXXCoercionTupleOverloadRungC.fss	prelude
+tests/XXXCoercionTupleOverloadRungC.fss	one
 tests/XXXComprisesCoverNestedWalk.fss	prelude
 tests/XXXDispatchGenericMethodBesidePlain.fss	prelude
 tests/XXXDispatchTwoCommonParentsWalk.fss	prelude
@@ -203,7 +203,7 @@ tests/XXXTypecaseTypeOnlyElementWalk.fss	prelude
 tests/XXXUnwrittenEmptyFloatSumUntypedWalk.fss	one
 tests/XXXWhereVariableMemberWalk.fss	prelude
 tests/XXXWhereVariableObjectWalk.fss	prelude
-tests/XXXWhereVariableScopeWalk.fss	prelude
+tests/XXXWhereVariableScopeWalk.fss	one
 tests/XXXgenericMethod1.fss	one
 tests/XXXgenericMethod2.fss	one
 tests/XXXgenericMethod3.fss	one

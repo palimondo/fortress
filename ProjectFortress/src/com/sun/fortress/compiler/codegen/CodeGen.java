@@ -6690,6 +6690,14 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
     }
     
     
+    // Any, as a trait without static arguments: the singleton of its RTTI class
+    private void generateAnyTypeReference(CodeGenMethodVisitor mv2, AnyType t,
+                                          String rttiClassName, HashSet<String> spns) {
+        generateTypeReference(mv2, rttiClassName,
+                NodeFactory.makeId(NodeUtil.getSpan(t), WellKnownNames.anyTypeLibrary(), WellKnownNames.anyTypeName),
+                Collections.<StaticArg>emptyList(), spns);
+    }
+
     /**
      * 
      * @param mv2
@@ -6744,6 +6752,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                                     generateTraitTypeReference(mv2,(TraitType) it, rttiClassName, spns);
                                 } else if (it instanceof VarType) {
                                     generateVarTypeReference(mv2,(VarType) it, rttiClassName, spns);
+                                } else if (it instanceof AnyType) {
+                                    generateAnyTypeReference(mv2, (AnyType) it, rttiClassName, spns);
                                 } else {
                                     generateTypeReference(mv2,rttiClassName, null, Collections.<StaticArg>emptyList(), spns);
                                 }
@@ -6771,6 +6781,8 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                         		generateTraitTypeReference(mv2,(TraitType) it, rttiClassName, spns);
                         	} else if (it instanceof VarType) {
                         		generateVarTypeReference(mv2,(VarType) it, rttiClassName, spns);
+                        	} else if (it instanceof AnyType) {
+                        		generateAnyTypeReference(mv2, (AnyType) it, rttiClassName, spns);
                         	} else {
                         		generateTypeReference(mv2,rttiClassName, null, Collections.<StaticArg>emptyList(), spns);
                         	}
@@ -6794,10 +6806,7 @@ public class CodeGen extends NodeAbstractVisitor_void implements Opcodes {
                     } else if (t instanceof BottomType) {
                         
                     } else if (t instanceof AnyType) {
-                        // Any, as a trait without static arguments: the singleton of its RTTI class
-                        generateTypeReference(mv2, rttiClassName,
-                                NodeFactory.makeId(NodeUtil.getSpan(t), WellKnownNames.anyTypeLibrary(), WellKnownNames.anyTypeName),
-                                Collections.<StaticArg>emptyList(), spns);
+                        generateAnyTypeReference(mv2, (AnyType) t, rttiClassName, spns);
                         continue;
 
                     } else if (t instanceof AbbreviatedType) {

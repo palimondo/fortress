@@ -1,0 +1,13 @@
+(* An object whose only static parameter is an opr runs the method that the opr names. *)
+component XXXOprParamMethodWalk
+export Executable
+
+object Opv[\opr ODOT\](v: ZZ32)
+  opr ODOT(self, other: Opv[\ODOT\]): ZZ32 = v
+end
+
+run(): () = do
+    assert(Opv[\+\](3) + Opv[\+\](4), 3, "trait-parameters.tex, section \"Operator Parameters\": the method that ODOT names is a +")
+end
+
+end
