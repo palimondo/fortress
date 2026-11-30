@@ -194,6 +194,7 @@ tests/XXXNatSizeExclusionWalk.fss	prelude
 tests/XXXNumeralBesideAnyWalk.fss	one
 tests/XXXNumeralTypeBoundWalk.fss	one
 tests/XXXNumeralTypeTypecaseWalk.fss	one
+tests/XXXOprParamMethodWalk.fss	one
 tests/XXXOverrideKeepsOtherOverloadsWalk.fss	prelude
 tests/XXXPostfixAfterExponentiation.fss	prelude
 tests/XXXReductionDeclaredTypeMethodWalk.fss	one
