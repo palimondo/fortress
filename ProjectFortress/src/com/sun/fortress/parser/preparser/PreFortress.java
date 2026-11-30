@@ -74,13 +74,14 @@ public final class PreFortress extends ParserBase {
     Result fEscapeSequence;
     Result fCharLiteralContent;
     Result f$$Shared1;
+    Result fSupplementaryCharacter;
     Result fUnicodeCharLiteralContent;
     Result fUnicodeHexChar;
-    Result fUnicodeHexChar$$Plus1;
   }
 
   /** Chunk 2 of memoized results. */
   static final class Chunk2 {
+    Result fUnicodeHexChar$$Plus1;
     Result fUnicodeHexChar$$Plus2;
     Result fUnicodeHexChar$$Plus3;
     Result fComment;
@@ -14927,6 +14928,35 @@ public final class PreFortress extends ParserBase {
 
     // Alternative 4.
 
+    yyResult = pSupplementaryCharacter(yyStart);
+    yyError  = yyResult.select(yyError);
+    if (yyResult.hasValue()) {
+      String a1 = yyResult.semanticValue();
+
+      yyBase = yyResult.index;
+      yyC    = character(yyBase);
+      if (' ' == yyC) {
+        yyIndex = yyResult.index + 1;
+
+        yyResult = pUnicodeCharLiteralContent(yyIndex);
+        yyError  = yyResult.select(yyError);
+        if (yyResult.hasValue()) {
+          String a2 = yyResult.semanticValue();
+
+          if (Integer.parseInt(a2, 16) == a1.codePointAt(0)) {
+
+            yyValue = a1 + " " + a2;
+
+            return yyResult.createValue(yyValue, yyError);
+          }
+        }
+      } else {
+        yyError = yyError.select("\" \" expected", yyBase);
+      }
+    }
+
+    // Alternative 5.
+
     yyResult = p$$Shared1(yyStart);
     yyError  = yyResult.select(yyError);
     if (yyResult.hasValue()) {
@@ -14956,15 +14986,14 @@ public final class PreFortress extends ParserBase {
 
     // Alternative <ErrorProduction1>.
 
-    yyC = character(yyStart);
-    if (-1 != yyC) {
-      yyIndex = yyStart + 1;
-      char a1 = (char)yyC;
+    yyResult = pCharLiteralContent$$Choice2(yyStart);
+    yyError  = yyResult.select(yyError);
+    if (yyResult.hasValue()) {
 
-      yyBase = yyIndex;
+      yyBase = yyResult.index;
       yyC    = character(yyBase);
       if (' ' == yyC) {
-        yyIndex = yyIndex + 1;
+        yyIndex = yyResult.index + 1;
 
         yyResult = pUnicodeCharLiteralContent(yyIndex);
         yyError  = yyResult.select(yyError);
@@ -14982,7 +15011,17 @@ public final class PreFortress extends ParserBase {
       }
     }
 
-    // Alternative 6.
+    // Alternative 7.
+
+    yyResult = pSupplementaryCharacter(yyStart);
+    yyError  = yyResult.select(yyError);
+    if (yyResult.hasValue()) {
+      yyValue = yyResult.semanticValue();
+
+      return yyResult.createValue(yyValue, yyError);
+    }
+
+    // Alternative 8.
 
     yyResult = p$$Shared1(yyStart);
     yyError  = yyResult.select(yyError);
@@ -15006,7 +15045,7 @@ public final class PreFortress extends ParserBase {
    * com.sun.fortress.parser.preparser.PreFortress.$$Shared1.
    * This nonterminal represents the duplicate productions 
    * com.sun.fortress.parser.preparser.PreFortress.CharLiteralContent$$Choice1 
-   * and com.sun.fortress.parser.preparser.PreFortress.CharLiteralContent$$Choice2.
+   * and com.sun.fortress.parser.preparser.PreFortress.CharLiteralContent$$Choice3.
    *
    * @param yyStart The index.
    * @return The result.
@@ -15054,6 +15093,109 @@ public final class PreFortress extends ParserBase {
 
     // Done.
     yyError = yyError.select(" expected", yyStart);
+    return yyError;
+  }
+
+  // =========================================================================
+
+  /**
+   * Parse synthetic nonterminal 
+   * com.sun.fortress.parser.preparser.PreFortress.CharLiteralContent$$Choice2.
+   *
+   * @param yyStart The index.
+   * @return The result.
+   * @throws IOException Signals an I/O error.
+   */
+  private Result pCharLiteralContent$$Choice2(final int yyStart) 
+    throws IOException {
+
+    int        yyC;
+    int        yyIndex;
+    Result     yyResult;
+    Void       yyValue;
+    ParseError yyError = ParseError.DUMMY;
+
+    // Alternative 1.
+
+    yyResult = pSupplementaryCharacter(yyStart);
+    yyError  = yyResult.select(yyError);
+    if (yyResult.hasValue()) {
+
+      yyValue = null;
+
+      return yyResult.createValue(yyValue, yyError);
+    }
+
+    // Alternative 2.
+
+    yyC = character(yyStart);
+    if (-1 != yyC) {
+      yyIndex = yyStart + 1;
+
+      yyValue = null;
+
+      return new SemanticValue(yyValue, yyIndex, yyError);
+    }
+
+    // Done.
+    yyError = yyError.select("char literal content expected", yyStart);
+    return yyError;
+  }
+
+  // =========================================================================
+
+  /**
+   * Parse nonterminal Literal.SupplementaryCharacter.
+   *
+   * @param yyStart The index.
+   * @return The result.
+   * @throws IOException Signals an I/O error.
+   */
+  private Result pSupplementaryCharacter(final int yyStart) 
+    throws IOException {
+
+    PreFortressColumn yyColumn = (PreFortressColumn)column(yyStart);
+    if (null == yyColumn.chunk1) yyColumn.chunk1 = new Chunk1();
+    if (null == yyColumn.chunk1.fSupplementaryCharacter) 
+      yyColumn.chunk1.fSupplementaryCharacter = pSupplementaryCharacter$1(yyStart);
+    return yyColumn.chunk1.fSupplementaryCharacter;
+  }
+
+  /** Actually parse Literal.SupplementaryCharacter. */
+  private Result pSupplementaryCharacter$1(final int yyStart) 
+    throws IOException {
+
+    int        yyC;
+    int        yyIndex;
+    String     yyValue;
+    ParseError yyError = ParseError.DUMMY;
+
+    // Alternative 1.
+
+    yyC = character(yyStart);
+    if (-1 != yyC) {
+      yyIndex = yyStart + 1;
+      char a1 = (char)yyC;
+
+      if (('\ud800' <= a1) && (a1 <= '\udbff')) {
+
+        yyC = character(yyIndex);
+        if (-1 != yyC) {
+          yyIndex = yyIndex + 1;
+          char a2 = (char)yyC;
+
+          if (('\udc00' <= a2) && (a2 <= '\udfff')) {
+
+            yyValue = String.valueOf(a1) + String.valueOf(a2);
+
+            return new SemanticValue(yyValue, yyIndex, yyError);
+          }
+        }
+      }
+    }
+
+    // Done.
+    yyError = yyError.select("supplementary character expected", yyStart);
     return yyError;
   }
 
@@ -16056,10 +16198,10 @@ public final class PreFortress extends ParserBase {
     throws IOException {
 
     PreFortressColumn yyColumn = (PreFortressColumn)column(yyStart);
-    if (null == yyColumn.chunk1) yyColumn.chunk1 = new Chunk1();
-    if (null == yyColumn.chunk1.fUnicodeHexChar$$Plus1) 
-      yyColumn.chunk1.fUnicodeHexChar$$Plus1 = pUnicodeHexChar$$Plus1$1(yyStart);
-    return yyColumn.chunk1.fUnicodeHexChar$$Plus1;
+    if (null == yyColumn.chunk2) yyColumn.chunk2 = new Chunk2();
+    if (null == yyColumn.chunk2.fUnicodeHexChar$$Plus1) 
+      yyColumn.chunk2.fUnicodeHexChar$$Plus1 = pUnicodeHexChar$$Plus1$1(yyStart);
+    return yyColumn.chunk2.fUnicodeHexChar$$Plus1;
   }
 
   /** Actually parse com.sun.fortress.parser.preparser.PreFortress.UnicodeHexChar$$Plus1. */

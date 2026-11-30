@@ -444,14 +444,21 @@ private String CharLiteralContent =
    / "NOT" { yyValue = "\u00AC"; }
    / "XOR" { yyValue = "\u22BB"; }
    / UnicodeCharLiteralContent
+   / a1:SupplementaryCharacter " " a2:UnicodeCharLiteralContent &{ Integer.parseInt(a2, 16) == a1.codePointAt(0) }
+     { yyValue = a1 + " " + a2; }
    / a1:(!InvalidCharLiteralContent _) " " a2:UnicodeCharLiteralContent &{ Integer.parseInt(a2, 16) == ((int) a1) }
      { yyValue = a1 + " " + a2; }
-   / <ErrorProduction1> a1:_ " " a2:UnicodeCharLiteralContent
+   / <ErrorProduction1> (SupplementaryCharacter / _) " " a2:UnicodeCharLiteralContent
      { Span span = createSpan(yyStart,yyCount);
        log(span, "Syntax Error: The character in a redundant character literal is invalid or does not match the given hexadecimal codepoint.");
        yyValue = ""; }
+   / SupplementaryCharacter
    / a1:(!InvalidCharLiteralContent _) { yyValue = String.valueOf(a1); }
    ;
+
+private String SupplementaryCharacter =
+     a1:[\uD800-\uDBFF] a2:[\uDC00-\uDFFF]
+     { yyValue = String.valueOf(a1) + String.valueOf(a2); };
 
 private String UnicodeCharLiteralContent =
      UnicodeHexChar

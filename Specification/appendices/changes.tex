@@ -5153,10 +5153,9 @@ read before reads as the same character.
 A surrogate written alone cannot be stored in a source file in UTF-8, so the
 text of a surrogate reads back from a string given to the parser, not from a
 file.
-The parser departs from the text in one case: it
-reads a single 16-bit unit as the character of a character literal, so it
-refuses a character past U+FFFF written as itself, alone or followed by its code
-(row~924); \VAR{asExprString} writes the code alone there.
+The parser reads a character past U+FFFF written as itself, alone or
+followed by its code, as that one character; \VAR{asExprString} writes the code
+alone there, which reads back as the same character.
 The texts are gated by
 \nolinkurl{ProjectFortress/tests/NativeHelperFamilyCharWalk.fss} and
 \nolinkurl{ProjectFortress/compiler_tests/NativeHelperFamilyCharCompiled.fss},
