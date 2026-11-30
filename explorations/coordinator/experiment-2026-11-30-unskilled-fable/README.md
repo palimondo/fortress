@@ -8,6 +8,7 @@ is in the transcript backup.
 
 | File | What it is |
 |---|---|
+| `RESULTS.md` | What the curator decided from the experiment, in his words, and what each decision rests on. Read this first. |
 | `1-in-repo-worker-brief.md` | The brief given to a fresh Fable 5.2 worker started inside this repository. It names nothing of the record or the skills, but the worker could still see CLAUDE.md and the skill descriptions. It also carries a clause about Scala and Haskell that came from CLAUDE.md, not from the curator. |
 | `1-in-repo-worker-answer.md` | That worker's design, in full, with its own list of what it could see. |
 | `2-clean-run-brief.md` | The same brief without that clause, given to `claude -p` in an empty directory with tools and skills off. |
