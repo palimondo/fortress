@@ -1,1 +1,1 @@
-{"agentType":"general-purpose","isBuiltIn":true,"description":"Check lookup aids for Fortress idiom","toolUseId":"toolu_01QfFvtDzZALXwB7noSk2W4h","spawnDepth":1,"requestShape":"foreground","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-fable-5-2","finished":true}
+{"agentType":"general-purpose","isBuiltIn":true,"description":"Check lookup aids for Fortress idiom","toolUseId":"toolu_01QfFvtDzZALXwB7noSk2W4h","spawnDepth":1,"requestShape":"foreground","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-fable-5-2"}
