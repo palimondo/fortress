@@ -1,0 +1,26 @@
+(* A spawned thread that completes abruptly is ready, its wait returns and its val throws the deferred exception. *)
+component SpawnAbruptCompletionWalk
+export Executable
+
+run(): () = do
+    z: ZZ32 = 0
+    h = spawn do 1 DIV z end
+    w = spawn do h.wait(); 1 end
+    v = spawn do
+            try
+                h.val()
+            catch e
+                DivisionByZero => 7
+            end
+        end
+    var i: ZZ32 = 0
+    while i < 300000 AND NOT (w.ready() AND v.ready()) do i += 1 end
+    w.stop()
+    v.stop()
+    assert(h.ready(), "a thread that completed abruptly is ready")
+    assert(w.ready(), "wait on a thread that completed abruptly returns")
+    assert(v.ready(), "val on a thread that completed abruptly throws")
+    if v.ready() then assert(v.val(), 7, "val throws the deferred exception") end
+end
+
+end
