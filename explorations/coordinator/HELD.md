@@ -4,6 +4,8 @@
 
 ## Held in chat (2026-12-01)
 
+- 07:5x **His point on the coordinator's "they find affected passages by judgement; the source map isn't keyed by number":** a script buys little where agents judge anyway; the process is agentic, and the question for the analysis is whether any phase of the landing reads the skills' `sources.md`, or the writers only append to it and never use it in a rewrite. His picture, to be checked and refreshed for him in the review: the landing's input is the batch's reports, which name what was fixed; the landing cross-references them through the sources to the passages to rewrite; the rungs' drafts are brought into the record's form by the landing, with its cold reads and checks. "we need to review it in detail to find its bugs and design the fixes for it."
+
 - 07:4x **His word on the conversation: stop asking for a go; it is a wall-of-text spiral, he answers messages several turns old; hold his feedback on the held list; finish the planning in a clean session** (the coordinator's context at about 380K). His words: "Stop asking me for a go. Can't you see that we are in a wall of text spiral? ... you should start holding the things in the held list. And we will probably need to finish the planning in a clean session."
 - 07:3x **His correction: the two skipped landings of 29 November do not explain a month of growth.** "How are last 2 days responsible for the growth over the last month? Please, think long and hard." The coordinator had given the skipped second runs as the main reason the orientation's landing parts failed. The record (plan, "Where the recap stopped"): both FACTS and the orientation grew while their workflows ran as designed.
 
