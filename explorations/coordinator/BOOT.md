@@ -2,7 +2,9 @@
 
 # Boot note
 
-**State at 07:4x UTC on 2026-12-01** (08:4x his time). Nothing runs: no worker, no workflow, no check-in. Everything is pushed. The machine started at 05:27 UTC, so the platform's next stop comes at about 18:25 UTC. The session runs on Opus. Boot by the `coordinator` skill's section "The boot", every step.
+**State at 23:3x UTC on 2026-12-01** (00:3x on 2026-12-02 his time). Nothing runs: no worker, no workflow, no check-in. Everything is pushed. The machine restarted at 23:20 UTC; the commits survived it, and the transcript backup pushed at 23:25. So the platform's next stop comes at about 12:20 UTC on 2026-12-02. The session runs on Opus. Boot by the `coordinator` skill's section "The boot", every step.
+
+**His reading of the morning's messages is done** (23:3x): the points held in "Held in chat (2026-12-01)" are no longer held while he reads; they are the input of the review and the next steps below. None of them is a yes to the coordinator's proposals that they record as the coordinator's.
 
 ## What to do first
 
