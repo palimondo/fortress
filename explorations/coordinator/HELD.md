@@ -4,6 +4,8 @@
 
 ## Held in chat (2026-12-01)
 
+- 08:2x **His questions on the skills' `sources.md`, for the review:** is it read by any step, and is its form fit for the work asked of it? "this was fully vibe coded part. I never defined what should be in there except like a wake [?] instruction for the worker when we designed this, that it should be akin to the facts history and positions history, I believe." His recollection of his own words is to be checked in the transcripts. Found by a quick search, not yet the review: the orientation writer puts batch history and repair chronology in `sources.md`, not the part (`tools/orientation/write.md`), and writes a mapping of what it changed; the preservation check reads that run's mapping; the landing's skill task appends it to `sources.md`; no step found reads `sources.md` to find what a landing makes false.
+
 - 08:1x **His ask for a hard look at the landing workflow's time and its agents, from the analysis already made:** found at `postmortem-2026-11-24-record-regrowth/WORKFLOW-DIFF.md`, section 6, "The length of a run: findings for him" (15 runs, climb batches 26 to 36). The review of the landing workflow takes it as its input, with the count of agents per stage, which that section does not give.
 
 - 08:0x **His objection to the cost of the coordinator's evidence test** (3 fresh Opus readers per passage and 3 control readers, about 2M tokens written): "Do you think I'm working at Anthropic and my tokens are free?" The design was withdrawn with the rest of that proposal (07:2x). The coordinator's reading, not his words: a retention test comes from the existing orientation workflow and its trial, with its cost in tokens written weighed before it is proposed.
