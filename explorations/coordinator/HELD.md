@@ -4,6 +4,8 @@
 
 ## Held in chat (2026-12-01)
 
+- 08:0x **His objection to the cost of the coordinator's evidence test** (3 fresh Opus readers per passage and 3 control readers, about 2M tokens written): "Do you think I'm working at Anthropic and my tokens are free?" The design was withdrawn with the rest of that proposal (07:2x). The coordinator's reading, not his words: a retention test comes from the existing orientation workflow and its trial, with its cost in tokens written weighed before it is proposed.
+
 - 08:0x **His point on a closed ledger row:** a row that a batch fixes is part of the landing's input, from the batch's report, so the landing must remove what the fix makes obsolete in the record and bring the skills in line; a fix or a removal must reach the input of the skills' rewrite. If it does not today, that is a gap to plug. For the review of the landing workflow; the row 1052 passage, false since 2026-11-17 at a landing whose update ran, is the case to trace.
 
 - 07:5x **His point on the coordinator's "they find affected passages by judgement; the source map isn't keyed by number":** a script buys little where agents judge anyway; the process is agentic, and the question for the analysis is whether any phase of the landing reads the skills' `sources.md`, or the writers only append to it and never use it in a rewrite. His picture, to be checked and refreshed for him in the review: the landing's input is the batch's reports, which name what was fixed; the landing cross-references them through the sources to the passages to rewrite; the rungs' drafts are brought into the record's form by the landing, with its cold reads and checks. "we need to review it in detail to find its bugs and design the fixes for it."
