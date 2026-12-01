@@ -66,7 +66,7 @@ The specification's citations of the ledger (below) are their own analysis and p
 
 ## Open questions for the recap
 
-1. Do the openings come in the FACTS re-sort pass, or in a pass after it?
+1. Do the openings come in the FACTS re-sort pass, or in a pass after it? **Answered 2026-12-01, 05:4x UTC: in the same pass, one pass per chunk of the sorting map** (his "Yes, but I still hesitate"). In each chunk the writer splits, merges and fixes, then writes each entry's opening; a part that crosses chunks goes to both writers, each told which claims leave or arrive, and a check after the chunk finds every claim at its destination. His point with it: the refresh of the sorting map takes in the experiment's characterization of entry bodies (`experiment-2026-11-30-unskilled-fable/evidence/9-what-facts-entries-are-made-of.md`: claim, condition, mechanism, evidence, history, requirement), which the plan had used only for the openings. The coordinator's proposal for how, not yet his yes: a mechanism sentence and a condition move with the claim they serve, never to a report; a split cuts at claims, not sentences; each part takes its own tests and detail pointer; the check asks the file's safety and lookup questions of each new entry.
 2. Does a bare verdict on a row ("is refused") count as a restatement?
 3. The four changes to the orientation's briefs, after the evidence above.
 4. Where the specification's cleanup falls in the order.
