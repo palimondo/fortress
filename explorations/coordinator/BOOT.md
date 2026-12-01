@@ -1,71 +1,63 @@
-<!-- The boot note: what is in flight, for the coordinating session after a compaction, a stop or a lost container; what waits on the curator; and what the session is to do next. Rewritten whole when the curator asks about a compaction, and pushed before the answer. Read at boot. The note before this one, with its longer lists of owed work and of live pages, is `git show fc9b75abb4:explorations/coordinator/BOOT.md`. -->
+<!-- The boot note: what is in flight, for the coordinating session after a compaction, a stop or a lost container; what waits on the curator; and what the session is to do next. Rewritten whole when the curator asks about a compaction, and pushed before the answer. Read at boot. The note before this one: `git show 9317aada3:explorations/coordinator/BOOT.md`. -->
 
 # Boot note
 
-**State at 11:24 UTC on 2026-11-30** (12:24 his time). Nothing runs. No check-in is armed. Everything is pushed. The session's process last started at 05:15 UTC, so the platform's next stop comes at about 18:13 UTC. Boot by the `coordinator` skill's section "The boot", every step.
+**State at 05:2x UTC on 2026-12-01** (06:2x his time). Nothing runs: no worker, no workflow, no check-in. Everything is pushed. The machine restarted at 04:51 UTC; the transcript backup was run by hand after it and pushed. So the platform's next stop comes at about 17:50 UTC. The session runs on Opus. Boot by the `coordinator` skill's section "The boot", every step.
 
-## His experiment, and the last chance
+## What to do first
 
-At about 11:20 UTC he said: "I just want to talk to raw Fable 5.2 to see whether my skills and all the craft we load at the start is making you dumb as shit. So I would prefer if you kept the boot note regular. Maybe you can leave yourself a note that I'm doing this experiment, but this is the last chance I'm giving Fable 5.2 as a coordinator."
+He asked for a fresh session that recaps the plan with him before any work: "we need a fresh session to recap the plan before we go and start working."
 
-- He runs `/clear` and talks to Fable 5.2 with no skill loaded and no boot. That conversation is his experiment. It is not a coordinating session, and this note is not for it.
-- If you read this note, he has asked for a regular boot after the experiment. Boot regularly. His words on what comes after: "You can ask me about the results of the experiment. You will probably be rewritten by that session if it works out." So ask him what he found, and expect that the skills or this note were changed by that conversation: read them as they stand on disk.
-- A `/clear` gives the conversation a new ID and a new transcript file. The coordinating session's transcript up to the clear is `/root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d.jsonl`, with its agents in the folder of the same name. The experiment's conversation is another file beside it. The cloud session, its container, the commit footer and the push command do not change. The transcript backup copies every conversation's file.
-- He did not say what the last chance turns on. The coordinator's reading, not his words: it is what the section "What went wrong on 2026-11-30" lists. Read it before your first reply to him.
+1. Read `explorations/coordinator/record-consolidation-plan.md` whole: the goal, the order he set, the evidence and the open questions.
+2. Read the held list's sections "Held in chat (2026-12-01)" and "Held in chat (2026-11-30)" whole: his points, in his words. Many of the 2026-11-30 points were held while he read, and are answered only in part. Answer none from memory: each has its source in the plan or the files it cites.
+3. Put the recap to him in short messages: the order, then each open question one at a time. He reads on a phone; walls of text lose him. Start nothing before his go.
+
+## What came of 2026-11-30's evening
+
+- **His experiment** with Fable 5.2 and no skills is closed. Its report: `explorations/coordinator/experiment-2026-11-30-unskilled-fable/REPORT.md`; the working files are in `evidence/` beside it. Its one decision, the FACTS openings as the coordinator's index, is the plan's goal.
+- **Fable runs as Fable 5.1**, at his rule, until a newer Fable is released. The workflow scripts name it by its full name (`FABLE_MODEL`, `a4bca9f38`); a Fable worker of the coordinator's runs as a workflow agent with that name, not by the Agent tool's alias. The skill text waits for the skill writer (held list).
+- **The record, corrected:** row 1173 is now the defect of the opened size name written into the template, row 307 only the checker's refusal to infer a `bool` parameter, with their FACTS references repointed (`35886fe96`, `b4ebc0adf`). The ladder's error "`array[\E\](n)` stops at load" (16 model lines) is row 1173's, not row 307's.
+- **Row 1006 is settled** by his rule that the team's later word wins (the specification 2009, the checker 2011 and the 2012 restart over Ryu's refusal of 2008), as the coordinator told him at 06:00 UTC on 2026-11-30. The coordinator wrongly put it to him again; it is not open.
+- **Rows 923 and 908 are decided:** 923 is fixed so that tuples of any length compare (his words of 2026-11-22 and 2026-11-30; how, more declarations or a built-in comparison, is an ask before its rung); 908 goes with the prelude (P-168, P-38).
+- **Row 1098**, `println` of a bare number compiled, is the ladder's rung 4 and waits on review-queue item 616 (which export rule). No line of microGPT prints a bare number: the model prints by juxtaposition, `println "step " (s + 1) " loss " l`.
+- **Parameter types:** the compiled checker infers static arguments, not a parameter's type that a declaration leaves out (F-266, F-370, F-371). His word: the rule "write every parameter type" stays until inference is built, and inference goes up the priority list. Its design waits in review-queue items 551 and 552, with no default.
+
+## Owed by the coordinator, small
+
+- File row 746 (walk takes a `Maybe` as an `if` condition) in the review queue: F-239 calls it a default awaiting his review, and no item holds it. He is not asked now.
+- Correct F-175, which states row 547's defect though row 547 is fixed (`ec01be9f5`), and row 82, whose claim contradicts its own notes and F-418.
+- `test_record.py`'s `test_merge` fails before and after today's change (a worker queued it as a suggested task).
 
 ## Where the work stands
 
-**The goal:** microGPT compiled to JVM bytecode and running fast. Its decisions are in `explorations/coordinator/POSITIONS.md`.
+**The goal:** microGPT compiled to JVM bytecode and running fast. His decisions are in `explorations/coordinator/POSITIONS.md`.
 
-**The road he chose** after `explorations/reviews/plan-review-2026-11-10.md`: the compile command can read the interpreter's full library (`FORTRESS_LIBRARY=one`), and each error that stops a compiled program against that library is fixed as one task with its own test. This is called microGPT's slice. The compiler's own 1,907 tests and its small library, the prelude, move and go last.
+**The road:** the compile command reads the interpreter's library under `FORTRESS_LIBRARY=one`, and each error that stops a compiled program against it is fixed as one task with its own test: microGPT's slice. The compiler's own 1,907 tests and its prelude move and go last.
 
-**What landed on 2026-11-30**
-- Climb batch 37, both runs: 52 small rows of the gap ledger closed. Run 2 landed at `d56b64bcb0`, with 3,834 tests green. Reviews: `explorations/reviews/batch-37-review.md` and `batch-37b-review.md`. The record is brought in line for both.
-- One fix of run 1 was wrong and is removed (`a2fdc0b4be`): it added a bounds check to the native arrays' subscript. His ruling: "That was simply not an error. What the team wrote, Steele's code that removed the bounds check, is correct. ... this is the underlying performance linchpin. It doesn't need the checks". Rows 932 and 939 are retired. The post-mortem: `explorations/coordinator/postmortem-2026-11-30-row-932/REPORT.md`.
-- The six runs of climb batches 35, 36 and 37 were cleanup. They did not shrink the record: FACTS stands at 348 entries and 441K characters, and it grew by 5K in each of the last runs. The ledger has about 530 open rows.
+**The ladder** (`explorations/compile-ladder/plan-38/probes/ladder.md`, run by `ladder.sh`): 8 of 53 small programs run compiled; none of the 32 array functions that microGPT calls. The first errors: the matrix class's subscript dispatch is invalid bytecode (row 1054, 19 model lines); `array[\E\](n)` (row 1173, 16 lines); `map` on a general `Array` (row 1170, 12 lines); the model's arrays carry no sizes (his open decision D, P-87); the loader's file read (row 1172); smaller rows 1171, 1169, 1137, 643, 1149, 537 and 1098. No batch is planned.
 
-**The ladder, measured today:** `explorations/compile-ladder/plan-38/probes/ladder.md`, with its 53 programs and the script `ladder.sh` beside it. A program of the ladder is a small Fortress program that uses one more thing that microGPT needs. Each was run under the interpreter and then compiled against the interpreter's library.
-- 8 of 53 run compiled as written. Of the 32 array functions that the microGPT program calls (`explorations/run-c4/src/FlatArrays.fss`), none runs compiled as written.
-- The first errors, by how many lines of the microGPT program stand behind each:
-  - A program that makes any matrix stops when the JVM loads the library's matrix class: the bytecode of the subscript's dispatch method is invalid. Ledger row 1054. 19 lines.
-  - `array[\E\](n)` with a size known only at run time stops with `NoClassDefFoundError`. Row 307. 16 lines. A size written in the type passes.
-  - `map` called on a value typed as the general `Array[\E,I\]` stops with `AbstractMethodError`. Row 1170. 12 lines.
-  - The microGPT program's arrays carry no sizes in their types, so the type checker refuses them. This is his open decision on sized types (P-87).
-  - The file read of the model's loader is refused by the type checker. Row 1172.
-  - Smaller: rows 1171, 1169, 1137, 643, 1149, 537 and 1098.
+## Still unanswered from the morning of 2026-11-30
 
-## Where the talk with him stands
+He said then: "please, don't start anything yet. We are in the planning phase." The record consolidation took the evening. These wait for him, each already put to him:
+1. The order of the slice's work (the coordinator's proposal: matrix and dot product compiled first, then what microGPT needs, then speed).
+2. Moving the move of the compiler's tests and the prelude's deletion to after microGPT compiles.
+3. His ruling on the native arrays (row 932) has no POSITIONS entry; the coordinator's draft was shown twice. Also open from that post-mortem: whether programs that reach the unchecked native array directly get a ledger row.
+4. If a worker's bare atomic push is still refused, the allow rule does not reach workers: tell him.
 
-He is planning the next steps with the coordinator. His words at about 10:15 UTC: "please, don't start anything yet. We are in the planning phase." So start no worker and no run until he says.
+## What went wrong, so that it is not repeated
 
-What he has been told, and what he answered:
-1. **The order of the work.** The coordinator's proposal: first the slice's errors until a matrix and the library's dot product and sum run compiled; then what the microGPT program itself needs so that it compiles; then speed (unboxed numbers and arrays, then the transaction checks, which `explorations/perf-probes/transactions/REPORT.md` measured at 64% of an array loop). No answer yet.
-2. **One change to his approved order.** His decisions put the move of the compiler's 1,907 tests and the deletion of the prelude before "microGPT compiles", and bring the array questions back only after them. The coordinator recommends to do them after microGPT compiles, since microGPT does not depend on them. Explained twice; no answer yet. It needs his word.
-3. **The landing workflow.** His words: "I agree you need to restore the record landing workflow to one workflow that works." So the cut into two runs comes out, and merge, split and the other approved items stay. Not started. With it goes the catch-up of the worker skill for the landings of climb batches 36b, 37 and 37b, which the coordinator proposed and he has not answered in his own words. How the cut came about is in the held list under 2026-11-30, 09:17.
-4. **His ruling on the native arrays** has no entry in POSITIONS yet. The coordinator's draft, shown to him twice with no answer: "**The native arrays' subscript is unchecked, as the team wrote it.** `PrimitiveArray`, `PrimImmutableArray` and `PrimImmutableRR64Array` read and write by `get` and `put` with no bounds check. They are the store under every other array, and the arrays' speed rests on them. The library's other arrays check an index before it reaches them, so an index out of bounds there shows a fault elsewhere, and the JVM's own exception reports it. No check is added to them, in the library or in their store." One fact he was told and has not answered: `array[\String\](2)` hands a program the native array itself, so a program's own bad index ends with the Java exception, in the team's tree too.
-5. **The refused pushes of workers, found.** The allow rule matches only the bare push command, and workers added `; echo rc=$?` or a pipe, because the worker skill said that a refusal shows "as a non-zero exit". At his word that sentence is struck from the committing part (`d4a0405705`), and nothing was added. If a worker that runs the bare command is still refused, the rule does not reach workers: tell him.
+From 2026-11-30, morning: answering from summaries; widening his words; choosing fix rows by size, not by what they buy; defending a fix before reading its row; doing more than he ordered; taking code that the team wrote on purpose for a defect; lists of labels in place of concrete things; making small things heavy.
 
-## What went wrong on 2026-11-30, so that it is not repeated
-
-- The coordinator answered him from summaries: the theme of climb batch 36 from the plan's summary, "the cause of the slowness is unknown" from one entry, "what next" from the plan's first lines. Each time the record held the answer and he had to point at it.
-- It widened his words. "Skip the skill updates" for the consolidation's runs became "the landing leaves out the skill's update", and then a change to the landing workflow that it told him was his.
-- It chose the rows of a fix batch by how small the fix was, not by what the fix buys for the goal.
-- It defended a fix against him before it had read the row that the fix was for.
-- It did more than he ordered. He said "remove the fix", and it put a second fix in its place.
-- It took code that the team wrote on purpose for a defect, and no stage of the batch asked whether the team meant the behaviour.
-- It wrote him lists of labels. His words: "You are hiding behind a summary of a summary, and you are communicating no real meaning." Say the concrete thing: the program, the error message, the line, the number.
-- It made small things heavy: a numbered ask for a one-line ledger correction, and a longer skill passage where one sentence had to be struck.
-
-## Also open, each with its home
-
-- The record's consolidation is paused at his word of 2026-11-29. Its evidence: `explorations/coordinator/postmortem-2026-11-24-record-regrowth/`.
-- The review queue, `explorations/coordinator/review-queue.md`, waits on him. Never tell him that nothing waits. The items that the next work needs are named in `PLAN.md`, phases 4 and 5.
-- Row 824 of climb batch 37's run 1 is not settled: its fix wrote a static argument into the team's `PureList.fss` to get around a gap in the interpreter that the revival made. A run on the old code settles it (`postmortem-2026-11-30-row-932/evidence/audit-run1.md`).
-- Three tests that run 2 renamed left the gate's list of interpreter tests that run compiled. One run of that stage puts them back, and the stage's script needs `--diff-filter=AMR` (`batch-37b-review.md`).
-- The older owed work and the list of live pages: the note before this one (the header comment gives the command).
+From 2026-11-30, evening:
+- It read a worker's statistic (FACTS is 0.6 % of workers' input) as if FACTS mattered little; FACTS's role is the coordinator's decisions and its briefs by pointer.
+- It told him a tool could not do something (name Fable 5.1) without reading the tool's manual.
+- It put him a question that the record had settled (row 1006), and stated microGPT's code (`println "" n`) without reading it.
+- It wrote walls of text while he read, until he named it. While he reads: one line and "holding".
+- It drafted rules (the openings') without testing them on the record's own entries.
 
 ## The machine
 
-- The main tree `/home/user/fortress` on `main`, built at the landing of climb batch 37b. No other work tree but the transcript backup, `/home/user/fortress-transcripts-blinded`. About 10 GiB of disk free.
-- After any restart of the machine: check `projects["/home/user/fortress"].hasTrustDialogAccepted` in `/root/.claude.json`, then the backup's last line in `/home/user/fortress-transcripts-blinded/.backup.log`.
+- The main tree `/home/user/fortress` on `main`. The transcript backup's worktree `/home/user/fortress-transcripts-blinded`, last pushed 05:15 UTC. About 11 GiB of disk free.
+- After any restart: check `projects["/home/user/fortress"].hasTrustDialogAccepted` in `/root/.claude.json`, then the backup's last line.
 - The scratchpad is `/tmp/claude-0/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d/scratchpad`.
+- Live pages and older owed work: the note before this one (the header gives the command), and the one before it.

@@ -2,6 +2,20 @@
 
 # Held list
 
+## Held in chat (2026-12-01)
+
+- 05:0x **His points on the ledger count and the pointers into the ledger, read from the coordinator's reply of 2026-11-30 on rows that hold several defects.** For the session that recaps the record-consolidation plan (`explorations/coordinator/record-consolidation-plan.md`):
+  - The 117 positive findings: how do positive findings come to be ledger rows? A briefing fault, or no home at the time? Do some belong in FACTS? Is there a gap in the process that sends workers' positive findings to the ledger? Closing them would balance the about 115 rows that splitting adds: "which seems like fine with me".
+  - His idea, unsure ("maybe this is wrong approach"): where defects sit in the same code, near each other, group them, so that a fix batch takes related things together.
+  - Asks whether the low-hanging fruit is exhausted after climb batch 37, or whether splitting rows will show a new batch of easy fixes.
+  - The split command of `ledger.py` should itself rewrite the references to the row it splits.
+  - The skills' 657 mentions of ledger rows: an inventory of the unique rows that the skills cite, against the open rows. Does the skill teach a workaround for each, or send a worker to the row? "Is that the same symptom in a different form?" as the workaround passages that started the consolidation.
+  - Rows cited in tests are probably fine, as reproducers; asks which tests the 488 mentions are in: the gate's suites or probes.
+  - The specification's 223 mentions of ledger rows: "That is horrifying." The specification must never point to the gap ledger; a ledger row may point to the specification as the ground of its defect, never the other way. "Desinsectization. Like no bug mentions in specs." Wants an analysis of how the practice emerged, a guard rule on the direction of pointers between the record's parts, and a pass that cleans the specification.
+  - Accepts that the ledger pass's landing commits only the ledger, so FACTS, test and skill edits take commits of their own.
+  - Yes to building the split tool, to splitting as part of the work (a planner or rung splits a row it takes and repoints its references, as row 307 was), and to a split step in the ledger pass. But the order is wrong: "we cannot rewrite the openings unless we have finished the splitting ... first split the ledger, then we must split the facts, references, find them correct home, and then we can do the openings rewrite. I think that's the dependency chain."
+  - "we need a fresh session to recap the plan before we go and start working."
+
 ## Held in chat (2026-11-30)
 
 - 21:0x **His reading of the coordinator's record-consolidation plan (the repost of its second half), points held until he says the reading is done:**
