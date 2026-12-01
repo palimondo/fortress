@@ -4,6 +4,8 @@
 
 ## Held in chat (2026-12-01)
 
+- 08:1x **His ask for a hard look at the landing workflow's time and its agents, from the analysis already made:** found at `postmortem-2026-11-24-record-regrowth/WORKFLOW-DIFF.md`, section 6, "The length of a run: findings for him" (15 runs, climb batches 26 to 36). The review of the landing workflow takes it as its input, with the count of agents per stage, which that section does not give.
+
 - 08:0x **His objection to the cost of the coordinator's evidence test** (3 fresh Opus readers per passage and 3 control readers, about 2M tokens written): "Do you think I'm working at Anthropic and my tokens are free?" The design was withdrawn with the rest of that proposal (07:2x). The coordinator's reading, not his words: a retention test comes from the existing orientation workflow and its trial, with its cost in tokens written weighed before it is proposed.
 
 - 08:0x **His point on a closed ledger row:** a row that a batch fixes is part of the landing's input, from the batch's report, so the landing must remove what the fix makes obsolete in the record and bring the skills in line; a fix or a removal must reach the input of the skills' rewrite. If it does not today, that is a gap to plug. For the review of the landing workflow; the row 1052 passage, false since 2026-11-17 at a landing whose update ran, is the case to trace.
