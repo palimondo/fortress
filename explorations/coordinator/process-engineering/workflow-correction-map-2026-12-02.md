@@ -10,7 +10,7 @@ Read at `main` `74a8d3b7d`; nothing run, changed or decided. It builds on `postm
 - Test 1 fails today only because the second run never started. Whether the landing becomes one run again is the coordinator's proposal, not his word. Put it to him.
 - Test 2 is a writing failure, not an input failure. Row 1052's closure reached the update, and the update wrote the clause itself, from the closed row's note. The landing's skill fixes then turned it into a workaround. In the orientation, correct `admission.md` (admission by home) and `skill-fixes.md` first.
 - None of the three tools has a Sonnet stage that reads content. His premise of 08:30:34Z is wrong, and he needs to know before the check's tier is chosen.
-- The landed adjustments 2 and 3 still send a cut "to the report section", against his word of 06:10:12Z. Adjustments 4, 5 and 16 are overtaken by his decisions of 11-30 and 12-01. Trial the landing only after the re-sort's test has fixed that shape.
+- The landed adjustments 2 and 3 still send a cut "to the report section", against his word of 06:10:12Z. Adjustments 4, 5 and 16 are overtaken by his decisions of 11-30 and 12-01. Trial the landing only after the re-sort's test has fixed the entry's shape.
 
 ## Part A. The adjustments against today's decisions
 
