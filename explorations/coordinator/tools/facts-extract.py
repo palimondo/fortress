@@ -821,11 +821,12 @@ def find_doc(rec, spec, one):
         # HEADING may name a path, "A > B": B's section inside A's.
         hits = None
         for part in heading.split(' > '):
-            q = norm(part)
-            within = [(a, b, h) for (lvl, h, a, b) in heads if holds(q, norm(h))
+            # A row cited in a heading reads alike in its prose form and as R-N, before and after the rewrite.
+            q = norm(citations.keyed(part))
+            within = [(a, b, h) for (lvl, h, a, b) in heads if holds(q, norm(citations.keyed(h)))
                       and (hits is None or any(pa <= a and b <= pb and (pa, pb) != (a, b) for pa, pb, ph in hits))]
             # A heading that is the query exactly wins over the ones that hold it.
-            hits = [x for x in within if norm(x[2]) == q] or within
+            hits = [x for x in within if norm(citations.keyed(x[2])) == q] or within
         # A heading inside another matched section is printed with it.
         hits = [x for x in hits if not any(y is not x and y[0] <= x[0] and x[1] <= y[1] for y in hits)]
     if not hits:

@@ -283,6 +283,17 @@ def rewritten(c, text, known=None):
     return ''.join(pieces)
 
 
+def keyed(text):
+    """text with each prose citation of rows written R-N, whatever its numbers: a heading written before
+    the rewrite and the same heading after it read alike (`doc:PATH#3. Row 676: ...` finds `3. R-676: ...`)."""
+    out, at = [], 0
+    for c in parse_rows(text):
+        if not c.left:
+            out += [text[at:c.start], rewritten(c, text)]
+            at = c.end
+    return ''.join(out) + text[at:]
+
+
 # ---------------------------------------------------------------- citations of one item
 
 def new_rows(text):

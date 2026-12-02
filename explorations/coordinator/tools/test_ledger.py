@@ -640,6 +640,12 @@ class LedgerTest(unittest.TestCase):
         p = self.facts_extract('R-99999', '--check')
         self.assertEqual(p.returncode, 1)
         self.assertIn('no row 99999', p.stdout)
+        # a heading that cites a row reads alike in either form, as a history's provenance cites it from before the rewrite
+        self.write_file('explorations/notes/h.md', '# A note\n\n## 3. Row 676: where the fix belongs\n\nText.\n\n## 4. R-696: the change\n\nMore.\n')
+        for q in ('3. Row 676: where the fix belongs', '3. R-676: where', 'R-696: the change', 'row 696: the change'):
+            p = self.facts_extract('doc:explorations/notes/h.md#' + q)
+            self.assertEqual(p.returncode, 0, q + p.stdout)
+        self.assertEqual(citations.keyed('3. Row 676 and rows 5 to 7: x'), '3. R-676 and R-5, R-6, R-7: x')
 
     # ------------------------------------------------------------ split
 
