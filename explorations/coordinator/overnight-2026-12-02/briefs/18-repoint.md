@@ -23,3 +23,9 @@ Your output file: one line per row, `N: <references> references, <n> to each hal
 ## Your final message
 
 Its first line: `DONE <chunk> rows=<n> references=<n>`. Then each reference that you found hard, with its file and line, one line each.
+
+## The coordinator's rulings (2026-12-02, 00:5x UTC), over anything above that differs
+
+- **Which citations are repointed.** Judge only the citations in the live texts: `explorations/coordinator/FACTS.md`, `POSITIONS.md`, `PLAN.md`, `review-queue.md`, `HELD.md`, `BOOT.md`, `INDEX.md` and `record-consolidation-plan.md`; `explorations/fortress-gap-ledger.md`; `.claude/skills/`; `ProjectFortress/`; `explorations/coordinator/tools/`; and the briefs and READMEs of the workflows. Every other citation, in a past report, its evidence, a decision record, a batch's folder or a probe, is `keep N` without reading: a report cites the record as it stood at its commit, and the row's history records the split.
+- **The specification.** A citation under `Specification/` or `docs/specification/` is `keep N`: the specification's row citations are removed by their own pass, and none is rewritten tonight.
+- **A citation of the whole row**, where it names the row's whole subject and not one half, is `keep N`. The split's history names the new rows.
