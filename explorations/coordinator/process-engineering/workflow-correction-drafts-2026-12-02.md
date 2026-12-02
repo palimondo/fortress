@@ -637,3 +637,74 @@ None.
      - from `check.md:27`, the sentence "A sentence past 600 characters stays only when question 1 or 2 ... keeps it".
 
      Each sentence then answers to the six questions at any length, and 600 stays only as the check that `record.py` reports.
+
+## The check
+
+An Opus check of the five drafts (overnight step S27, `explorations/coordinator/overnight-2026-12-02/briefs/27-workflow-drafts-check.md`), on the branch at `f211abe77` against its base `e0864b6fa`. Each draft holds: 5 of 5. Nothing in the drafts was changed.
+
+### What holds for all five
+
+- **The page holds every changed word, as the commits have them.** A script compared each fenced block and each quoted passage of this page with `git show` of the branch. The diff of `evidence.py` (8,831 characters) and the new test (10,804) are equal to `git show --format= a43a23c45 -- .../evidence.py` and `git show a43a23c45:.../test_evidence.py`. Each of the 16 quoted passages of the briefs is found whole in its file, the old one at the base and the new one at the head, at the line that this page names. The two quotes of `admission.md` are the whole file at the base and at the head.
+- **No change goes unquoted.** `git show --stat` gives, per commit: `sort.md` 3 insertions and 2 deletions (lines 19, 43 and 51 to 52); `admission.md` 13 and 4 (quoted whole); `skill-fixes.md` 2 and 1 (lines 9 and 11); `entries.md`, `check.md` and `judge.md` 1 and 1 each (lines 38, 26 and 24).
+- **Nothing out of scope changed.** `git diff --stat e0864b6fa f211abe77` lists only the seven files of the table above. `record-landing.js`, `orientation.js`, `skills.sh`, `skill-task.md`, the orientation's `write.md` and `preserve.md`, and the places of adjustments 4 to 7, 12, 15 and 16 (`sort.md:32`, `record-clarity/assess.md`, `record-clarity/writer.md`, `judge.md:17`) are as at the base.
+- **The curator's rule on the workflows** (held list, 2026-12-01, 07:2x, "correct the workflows that exist, never design anew"): each draft edits an existing brief or tool at the place that the map names; none adds a stage, an agent or a tool.
+
+### Draft 1, `evidence.py` and `test_evidence.py` (`a43a23c45`): holds
+
+- **The map's item.** `cites.md` gains the skill's passages, its `sources.md` lines and the skill's passages that share terms with a changed entry, before the entries' shared-terms part, which stays last as `sort.md:41` reads it. The third part goes past the entries' rule (one term that at most 15 entries hold, not 3); the map's Part C expects L93 and L116 "through the shared-terms part", and this page states the choice as Decision 4 and the finding beside it.
+- **The test fails on the base and passes at the head.** The tools folder at `e0864b6fa` (`git archive`), with the head's `test_evidence.py` put beside its `evidence.py`, then `python3 test_evidence.py`:
+
+  ```
+  FAIL: test_skill_passages_name_changed_entries_and_rows (__main__.EvidenceTest...)
+  FAIL: test_skill_passages_that_share_terms (__main__.EvidenceTest...)
+  FAIL: test_skill_sources_lines (__main__.EvidenceTest...)
+  Ran 7 tests in 0.796s
+  FAILED (failures=3)
+  ```
+
+  At the head, in the worktree: `Ran 7 tests in 0.819s`, `OK`. `test_skill_numbers_match_whole` passes on the base only because the base has no skill section, so it shows the whole-number match at the head alone.
+- **The tools' tests pass in the worktree at `f211abe77`** (`cd DIR && python3 -m unittest test_NAME`): `checker-count/test_run.py` 5 OK; `distance/test_classify.py` 13 OK; `record-landing/test_evidence.py` 7 OK; `test_ledger.py` 26 OK; `test_record.py` 28 OK; `suite-compiled/test_judge.py` "0 problem(s)".
+- **The replay of climb batch 36b** (`557de08c7`, `c1e4e3085`, `dcd3f310e`), run again with the base's and the head's `evidence.py`: `cites.md` is 19,789 bytes and 28,770; `entries.md`, `rows.md`, `plan.md`, `checks.md` and `sources.md` are byte for byte the same (`cmp`). The head's shared-terms part of the skill:
+
+  ```
+  - F-324: `references/library.md:23` (`asFloat`); `references/revival-changes.md:57` (`a SEQV b`); `references/revival-changes.md:93` (`asFloat`); `references/revival-changes.md:112` (`asFloat`; linked); `references/revival-changes.md:116` (`asFloat`)
+  ```
+
+- **The curator's decisions that it touches.**
+  - The row form `R-307`, matched whole, also before a comma or a parenthesis (held list, 2026-12-01, "07:4x to 09:2x", "His point on the tools (09:2x)"): kept. `rows_named` reads it through `citations.py:44`, `ROW_KEY = re.compile(r'(?<![\w/?-])R-(\d+)(?!\w|-\w)')`, at the base; the test's "(R-5)." and "xR-5" cases hold it. Decision 1 leaves the pattern as the brief allows.
+  - His point against a script (the same held item, 07:4x: the agents judge, and use the source map with the landing's input): kept. The script lists candidates; the sorter, on Opus, judges each (draft 2).
+
+### Draft 2, `sort.md` (`0b32bc7fa`): holds
+
+- **The map's item.** Adjustment 11's search for what a landing makes false (`sort.md:42`, unchanged) gets a sibling rule for the skill at line 43, which reads the new parts of `cites.md`; line 19 names them, and line 52 names the found passages among "the skill sentences that the batch made false". Nothing else of the sort changes: its weights (`sort.md:32`, adjustment 7) stay.
+- **The route.** A found passage goes to "For the coordinator" by its path, as `.claude/skills/fortress-repo/references/revival-changes.md:112`. `skills.sh:47`, `re.compile(r'skill|fortress-repo|\.claude/', re.I)`, passes such a bullet to the skill writer's task, so the draft needs no change of `skills.sh`, which is out of scope.
+- **The curator's decisions that it touches.** P-180 ("the `fortress-repo` skill drops each passage that taught a worker to live with one"): the rule counts a passage that teaches a defect whose row the range closed as made false. His point on a closed row (held list, 2026-12-01, 07:4x: "a fix or a removal must reach the input of the skills' rewrite"): this is that route. The sort's rule that it reads no record file of the main tree (`sort.md:20`) stays: the new `git grep` runs in `WORKTREE`.
+
+### Draft 3, `admission.md` (`a547372be`): holds
+
+- **The map's item, Part B, step 1, clause by clause.** "his test with the three homes": the three numbered homes. "A correction for one area: not admitted, and the brief names the part and section": home 2. "A defect: not admitted, and the brief names its open row, or says that none exists": home 1. "A passage that rests on a row the landing closed: removed": the first bullet after the homes. "A defect that any worker can hit and that fails silently: one line, its row and its effect": home 1's exception. The row is named "for the next fix batch" in `admission.md`, not in `queue.md`, which is the judge's; Decision 12 says so.
+- **Beyond the step's list, within the brief's standard.** The bullet "A passage that an entry of your list makes false is rewritten by the fewest words" is not in step 1's list; it is the redesign's "removal by source", which the brief names as the standard of this draft (the plan, question 3), and the map's step 3 holds the matching check in `preserve.md`, which is not drafted. The update already rewrote sentences that a landing made false (the plan, question 3: "at climb batch 33 it rewrote three sentences a landing made false").
+- **The script.** `orientation.js:56`, `if (!a || !a.admitted.length) return ...`, ends the update on an empty `admitted`; Decision 9 keeps a removal from ending it, with the schema unchanged.
+- **The grep.** At the base, `revival-changes.md` cites rows only in the form `R-N`: 31 lines match `R-[0-9]`, and none `rows? [0-9]+`. `facts-extract.sh 'R-307'` resolves a row (`fortress-gap-ledger.md:122`).
+- **The curator's decisions that it touches.**
+  - The redesign (the plan, question 3, "Taken by him"): admission by home, fork (b)'s one line removed when the row closes, removal by source. Kept, as above.
+  - P-180: home 1, and the removal of a passage that teaches a worker to live with a defect. Kept.
+  - His answer (3) of 2026-11-30, 21:3x (held list): a one-area correction moves only after he has seen it, passage by passage. Kept: "A one-area passage that is already in the orientation keeps its place".
+  - His decision of 2026-11-30, 20:0x (held list): Astra's admission test is in the writer's instructions. Kept in substance: Astra's two clauses, an agent that acts differently and the record that shows the failure, are home 3's "no worker would act differently" and "a failure on record". The brief no longer points to the synthesis's two sections; Decision 10 gives the reason.
+  - His objection to cost (held list, 2026-12-01, 07:5x): no agent is added.
+- **Note, not a failure.** The orientation's writer changes the part "where `admission.md` there says a landed finding changes what a worker must understand" (`orientation/write.md:7`); it names no removal. The map's step 2 change, "Remove the passages that admission marks", is not drafted, since the brief puts step 1 alone in scope. Until it is, the writer acts on the new list only by reading `admission.md`.
+
+### Draft 4, `skill-fixes.md` (`f13312077`): holds
+
+- **The map's item, Part B, step 9.** "a fix to `revival-changes.md` that adds a sentence must pass the admission test": line 9's added sentences, bound to `revival-changes.md` only (Decision 13). "A passage that teaches a workaround is deleted, and its row is named, as `skill-task.md` step 2 already says for a new trap": the new line 11, whose last words follow `skill-task.md:16` ("name the row in your report, for the coordinator, who plans its fix (P-180: a defect is fixed, not taught as a workaround)"). "Do not turn a flag into such a passage" answers Part C's R-1052 case, `8952ab629`.
+- **The curator's decisions that it touches.** P-180: kept. The redesign's admission (the plan, question 3): the fix round now applies it. The round's own limit, "Edit only the files that your first task changed" (`skill-fixes.md:13`), stays.
+
+### Draft 5, `entries.md`, `check.md` and `judge.md` (`f211abe77`): holds
+
+- **The map's items, Part A, items 2 and 3.** No line of the three briefs names a report section as the home of a cut any more: a search of `record-landing/`, `record-clarity/` and `orientation/` for "report section", "to the report" and "provenance line" at the head finds only the evidence's descriptions, the provenance line's `from`, and the clarity briefs' reading of a report as a source. The home is the entry's history: `checks.sh:8` applies the file "with record.py apply", and `record.py`'s header gives each block "the line as it stood before the change".
+- **The curator's decisions that it touches.**
+  - His words of 2026-12-01, 06:10:12Z (the map, Part A, item 2), and the re-sort's rule "The cut" (the plan, question 2): kept; "The report section that the entry names is the entry's source and holds the detail already, so it is no home for a cut".
+  - His rule of 2026-10-31 on the fewest words (`check.md:26`, `judge.md:26`): unchanged.
+  - The cut to 600 dropped (held list, 2026-11-30, 21:0x; the plan, "The openings"): the threshold's sentences at `entries.md:38`, `entries.md:48` and `check.md:27` stay as they were. The brief's item 5 names the home of a cut only, and this page puts the threshold to him as its question 1.
+  - "Detail that belongs in the skill ... goes to your report, for the skill writer" stays at `entries.md:38`: a hand-over to the skill (adjustment 9), not the home of a cut.
+- **`judge.md:24`'s added words** "that keeps every condition" are those of `check.md:26`; without them the sentence would pass every cut, since the history always holds the earlier line.
