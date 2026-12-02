@@ -48,7 +48,7 @@ ROW_KEY = re.compile(r'(?<![\w/?-])R-(\d+)(?!\w|-\w)')
 HISTORIES = ('explorations/coordinator/FACTS-history.md', 'explorations/coordinator/POSITIONS-history.md',
              'explorations/fortress-gap-ledger-history.md', 'explorations/coordinator/PLAN-history.md',
              'explorations/microgpt-run-c-handover-history.md')
-SPECIFICATION = ('Specification/', 'Specification-1.0-frozen/')
+SPECIFICATION = ('Specification/', 'Specification-1.0-frozen/', 'docs/specification/')   # and its HTML, built from it
 FORTRESS = ('.fss', '.fsi')
 CODE = ('.py', '.js', '.mjs', '.sh', '.java', '.scala')    # other code: comments only, as Fortress
 RANGE_MAX = 12        # a wider range is a span of the ledger, not a list of rows: read, never written out

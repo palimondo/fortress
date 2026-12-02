@@ -755,5 +755,27 @@ class LedgerTest(unittest.TestCase):
                     'explorations/conversations/c.md', 'explorations/coordinator/postmortem-x/transcript-index.md'):
             self.assertEqual(self.read_file(rel), files[rel], rel)
 
+    def test_rewrite_row_citations_ledger(self):
+        """The ledger's rows are rewritten through its history, so that check --base holds; a row that the rewrite
+        would take past a length limit stays as it is."""
+        n = self.add()
+        m = self.add(GOOD.replace('(made up for this test)', '(made up again)'))
+        self.set_row(n, notes='siblings: 5, 6. As row 7 says; rows 8 to 10 too.')
+        long_notes = 'rows 1 to 12. ' + 'x' * (700 - len('rows 1 to 12. ') - 2)
+        self.set_row(m, notes=long_notes)
+        old_n = ledger.Ledger(self.path).one(n).line
+        tool = os.path.join(TOOLS, 'rewrite-row-citations.py')
+        p = subprocess.run([sys.executable, tool, '--root', self.dir, '--write', '--out', os.path.join(self.dir, 'dry'), LEDGER_REL],
+                           capture_output=True, text=True)
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        led = ledger.Ledger(self.path)
+        self.assertEqual(led.one(n).notes, 'siblings: R-5, R-6. As R-7 says; R-8, R-9, R-10 too.')
+        self.assertEqual(led.one(m).notes, long_notes)
+        self.assertIn('### Row %d\n\nits citations written R-N by rewrite-row-citations.py\n\n%s\n' % (n, old_n), self.history_text())
+        self.assertIn("the row would pass the template's notes limit", self.read_file('dry/left.tsv'))
+        out = self.run_tool('check', '--base', self.base, ok=None).stdout
+        self.assertNotIn('base-line', failed_rules(out))
+        self.assertFalse([ln for ln in out.split('\n') if 'row %d ' % n in ln and 'length' in ln])
+
 if __name__ == '__main__':
     unittest.main()

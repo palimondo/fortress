@@ -44,6 +44,7 @@ Even more.
 
 sys.path.insert(0, TOOLS)
 import record as R  # noqa: E402
+import citations  # noqa: E402
 
 NUMBERED_AT = '2026-10-13 17:58Z'
 
@@ -789,6 +790,28 @@ class RecordTest(unittest.TestCase):
         self.assertIn('cited on 2 lines of 1 other file', out)
         self.assertRegex(out, r'and on \d+ lines? of the history files and transcripts, not printed')
         self.assertIn('; it points to %s' % n.key, out)
+
+    def test_rewrite_row_citations_record(self):
+        """The rewrite writes FACTS.md's and POSITIONS.md's entries through record.py: a rewritten block each, with its note."""
+        rows = '\n'.join('| %d | a row | NEGATIVE-VERIFIED | implementation gap (walk) | silent | none | t | none |' % n for n in range(1, 1300))
+        write(os.path.join(self.root, 'explorations/fortress-gap-ledger.md'),
+              '## 1. A section\n\n| # | claim | status | class | spec citation | reproducer | found by | notes / workaround |\n'
+              '|---|---|---|---|---|---|---|---|\n' + rows + '\n')
+        st = self.store()
+        cited = [e for e in st.entries() if e.key and citations.parse_rows(e.line)]
+        self.assertTrue(cited)
+        tool = os.path.join(TOOLS, 'rewrite-row-citations.py')
+        p = subprocess.run([sys.executable, tool, '--root', self.root, '--write', '%s/FACTS.md' % COORD, '%s/POSITIONS.md' % COORD],
+                           capture_output=True, text=True)
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+        st = self.store()
+        for e in cited:
+            self.assertNotEqual(st.live[e.key].line, e.line)
+            b = self.blocks(e.key)[-1]
+            self.assertEqual((b.kind, b.earlier), ('rewritten', e.line))
+            self.assertTrue(b.prov.endswith(': its row citations written R-N by rewrite-row-citations.py (the curator\'s decision of 2026-12-01)'))
+        self.assertIn('R-', st.live[cited[0].key].line)
+        self.run_tool('check', '--base', self.base)
 
 if __name__ == '__main__':
     unittest.main()
