@@ -4,10 +4,10 @@
 
 The consequential items that stay after the triage of 2026-11-23, grouped by the work on PLAN's road that needs his word, in PLAN's order; each line gives the question and its default, and the item's own text in (b) gives the other way, the cost, the home and its "Needed by" line. A landing files only its consequential items here, each with its "Needed by" line, and brings this section and its counts in line; its other defaults go to FACTS or the gap ledger (`coordinator/tools/record-landing/routing.md`).
 
-**Counts**, 98 open items, all consequential:
+**Counts**, 99 open items, all consequential:
 - The batch after climb batch 37: 2.
 - Before the switch-over: 17.
-- Q-walk, after the switch-over: 4.
+- Q-walk, after the switch-over: 5.
 - Before microGPT compiles: 13.
 - Before microGPT runs fast: 8.
 - No planned work: 54.
@@ -40,6 +40,7 @@ The consequential items that stay after the triage of 2026-11-23, grouped by the
 - **232.** After the switch-over, the checker an option of a walk run, or walk refusing every program that the checker refuses (P-12). Default: as P-12 reads.
 - **461.** A size of 2^31 or more read as a value: refused at load, `IntegerOverflow`, or a `ZZ64` (row 962). No default on record.
 - **527.** The pair order's answer for a pair of mixed numbers, `(1,2) < (1,2.5)` (row 511). No default on record; walk refuses it.
+- **631.** Walk's `if` taking a `Maybe` clause, `Just` true and `Nothing` false, where `if.tex:54` allows a `Boolean` only (R-746). Default: as landed.
 
 **Before microGPT compiles** (PLAN, phase 5: the model's static types, the array design, the dispatcher that receives the call's static return type, and the code generator's gaps).
 - **3.** The specification's sentence that a statically chosen declaration keeps its inferred instance, against the POPL 2019 rule. Default: the sentence as written.
@@ -568,7 +569,7 @@ The consequential items that stay after the triage of 2026-11-23, grouped by the
    - Home: PLAN, "Climb batch 27, listed for his review", W.skeptic.4; `Library/FortressLibrary.fss:1948`; `Library/FortressLibrary.fsi:553`; row 928; P-164
    - Needed by: no planned work; one of climb batch 35's forks that wait for him (`coordinator/CLIMB-BATCH-35.md`, "The forks that wait for you", 19).
 
-### The specification's text (6)
+### The specification's text (7)
 
 473. **Is `Literal[\v\]` left unbuilt, as rung T's text now has it, the radix being the static argument `r` (row 960)?** gather.5 of climb batch 29's gather, and finding 2 of its post-batch review. Climb batch 29's rung T folded the Working Draft's `Literal[\v\]` into the digit count, which tells whether a numeral has leading zeros. P-174 said that the explicit-radix variants and `Literal[\v\]` fold into the radix field, the coordinator's words of 22:33 UTC on 2026-11-08, not his; rewritten to the static numerals on 2026-11-09, it names neither, the radix being one of the four static parameters. Climb batch 29b's rung T rewrote the passage to the static numerals: the text now says that `Literal` is not built, the radix being the static argument `r` (`Specification/basic/expressions/literals.tex:146-159`; fork A4). Since climb batch 35's rung R, both paths keep a radix-point numeral's digits as written (`6f0e48f187`; row 960 closed; F-397).
    - Landed: T's text, as climb batch 29b rewrote it. Default: T's text, as landed.
@@ -611,6 +612,13 @@ The consequential items that stay after the triage of 2026-11-23, grouped by the
    - Its cost: A passage of the chapter and an Appendix I entry; not sized on record.
    - Home: PLAN, "Climb batch 33, listed for his review", V.worker.1; `compile-ladder/rung-kind-env-generic/REPORT.md:4`; `compile-ladder/rung-kind-env-generic/SKEPTIC.md:64`; `reviews/batch-33-review.md`, section 2, V1, and Part 1, finding 1; rows 1068 and 498; item 592
    - Needed by: no planned work; it goes with item 592, the arms of a `typecase` (`coordinator/CLIMB-BATCH-35.md`, "The forks that wait for you", 3).
+
+631. **Does walk's `if` keep taking a `Maybe` clause, a `Just` as true and a `Nothing` as false, where the chapter allows a `Boolean` only (R-746)?** The coordinator's call 6 of climb batch 16 (`coordinator/CLIMB-BATCH-16.md:86`), built by its rung W and listed for his review in PLAN; no item held it until 2026-12-02. The chapter says that a clause without a binding "must be an expression of type Boolean" (`Specification/basic/expressions/if.tex:54`), and the compiled checker refuses a clause of any other type (`ProjectFortress/src/com/sun/fortress/scala_src/typechecker/impls/Misc.scala:81`). Walk's line that takes an object named `Just` as true is the team's (`5a68404fd`), and the team's gated tests `tests/maybeTest.fss:21-22` and `tests/naturalsTest.fss:21-22` write `if` on a `Nothing` and on a `Just`. Walk tests the names only (`interpreter/evaluator/Evaluator.java`, `maybeType`), so a program's own `Just` below its own `Maybe` counts too (F-239).
+   - Landed: Walk takes a `Maybe` clause and refuses every other value that is not a `Boolean`, "If clause did not return boolean" (rung W, `9879d4386`; F-239; R-746 open, `deliberate (walk)`). Default: as landed.
+   - The other way: (a) The chapter's letter: walk refuses a `Maybe` clause too, R-746 closes, and the four lines of the team's two tests are respelled, team lines changed. (b) The chapter gains a `\revision` box for walk's reading, a rule that no source of the team's states.
+   - Its cost: As landed: none now; walk and the checker read the two tests apart. (a) One branch of `forIf` and four team lines. (b) A passage of `if.tex` and an Appendix I entry.
+   - Home: PLAN, "Climb batch 16, listed for his review", gather.2; `coordinator/CLIMB-BATCH-16.md:86`, call 6; `compile-ladder/rung-walk-overload-if/REPORT.md`, "Row 673: walk's `if`"; `reviews/batch-16-review.md`, "Rung W, `9879d4386`"; R-746, R-673; F-239
+   - Needed by: Q-walk, the batch that gives walk the checker's static types (PLAN, phase 4, the Q-walk line), whose checker refuses the two tests' `Maybe` clauses.
 
 ### Tests and the team's demos (2)
 
