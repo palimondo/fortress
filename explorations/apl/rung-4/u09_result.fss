@@ -2,7 +2,7 @@
    each row of a matrix and then assembles: a vector of results if f returned
    scalars, a matrix if f returned vectors.  On a rank-in-the-type library the
    assembling step must therefore be chosen by the rank of the FIRST result,
-   and f is an untyped host lambda (gaps.md R-59), so the question is whether
+   and f is an untyped host lambda (gaps.md row 59), so the question is whether
    overload resolution reads that rank off the value.
 
    (a) f returns a scalar  -> the RR64 assembler, a vector comes back

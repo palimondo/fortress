@@ -64,7 +64,7 @@ type of the function argument:
 - `rows(f: Array[\RR64,ZZ32\] -> RR64, m)` → vector.
 
 Line (7) of every `.out` shows the scalar-result overload picked correctly
-(`|sv| = 64`, `sv[5] = 3.7203411149839445` = the sum of R-5).  No `rowsS`,
+(`|sv| = 64`, `sv[5] = 3.7203411149839445` = the sum of row 5).  No `rowsS`,
 `rows2` or `rows01` was needed.  The three-argument overloads separate on the
 second argument (`Matrix` vs `Vector`, which exclude).
 

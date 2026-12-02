@@ -14,7 +14,7 @@ found wrong in the source tables. Companion to the ledger's own closing section
   ledger's section 1, 176 and 177 into section 3, 178 into section 13.
 - **The APL side quest** (`explorations/apl/gaps.md`, rows 1-85, six rungs):
   **78 entered as 179-256**, **7 folded** into existing ledger rows. The map is
-  at the top of `apl/gaps.md`. That file grew while this merge ran: its R-86
+  at the top of `apl/gaps.md`. That file grew while this merge ran: its rows 86
   on are the microGPT rung's and are **not** merged here; the ledger's numbering
   is left ready to continue at **257**.
 
@@ -66,7 +66,7 @@ cd $FORTRESS_HOME/explorations/apl/rung-N && $FORTRESS_HOME/bin/fortress <probe>
 ```
 
 Driver: `rerun_apl.sh` in this merge's scratch directory, one probe at a time,
-with a re-run on the cold-cache overload failure of apl gaps R-82 (it never
+with a re-run on the cold-cache overload failure of apl gaps row 82 (it never
 fired: the caches were warm).
 
 **The retired first library** (rows 179-213, whose probes are `apl/v1-probes/`):
@@ -137,11 +137,11 @@ One more file differs and is kept for the opposite reason:
 trimmed after six frames; the re-run carries the whole trace, including the
 `Caused by: java.lang.IllegalArgumentException: Parameter 'text' to the IdOrOp
 constructor was null` at `TemplateParser3.pExpression$AssignLeft` that apl gaps
-R-4 and R-24 quote. The claim is better evidenced than before.
+rows 4 and 24 quote. The claim is better evidenced than before.
 
 ## Reproducers that could not be run
 
-Two, both for ledger R-240 (apl gaps R-67, "an overloaded function whose
+Two, both for ledger R-240 (apl gaps row 67, "an overloaded function whose
 declared result type is `Any` does not dispatch"): `apl/rung-4/u15_any.fss` and
 `u16_res.fss` call `aplTstD`, `aplTstE` and `aplTstF`, temporary overload
 families that rung 4 declared in `apl/base/AplCore.fss` and removed when the
@@ -174,8 +174,8 @@ One further run was skipped as too long, and the row says so: the 884 s,
 1. **The retirement's `sed` over-matched, in both directions.** At `0ff5eae27`
    the strings `rung-1/Rung1`, `rung-2/Rung2` and `rung-2b/Rung2b` (and
    `rung-2b/AplSyntaxB`) in `apl/gaps.md` were replaced by the words
-   "v1 (retired; git history)". Thirteen citations in R-14, R-23, R-28, R-30, R-34,
-   R-48, R-51, R-52, R-53, R-54 and R-55 now name no file at all. Worse, R-48, R-49, R-50, R-51, R-52, R-53, R-54, R-55 were
+   "v1 (retired; git history)". Thirteen citations in rows 14, 23, 28, 30, 34,
+   48, 51, 52, 53, 54 and 55 now name no file at all. Worse, rows 48-55 were
    written *after* the retirement, on the new base, and their "v1 (retired; git
    history)" citations mean the **current** `apl/rung-2/Rung2.out`,
    `Rung2.out.0`, `Rung2.out.1` and `Rung2.fss` — checked: that file, not the
@@ -185,17 +185,17 @@ One further run was skipped as too long, and the row says so: the 884 s,
    `0ff5eae27~1`, the current ones as `apl/rung-2/Rung2.*`); `apl/gaps.md`
    itself is left as it stands, as the brief requires.
 2. **Three rows carry an unescaped `|` inside a code span**, which splits the
-   markdown cell and shifts every column after it: R-33 (`` `* + ? { } | [ ] : #` ``),
-   R-55 (`` `|select| ≠ |data|` ``) and R-77 (`` Row 17 listed `:` `{` `}` `|` … ``).
+   markdown cell and shifts every column after it: row 33 (`` `* + ? { } | [ ] : #` ``),
+   row 55 (`` `|select| ≠ |data|` ``) and row 77 (`` Row 17 listed `:` `{` `}` `|` … ``).
    Escaped as `\|` in the ledger rows.
 3. **Four rows cite the feasibility table as if it were in the ledger** —
-   "merged ledger's apl-probes rows" (R-2), "the apl-probes row on the
-   U+2336-U+237A block" (R-7), "Sharpens the apl-probes row on `narrow`"
-   (R-10), "the apl-probes row on `b07b_optvar`" (R-19). That table, about
+   "merged ledger's apl-probes rows" (row 2), "the apl-probes row on the
+   U+2336-U+237A block" (row 7), "Sharpens the apl-probes row on `narrow`"
+   (row 10), "the apl-probes row on `b07b_optvar`" (row 19). That table, about
    twenty rows at the end of `explorations/apl-probes/REPORT.md`, has **never**
    been merged: the ledger contains no row from it and does not name the file.
    It is the obvious next merge; it is not in this one's scope.
-4. **`run-c4/gaps.md` R-177 left its class open** ("design limit or
+4. **`run-c4/gaps.md` row 177 left its class open** ("design limit or
    implementation gap"). The grammar settles it, and ledger R-177 says so:
    `appendices/grammars/concrete-syntax.tex:1125-1128` makes `[var] VarWTypes
    := Expr` demand a type (so `p := e` failing is the grammar) while `[var]
@@ -203,7 +203,7 @@ One further run was skipped as too long, and the row says so: the 884 s,
    allows an untyped `var p = e` (so `The type of p is required.` is the
    implementation refusing a form the spec writes).
 5. Two smaller things, both carried into the ledger rows rather than corrected
-   in place: apl gaps R-15's claim summary ("Accepted: `AA Ab AbC A W2 AB2`;
+   in place: apl gaps row 15's claim summary ("Accepted: `AA Ab AbC A W2 AB2`;
    rejected: `WE AB ABC AAA A_B`") reads oddly beside its own sentence about the
    spec, but the script's output confirms it exactly, `AA` accepted and `AAA`
    rejected; and rungs 5 and 6 write emphasis in ALL CAPS where rungs 1-4 and

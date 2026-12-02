@@ -123,7 +123,7 @@ system-3/SystemJUTest	119	0	0	0
 # distance     class R2                      2 -> 0      (-2)  return type: the comparisons' CMP
 # distance     class R3                     27 -> 2      (-25)  return type: other declared-type slips
 # distance     class I1                     11 -> 9      (-2)  integers in generic code: the bound AnyIntegral or none where Integral[\I\] is used
-# distance     class R4                      4 -> 2      (-2)  StandardMinMax's (T,T) slip in bodies (R-421)
+# distance     class R4                      4 -> 2      (-2)  StandardMinMax's (T,T) slip in bodies (row 421)
 # distance     class V1                     36 -> 28     (-8)  arrays: element type bounded by Number, which declares no arithmetic
 # distance     class G1                      6 -> 0      (-6)  generic code with no bound compares its values (tuples' <, CMP; LexicographicOrder)
 # distance     class GB                      7 -> 0      (-7)  generators: a function argument inferred at BottomType (COMPOSE, map)

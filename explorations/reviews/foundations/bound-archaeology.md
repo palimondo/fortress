@@ -233,7 +233,7 @@ I found no comment, message or note in which the team says that the code generat
 ### 4.2 Where the transcripts are
 
 - The live coordinating session's file in the container, `/root/.claude/projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d.jsonl`, begins at 2026-10-08T12:53:02Z. Its earlier part, 2026-09-08T16:43Z to 2026-10-08T15:41Z, is in the backup branch `transcripts-blinded` as `projects/-home-user-fortress/fe616d40-a9c6-56d7-9da1-7168a172765d.until-2026-10-08T15-41.jsonl.parts/000..003.jsonl` (`.claude/skills/cloud-container/references/container-loss.md`, "Reading another session's transcript"). Part ranges: 000: 2026-09-08T16:43 to 09-24T00:14; 001: to 09-27T13:15; 002: to 10-03T05:00; 003: to 10-08T15:41. Everything below on 2026-09-26 to 2026-10-03 is from parts 001 and 002.
-- The older coordinating session `bdff267d-67dc-5bb9-b970-8c3dfaa634b6` (2026-08-18 to 2026-09-17T20:31Z) is on `origin/transcripts`; it holds no message on the bound (searched for "implicit bound", "extends Object", "pre-desugar", "R-412"; the one hit is a description of `trait Matrix[\T, nat s0, nat s1\] extends Object end`).
+- The older coordinating session `bdff267d-67dc-5bb9-b970-8c3dfaa634b6` (2026-08-18 to 2026-09-17T20:31Z) is on `origin/transcripts`; it holds no message on the bound (searched for "implicit bound", "extends Object", "pre-desugar", "row 412"; the one hit is a description of `trait Matrix[\T, nat s0, nat s1\] extends Object end`).
 - A curator message is a record with `"type":"user"` and `origin.kind == "human"` (the test in `explorations/coordinator/postmortem-2026-09-19/parse.py:84-90`). Entries that start with "Stop hook feedback", "Another Claude session sent a message", `<task-notification>` or a compaction summary are not his. All five quoted curator entries below have `origin: {'kind': 'human'}`.
 
 ### 4.3 What the curator was told, and what he said, in order
@@ -297,7 +297,7 @@ I found no comment, message or note in which the team says that the code generat
 
 ### 4.4 Was the implementation layer put to him
 
-What reached him, by the transcript (assistant text blocks of parts 000-003 and of the current file, searched for: `MethodMapping`, `TypeMapping`, `FortressEncodings`, `boundsFor`, `FnNameInfo`, `91e71e62e`, `afb02f41d`, `6a25b09b9`, `amazingly`, "Steele ... Object", "implicit ... bound", "pre-desugar", "R-412"):
+What reached him, by the transcript (assistant text blocks of parts 000-003 and of the current file, searched for: `MethodMapping`, `TypeMapping`, `FortressEncodings`, `boundsFor`, `FnNameInfo`, `91e71e62e`, `afb02f41d`, `6a25b09b9`, `amazingly`, "Steele ... Object", "implicit ... bound", "pre-desugar", "row 412"):
 
 - That the compile path writes `Object` for an empty bound and that this is what refuses generics at tuple types (2026-09-20T17:01:55Z; 2026-09-29T13:58:02Z).
 - That the bound is the specification's design, that the compiler's own library works under it, and that "Steele switched this bound off in 2012 'so that interpreter tests will pass' (`c61723f61`)" (2026-09-26T10:57:29Z). The same reply names no commit that turned it on for the compiled path (`afb02f41d`), and says "The compiler's own library works this way today".

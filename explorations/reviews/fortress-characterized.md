@@ -231,7 +231,7 @@ Checked item by item:
 |---|---|---|---|
 | 1. compiler-path library parity | 71-82 (12) | none | unchanged; still the largest single item |
 | 2. array construction and comprehension | 49, 50, 12, 96, 104, 135 (6) | none | unchanged |
-| 3. unseal the linear-algebra layer | 22, 24, 52, 53, 58 (5) | candidate R-284, R-287 of `vocabulary/REPORT.md:74-89` (rank 3 without algebra; the unusable bound) would join if merged | the vocabulary report's nine candidates are not yet ledger rows |
+| 3. unseal the linear-algebra layer | 22, 24, 52, 53, 58 (5) | candidate rows 284, 287 of `vocabulary/REPORT.md:74-89` (rank 3 without algebra; the unusable bound) would join if merged | the vocabulary report's nine candidates are not yet ledger rows |
 | 4. interpreter-library parity | 100, 101, 102, 109, 123 (5) | none | candidate 285 (the unchecked `excludes` and the dead `+`) is its neighbour |
 | 9. `mathItemApplication` subscript fix | 1, 2, 3 (3) | **263** | the same defect reached from a library; now 4 rows for a one-line fix |
 | 10. declaration-site covariance | 17, 20, 21 (3) | none | |

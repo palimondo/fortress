@@ -1,5 +1,5 @@
 <!-- Written 2026-09-23 from `fe616d40-a9c6-56d7-9da1-7168a172765d.jsonl`, the window
-from "R-29 approved as recommended" (2026-09-22T21:16:39Z) to the last assistant
+from "Row 29 approved as recommended" (2026-09-22T21:16:39Z) to the last assistant
 message before the compaction boundary (2026-09-23T05:21:08Z). Timestamps and quotes
 verified against the raw transcript; automated turns (subagent handbacks, task
 notifications, stop-hook feedback, slash commands) are excluded from "his words". -->
@@ -18,7 +18,7 @@ notifications, stop-hook feedback, slash commands) are excluded from "his words"
    21:36:28, *"Rung W?"*, was a clarifying question, not an approval.
 4. **21:48:38 — P's grounds landed, plus a reminder.** "The ground for rung P's decision
    is in, commit `b0789fc43`... R-43 still waits on your word." Reply 21:49:15:
-   *"R-43 approved as recommended.  Do we have worker results on P?"* **R-43
+   *"Row 43 approved as recommended.  Do we have worker results on P?"* **R-43
    decided** here; P stays open (item 5). No crossing: he had not approved R-43
    before 21:48:38 (his only reply since 21:35:51 was "Rung W?"), so the reminder was
    accurate when sent, and his approval followed it 37 seconds later, not before it.

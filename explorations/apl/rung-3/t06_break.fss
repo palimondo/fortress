@@ -1,4 +1,4 @@
-(* t06 -- gap R-52 in its rung-3 form.  R-52 saw a line break fail to
+(* t06 -- gap row 52 in its rung-3 form.  Row 52 saw a line break fail to
    separate two statements when the next line began with a NUMERAL.  With rung
    3's dyadic rules in the grammar, the same thing happens when the next line
    begins with a dyadic GLYPH: `⌽mat` after a binding is read as a dyadic rotate

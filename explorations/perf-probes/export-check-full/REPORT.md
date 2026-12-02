@@ -82,7 +82,7 @@ The shadow keeps the stock verdict, so S1's table equals the gate's: `#total 5`,
 
 ## 2. Every difference
 
-The stock check's message on the landed tree names these 43 traits and objects (`compile-ladder/gate/distance-sites.tsv`, R-1):
+The stock check's message on the landed tree names these 43 traits and objects (`compile-ladder/gate/distance-sites.tsv`, row 1):
 
 - Equality, Comparison, EqualTo, StandardMin, StandardMax, Number, RR64, QQ, Integral;
 - Condition, AnyMaybe, Maybe, Just, Nothing, AnyUniqueItem;

@@ -193,7 +193,7 @@ The gate was cost equal to C4's within noise. The focused base is not slower tha
 
 ## Gap rows
 
-R-95, R-96, R-97, R-98 of `../gaps.md`, entered as ledger R-284, R-285, R-286, R-287 the same day: a host `Expr` gap swallows a following Fortress-operator terminal (95); typed lambdas and named functions through templates, the rule this base is built on (96); a template that writes the host caret drops its operand (97); rule order inside a nonterminal against inside a bracket (98). Ledger R-65 (a bare macro bracket as a juxtaposed argument does not match) was met again and cost the worker four false diagnoses; it is cited in R-98.
+Rows 95–98 of `../gaps.md`, entered as ledger R-284, R-285, R-286, R-287 the same day: a host `Expr` gap swallows a following Fortress-operator terminal (95); typed lambdas and named functions through templates, the rule this base is built on (96); a template that writes the host caret drops its operand (97); rule order inside a nonterminal against inside a bracket (98). Ledger row 65 (a bare macro bracket as a juxtaposed argument does not match) was met again and cost the worker four false diagnoses; it is cited in row 98.
 
 ## What this rung settles
 

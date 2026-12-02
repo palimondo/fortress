@@ -39,7 +39,7 @@ and grammar: `../base/` (`AplCore`, `AplSyntax`) · walk interpreter, JDK 25,
   `+.×` rule costs **3.8×** less than the general `{⍺+⍵}.{⍺×⍵}` on a 16×16 by
   16×16 product (w04) — the general route pays 2·16³ = 8192 frame pushes.
 - **The rung's one blocked road was a cell result that is not a number.** A
-  comparison of two scalars is the host's `Boolean`, not APL's 0/1 (R-41), so
+  comparison of two scalars is the host's `Boolean`, not APL's 0/1 (row 41), so
   `1 2 3∘.{⍺<⍵}1 2 3` failed the assembler's scalar contract until
   `aplIsScalar` was taught to accept one.
 
@@ -80,7 +80,7 @@ cd $FORTRESS_HOME/explorations/apl/rung-6 && $FORTRESS_HOME/bin/fortress Rung6.f
   result, as rung 4's `⍤` is.
 - **One repair to rung 5's assembler.** `aplIsScalar` accepts a host `Boolean`
   and the new `aplScalarOf` maps it to 1.0 / 0.0, because a comparison of two
-  scalars is the host's `Boolean` (R-41) and `{⍺<⍵}` is a legal operand of
+  scalars is the host's `Boolean` (row 41) and `{⍺<⍵}` is a legal operand of
   `∘.` and of `¨`.
 
 ## What the grammar needed (`../base/AplSyntax.fsi`)
@@ -118,7 +118,7 @@ templates in all, 273 of them outside the three closed name sets.
 ## Where `DESIGN.md` was wrong
 
 - **The shipped `Vector` does have a dot product, and so does `Matrix`** — and
-  the design's parenthetical "(`Matrix` has no `×`, R-76)" is about `×`, not
+  the design's parenthetical "(`Matrix` has no `×`, row 76)" is about `×`, not
   about `DOT`. `opr DOT` covers all four rank pairs and works on runtime-built
   arrays (w01), so the design's "textbook triple loop" is not what shipped: it
   is in the library as `aplLoopMul` and only so that w04 can price it. The loop
@@ -159,7 +159,7 @@ templates in all, 273 of them outside the three closed name sets.
 
 ## New gap rows
 
-R-83, R-84, R-85 of `../gaps.md`: the shipped `DOT` as APL's inner product, and its
+Rows 83–85 of `../gaps.md`: the shipped `DOT` as APL's inner product, and its
 uncatchable mismatch (83); a comparison of two scalars as the host's `Boolean`
 reaching an assemble-by-cell (84); and the measured price of the direct rule
 against the general one (85).

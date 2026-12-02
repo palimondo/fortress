@@ -150,13 +150,13 @@ As the team wrote it, the file is refused under the flip (section 5), so it woul
 
 Revised by the rung, each to what the code now does, and each checked by a run in section 5. The revision boxes and the Appendix I entries are the revival's text in the team's chapters.
 
-- `Specification/basic/trait-parameters.tex:62-65` (base), the box's last sentence, said: "The compiled path still gives such a type parameter of a program's own declarations the bound \TYP{Object} (R-412 of the revival's gap ledger), a divergence that lasts until the compiled path is switched over to the interpreter's library." Now `:62-64` says that the compiled path gives it the bound `Any` too, and that some instances at `()` or a tuple type still fail at run time there (`\secref{revival-bound}`).
+- `Specification/basic/trait-parameters.tex:62-65` (base), the box's last sentence, said: "The compiled path still gives such a type parameter of a program's own declarations the bound \TYP{Object} (row~412 of the revival's gap ledger), a divergence that lasts until the compiled path is switched over to the interpreter's library." Now `:62-64` says that the compiled path gives it the bound `Any` too, and that some instances at `()` or a tuple type still fail at run time there (`\secref{revival-bound}`).
 - `Specification/appendices/changes.tex:3089-3092` (base) had the same sentence in revival-bound's Effect. Now `:3100-3109`:
   - the instantiation holds on the compiled path as in the interpreter;
   - the instances that fail at run time there are named, R-339 and R-832 (`VoidArgInferred`, `WrapTuple`);
   - until the switch-over, the compiler's library concatenates a `String` only with an `Object` (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:37`; `ConcatAny`).
   The entry's Change records the box's old and new last sentence (`:3068-3073`).
-- `Specification/basic/inference.tex:37-40` (base) said: "the compiled path still takes \TYP{Object} for such a parameter of a program's own declarations (R-412 ...)". Now `:37-38`: bounded by `Any`, "on the compiled path as in the interpreter".
+- `Specification/basic/inference.tex:37-40` (base) said: "the compiled path still takes \TYP{Object} for such a parameter of a program's own declarations (row~412 ...)". Now `:37-38`: bounded by `Any`, "on the compiled path as in the interpreter".
 - `Specification/basic/inference.tex:358-362` (base) said: "on the compiled path a type parameter of a program's own declaration that is declared without an \KWD{extends} clause is bounded by \TYP{Object} (R-412 ...), so that a call that fixes such a parameter by nothing else, where the expected type is one that \TYP{Object} excludes, such as \TYP{()}, is a static error there." Now `:356-360`: it is bounded by `Any` there too, so that the expected type alone may fix it at a type that `Object` excludes (`VoidExpected`).
 - `Specification/appendices/changes.tex:2003-2008`, revival-inference's Change, says that the box after the list says "what the compiled path's bound \TYP{Object} makes of it". A sentence added after `:2009` (`:2010-2016`) records the two boxes' new text.
 

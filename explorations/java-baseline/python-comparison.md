@@ -48,7 +48,7 @@ Every measurement of a Python, NumPy or dzaima/APL microGPT that the record hold
 | 5 | before 2026-09-13 | dzaima/APL: `microgpt.apl`, the object layout | n_embd 16, block 16, 4 heads, 1,000 steps, each document's own positions | "1000 steps in ~13 s on one vCPU" | the whole process, it seems; not stated | a session outside this repository | `apl/reference/dzaima/README.md:10`; `apl/reference/HANDOVER-APL.md:26` |
 | 6 | before 2026-09-14 | dzaima/APL: `microgpt_flat.apl`, the flat layout | the flat program's configuration, batch 1 and batch 16 | 12 ms/step at batch 1, 190 ms/step at batch 16 | not stated | a session outside this repository | `apl/reference/hsu-flat/HANDOVER-HSU.md:41`; `apl/reference/hsu-flat/README.md:69` |
 
-What the record does not hold: any timing in `training-dynamics.md` or `prng-findings.md` (they report losses, not times); any timing of Dyalog APL (the Dyalog programs were never run here); any NumPy timing taken in the same session as a Fortress or a pure-Python one. Three statements in the record are ratios derived from R-1 and R-2, not measurements: walk "about a thousand times slower than Karpathy's pure-Python microGPT" (`performance-roadmap.md:11`), "two to three orders of magnitude slower than CPython" (`run-b/article.md:252`), and the roadmap's target "within 2x of pure CPython on one core" (`performance-roadmap.md:114`). The curator's profile takes microGPT's baseline to be CPython or NumPy (`coordinator/curator-profile/PROFILE.md:47`).
+What the record does not hold: any timing in `training-dynamics.md` or `prng-findings.md` (they report losses, not times); any timing of Dyalog APL (the Dyalog programs were never run here); any NumPy timing taken in the same session as a Fortress or a pure-Python one. Three statements in the record are ratios derived from rows 1 and 2, not measurements: walk "about a thousand times slower than Karpathy's pure-Python microGPT" (`performance-roadmap.md:11`), "two to three orders of magnitude slower than CPython" (`run-b/article.md:252`), and the roadmap's target "within 2x of pure CPython on one core" (`performance-roadmap.md:114`). The curator's profile takes microGPT's baseline to be CPython or NumPy (`coordinator/curator-profile/PROFILE.md:47`).
 
 **Which sources exist.**
 
@@ -57,7 +57,7 @@ What the record does not hold: any timing in `training-dynamics.md` or `prng-fin
   - `apl/reference/hsu-flat/microgpt_flat.py` *(history)*, the NumPy program, 141 lines, sha256 `c57d651b…f0c`, the hash that the goldens' README records.
   - `astra/worker/reference/microgpt.upstream.py` *(history)*, Karpathy's `microgpt.py` unmodified, 199 lines, sha256 `d47d88c2…ccee`, imported with Astra's experiment tree on 2026-09-08 (`81c1687790`).
   - `apl/reference/hsu-flat/microgpt_flat.apl` and `apl/reference/dzaima/microgpt.apl` *(history)*, the two dzaima/APL programs.
-- Only in a session's scratch, and gone: the assembled `microgpt.py` of R-1 (never committed, the blog code's licence being unstated, `microgpt-port.md:136-138`); the nano twin `microgpt_nano.py` of R-2 and its instrumented copy `microgpt_nano_val.py` (`training-dynamics.md:10`, `:363`); `microgpt_np2.py`, the autograd NumPy rung of R-4, and `microgpt_oracle.py` (`apl/reference/HANDOVER-APL.md:15`), which came from sessions outside this repository and were never in it.
+- Only in a session's scratch, and gone: the assembled `microgpt.py` of row 1 (never committed, the blog code's licence being unstated, `microgpt-port.md:136-138`); the nano twin `microgpt_nano.py` of row 2 and its instrumented copy `microgpt_nano_val.py` (`training-dynamics.md:10`, `:363`); `microgpt_np2.py`, the autograd NumPy rung of row 4, and `microgpt_oracle.py` (`apl/reference/HANDOVER-APL.md:15`), which came from sessions outside this repository and were never in it.
 - dzaima/APL itself was never in the repository. Its notes give the clone command (`apl/reference/dzaima/README.md:18`).
 
 ## 3. Comparability with the flat program
@@ -72,7 +72,7 @@ The flat program (`run-c4/src/MicroGptFlat.fss:17-18`, `:52-73`, `:76-83`): n_em
 | `microgpt.apl` (dzaima, object layout) | The same function, optimizer and losses. | Nine matrices in a namespace, Adam per matrix, and each document's own positions (1 + its length, 7.2 on average), not 16. A step does less than half the work of a flat step. |
 | `microgpt.py` (pure Python) | The same function and the same Adam: its first five losses are `3.3659669475848504 3.4242727838717717 3.177802125458052 3.066355684224198 3.220883089750623`, the flat programs' to 15 digits. | Scalar reverse-mode autograd over a graph of `Value` objects, where the others have a hand-written backward pass in matrices; one position at a time with a growing key-value cache, where the others take all positions with a causal mask; each document's own positions, not 16; Adam as a loop over 4,192 scalars. So it differs in method and in the work per step, not in what it computes. |
 
-The nano twin of R-2 is another configuration (width 8, block 8, 2 heads), about a fifth of the work, and compares with nothing here.
+The nano twin of row 2 is another configuration (width 8, block 8, 2 heads), about a fifth of the work, and compares with nothing here.
 
 ## 4. The measurement
 
@@ -104,7 +104,7 @@ The pure Python step grows faster than its positions: the median was 103 ms at 6
 
 `train5` is five steps with Adam, so one training step is its fifth: 0.108 to 0.117 ms over the forks, median 0.1125 ms. `step1` is the step without Adam, 0.101 ms, against NumPy's 0.170 ms. The same run gave the cold figures: the five-step process 158 ms of wall time (median of 5), its fifth step 1.7 ms. The script was the worker's uncommitted state of that minute; the worker edited it while it ran, and its last lines failed with a syntax error after the bench section had printed. `Bench.java` and `run.sh` changed again after the run. When `REPORT.md` lands, its bench should be compared with the figures above before either is quoted alone.
 
-**Against the record.** The pure Python mean, 0.13 s, agrees with R-1's 0.12 s, taken in another session on another CPU model. NumPy's 0.20 ms is half of R-3's 0.40 ms, which averaged a cold first step into five. dzaima's flat 13.0 ms agrees with R-6's 12 ms; its object layout's 7.7 ms a step warm is below R-5's 13 ms, which was a whole process. These agreements are across sessions and prove nothing by F-12; they say only that today's figures are of the order the record expects.
+**Against the record.** The pure Python mean, 0.13 s, agrees with row 1's 0.12 s, taken in another session on another CPU model. NumPy's 0.20 ms is half of row 3's 0.40 ms, which averaged a cold first step into five. dzaima's flat 13.0 ms agrees with row 6's 12 ms; its object layout's 7.7 ms a step warm is below row 5's 13 ms, which was a whole process. These agreements are across sessions and prove nothing by F-12; they say only that today's figures are of the order the record expects.
 
 ## 5. For the report
 

@@ -69,7 +69,7 @@ index 168b3b372..9887e6de5 100644
    /** Creates a fresh kind environment. */
    def makeFresh: KindEnv = EmptyKindEnv.extend(Nil)
  
-+  /* PROBE (where clauses, Part B; R-677): a where clause's constraint X extends B
++  /* PROBE (where clauses, Part B; row 677): a where clause's constraint X extends B
 +   * bounds X by B within the declaration, whether X is the declaration's own static
 +   * parameter, a where-clause variable, or a static parameter of an enclosing one. */
 +  def constraintBounds(outer: KindEnv, declared: Iterable[KindBinding],
@@ -101,7 +101,7 @@ index 2e389f364..71958a505 100644
          case _ => None
        }
 -      val sparamsJava = getStaticParameters(f, lifted)
-+      // PROBE (where clauses, Part B; R-677): a where clause's constraint
++      // PROBE (where clauses, Part B; row 677): a where clause's constraint
 +      // X extends B on a static parameter of the declaration is part of X's
 +      // bound, so a call is checked against it.
 +      val declWhere: Option[WhereClause] = f match {

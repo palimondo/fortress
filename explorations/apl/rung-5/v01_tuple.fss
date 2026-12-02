@@ -7,7 +7,7 @@
      (b) can it be destructured inside the body -- `(a, b, c) = t`?
      (c) does an overload family dispatch on tuple ARITY: a two-element and a
          three-element member side by side?  And does a tuple RESULT type
-         dispatch, or is it R-67's `Any` all over again?
+         dispatch, or is it row 67's `Any` all over again?
 
    Everything here is declared LOCALLY, so the probe costs one run and no
    library edit. *)

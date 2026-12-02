@@ -22,7 +22,7 @@ import System.{...}
    origin 0 is the base's own; the two hyperparameter lines are host, because a
    top level has no rest for a binding to be the body of.  C4:17-18 verbatim
    but for the APL spellings of the names: a word of two or more uppercase
-   letters is a Fortress operator (gaps R-78). *)
+   letters is a Fortress operator (gaps row 78). *)
 (Ne, Blk, Nh, Hd, Vs, Bos) = (16, 16, 4, 4, 27, 26)
 (Eps, Lr0, B1, B2, Epsa, Nsteps) = (10.0^(-5), 0.01, 0.85, 0.99, 10.0^(-8), 1000)
 (corpusPath, weightsDir) = ("../reference/dzaima/docs.txt", "../reference/dzaima/w")

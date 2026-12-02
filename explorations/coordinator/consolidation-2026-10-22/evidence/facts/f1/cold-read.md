@@ -74,7 +74,7 @@ Context read: `CLAUDE.md`, `.claude/skills/fortress-repo/SKILL.md`, and from its
 **Evidence:** `Specification/basic/trait-parameters.tex:97`; R-214, R-23 and R-254; F-40, F-67, F-129.
 
 **Could not resolve:**
-- "R-214", "R-23", "R-254": these are bare "row" numbers. I take them as gap-ledger rows (`records.md`: "Reports cite a row by its number"), but the entry does not say "ledger". Minor wording.
+- "row 214", "row 23", "row 254": these are bare "row" numbers. I take them as gap-ledger rows (`records.md`: "Reports cite a row by its number"), but the entry does not say "ledger". Minor wording.
 - "no optimization uses them (F-40)": F-12 cites F-40 for the `BaseTask.inATransaction` check, a different subject. I cannot tell whether F-40 is a broader fact on compiled-code cost or whether one of the two citations is wrong. Unclear wording, or a wrong citation.
 - `DOT`: I read it as the dot-product operator. The skill names only `DOTPLUS`, `DOTMINUS` and `DOTTIMES` (wrapping operators). This is a library concept I could not confirm.
 - `ProgramError`: not in the skill. I take it as walk's Java error class. `interpreter.md` says a `catch` sees only a `FortressError`, which fits "no `catch` takes".

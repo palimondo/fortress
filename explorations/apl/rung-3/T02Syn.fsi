@@ -2,7 +2,7 @@
    turns on, before ../base/AplSyntax.fsi is touched:
 
    (1) can `|` be a terminal at all?  It is the host's encloser, so it needs the
-       backtick escape of gap R-3, and gap R-3 says the escape is read by the
+       backtick escape of gap row 3, and gap row 3 says the escape is read by the
        PREPARSER as an opening quote unless an APL glyph stands above it (the ⍴
        of the first rule here does).
    (2) can `<` and `>` be terminals?  They are one character away from the
@@ -23,7 +23,7 @@ grammar TstG extends { Expression, Literal, Identifier }
     Expr |:= tst⦇ e:TExp ⦈ => <[ (e) ]>
 
     TExp :Expr:=
-      (* an APL glyph above every backtick escape, as gap R-3 requires.
+      (* an APL glyph above every backtick escape, as gap row 3 requires.
          The two `(a,b)⍴x` rules stand ABOVE the plain dyadic ⍴: below it the
          parenthesis is eaten by TAtom's own `( TExp )` and the rule is never
          reached at all (t02_gram.out.5). *)

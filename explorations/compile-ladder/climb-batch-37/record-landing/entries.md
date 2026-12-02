@@ -756,7 +756,7 @@ Each row has its own commit, its test with it. R-932 has a second commit, for it
 2. **R-607, `FlatString.rangeContains`** (`19b5c0ff2f`). `Library/FlatString.fss:115` is now `BIG ∨ [i ← self.bounds[r]] (self.get(i) = c)`, in the file's own spelling of the big operator and the generator (`Library/String.fss:429`). `CatString.rangeContains` (`Library/String.fss:128-133`) and `SubString`'s `∈` (`:426-436`) answer through it. `tests/StringPieces.fss:74-75` assert `true` where they pinned `false`, and `:76-77` add the row's `CatString` case.
 3. **R-603, the mapped sequential range's reverse** (`82dfaefa10`). `SimpleMappedSeqIndexed` declares `getter reverse(): Indexed[\F,I\] = SimpleMappedIndexed[\E,F,I\](g0.reverse, f0)` (`Library/FortressLibrary.fss:4584`) and its header in the api's object (`Library/FortressLibrary.fsi:2571`). `tests/RangeDeclarations.fss:58` asserts `mapped(6,4,2,0)` where it pinned `SimpleReversedIndexed(mapped(seq(0,2,4,6)))`; `:59-60` add `seq(0:6:2).map(x + 1).reverse`, `mapped(7,5,3,1)`, and its elements in order.
 4. **R-109, `Matrix`'s `pmul`** (`9ea113dd30`). `trait Matrix` declares `pmul(v: Matrix[\T,s0,s1\]): Matrix[\T,s0,s1\] = cast[\Matrix[\T,s0,s1\]\](ivmap[\T\](fn (i:(ZZ32,ZZ32), e:T):T => e v.get(i)))` beside its `scale` (`Library/FortressLibrary.fss:3129-3130`), and its header (`Library/FortressLibrary.fsi:1900`). `tests/VectorMatrixCastsWalk.fss:89-92` assert it on a 2 by 2 and `:143-145` on a 2 by 3, at the eight number types.
-5. **R-8
+5. **Row 8
 ~~~~
 
 ## [S4] explorations/compile-ladder/rung-default-rendering/REPORT.md, "The repair round"

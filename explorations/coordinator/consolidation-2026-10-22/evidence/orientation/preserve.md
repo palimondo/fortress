@@ -18,7 +18,7 @@ Ordered by consequence, most severe first.
 - New (33): "A `List[\E\]` is ordered only where `E extends StandardTotalOrder[\E\]` (P-154), so a list of `RR64` has no order." No path is named, and nothing says that `=` stays. P-154 says "on the compiled checker a list of floats or of `QQ` has no order ... though its `=` stays" and "R-774: walk's half, since walk still gives every list an order." S3's R-774 sentence (line 46) speaks of conditional extension in general and does not reach T6's reader.
 - Consequence: a worker expects walk to refuse `<` on a list of `RR64`. Walk runs it, so a walk test passes that the compiled checker refuses. A worker can also take list `=` to be gone with the order.
 
-**P3. R-6 (D2): the scope "where a declaration has static parameters" is lost.**
+**P3. Row 6 (D2): the scope "where a declaration has static parameters" is lost.**
 - Old (71): "both paths read exclusion over the whole tuple of parameter types, and over every supertype of each, where one or both declarations have static parameters."
 - New (13): "**Exclusion is read over the whole tuple of parameter types (P-152).**" It gives no scope. P-152 reads "the exclusion of two generic declarations", and F-258 reads "two declarations, one or both with static parameters".
 - Consequence: the sentence says more than its sources. A worker who relies on it for two plain declarations, such as parameters of types that extend `Tg[\3\]` and `Tg[\4\]`, expects walk to load the pair. Walk refuses it (R-416; F-252: "two plain declarations so typed are refused").
@@ -59,7 +59,7 @@ Ordered by consequence, most severe first.
 - New: nothing. Line 37 says only "an F-bounded parameter stays open, printed `OPEN`", and `SKILL.md:132` says "stays open, and every value passes it". F-143 holds it: "beside `pick(x: Any)`, `pick(x: (T,T))` does not take `(1, 2)`" (R-663, contested).
 - Consequence: from "every value passes it", a worker expects `Box[\OPEN\]`, or a tuple over `OPEN`, to take any argument at dispatch. It takes none, and the call goes to the other declaration.
 
-**P11. R-5 (D4): "not at load" says more than its source, and "or object" is dropped.**
+**P11. Row 5 (D4): "not at load" says more than its source, and "or object" is dropped.**
 - Old (46): "At load, walk does not check two functional methods of a generic trait or object on their declared domains. It compares them at each call ... (ledger R-780)."
 - New (17): "Walk compares two functional methods of a generic trait at each call, not at load (R-780)."
 - F-257 says that a pair "of neither kind above, as a functional method of a generic trait beside another", keeps the parameter check's refusal at load ("with generic type, at least one pair of parameters must have excluding types"). F-142 says that walk checks the Meet Rule for Functional Methods at load through a stand-in. F-252 reads "a generic trait or object".
@@ -113,7 +113,7 @@ Ordered by consequence, most severe first.
 - F-142 and F-147 say that walk checks a generic type's Meet Rule for Functional Methods and its `override` declarations, through a stand-in. F-145 says the checker covers "within the same bounds". `compiler.md` does not hold those bounds.
 - Consequence: a worker expects walk to load any generic object, and is surprised by a refusal at load. A worker cannot tell why the checker refuses a cover that it cannot settle.
 
-**P20. R-3 (D5): the path of the `self`-position refusal is dropped.**
+**P20. Row 3 (D5): the path of the `self`-position refusal is dropped.**
 - Old (34): "the checker refuses two functional methods with equivalent parameter types wherever their `self` parameters stand."
 - New (19): "So `f(self, y: S)` beside `f(x: S, self)` is refused."
 - F-223 records this refusal for the checker only (`compiler_tests/XXXNoDuplicatesRuleSelfPositions`). The walk refusal that it records is for generic pairs.

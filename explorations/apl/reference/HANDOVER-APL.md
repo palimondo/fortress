@@ -22,7 +22,7 @@ The transliteration keeps Python's control flow: a loop over positions, a KV cac
 
 - Loss on the first document from seed-42 weights: `3.36596694758485` = oracle `3.3659669475848504`.
 - Five training steps in the oracle's document order: all five losses equal the oracle to 15 printed digits.
-- Finite differences on the second document (repeated letter, 8 positions): `wte` rows for the repeated letter and BOS, `wpe` R-7, agree with backprop to 1e-10. **Not yet done: the full check over all nine matrices** — the backward pass is 22 hand-derived lines with no autograd behind them; this test is the first task.
+- Finite differences on the second document (repeated letter, 8 positions): `wte` rows for the repeated letter and BOS, `wpe` row 7, agree with backprop to 1e-10. **Not yet done: the full check over all nine matrices** — the backward pass is 22 hand-derived lines with no autograd behind them; this test is the first task.
 - 1000 steps in ~13 s on one vCPU; samples at temperature 0.5 look like names.
 - A differential-test failure caught a real bug: with the schedule length set to the number of steps run, steps 1–2 matched and step 3 did not. `nsteps.txt` now holds `<steps to run> <schedule length>`.
 

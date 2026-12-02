@@ -237,7 +237,7 @@ Each claim reads: number, sentence, then subject and kind.
    - C6. A check that read the library's clauses would refuse programs importing `Reflect` (R-595), and three team tests and two demos (R-596). Subject: the library: comprises violations. Kind: defect (R-595, R-596).
    - C7. Their repairs come first and are the curator's. Kind: plan.
    - C8. Gated by two refused-at-load tests and the `XXX` tests of R-487, R-551, R-597, R-598. Kind: tests.
-2. Overlaps: C1-C2: F-7 [points to F-29]; skill interpreter.md "What walk checks" (scout). C3: F-171 [specification's comprises reading, extender must be below a listed type, two exceptions], F-175 [value-level reading, P-60], F-72 [compiled checker's generic subtrait reading]. C4-C6: none found (searched "R-551", "R-595", "R-596", "R-597", "R-598"); R-487 is in F-72, F-76, F-171, F-175.
+2. Overlaps: C1-C2: F-7 [points to F-29]; skill interpreter.md "What walk checks" (scout). C3: F-171 [specification's comprises reading, extender must be below a listed type, two exceptions], F-175 [value-level reading, P-60], F-72 [compiled checker's generic subtrait reading]. C4-C6: none found (searched "row 551", "row 595", "row 596", "row 597", "row 598"); R-487 is in F-72, F-76, F-171, F-175.
 3. Checks: sound (scout: tests found; R-487, R-551, R-595, R-596, R-597, R-598 NEGATIVE-VERIFIED agree).
 4. Shape: several subjects (walk: comprises closure check; the specification's reading; the library's violations). Title: refuses an unlisted extender of the main component's closed trait; the body serves it.
 
@@ -268,7 +268,7 @@ Each claim reads: number, sentence, then subject and kind.
    - C8. With `extends Object` written they are refused or pass unchecked (R-470). Subject: the checker: static arguments against bounds. Kind: defect (R-470).
    - C9. The compile command's bound is `Any` (`Shell.java:378`). Subject: the checker: default bound Any. Kind: property.
    - C10. No gated test. Kind: detail.
-2. Overlaps: C1, C5: F-292 [tracks pass under the bound `Any`], F-289 [distance stage under the bound `Any`]. C2: none found (searched "R-339"). C3: F-378 [R-1056]. C6: F-296 [R-832]. C8: F-70, F-244, F-250, F-256 [R-470]. C9: F-296 [bounds an unbounded type parameter by `Any`, `Shell.java:378`], F-289, F-34, F-49, F-174 ["bound `Any`"].
+2. Overlaps: C1, C5: F-292 [tracks pass under the bound `Any`], F-289 [distance stage under the bound `Any`]. C2: none found (searched "R-339"). C3: F-378 [row 1056]. C6: F-296 [row 832]. C8: F-70, F-244, F-250, F-256 [R-470]. C9: F-296 [bounds an unbounded type parameter by `Any`, `Shell.java:378`], F-289, F-34, F-49, F-174 ["bound `Any`"].
 3. Checks: sound (scout: R-339, R-1056, R-470 NEGATIVE-VERIFIED and 832 FIXED agree; `Shell.java:378` agrees).
 4. Shape: several subjects (tuple and arrow generics; static arguments against bounds; default bound). Title: generics at tuples and arrows run under `Any`, with two failures; the body serves it.
 

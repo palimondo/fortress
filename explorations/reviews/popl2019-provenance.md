@@ -116,7 +116,7 @@ The list is chronological. "Decision fed" gives the curator decision that the re
 
 - 09:04:13.340Z, the curator (`LIVE:12345`): "I'm thinking the examples Park gives could be useful for some tests for our test suite, or would that be a dangerous thing to use something that was not implemented?"
 - 09:04:36.097Z, the coordinating session restated it (`LIVE:12348`) and proposed a sort into three groups. 21:13:24.076Z, the curator: "Go." An Opus worker (`SUB/aae9d020f9c6683ca`) ran from 21:13:59Z to 21:39:46Z.
-- 21:39:23Z, `fa9a32e39`: `reviews/popl2019-examples.md` (24 examples: 11 test a rule the revival implements, 4 a rule it does differently, 9 need variance or phase 5). 21:40:18Z, `8d017c850`: "R-697, R-698, R-699 opened, the test rung in batch 14's lists".
+- 21:39:23Z, `fa9a32e39`: `reviews/popl2019-examples.md` (24 examples: 11 test a rule the revival implements, 4 a rule it does differently, 9 need variance or phase 5). 21:40:18Z, `8d017c850`: "rows 697 to 699 opened, the test rung in batch 14's lists".
 - Decision fed: the test rung in batch 14's lists. No curator decision on the rows is recorded in what I read.
 
 ### 2.10 The two record entries named in the brief

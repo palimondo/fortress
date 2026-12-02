@@ -1,4 +1,4 @@
-open R-439
+open rows 439
 after-marker     17 rows
 deliberate-open  6 rows
 nv-silent        76 rows

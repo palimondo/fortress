@@ -180,7 +180,7 @@ Edited, in the revision form. Walk's box is itself a `\revision` callout, and Ap
 - `Specification/basic/inference.tex:291-293` at db8fecd22, R-765: "Where an object declares a plain functional method beside a generic one of the same name that it inherits from a trait, a call that only the generic one fits finds no overload". Removed.
 - `Specification/basic/inference.tex:299-304` at db8fecd22, R-766: "A generic dotted method that a trait declares it instantiates without reading the bounds where they are declared: ...". Now (`:296-298`): "It reads the bounds of a generic method that a trait declares, and the types into which the arguments convert, where the trait declares the method, as it reads those of a method that an object declares."
 - `Specification/basic/inference.tex:422-424` at db8fecd22: "except a bounded one of a method that a trait declares, which it instantiates at \TYP{BottomType} (R-766)". Now "a method that a trait declares among them" (`:417`).
-- `Specification/appendices/changes.tex:2162-2164` and `:2172-2177` at db8fecd22. Now in the entry's dated form (`:2162-2164`, `:2172-2182`): "was not chosen ... (R-765), until 18~October 2026" and "Until 18~October 2026 it instantiated ... (R-766). Since then it reads the bounds ...".
+- `Specification/appendices/changes.tex:2162-2164` and `:2172-2177` at db8fecd22. Now in the entry's dated form (`:2162-2164`, `:2172-2182`): "was not chosen ... (row~765), until 18~October 2026" and "Until 18~October 2026 it instantiated ... (R-766). Since then it reads the bounds ...".
 
 Made false and not edited, for the gather (record.md, "For FACTS" and "Revival change"):
 

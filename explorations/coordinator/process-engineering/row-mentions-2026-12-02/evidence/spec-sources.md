@@ -84,7 +84,7 @@ These ask a rung to edit or to find specification sentences by their row numbers
 - CLIMB-BATCH-18.md line 212: "In Specification/appendices/changes.tex, the entry 'The traits that extend a closed trait', the clauses on R-771 ... and on R-753 ... become false as each row is repaired: edit them in the revision form".
 - CLIMB-BATCH-19.md line 161: "No sentence of the specification names R-743, 726 or 585 but the Effect of 'Overloading with static parameters' (Specification/appendices/changes.tex:2838, R-726 ...".
 - CLIMB-BATCH-24.md line 298: "the Appendix I entry's sentence on R-847 (changes.tex:4493-4498) becomes false, and the gather rewrites it".
-- rung-spec-comprises/decision-record.md at `f54ffac90` (2026-09-29): table R-10, "Over the declarations it sees ... is not refused (R-487) | Appendix I Effect `changes.tex:1306-1309` | Y's new ledger row ...; the final row number written in", and "the Effect gained one sentence on the checker's comparison by names (R-489 and R-490, appended to `Specification/appendices/changes.tex:1309`, so that no line moves)".
+- rung-spec-comprises/decision-record.md at `f54ffac90` (2026-09-29): table row 10, "Over the declarations it sees ... is not refused (R-487) | Appendix I Effect `changes.tex:1306-1309` | Y's new ledger row ...; the final row number written in", and "the Effect gained one sentence on the checker's comparison by names (R-489 and R-490, appended to `Specification/appendices/changes.tex:1309`, so that no line moves)".
 - rung-spec-inference/decision-record.md at `f54ffac90`: "14. The first callout names the compiled path's own bound, `Object`, with R-412."
 
 ### 2.7 What was searched and found nothing

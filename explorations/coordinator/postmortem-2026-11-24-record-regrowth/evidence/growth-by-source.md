@@ -297,7 +297,7 @@ Share of the +337199: rung commits 194474 (57.7%), clarity workflow 82635 (24.5%
 | 5c5ec47e9 | 2026-11-08 08:39 | 47 | batch review-fold or repair commit | Fold the review's corrections |
 | f56d6516c | 2026-11-08 08:46 | 1 | batch landing | Record the gate's tables and the microGPT walk check |
 | bec01c578 | 2026-11-08 10:30 | -271 | record-landing run commit | Record landing of climb batch 28: FACTS, POSITIONS and the ledger brought in line with the landing |
-| 9aa65eed0 | 2026-11-08 15:25 | 68 | coordinator edit | Record: R-943, R-944, R-945 for literal behaviours the decisions settle, F-326 cites R-943 |
+| 9aa65eed0 | 2026-11-08 15:25 | 68 | coordinator edit | Record: R-943, R-944, R-945 for literal behaviours the decisions settle, F-326 cites row 943 |
 | 69427e942 | 2026-11-08 23:52 | 146 | coordinator edit | Record: P-173 and P-174, the numeral design, and P-175, parallel reductions, his decisions of 22:3x  |
 | 955cad76d | 2026-11-09 06:59 | 2434 | batch rung commit | Fold numerals alone exactly on both paths; round a compiled numeral constant once |
 | 3de571bac | 2026-11-09 07:06 | 975 | batch rung commit | Give numerals the types NaturalNumeral and RadixPointNumeral, and convert them where walk's places f |

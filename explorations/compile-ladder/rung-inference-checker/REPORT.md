@@ -652,7 +652,7 @@ Every entry was read in the first pass, and the repair round read again the entr
 - The launch of phase 3's batches: nothing re-asked.
 - The stops a record reserves: the solver stop lands and is listed (9).
 - Rung D's stop: applied to the ladder's timing lines, and to the order of the tied declarations in the ambiguity message (6.1, 6.2).
-- The ledger rows (R-8):
+- The ledger rows (8):
   - R-401, R-388, R-455 and R-391: repaired, in part for 455 and 391;
   - R-447, R-485 and R-484: notes;
   - R-390: its test keeps its verdict (5, 6.1);

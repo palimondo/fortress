@@ -51,9 +51,9 @@ generation and a library-only probe about 10 s.
 
 **Question.** DESIGN.md's name lists contain two shapes the three closed name
 sets have never held: a digit after a CAPITAL letter (`B1`, `B2`, `Lr0`, `M0`,
-`X1`, `X2`, `X3`, `X4`) and an UNDERSCORE (`rmsn_b`, `sm_b`). Gap R-78 bars a
+`X1`, `X2`, `X3`, `X4`) and an UNDERSCORE (`rmsn_b`, `sm_b`). Gap row 78 bars a
 word of two or more capitals; one capital is fine and `m1` shows a digit after a
-LOWERCASE letter is fine, but neither shape here had been asked. Gap R-69
+LOWERCASE letter is fine, but neither shape here had been asked. Gap row 69
 says a bare `_` is not accepted by an `Id` gap. If either fails the design's
 fallbacks are `Bt1 Bt2` and `rmsnb smb`.
 
@@ -78,9 +78,9 @@ the backtick escape. `[_]#` is a Syntax Error at the character itself
 ```
 
 `` [`_]# `` parses and matches. `_` is one of the macro language's SpecialChars
-(gap R-77 lists them), and gap R-77's "the complement of that list" now
+(gap row 77 lists them), and gap row 77's "the complement of that list" now
 gains the detail that the escape is needed inside a class and not only as a
-bare item. An APL glyph stands above the escape, as gap R-3 requires.
+bare item. An APL glyph stands above the escape, as gap row 3 requires.
 
 **A second thing the probe pins, for free.** `rmsn_b` must stand ABOVE `rmsn`
 in `AplFnName`, and `sm_b` above `sm`. `_` is not in `[A:Za:z0:9]`, so the
@@ -144,7 +144,7 @@ one run carrying both):
   first version's `two` is not, and the block does not parse. It is now `q`.
 
 The reported position in both cases is the declaration header, not the offending
-token -- the furthest-failure position again (gap R-69's note).
+token -- the furthest-failure position again (gap row 69's note).
 
 ## x03 -- the three library additions, called directly
 
@@ -184,14 +184,14 @@ is exactly right and the obvious reading of it is not; `Y20` is the evidence
 (the two states are `rung-5/Rung5.out` before and after). `aplIsMat` is an
 overload pair -- `(x: Any)` false, `(m: Matrix[\RR64,r,c\])` true -- because
 typecase cannot spell `Matrix[\RR64,r,c\]` without its nats, which is the same
-read-the-rank-by-overload idiom as `aplSig` and gap R-75.
+read-the-rank-by-overload idiom as `aplSig` and gap row 75.
 
 **A tuple is not an `Object`, and the walk interpreter does not care.** The spec
 says every tuple type is a subtype of `Any` and that no other type encompasses
 all tuple types (`types-vals-vars.tex:263-264`), so `aplEach`'s declared
 `Object` result is a lie about the tuple case. The interpreter accepts it, and a
 lambda of nine parameters applied to the `Object`-typed result destructures it.
-This is what keeps `aplEach` out of gap R-67: an `Any` RESULT would kill the
+This is what keeps `aplEach` out of gap row 67: an `Any` RESULT would kill the
 family's dispatch, and there is no third choice.
 
 **Two false starts** (`x03_lib.out.0`, `x03_lib.out.1`), both in `aplJoin` and
@@ -225,7 +225,7 @@ arrays. Plus the rules the additions stand next to, re-asked beside them.
      ⊃,2 3⍴⍳6 = 0                                  (⊃ and , alone still read as themselves)
 (e)  ⍴(A(sm_b⍤1)dH) = 2 3 4
      row 0 of plane 0 = 0 ¯18 ¯34 ¯48        and 0 1 2 3(sm_b⍤1)1 2 3 4 = 0 ¯18 ¯34 ¯48
-     R-1 of plane 1 = ¯20528 ¯21794 ¯23058 ¯24320
+     row 1 of plane 1 = ¯20528 ¯21794 ¯23058 ¯24320
                         and 16 17 18 19(sm_b⍤1)17 18 19 20 = the same four
      the (M,M) member unchanged, with a plain and a parenthesised left argument
 ```
@@ -310,13 +310,13 @@ rung 5's `Y20`, above.
   and must be read exactly: any wider reading (any non-scalar cell) turns rung
   5's `Y20` from a catchable `CallerViolation` into an uncatchable
   `ProgramError`. The library tests `aplAllMat`.
-- **"The result type stays `Object`, as every general form's is (R-67)"** is
+- **"The result type stays `Object`, as every general form's is (row 67)"** is
   what the base does, but it is not type-correct: a tuple type is a subtype of
   `Any` and of nothing else (`types-vals-vars.tex:263-264`). The walk
   interpreter accepts the lie in both directions -- returning a tuple where
   `Object` is declared, and destructuring an `Object`-typed tuple with a lambda
   -- and there is no alternative, because an `Any` result kills the family's
-  dispatch (R-67).
+  dispatch (row 67).
 - **"the (Array3, Array3) overload of aplRankD1 beside its (M,M) one"**: it is
   at the END of the `aplRankD1` family instead, after the `(s,A3)` member, so
   that the family still reads in order of increasing right-argument rank. The

@@ -95,7 +95,7 @@ unrelated domains.
 
 `aplInt` is the clearest single saving: `base` spent 14 lines on a
 doubling-and-halving binary search because there is no `RR64 → ZZ32` narrowing
-(apl gap R-10). One line does it, via gap R-11 and `strToInt`:
+(apl gap row 10). One line does it, via gap row 11 and `strToInt`:
 
 ```
 aplInt(v: RR64): ZZ32 = strToInt("" (|\ v /|))
@@ -136,7 +136,7 @@ with `object CellNum(v: RR64)` and `object CellChar(v: Char)` and
 one of the 97 api declarations is typed in `RR64`/`Vector`/`Matrix` and a mixed
 array is a fourth domain that excludes none of them — so it is **a third name
 family of ~60 lines**, not 10. That is the same measurement `base` made at
-rung 2 (apl gap R-21, "1 trait + 2 variants + 1 carrier replaces 1 carrier,
+rung 2 (apl gap row 21, "1 trait + 2 variants + 1 carrier replaces 1 carrier,
 and the 65 top-level functions are all typed in the old one"); putting rank in
 the type does not change it.
 
@@ -223,21 +223,21 @@ arity and the expansion **is** the host construct:
 ```
 
 New fact: **operator characters need no escape inside `<[ … ]>`.** The backtick
-escape of apl gap R-3 is required for a production's *terminal* (`` `+ ``,
+escape of apl gap row 3 is required for a production's *terminal* (`` `+ ``,
 `` `* ``) but the template body is host Fortress, and `<[ (l) + (r) ]>` and
 `<[ (l) * (r) ]>` both expand (`r11_gram.out`: `1 + 1 = 2`, `2*10 = 1024`). A
 prefix operator in a template works too (`<[ ≢ (r) ]>`, `<[ ⊃ (r) ]>`,
-`<[ - (r) ]>`). Gap R-3's preparser collision is respected: the `⍴` of the
+`<[ - (r) ]>`). Gap row 3's preparser collision is respected: the `⍴` of the
 first production stands above every escape in the file.
 
 Everything the brief asked to keep is kept and unchanged from `base`: the
 `apl⦇ … ⦈` entry, strictly right-to-left evaluation with no precedence, strand
 notation, the `⍝` comment tail as a right-recursive one-character `NOT`
-(gap R-9), `⍎(…)` as the bounded host escape (gap R-4, R-5), `⍬`, `¯`, and
+(gap row 9), `⍎(…)` as the bounded host escape (gap rows 4, 5), `⍬`, `¯`, and
 index origin 0. Rung 1 needs no APL *names*, so `AplId`, `AplIdTail`, `AplCh`,
 `AplChD` and the workspace are simply absent — the 28 effective lines of
 `base`'s workspace object and its `aplSet`/`aplGet` are out of scope here, not
-replaced, and gap R-17 and R-23 say how they would come back.
+replaced, and gap rows 17 and 23 say how they would come back.
 
 Line effect: 45 productions against `base`'s 43 for the same rung — **+2
 productions, +4 lines, and −71 lines of library dispatch switch**. This is the
@@ -359,8 +359,8 @@ diagnostic; 10 lines and a worse message is the alternative.
    library algebra of `r16` for any value that passes through it. That is the
    whole of `base`'s design, re-entered through one primitive.
 7. **No APL names / `←` / workspace**, because rung 1 has none. `base`'s 28-line
-   workspace is out of scope rather than improved on; rung 2's gap R-17, R-23
-   and R-27 are where it would be rebuilt.
+   workspace is out of scope rather than improved on; rung 2's gap rows 17, 23
+   and 27 are where it would be rebuilt.
 
 ## Probes
 

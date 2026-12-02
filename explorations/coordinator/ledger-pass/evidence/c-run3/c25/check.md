@@ -19,7 +19,7 @@ Both probes exist at `ed6dafb52^`; no commit touches the cited lines.
 
 ## R-7 (rewrite): fail
 1. **Status / class consistency.** Passage: claim "an all-uppercase word of two or more letters (`BOS`, `GPT`, `BLK`), other than a two-letter repeat such as `AA`, is lexed as an **operator word**". Source: `NodeUtil.java:1466-1485` (validOp) at the base makes `AAA` and `A_A` operators, which by `Specification-1.0-frozen/basic/lexical-structure.tex:1167-1172` ("at least two different letters") are identifiers; that half is R-193's implementation gap. The new claim folds R-193's gap into a row classed `design limit`, and its exception list is also incomplete (validOp excludes `AA_…` too, `:1476-1477`). The old claim stated the design limit correctly. Correction: claim "an all-uppercase word with at least two different letters (`BOS`, `GPT`, `BLK`) is an **operator word** by the specification, not an identifier"; keep the notes' sentence "the parser's test is looser, so `AAA` is an operator too (R-193, …)".
-- Nothing lost: `row 78` (the old APL ledger's row, "apl gaps R-78, merged here") has its home in the history; it is not ledger R-78, so dropping it is right.
+- Nothing lost: `row 78` (the old APL ledger's row, "apl gaps row 78, merged here") has its home in the history; it is not ledger R-78, so dropping it is right.
 - Fidelity otherwise holds: v06_caps.fss's header and `1ee3b0bc5^:explorations/apl/rung-5/v06_caps.out.0` (`v06_caps.fss:7:75: Syntax Error`) show it; `RvwNameKeywords.fss` is at `e879b6a44^`. The cold read's "which tree" for `basic/lexical-structure.tex` is harmless: both trees hold the sentence at :1172.
 
 ## R-133 (rewrite): fail

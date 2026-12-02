@@ -126,8 +126,8 @@ The clean text of each entry is in `clean.txt` and `proposals.apply`, word for w
 
 **Sources:**
 - Title: `run-c4/probes/vocabulary/REPORT.md`, "The short answer" and question 5; the assessment's grep of `Library/FortressLibrary.fsi`.
-- Plane sentence: the report's table, R-28 (`plane(t: Array3[…], p)`, a `PlaneView extends Matrix`).
-- Consequence sentence: question 5 and table R-23, R-26, R-28, R-35, R-36 and R-38.
+- Plane sentence: the report's table, row 28 (`plane(t: Array3[…], p)`, a `PlaneView extends Matrix`).
+- Consequence sentence: question 5 and table rows 23, 26, 28, 35, 36 and 38.
 
 ## F-?4, new: the comment's authorship
 

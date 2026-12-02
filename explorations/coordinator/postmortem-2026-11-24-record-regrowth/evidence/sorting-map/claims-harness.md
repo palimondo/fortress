@@ -245,7 +245,7 @@ Each claim reads: number, sentence, then subject and kind.
    - C4. `Generator2Demo`'s random arrays can overflow in `PROD`, and one such stop is not a regression (R-986). Subject: walk: team demos. Kind: defect (R-986).
    - C5. The compiled checker still refuses `trips.fss` (R-817). Subject: the checker: team demos. Kind: defect (R-817).
    - C6. No gated test; the driver's output on `4445d848b` is 'demos: 52 run, 52 reached their end'. Kind: detail.
-2. Overlaps: none in FACTS (searched "DemoTests", "R-986", "R-817"); P-79; skill `tests-running.md:58-63` (pilot).
+2. Overlaps: none in FACTS (searched "DemoTests", "row 986", "row 817"); P-79; skill `tests-running.md:58-63` (pilot).
 3. Checks: sound (pilot: R-986 and R-817 NEGATIVE-BOUNDED agree; batch 36's gather printed the same line).
 4. Shape: one subject (team demos) with a compiled defect beside it. Title matches.
 

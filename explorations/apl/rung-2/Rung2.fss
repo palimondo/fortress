@@ -136,7 +136,7 @@ run(): () = do
        LINE BREAK: it begins with a numeral, and the optional whitespace between
        two symbols of a strand crosses the break, so `…7 8 3` and `1 1` read as
        one strand and the ⌷ is left over (Rung2.out.0, `Rung2.fss:137:42: Syntax
-       Error`, gap R-32 biting the book's own layout).  ⋄ separates them. *)
+       Error`, gap row 32 biting the book's own layout).  ⋄ separates them. *)
     score := score + chk("Ex 20", "1 1⌷n ⍝ Centre   (⋄ for the line break: see the note)",
                          aplShow(apl⦇ n ← 3 3⍴4 1 6 5 2 9 7 8 3 ⋄ 1 1⌷n ⍝ Centre ⦈), "2")
     total := total + 1

@@ -17,8 +17,8 @@ Base c124c6b65. Marks: scope / present meaning / evidence / comprehension / owne
 - All six pass. The spec's sentence at juxtameaning.tex:156-162 is unchanged; the probe is located by commit; siblings 144 named. The mechanism is the specification's rule, cited.
 
 ## R-7: rewrite
-- present meaning fail: the claim "an all-uppercase word with ≥2 distinct letters" states the spec's rule, while the notes and R-193 say the parser's rule is looser (`AAA` is an operator; NodeUtil.java:1466-1485 read at the base). comprehension fail: "apl gaps R-78, merged here" reads as ledger R-78 (the overlap script took it so), a merge story. evidence fail: "`explorations/apl/rung-5/v06_caps.fss`, its `.out.0`": the file holds only the working half; the `.out.0` was deleted in 1ee3b0bc5.
-- New claim states the parser's rule (from R-193's recorded eleven-name run and validOp at the base); the `.out.0` located by commit. Dropped: "apl gaps R-78, merged here" (history keeps it; the old APL ledger row is a story, not a fact a worker needs).
+- present meaning fail: the claim "an all-uppercase word with ≥2 distinct letters" states the spec's rule, while the notes and R-193 say the parser's rule is looser (`AAA` is an operator; NodeUtil.java:1466-1485 read at the base). comprehension fail: "apl gaps row 78, merged here" reads as ledger R-78 (the overlap script took it so), a merge story. evidence fail: "`explorations/apl/rung-5/v06_caps.fss`, its `.out.0`": the file holds only the working half; the `.out.0` was deleted in 1ee3b0bc5.
+- New claim states the parser's rule (from R-193's recorded eleven-name run and validOp at the base); the `.out.0` located by commit. Dropped: "apl gaps row 78, merged here" (history keeps it; the old APL ledger row is a story, not a fact a worker needs).
 
 ## R-85: keep
 - All six pass: design limit by the cited reassociation rule, workaround with its output, probes located by commit (ed6dafb52; the (3a) workaround probe is in the same folder).

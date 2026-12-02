@@ -232,8 +232,8 @@ The questions are those of "What an entry is": 1, the reader would do otherwise 
 - F-327 (1232): the converters (1); the helpers (1); the count and the decisions they hold (5); the tests (evidence).
 - F-328 (1004): the mapping (1); `asString` (1); the ilk's names (1); the tests (evidence).
 - F-344 (850): the string objects (1); the numbers (2, F-379); the ilk (1); the test (evidence).
-- F-352 (2104): the scratch tree's setting (2); what ran and what did not (1); the two kinds of walls with their rows (R-1); the verifier (1); the check's time (1); bounded to one run (evidence).
-- F-366 (2941): the answers at `=` (1); the two compiled rows (R-1); `Equality`'s `=/=` (1); the order (1); the tie (1); the cost (1); the departures (1, R-1016 and R-1017); the source and the tests (evidence).
+- F-352 (2104): the scratch tree's setting (2); what ran and what did not (1); the two kinds of walls with their rows (1); the verifier (1); the check's time (1); bounded to one run (evidence).
+- F-366 (2941): the answers at `=` (1); the two compiled rows (1); `Equality`'s `=/=` (1); the order (1); the tie (1); the cost (1); the departures (1, R-1016 and R-1017); the source and the tests (evidence).
 - F-369 (1769): the checker's typing (2); the code generator's classes (1); the first read (1, R-1011); the model's lines (1); walk's runs (1, R-1026); R-1029 and R-1031 (1); the tests (evidence).
 - F-375 (2139): as in the first round, under C62.
 - F-75 (1999): the choices made by a worker (1); the paper (2); the accepted pair (1); R-1048 (1); the distance (1); the tests (evidence).

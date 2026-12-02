@@ -261,7 +261,7 @@ Overlap:
 - 1, 2, 6, 9: F-353 (`MutableFValue` among the classes named against a prelude class); F-377 ("An assignment from outside an object to its `var` field passes the value at the field's type", F-406). Searched [MutableFValue], [`var` field]. Skill: `compiler.md:103`, `SKILL.md:124`.
 - 3: none found. Searched [chose the cell].
 - 5: F-358 ("the transaction check and the box on the accumulator (F-12, R-641)"); F-12 (the transaction check on a top-level `var` accumulator). Searched [R-641].
-- 7: F-373 (R-322 on a label block). Searched [R-875], [R-322].
+- 7: F-373 (R-322 on a label block). Searched [row 875], [R-322].
 - 8: none found. Searched [R-1043].
 - 10: F-330 (a worker avoided a buffer in a `var` field). Searched [R-112], [Lazy]. Skill: `compiler.md:152` states 10.
 

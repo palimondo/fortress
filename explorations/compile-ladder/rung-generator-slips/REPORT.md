@@ -218,7 +218,7 @@ The batch record names no ladder file for this rung, and no recorded output unde
 
 ## 14. What comes back to Pavol
 
-Each repair with the way not taken is section 5. The sites left are section 8: R-627 (with its owed test), 628, 629, 630, 631, 632 and 633 (provisional 610 to 616 when written). The points that need his word:
+Each repair with the way not taken is section 5. The sites left are section 8: rows 627 (with its owed test), 628, 629, 630, 631, 632 and 633 (provisional 610 to 616 when written). The points that need his word:
 
 1. **The walk-value stop, read under a silent record.** The stop "a repair that changes a value walk prints" is read as covering well-typed programs whose runs complete (decision 1; the judge's ruling, `JUDGE.md` section 2). Under it, six repairs turn walk's stops into the values their bodies state (`Library/FortressLibrary.fss:1383`, `:1398`, `:1400-1401`, `:3583`, `:3633`, `:4641`), and `MIMapReduceReduction`'s `z:R` (`Library/FortressLibrary.fss:3525`, `Library/FortressLibrary.fsi:2129`) turns walk's `3` for the ill-typed `MIMapReduceReduction[\String\](fn (a, b) => "x", 3).empty()` into a refusal (decision 8). All are listed as stops met; to reverse, leave those declarations with rows.
 2. **R-627:** the compiled checker captures a method's own static parameter by the receiver's type argument of the same name (sites base `Library/FortressLibrary.fss:1399`, `:1498`). The expected-failure test `XXXMethodStaticArgReceiverSameName` (section 8) is for the gather to place on the merged tree after rung C's checker edit, shown through `junit.sh`, or promoted if the merged checker accepts it. Renaming the library's `G` to `F` would clear the sites and hide the defect.

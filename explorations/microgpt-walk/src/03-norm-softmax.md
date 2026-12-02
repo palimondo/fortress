@@ -91,14 +91,14 @@ rows(rmsn, x) (3 x 2):
 
 Each row has been divided by the root of its own mean square.
 
-In the function `step`, `x` is the 16 by 16 matrix of Part 2: each row is a token's embedding plus a position's embedding. For its R-1, a run printed the mean square before and after:
+In the function `step`, `x` is the 16 by 16 matrix of Part 2: each row is a token's embedding plus a position's embedding. For its row 1, a run printed the mean square before and after:
 
 ```out
 meansq x[1] = 0.01127520082084148  meansq xp[1] = 0.9991138837351009  meansq x1[1] = 0.9999899912311551
 ```
 
-- The embeddings are small numbers: the mean square of R-1 of `x` is 0.0113.
-- R-1 of `xp` has the mean square 0.9991. It is not exactly 1, because `epsilon` is not tiny beside 0.0113.
+- The embeddings are small numbers: the mean square of row 1 of `x` is 0.0113.
+- Row 1 of `xp` has the mean square 0.9991. It is not exactly 1, because `epsilon` is not tiny beside 0.0113.
 - `x1` is `rmsn` applied a second time. It changes little: 0.9991 becomes 0.99999.
 
 The model keeps both. The next stage is attention, in which a position reads earlier positions. Attention reads `x1`, and line 55 adds attention's result to `xp`. Karpathy's program has the same two calls, one after the other, and also adds attention's result to the first.

@@ -15,7 +15,7 @@ These four declarations are the rest of line 55. They form the model's second bl
 - `mr` replaces every negative number of `m0` by 0. `MAX` is the operator that gives the larger of two values. Between a number and an array, the library applies it to every element. The field's name for this step is ReLU, short for rectified linear unit, and the `r` of `mr` stands for it.
 - `x4` puts every row of `mr` through `f2`, the block's second weight matrix, 16 by 64, which brings it back to 16 numbers. Then it adds the result to `x2`. This is the second residual connection: the block's result is added to the block's input.
 
-A run printed the sizes, how many of the 1,024 numbers of `m0` are positive, and the first six numbers of R-1 before and after `MAX`:
+A run printed the sizes, how many of the 1,024 numbers of `m0` are positive, and the first six numbers of row 1 before and after `MAX`:
 
 ```out
 sizes x2 (16,16) m0 (16,64) mr (16,64) x4 (16,16)

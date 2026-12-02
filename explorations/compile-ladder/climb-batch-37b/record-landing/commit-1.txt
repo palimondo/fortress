@@ -1,11 +1,11 @@
-Record after climb batch 37b's landing: ten FACTS entries, P-174 and R-1163 brought in line with the landed tree
+Record after climb batch 37b's landing: ten FACTS entries, P-174 and row 1163 brought in line with the landed tree
 
-- F-363: walk runs n^2! as compiled, and still refuses a[1]^2! (R-1163); its history notes the team's 2008 refusal of a postfix operator after a postfix application, gone with R-1006's fix by P-26.
+- F-363: walk runs n^2! as compiled, and still refuses a[1]^2! (row 1163); its history notes the team's 2008 refusal of a postfix operator after a postfix application, gone with row 1006's fix by P-26.
 - F-314, F-316: one home for CHOOSE out of range, F-316; the repeated sentences become a pointer.
 - F-323, F-329, F-420: F-420 is the one home of a character past U+FFFF; its source and test lists go to the rung's report.
 - F-367: an immutable top-level variable of arrow type folds into the list of places that receive the instance.
 - F-417: a pointer to F-384, the compiled half of the same binding.
 - F-418: the compiled path's sentence follows F-335: spawn does not compile, and Thread's four helpers raise FailCalled.
 - F-421: cut to what no text states: DIVMOD's body and its overflow, DivisionByZero, the compiler's prelude.
-- P-174: the sentence on R-1135 cut, made false by rung L's fix (7ae58b5ef), and "too" dropped; decision unchanged.
-- R-1163: its notes cite the team's 2008 commits and P-26 with the later dates, not fork W1's reading.
+- P-174: the sentence on row 1135 cut, made false by rung L's fix (7ae58b5ef), and "too" dropped; decision unchanged.
+- Row 1163: its notes cite the team's 2008 commits and P-26 with the later dates, not fork W1's reading.

@@ -32,7 +32,7 @@ Marks: scope, present meaning, evidence, comprehension, ownership, consistency.
 - Read beyond: the old probe g22.fss from history (in questions.md, whole).
 
 ## 221: measure
-- scope, comprehension, ownership, consistency: pass. evidence: fail, the reproducer as run stops: "Could not find an implementation for API AplCore on path" (exit 255), since `AplCore` is in `explorations/apl/base/`. present meaning: probably holds by reading (`Array2` still extends `StandardMutableArrayType`, now `Library/FortressLibrary.fss:2653-2655`), but the row's numbers rest on the run; question gives the command with `FORTRESS_SOURCE_PATH` (apl gaps.md R-12).
+- scope, comprehension, ownership, consistency: pass. evidence: fail, the reproducer as run stops: "Could not find an implementation for API AplCore on path" (exit 255), since `AplCore` is in `explorations/apl/base/`. present meaning: probably holds by reading (`Array2` still extends `StandardMutableArrayType`, now `Library/FortressLibrary.fss:2653-2655`), but the row's numbers rest on the run; question gives the command with `FORTRESS_SOURCE_PATH` (apl gaps.md row 12).
 
 ## 665: keep
 - All six pass. The claim names no fixed half (the override half, fixed, is out of claim and notes); `Constructor.java:263` and `:431` hold their text at the pin; the `XXX` test ran green in the newest gate, which holds for the base; FACTS:200-201 and POSITIONS:60 agree. Siblings 647 and 649 are FIXED but are the same check's closed shapes; the refused notes of batches 13 and 14 are already folded in.

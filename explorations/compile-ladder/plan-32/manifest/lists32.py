@@ -19,7 +19,7 @@
 # batch with their sections (the record's head); their forks key is this record's, and NEQ and MCC are spelled out.
 # Fork W (the record's section 3, "The consequential forks") stands at (a), walk now, and the lists are the record's.
 # lists(ids, fork_w='b') gives rung N's lists for way (b), walk waits, as lists31.py did: the key of walk's choice for
-# a call with a numeral, which the rung then does not edit, is left out, and the reasons of P-59 and of R-973 and
+# a call with a numeral, which the rung then does not edit, is left out, and the reasons of P-59 and of rows 973 and
 # 966 say that walk stays (W_B, below); gen32.py --fork-w b makes the same changes in a copy of the record, so that
 # check32.js --fork-w b finds the two alike. `python3 -B lists32.py [--fork-w a|b]` checks the keys for that answer.
 # lists(ids) gives the lists of the rungs ids, a rung left out by --without dropping from the block; LISTS and REASONS

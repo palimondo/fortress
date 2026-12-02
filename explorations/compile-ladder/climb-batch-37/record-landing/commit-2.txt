@@ -2,8 +2,8 @@ PLAN, queue and batch record after climb batch 37's landing: "Where we stand", p
 
 - PLAN "Where we stand": Runs, The live thread, Landed and Next name climb batch 37's run 1 and its gate; next is climb batch 37b.
 - Phase 4: a new line for climb batch 37 (landed 2026-11-30 at 5e0ff14a7a, rungs K, G, A and P, its rows for the batch after); the lines of climb batches 33, 35b and 36 and N5 lose the rows that the batch closed; the phase's closing paragraph names the run.
-- Built lines on R-603, R-607, R-674, R-808, R-824, R-839 and R-842 moved to PLAN-history; R-768 and R-790 leave the phase 3 candidates; the lines on R-842's getter and judge-review.1's (c) say what was built.
+- Built lines on rows 603, 607, 674, 808, 824, 839 and 842 moved to PLAN-history; rows 768 and 790 leave the phase 3 candidates; the lines on row 842's getter and judge-review.1's (c) say what was built.
 - The group "Climb batch 37, listed for his review" emptied into PLAN-history, each item with what settles it.
-- Review queue item 212: `PureList`'s `List` (R-355) now checks.
-- CLIMB-BATCH-37.md: the two parser-folder guards stay after run 1, since a JVM killed by `timeout -k` skips R-702's shutdown hook.
+- Review queue item 212: `PureList`'s `List` (row 355) now checks.
+- CLIMB-BATCH-37.md: the two parser-folder guards stay after run 1, since a JVM killed by `timeout -k` skips row 702's shutdown hook.
 - The run's folder: the sort, the evidence, the writers' files and reports, the check, the cold read, the mechanical checks and diff.md.

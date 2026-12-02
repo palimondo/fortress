@@ -153,7 +153,7 @@ The conclusion "a program cannot count on parallel runs" holds, and the specific
 
 ### Comprehension
 
-- "R-214", "R-23", "R-254": the reader took them for gap-ledger rows, correctly. `concepts.md` already lists "gap-ledger row".
+- "row 214", "row 23", "row 254": the reader took them for gap-ledger rows, correctly. `concepts.md` already lists "gap-ledger row".
 - "(F-40)": see F-12. The pointer needs words.
 - `DOT`: the reader read it as the dot product, rightly. The skill names only the wrapping `DOTPLUS`, `DOTMINUS` and `DOTTIMES`. The library's `opr DOT` is the inner product of a vector or matrix pair (`FortressLibrary.fsi:1650-1651`, `:1754-1773`, R-254).
 - `ProgramError`: the reader guessed walk's Java error class, rightly, from `interpreter.md`'s "A `catch` sees no other Java exception".

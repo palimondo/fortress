@@ -25,7 +25,7 @@
 
 ## 1. The answer in short
 
-Two of his messages reply to a question that put the form to him: R-4, which decides nothing, and R-5, which is a yes to the recommendation. The rest speak of the natives or approve other things.
+Two of his messages reply to a question that put the form to him: row 4, which decides nothing, and row 5, which is a yes to the recommendation. The rest speak of the natives or approve other things.
 
 | # | Time (UTC) | What he answered or spoke on | His words, short | Answers the form question? |
 |---|---|---|---|---|

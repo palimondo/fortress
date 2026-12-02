@@ -99,7 +99,7 @@ Work in `/home/user/fortress` on `main`, where the gather and the review committ
        assert(overflows(fn () => -lMin), "R-379: ZZ64 -MIN; opr-overview.tex:154-155 with basic-integers.tex:384")
        assert(overflows(fn () => |lMin|), "R-379: ZZ64 |MIN|; opr-overview.tex:154-155 with basic-integers.tex:624-625")
        assert(overflows(fn () => lMin DIV lMOne), "R-379: ZZ64 MIN DIV -1; opr-overview.tex:154-155")
-       assert(overflows(fn () => s00 DOT s00), "R-379: ZZ64 3037000500 DOT 3037000500; opr-overview.tex:154-155")
+       assert(overflows(fn () => s00 DOT s00), "row 379: ZZ64 3037000500 DOT 3037000500; opr-overview.tex:154-155")
        println("PASS")
      end
 
@@ -120,7 +120,7 @@ Work in `/home/user/fortress` on `main`, where the gather and the review committ
        println("REACHED")
        three: ZZ = (3).asZZ
        thirtyThree: ZZ32 = 33
-       assert((shift(three, thirtyThree)).asString, "25769803776", "R-383: the specification's shift(self, k) on a ZZ; Specification/basic-lib/basic-integers.tex:695-702")
+       assert((shift(three, thirtyThree)).asString, "25769803776", "row 383: the specification's shift(self, k) on a ZZ; Specification/basic-lib/basic-integers.tex:695-702")
        println("PASS")
      end
 
@@ -145,7 +145,7 @@ Work in `/home/user/fortress` on `main`, where the gather and the review committ
    ```
      bigThree: ZZ = three.asZZ
      assert((bigThree <<< thirtyThree).asString, "25769803776", "ZZ 3 <<< 33, basic-integers.tex:698-702")
-     assert(shouldOverflowZZ(fn () => bigThree <<< zMax), "R-386: ZZ 3 <<< 2147483647 overflows, opr-overview.tex:155")
+     assert(shouldOverflowZZ(fn () => bigThree <<< zMax), "row 386: ZZ 3 <<< 2147483647 overflows, opr-overview.tex:155")
    ```
 
    (`three` is `:32`, `thirtyThree` `:40`, `zMax` `:42`; `asZZ` is the `ZZ32` getter at `CompilerBuiltin.fsi:213`.) Add the helper after `run`'s `end` (line 156 before this edit, 159 after) and before the component's `end`, in the form of `:10-26`:

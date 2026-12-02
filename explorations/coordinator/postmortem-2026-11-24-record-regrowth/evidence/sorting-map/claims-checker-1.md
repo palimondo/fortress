@@ -213,8 +213,8 @@ Overlap:
 - 1: F-167 (the specification states instantiation exclusion), F-48 (kinds the rule compares), F-131 (flat tower). Searched "exclusion rule", "two instantiations".
 - 2: F-45 (`IncompatibleClassChangeError` under the shadow forest rule). Searched "IncompatibleClassChangeError".
 - 3: none found. Searched "TypeMapping".
-- 4: F-91 (walk refuses overloads over two instantiations of `Range`, R-416), F-129 ("R-416 is walk's defect"), F-155, F-252. Searched "R-416".
-- 7: none found. Searched "R-458", "ANDCOND".
+- 4: F-91 (walk refuses overloads over two instantiations of `Range`, R-416), F-129 ("R-416 is walk's defect"), F-155, F-252. Searched "row 416".
+- 7: none found. Searched "row 458", "ANDCOND".
 
 Checks: `OverloadingOracle.scala:81-105`, `TypeMapping.tex:125`, the library lines agree; R-458, R-416 NEGATIVE-VERIFIED, agree (S1). The probe `ProbeMIEPick` is not in the tree: cites a thing that is gone (SC, F-44; S1).
 
@@ -290,9 +290,9 @@ Claims:
 6. The code is `TypeAnalyzer.scala:548-555`, "Todo: Handle bool args". *the checker: exclusion rule* | detail
 
 Overlap:
-- 2: F-67 (the same `Flag` example, R-406), F-167 (R-406, R-414). Searched "R-406", "Flag[".
-- 3: F-129 (R-414), F-167. Searched "R-414".
-- 1, 4: F-44 points here. Searched "R-402".
+- 2: F-67 (the same `Flag` example, R-406), F-167 (R-406, R-414). Searched "row 406", "Flag[".
+- 3: F-129 (R-414), F-167. Searched "row 414".
+- 1, 4: F-44 points here. Searched "row 402".
 
 Checks: the three tests found; `TypeAnalyzer.scala:548-555` agrees; R-406, R-414 NEGATIVE-VERIFIED, 402 FIXED, agree (S1). No SC finding.
 
@@ -532,7 +532,7 @@ Claims:
 
 Overlap:
 - 1, 2: F-72, F-171, F-121. Searched "AnyIntegral", "P-44".
-- 3: F-29 (walk's load check on closed traits of the main component). Searched "R-595", "R-595".
+- 3: F-29 (walk's load check on closed traits of the main component). Searched "rows 595", "row 595".
 - 4: F-171 (walk overflows on a bare type variable, R-407), F-121. Searched "R-407", "comprises I".
 
 Checks: R-595, R-596, R-407 NEGATIVE-VERIFIED, agree (S1). No SC finding.

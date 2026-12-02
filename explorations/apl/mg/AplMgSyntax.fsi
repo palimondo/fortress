@@ -45,14 +45,14 @@ grammar AplMgG extends { Expression, Literal, Identifier }
     Expr |:= apl⦇ b:AplStm SPACE ⍝ t:AplCmt ⦈ => <[ (b) ]>
            | apl⦇ b:AplStm ⦈                  => <[ (b) ]>
 
-    (* the book's trailing comment, one character at a time (gaps R-9) *)
+    (* the book's trailing comment, one character at a time (gaps row 9) *)
     AplCmt :Expr:=
         NOT ⦈ _ t:AplCmt => <[ 0 ]>
       | NOT ⦈ _          => <[ 0 ]>
 
     (* the same tail bounded by the end of its line, so that it may follow a
        statement that is not the block's last.  Every symbol needs its # or the
-       optional whitespace crosses the line break (gaps R-31, and the base's
+       optional whitespace crosses the line break (gaps rows 31, and the base's
        s04_stm.out.0) *)
     AplLn :Expr:=
         NOT ⦈# NOT NEWLINE# _# t:AplLn => <[ 0 ]>
@@ -61,9 +61,9 @@ grammar AplMgG extends { Expression, Literal, Identifier }
     (* ------------------------------------------------------- statements ----
        APL's arrow binds, and what it binds is a LAMBDA PARAMETER: the rest of
        the block is the lambda's body, so the name is a real block-scoped
-       Fortress variable and host code in the block sees it (gaps R-23, R-30).
+       Fortress variable and host code in the block sees it (gaps rows 23, 30).
        The Id gap is the one position a name may be spliced into; a name is READ
-       only through the closed set AplName below (R-24).  A binding needs a
+       only through the closed set AplName below (row 24).  A binding needs a
        REST to be the body of, so every binding alternative demands a separator
        and a following statement.  Copied from the ladder's base, less the
        default left argument and the guards, which this subset has no use for.
@@ -290,7 +290,8 @@ grammar AplMgG extends { Expression, Literal, Identifier }
             functions of Dyalog L7-L8 and the three adapters of L11, L16, L24.
             Each is one character class per letter glued with the no-whitespace
             marker and closed by the NOT predicate, because a terminal that is a
-            valid identifier becomes a keyword of the whole language (gaps R-25).  The underscore names stand first: the underscore is not in the
+            valid identifier becomes a keyword of the whole language (gaps row
+            25).  The underscore names stand first: the underscore is not in the
             class, so the NOT predicate would succeed after the shorter name
             (the base's x01). ---- *)
     AplFnName :Expr:=
@@ -343,12 +344,12 @@ grammar AplMgG extends { Expression, Literal, Identifier }
       | [K]# NOT [A:Za:z0:9]                => <[ (K) ]>
 
     (* ---- THE CLOSED NAME SET: every name the program READS in APL text.  A
-            reference cannot be a gap (gaps R-24), so each name is one
+            reference cannot be a gap (gaps row 24), so each name is one
             alternative whose template writes it as an ordinary free Fortress
             identifier, which resolves at the use site and meets the gap-bound
             lambda parameter of the same spelling.  A word of two or more
             uppercase letters is a Fortress OPERATOR, not an identifier (gaps
-            R-78), so the Dyalog's BLK, NE, VS and the rest are Blk, Ne, Vs;
+            row 78), so the Dyalog's BLK, NE, VS and the rest are Blk, Ne, Vs;
             a capital followed by a digit is fine, which is what lets B1 B2 Lr0
             M0 X1 X2 X3 X4 stand.  v and g are taken by the host, so the
             program's view function is vw and its gradient gr.  Longest first. *)

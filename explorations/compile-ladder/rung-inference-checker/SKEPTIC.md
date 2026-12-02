@@ -73,7 +73,7 @@ The repair round touches `F` and `STypesUtil.scala` only, as the judge ordered (
   - The first pass's build prints 99 (`S2CtxConvWinsW.r1.txt`), so the repair round did not introduce this.
 - **The numeric twin** (`S2CtxConvWinsZ`, `k(x: ZZ64): ZZ64` beside `k[\T\](x: T): T`, `a: ZZ64 = k(z)`):
   - The rung runs `k(ZZ64)` and prints 64 (`S2CtxConvWinsZ.diff.txt:6`), where the base runs the generic.
-  - Both then die of a pre-existing `VerifyError` in the generic's `ZZ32` instance (`:7-8`, `:32-33`; recommended R-2).
+  - Both then die of a pre-existing `VerifyError` in the generic's `ZZ32` instance (`:7-8`, `:32-33`; recommended row 2).
   - Walk refuses the set at load (`:58`).
 - **At a method invocation** the base already takes the converted declaration: `c: V = O.km(NOf(1))` prints 99 on both builds (`S2CtxConvWins.diff.txt:8`, `:17`). So this is today's behaviour extended from a method invocation and an operator to a call written `f(x)`, where decision 3 keeps the context.
 - **What the specification settles** (rule 4 of the brief: the specification settles it against the compiled run). The call's Σ is taken on the arguments alone (`conversions-coercions.tex:529-537`; applicability, `:417-432`). Answer 9 and decision 1 put inference after the choice ("inference instantiates the chosen declaration; it does not precede the comparison"). Decision 1 says a conversion "never changes which declaration runs when one already fits". Decision 3 keeps the context "with a retry without it, so that a binding's coercion still applies"; it does not order the retry after coercion. The shadow chose that order, and my first judgement and the judge accepted it without this case. So the answer is 1: the generic, whose result the binding then converts.
@@ -131,7 +131,7 @@ Nothing else in the diff goes beyond the report. The edit is as small as the rul
 | R-455's argument and loose-juxtaposition faces | judge | 2: `XXXInferContextDrops` (3 errors) | yes |
 | the solver's two behaviours; `c1`'s `VerifyError`; `SigmaResultOnly`'s `NoClassDefFoundError` | worker, first skeptic | 3: probes and R-505 and R-447; specification silent (`Specification/basic/inference.tex:24-25`) | yes |
 | **the context keeping a generic that fits out of Σ, so a converted declaration wins** (`S2CtxConvWinsW`) | this judgement | none | **corrections 1 to 3: home 2** (`conversions-coercions.tex:529-537`, `:472-476`; decision 1). The draft test is `R/probes/skeptic/draft/XXXInferContextKeepsFit.fss`: REACHED then "FAIL: 99 =/= 1" on the rung's build (`draft/XXXInferContextKeepsFit.rung.txt`), PASS on the base's (`draft/XXXInferContextKeepsFit.base.txt`) |
-| the `VerifyError` of an overloaded generic's instance beside a plain declaration with a wider result (`S2CtxConvWinsZ`) | this judgement | none | recommended R-2, a note on R-496. It is pre-existing: the base dies the same way |
+| the `VerifyError` of an overloaded generic's instance beside a plain declaration with a wider result (`S2CtxConvWinsZ`) | this judgement | none | recommended row 2, a note on R-496. It is pre-existing: the base dies the same way |
 | the tied declarations listed in a varying order in the ambiguity message | this judgement | none needed | the tests pin the message's head. Within one JVM the order differs between the compile and link steps (`R/probes/repair-pre/InferNumeralTie.txt:5` against `:9`). It is a message defect, noted and not required |
 
 ## 10. The count table
@@ -144,7 +144,7 @@ Nothing else in the diff goes beyond the report. The edit is as small as the rul
 ## 11. The ledger and the sibling sites
 
 - **The ledger.** I searched it for the expected type, coercion, dispatchers and `VerifyError`. No row holds the context case of section 4. R-455 records the kept context and its retry, not the choice between declarations.
-- **The nearest dispatcher row** is 496, a generic declaration beside a plain one dying on the `ZZ32` spelling or a cast. `S2CtxConvWinsZ`'s `VerifyError` is a further face of it (recommended R-2).
+- **The nearest dispatcher row** is 496, a generic declaration beside a plain one dying on the `ZZ32` spelling or a cast. `S2CtxConvWinsZ`'s `VerifyError` is a further face of it (recommended row 2).
 - **The sibling sites of the repaired defect.**
   - Every application goes through the one `checkApplication` (section 7).
   - Σ′ ranked whole holds at a method invocation, an infix operator and a typed `f(x)` alike (`S2SigmaForms.diff.txt:6-9`).
@@ -210,7 +210,7 @@ The other reserved stops of rung I are not met as far as measured:
    - Add `ProjectFortress/compiler_tests/XXXInferContextKeepsFit.fss` and `XXXInferContextKeepsFit.test` (`run`, `run_out_contains=REACHED`), with `InferContextKeepsFitLink.test` (`link`) beside it, as drafted in `R/probes/skeptic/draft/`.
    - Add both to `R/suite-list.txt`'s suite-shaped run.
    - The manifest's JUnit count for rung I becomes 42.
-3. **The ledger row.** Open recommended R-1, citing that test.
+3. **The ledger row.** Open recommended row 1, citing that test.
 
 ## 18. For Pavol
 

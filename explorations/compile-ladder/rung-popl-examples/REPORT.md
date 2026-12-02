@@ -133,7 +133,7 @@ This is the S1 form's full reasoning (the fortress-repo skill's `specification.m
 The front matter's paragraph (`Specification/fortress/preamble.tex:54-64`) stays true.
 
 **R-676's two sentences.**
-- `constant.tex:15-17` said "the interpreter computes a sum, a difference and a product, and stops on a power (R-676 ...)". It now says "computes a sum, a difference, a product and a power exactly, and refuses a power at a negative exponent".
+- `constant.tex:15-17` said "the interpreter computes a sum, a difference and a product, and stops on a power (row~676 ...)". It now says "computes a sum, a difference, a product and a power exactly, and refuses a power at a negative exponent".
 - `changes.tex:3313-3315` said "The interpreter computes a sum, a difference and a product exactly when it instantiates a type and refuses a size outside its kind; it stops on a power (R-676)." It now says "computes a sum, a difference, a product and a power exactly when it instantiates a type, refuses a power at a negative exponent, and refuses a size outside its kind."
 
 Each clause was checked against `forIntBinaryOp` (`EvalType.java:472-484`) and the binding check (`:256-273`), and run: `NatArithPowerWalk`, `NatPowerNegativeExponentWalk`, `NatPowerOutOfRangeWalk`. No normative sentence changes for R-676: the grammar already gives `IntExpr ^ IntVal` (`concrete-syntax.tex:546`).

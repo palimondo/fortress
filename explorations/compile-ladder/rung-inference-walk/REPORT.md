@@ -60,7 +60,7 @@ In `ProjectFortress/tests/` (walk), gated by `testSystem`:
   - `ogK(b, z)`, a generic declaration chosen by coercion.
   - `opK(z, w)`, the conversion rule's shape: the generic chosen and run at `ZZ64`.
   - Controls beside them.
-  - The repair round adds R-388's container shapes (`:51-67`). It declares an `RR64` matrix and array as the flat-tower rung's script builds them, and uses the test's `z: ZZ32 = 3` as the scalar. Each message is "R-388: the container fixes T at RR64 and the ZZ32 scalar converts at binding; conversions-coercions.tex:119-120". The assertions:
+  - The repair round adds R-388's container shapes (`:51-67`). It declares an `RR64` matrix and array as the flat-tower rung's script builds them, and uses the test's `z: ZZ32 = 3` as the scalar. Each message is "row 388: the container fixes T at RR64 and the ZZ32 scalar converts at binding; conversions-coercions.tex:119-120". The assertions:
     - `(a + z)[1]` and `(z + a)[1]` are `3.25 : RR64` (`:59-60`);
     - `(a - z)[1]` is `-2.75 : RR64` (`:61`), and `(z - a)[1]` is `2.75 : RR64` (`:62`);
     - `(a MIN z)[0]` is `1.5 : RR64` (`:63`), and `(z MAX a)[0]` is `3.0 : RR64` (`:64`);

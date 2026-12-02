@@ -123,12 +123,12 @@ Where the rung writes state, both thread columns are given (`writesState`: the l
 | `SkArrowMethodBind`: `andCondCombine`'s binding at an arrow over the generic's own parameter, at two instantiations, inside a 64-iteration parallel `for` | `NoClassDefFoundError $rp` (`arrow-method-bind.txt:6`) | `rel1rel2 cond rel11rel12`, `hits 64` (`:16-17`, `:19-20`) | same | fixed |
 | `SkClauseInTask`: a named clause inside a `do … also` arm reading a captured variable | `NoClassDefFoundError $w` | `VerifyError`, `locals: { Wrap }` (`clause-in-task.txt:33-34`) | `a7!` (`:50`, `:54`) | not reached, finding 2 |
 | `SkCatchInArm`: a catch inside a `do … also` arm | `VerifyError` (inconsistent stack map; `clause-in-task-split.txt:27`) | `VerifyError`, bad type (`:62`) | `a5?` (`:95`, `:97`) | not reached, finding 2 |
-| `SkTaskLocalSlot`: a plain `j: ZZ32 = 2` in an `also` arm, no generics, no clause | not run | `VerifyError`, `locals: { FZZ32 }` (`task-local-slot.txt:5`, `:14`) | `12` | pre-existing, recommended R-1 |
+| `SkTaskLocalSlot`: a plain `j: ZZ32 = 2` in an `also` arm, no generics, no clause | not run | `VerifyError`, `locals: { FZZ32 }` (`task-local-slot.txt:5`, `:14`) | `12` | pre-existing, recommended row 1 |
 | `SkTaskNestedPlain`, `SkTaskNested`: a local in an arm read by a nested `also` | `VerifyError` | `VerifyError` (`task-nested-plain.txt:6`, `:41`) | right | the same defect |
-| `SkTryInArm`: `try … catch` in an arm, reading nothing captured | inconsistent stack map (`try-in-arm.txt:6`) | inconsistent stack map (`:41`) | `hit 6` | pre-existing, recommended R-2 |
+| `SkTryInArm`: `try … catch` in an arm, reading nothing captured | inconsistent stack map (`try-in-arm.txt:6`) | inconsistent stack map (`:41`) | `hit 6` | pre-existing, recommended row 2 |
 | `SkPatternBind`: a program's own pattern clause, `Leaf(i) => i` | `NoClassDefFoundError $i` (`pattern-bind.txt:6`) | same (`:17`) | "undefined variable [i]" (`:27`) | pre-existing, finding 3 |
-| `SkClauseTaskOps`, `SkTypecaseTaskOps`: a clause body `g(v) + h(v)`, named or not | code generator dies (`clause-task-ops.txt:5`; `typecase-task-ops.txt:4`) | same (`clause-task-ops.txt:26`; `typecase-task-ops.txt:17`) | `7` | pre-existing, recommended R-3 |
-| `SkTupleClauseSpread`: a named tuple clause spread into a two-parameter call | code generator dies (`tuple-clause-spread.txt:4`) | same (`:21`) | `s7` | pre-existing, recommended R-3 |
+| `SkClauseTaskOps`, `SkTypecaseTaskOps`: a clause body `g(v) + h(v)`, named or not | code generator dies (`clause-task-ops.txt:5`; `typecase-task-ops.txt:4`) | same (`clause-task-ops.txt:26`; `typecase-task-ops.txt:17`) | `7` | pre-existing, recommended row 3 |
+| `SkTupleClauseSpread`: a named tuple clause spread into a two-parameter call | code generator dies (`tuple-clause-spread.txt:4`) | same (`:21`) | `s7` | pre-existing, recommended row 3 |
 | `SkIdentityWalk`: the base's and the rung's two branches beside the library's `SUM` and `PROD`, value and run-time type | n/a | n/a | identical at every leaf: `0 : ZZ32`, `0.0 : FloatLiteral`, `1 : ZZ32`, `1.0 : FloatLiteral` (`identity-walk.txt:3-14`, `:20-31`) | "its values stay what they are" holds |
 
 - **Thread counts.** Every compiled differential ran at `FORTRESS_THREADS=1` and `4`, and every walk run too. No program's two columns disagree, except `SkFirstLoad32` under the base loader, which is R-417 itself.
@@ -259,8 +259,8 @@ None met.
 - **R-419 and R-420:** home 1, `NatRtTask` and `NatRtMethBoth`. My variants `SkTaskTuple`, `SkTaskHs` and `SkTaskHt` pass after (`task-shapes-split.txt`).
 - **Dispatch R-493 and R-494:** home 1, the three `Dispatch*RungG` tests. My `SkRenamed3` passes after.
 - **R-351 and R-426:** home 1, the rung's typecase, cast, witness and catch tests. My `SkClauseKinds`, `SkTupleNamed`, `SkClauseOperand` and `SkArrowMethodBind` pass after.
-- **The slot-0 defect of task bodies:** recommended R-1, home 2 owed.
-- **`try` in an arm:** recommended R-2, a note on R-322.
-- **The ASM frame shapes:** recommended R-3, a note on R-340.
-- **Pattern-bound names:** recommended R-4, home 3, the specification silent (`typecase.tex:15`).
-- **The interim dispatch answer:** recommended R-5, home 3, the passages disagreeing.
+- **The slot-0 defect of task bodies:** recommended row 1, home 2 owed.
+- **`try` in an arm:** recommended row 2, a note on R-322.
+- **The ASM frame shapes:** recommended row 3, a note on R-340.
+- **Pattern-bound names:** recommended row 4, home 3, the specification silent (`typecase.tex:15`).
+- **The interim dispatch answer:** recommended row 5, home 3, the passages disagreeing.

@@ -121,8 +121,8 @@ Claims:
 
 Overlap:
 - 1: F-67 (the same message). Searched "Could not infer static argument".
-- 2: F-50 (R-400, walk runs such arms). Searched "R-400".
-- 3: none found. Searched "R-446".
+- 2: F-50 (R-400, walk runs such arms). Searched "row 400".
+- 3: none found. Searched "row 446".
 
 Checks: tests found; R-400, R-446 NEGATIVE-VERIFIED, agree (S2). No SC finding.
 
@@ -137,8 +137,8 @@ Claims:
 4. R-470 can have no gated test, since the harness has no form for a program the specification refuses and the checker accepts. *the harness and the gate: test forms* | property
 
 Overlap:
-- 2: F-291, F-244, F-250, F-256 (R-470). Searched "R-470".
-- 1: none found. Searched "R-651", "No such method".
+- 2: F-291, F-244, F-250, F-256 (R-470). Searched "row 470".
+- 1: none found. Searched "row 651", "No such method".
 - 4: none found. Searched "no form".
 
 Checks: tests found; R-470 NEGATIVE-VERIFIED, 651 FIXED, agree (S2). No SC finding.
@@ -174,7 +174,7 @@ Claims:
 Overlap:
 - 1: F-62, F-171 (the specification states the rule). Searched "P-44", "ComprisesGenericSubtrait".
 - 3: F-76, F-171, F-175 (R-487). Searched "R-487".
-- 4, 5: F-171 (R-489, R-490: "the compiled checker departs in three ways"). Searched "R-489", "R-490".
+- 4, 5: F-171 (R-489, R-490: "the compiled checker departs in three ways"). Searched "row 489", "row 490".
 
 Checks: test found; R-354, R-487, R-489, R-490 NEGATIVE-VERIFIED, agree (S2). No SC finding.
 
@@ -196,8 +196,8 @@ Overlap:
 - 1: F-55, F-51, F-137 (walk's twin), F-173. Searched "narrowest", "P-74", "NatLitArgChecker".
 - 3: F-349 (walk's choice among coerced declarations). Searched "Ambiguous coercion".
 - 5: F-74, F-342, F-407 (P-173). Searched "P-173".
-- 6: F-78 (R-507). Searched "R-507".
-- 7: none found. Searched "R-506".
+- 6: F-78 (R-507). Searched "row 507".
+- 7: none found. Searched "row 506".
 
 Checks: tests found; R-506, R-507 NEGATIVE-VERIFIED, agree (S2). No SC finding.
 
@@ -237,8 +237,8 @@ Claims:
 Overlap:
 - 1, 2: F-174 (the specification gives the positional restriction as the compiled path's), F-50 ("by its Return Type Rule and by its positional rule"), F-44. Searched "positional rule", "Return Type Rule".
 - 3, 4: none found as choices elsewhere. Searched "rung's choices", "a worker chose".
-- 6: F-361, F-376 (R-542). Searched "R-542".
-- 7: F-174 (R-1048). Searched "R-1048".
+- 6: F-361, F-376 (R-542). Searched "row 542".
+- 7: F-174 (R-1048). Searched "row 1048".
 
 Checks: tests found; R-542 FIXED, 1048 NEGATIVE-VERIFIED, agree (S2). Status words cut ("the curator has not decided", shared with F-67 and F-90): false today (SC, F-75).
 
@@ -259,9 +259,9 @@ Claims:
 
 Overlap:
 - 1, 2: F-175 (the specification reads `comprises` at the level of values; the intersection), F-27, F-408, F-386. Searched "P-60", "coverage", "intersection".
-- 3, 8: F-175 (R-546, R-547). Searched "R-546", "R-547".
-- 6: F-78 (R-559). Searched "R-559".
-- 7: F-72, F-171, F-175 (R-487). Searched "R-487".
+- 3, 8: F-175 (R-546, R-547). Searched "row 546", "row 547".
+- 6: F-78 (R-559). Searched "row 559".
+- 7: F-72, F-171, F-175 (R-487). Searched "row 487".
 
 Checks: tests found; the specification's section and label found (S2). The entry calls R-487, R-546, R-547, R-559 open; R-547 is CONTESTED: a ledger row's status disagrees (SC, F-76; S2).
 
@@ -278,7 +278,7 @@ Claims:
 
 Overlap:
 - 1, 3: F-44 (`TotalComparison extends StandardMinMax`), F-286 (`String`'s `excludes` clause). Searched "HasRank", "TotalComparison", "AnyMultiplicativeRing".
-- 4: F-141 (R-589). Searched "R-589", "R-555".
+- 4: F-141 (R-589). Searched "row 589", "row 555".
 
 Checks: test found; R-555 CONTESTED, 589 NEGATIVE-VERIFIED (S2). R-555 was not called contested; it now is: a ledger row's status disagrees; the scout and the writer disagree (SC, F-77).
 
@@ -377,8 +377,8 @@ Claims:
 
 Overlap:
 - 1: F-81, F-89 (the ranks' kinds). Searched "RangeDeclarations", "CAP".
-- 2: none found. Searched "R-580".
-- 4: none found. Searched "R-603", "SimpleMappedSeqIndexed".
+- 2: none found. Searched "row 580".
+- 4: none found. Searched "row 603", "SimpleMappedSeqIndexed".
 
 Checks: test found; R-580 FIXED, 603 NEGATIVE-VERIFIED, agree (S2). No SC finding.
 
@@ -400,8 +400,8 @@ Overlap:
 - 1: F-288, F-53. Searched "distance".
 - 2: F-84, F-85 ("in forms that the library already uses"). Searched "forms that the library already uses".
 - 4: F-286, F-297. Searched "rangeContains", "splitWithOffsets".
-- 6: F-286 ("carries R-607's miss"). Searched "R-607".
-- 7: none found. Searched "R-609".
+- 6: F-286 ("carries R-607's miss"). Searched "row 607".
+- 7: none found. Searched "row 609".
 
 Checks: tests and files found; R-607, R-609 NEGATIVE-VERIFIED, agree (S2). No SC finding.
 

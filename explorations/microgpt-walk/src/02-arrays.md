@@ -12,7 +12,7 @@ m: Matrix[\RR64,2,2\] = [1.0 2.0; 3.0 4.0]
 v: Vector[\RR64,2\] = [5.0 6.0]
 ```
 
-Spaces separate the elements of a row, and a semicolon ends a row. So `m` has the R-1, R-2 and R-3, R-4. `Matrix[\RR64,2,2\]` is the library's type for a matrix of floats with 2 rows and 2 columns. `Vector[\RR64,2\]` is its type for a vector of 2 floats. Both are kinds of `Array`, the type of Part 1, with the sizes added.
+Spaces separate the elements of a row, and a semicolon ends a row. So `m` has the rows 1, 2 and 3, 4. `Matrix[\RR64,2,2\]` is the library's type for a matrix of floats with 2 rows and 2 columns. `Vector[\RR64,2\]` is its type for a vector of 2 floats. Both are kinds of `Array`, the type of Part 1, with the sizes added.
 
 ## A matrix times a vector
 
@@ -25,7 +25,7 @@ m v (2): 17.0 39.0
 Each element of the result comes from one row of `m`. Take the row, multiply its elements with the elements of `v`, pair by pair, and add:
 
 - Row 0 of `m` is 1, 2. With `v`: 1 times 5, plus 2 times 6, is 17.
-- R-1 of `m` is 3, 4. With `v`: 3 times 5, plus 4 times 6, is 39.
+- Row 1 of `m` is 3, 4. With `v`: 3 times 5, plus 4 times 6, is 39.
 
 $$
 \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}
@@ -88,7 +88,7 @@ For the pairs to match, the left matrix needs as many columns as the right matri
 
 ## The transpose
 
-The transpose of a matrix is the same numbers with rows and columns exchanged: row 0 becomes column 0, R-1 becomes column 1. The program writes it `m^T`. A run printed:
+The transpose of a matrix is the same numbers with rows and columns exchanged: row 0 becomes column 0, row 1 becomes column 1. The program writes it `m^T`. A run printed:
 
 ```out
 m^T (2 x 2):
@@ -128,8 +128,8 @@ x m^T (3 x 2):
 ```
 
 - Row 0 of `x` is 5, 6, the vector `v`. Row 0 of the result is 17, 39, which is `m v`.
-- R-1 of `x` is 1, 0. R-1 of the result is 1, 3: `m` times that vector, which picks column 0 of `m`.
-- R-2 of `x` is 0, 1. R-2 of the result is 2, 4: column 1 of `m`.
+- Row 1 of `x` is 1, 0. Row 1 of the result is 1, 3: `m` times that vector, which picks column 0 of `m`.
+- Row 2 of `x` is 0, 1. Row 2 of the result is 2, 4: column 1 of `m`.
 
 So row `i` of `x m^T` is `m` times row `i` of `x`. The reason is the rule for two matrices. The element in row `i` and column `j` is row `i` of `x` with column `j` of `m^T`, and column `j` of `m^T` is row `j` of `m`.
 
@@ -267,7 +267,7 @@ So `gather(wte, ids)` is a new matrix of 16 by 16. Its row `r` is a copy of the 
 
 The operator `+` between two matrices of one size is the library's. It adds them element by element. So row `r` of `x` is the token's embedding plus the position's embedding.
 
-R-1 of `x` belongs to position 1, where the token is ``y``, 24. A run printed the first four of its 16 numbers, and the two rows that it is the sum of:
+Row 1 of `x` belongs to position 1, where the token is ``y``, 24. A run printed the first four of its 16 numbers, and the two rows that it is the sum of:
 
 ```out
 wte[24,0..3] = -0.0291914028145468 -0.02562707413091664 0.04066887602823657 -0.003619274149736821

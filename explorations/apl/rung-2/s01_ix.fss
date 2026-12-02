@@ -3,7 +3,7 @@
 
    (a) is a library array reached through a Vector/Matrix PARAMETER mutable?
        If it is, APL's v[3] ← ¯1 is an in-place put and needs no cell and no
-       rebinding (which rung 2b found impossible anyway, gap R-29).
+       rebinding (which rung 2b found impossible anyway, gap row 29).
    (b) does overloading on the INDEX's rank work -- f(v, i: RR64) beside
        f(v, i: Vector) -- so that "index by a scalar lowers the rank, index by a
        vector keeps it" is dispatch and not a run-time shape test?

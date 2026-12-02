@@ -120,13 +120,13 @@ The stage took 152 s (FortressLibrary 110), against 153 (111) at the landed gate
     export 'are not matched by the declarations': landed 44 entries, now 44
 
 Gone, 20 rows of the landed list, at their landed lines:
-- R-2, the first export error at `FortressLibrary.fss:12`, all 17 entries: the 7 vector and matrix `DOT` forms and 7 juxtapositions with `nat n, nat m, nat p` (E3), `array3[\T,nat s0,nat s1,nat s2\]()` (4f), and `immutableArray[\E\](x,y)` and `(x,y,z)` (4d);
+- row 2, the first export error at `FortressLibrary.fss:12`, all 17 entries: the 7 vector and matrix `DOT` forms and 7 juxtapositions with `nat n, nat m, nat p` (E3), `array3[\T,nat s0,nat s1,nat s2\]()` (4f), and `immutableArray[\E\](x,y)` and `(x,y,z)` (4d);
 - R-4 and R-5, `Col` at `:2697` and `Row` at `:2701` (3d; R-678);
 - R-13, R-14, R-15, R-16, R-17, R-18, R-19, R-20, R-21, "Function body has type Array1[...], but declared return type is Vector[...]" at `:2526`, `:2528`, `:2529`, `:2530`, `:2532` (1c), `:2596`, `:2598`, `:2903`, `:2908` (1a);
 - R-22, R-23, R-24, R-25, R-26, "... Array2[\T,0,s0,0,s1\], but declared return type is Matrix[\T,s0,s1\]" at `:2839`, `:2841`, `:2842`, `:2843` (1c) and `:2977` (1a);
 - R-27, R-29 and R-31, the three `OR(...)` arms at `:2551`, `:2562`, `:2946` (2a).
 
-Stay, 11 rows, each with its landed message: R-3, the second export error at `:12`, its 44 entries the same; R-6, R-7, R-12 and R-32 at `:642` and `:643`; R-8 and R-9, `BIG MIN` at `:4368` and `:4374`, now `:4384` and `:4390`; R-10 and R-11 at `:4540` and `:4556`, now `:4556` and `:4572` (the 16 lines the rung adds above them); R-28 at `:1463`; R-30 at `List.fss:146`. **Come: none.**
+Stay, 11 rows, each with its landed message: row 3, the second export error at `:12`, its 44 entries the same; R-6, R-7, R-12 and R-32 at `:642` and `:643`; R-8 and R-9, `BIG MIN` at `:4368` and `:4374`, now `:4384` and `:4390`; R-10 and R-11 at `:4540` and `:4556`, now `:4556` and `:4572` (the 16 lines the rung adds above them); R-28 at `:1463`; R-30 at `List.fss:146`. **Come: none.**
 
 These are the probe's numbers, site for site (`explorations/perf-probes/array-sites/REPORT.md:6-16`, step 2).
 

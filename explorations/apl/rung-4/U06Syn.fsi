@@ -9,7 +9,7 @@
    The rest of this header is T02Syn's own:
 
    (1) can `|` be a terminal at all?  It is the host's encloser, so it needs the
-       backtick escape of gap R-3, and gap R-3 says the escape is read by the
+       backtick escape of gap row 3, and gap row 3 says the escape is read by the
        PREPARSER as an opening quote unless an APL glyph stands above it (the ⍴
        of the first rule here does).
    (2) can `<` and `>` be terminals?  They are one character away from the
@@ -29,8 +29,8 @@ grammar U06G extends { Expression, Literal, Identifier }
 
     (* u06: the APL dfn guard `cond : result`.  `:` is one of the macro
        language's SpecialChars (Syntax.rats:404-405), so it needs the backtick
-       escape of gaps.md R-3 and R-17; the escape is legal here because APL
-       glyphs stand above it in this file (R-3).  The `::` variant is the
+       escape of gaps.md rows 3 and 17; the escape is legal here because APL
+       glyphs stand above it in this file (row 3).  The `::` variant is the
        fallback the brief asks for and is kept beside it. *)
     Expr |:= dfn⦇ a:TExp SPACE `: SPACE b:TExp ⦈
                  => <[ if (a) =/= 0.0 then (b) else 0.0 end ]>
@@ -43,7 +43,7 @@ grammar U06G extends { Expression, Literal, Identifier }
          U+2375; the factors 100 and 200 are there only so the output tells the
          two rules apart. *)
       
-      (* an APL glyph above every backtick escape, as gap R-3 requires.
+      (* an APL glyph above every backtick escape, as gap row 3 requires.
          The two `(a,b)⍴x` rules stand ABOVE the plain dyadic ⍴: below it the
          parenthesis is eaten by TAtom's own `( TExp )` and the rule is never
          reached at all (t02_gram.out.5). *)

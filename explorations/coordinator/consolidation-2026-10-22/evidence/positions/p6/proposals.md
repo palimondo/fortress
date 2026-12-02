@@ -46,7 +46,7 @@ Meaning: unchanged.
 - The state line is exact. The compiler's prelude declares `GCD` and `LCM` on `ZZ32` and `ZZ64` only (`ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:178-179`, `:241-242`), so its `ZZ` lacks them too; walk declares them on all five (`Library/FortressLibrary.fss:783-786`, `:876-879`, `:959-962`, `:1056-1059`; `FortressBuiltin.fss:442-445`). Second round: the three compiled types are named, and R-442 is named for the two that it records.
 
 Sources:
-- The rule: 2026-09-22T21:16:39.079Z "R-29 approved as recommended, next row", to the coordinator's 19:26:01.176Z ("R-29, alone, in the nine moves": nonnegative results and an overflow error when the multiple does not fit; "approve rung N as landed, and add the interpreter's fix"). He confirmed it at 2026-09-23T06:43:28.130Z: "No, I later said R-29 approved as recommended. So that one was closed."
+- The rule: 2026-09-22T21:16:39.079Z "Row 29 approved as recommended, next row", to the coordinator's 19:26:01.176Z ("Row 29, alone, in the nine moves": nonnegative results and an overflow error when the multiple does not fit; "approve rung N as landed, and add the interpreter's fix"). He confirmed it at 2026-09-23T06:43:28.130Z: "No, I later said R-29 approved as recommended. So that one was closed."
 - `GCD`'s overflow: `Specification/basic/operators/opr-overview.tex`, "GCD, LCM, and CHOOSE Operators".
 - Built: R-334 (walk's sign fix, fixed by `d6faad28f`), gated by `tests/IntSemanticsRungI.fss` and `library_tests/IntegralOpsRungN.fss` (`P-70.md`, section 2).
 - Moved to the note: R-334, fixed.
@@ -66,7 +66,7 @@ Meaning: unchanged. The sentence on the siblings now says what the code holds.
 - "Only the most negative value overflows ..." and "also for 0" are the ask's refresher, so that the title's two tests can be told apart.
 
 Sources:
-- The rule and the six guards: 2026-09-22T21:32:27.487Z "R-31 approved as recommended", to the coordinator's 21:17:28.215Z ("The guard should test for the most negative value itself, one constant in six places"; "No reading of the spec gives a throw here"; "Every other value, including zero, is safe"; "The interpreter answers 0 for all three"). He recalled it as closed at 2026-09-23T06:43:28.130Z.
+- The rule and the six guards: 2026-09-22T21:32:27.487Z "Row 31 approved as recommended", to the coordinator's 21:17:28.215Z ("The guard should test for the most negative value itself, one constant in six places"; "No reading of the spec gives a throw here"; "Every other value, including zero, is safe"; "The interpreter answers 0 for all three"). He recalled it as closed at 2026-09-23T06:43:28.130Z.
 - The other guards: 2026-09-24T00:06:11.079Z "(go, yes, no)", whose yes takes rider 1 of the coordinator's 2026-09-23T23:58:01.153Z, "with the siblings" (`judgement-c6.md`, "P-71").
 - Built: `ce0c7f453`; `simpleIntArith.java` and `simpleLongArith.java` test `Integer.MIN_VALUE` and `Long.MIN_VALUE` in negation, absolute value and division, and `longOverflowingMul` calls `Math.multiplyExact`; gated by `compiler_tests/IntSemanticsRungB.fss` (`P-71.md`, section 2).
 - Moved to the note: R-333, fixed.
@@ -84,7 +84,7 @@ Meaning: unchanged.
 - Second round: the test's path is given from the root, `ProjectFortress/tests/UnsignedTest.fss`.
 
 Sources:
-- The rule: 2026-09-22T21:49:15.497Z "R-43 approved as recommended.", to the coordinator's 21:35:51.674Z ("truncate on both paths, one prelude body, with the signed sibling checked to match. Rung W's choice on this point is reversed."), after his "Rung W?" (21:36:28.871Z) and its answer.
+- The rule: 2026-09-22T21:49:15.497Z "Row 43 approved as recommended.", to the coordinator's 21:35:51.674Z ("truncate on both paths, one prelude body, with the signed sibling checked to match. Rung W's choice on this point is reversed."), after his "Rung W?" (21:36:28.871Z) and its answer.
 - The signed case: 2026-09-24T00:06:11.079Z "(go, yes, no)", whose no declines rider 2, "signed `narrow` unchanged", of the coordinator's 2026-09-23T23:58:01.153Z.
 - The test: `ProjectFortress/tests/UnsignedTest.fss:210-211`, on `NN64` values (`x1: NN64`), written by the team in `dc41d5000`. The revival's tests assert the signed case and the compiled path: `compiler_tests/IntSemanticsRungB.fss`, `tests/IntSemanticsRungI.fss`, `library_tests/IntConversionsRungW.fss` (`corrections-c6.md`, "P-72", sentence 2).
 - Moved to the note: R-346, fixed.
@@ -101,7 +101,7 @@ Meaning: unchanged.
 - "A subtraction below 0 on `NN32`" is inside the ask on the unsigned types, which he took: the specification "says every integer result that overflows raises `IntegerOverflow`, unsigned included" (`takeaway-c6.md`, "P-73").
 - "Fully parenthesised" is kept. The note that he took writes every such expression fully parenthesised, and an unparenthesised mix with another operator is refused (`reviews/wrap-dependent-code.md`, point 12). The cold reader's two readings are both safe (`takeaway-c6.md`, "P-73").
 - Second round: "which no PLAN line holds yet" says what "a later step of their own" is not: no step is planned. Gap-ledger R-348's note records the same wait ("the saturating family waits for a step of its own"). "Are not in the interpreter's library" is the state today (`P-73.md`, section 2: no integer ⊞, ⊟, ⊡ or ⊠).
-- The entry says nothing of the compiled `NN32` and `NN64`, which the cold reader asked about: the title says "Under walk". The compiled `NN32`'s `+` already raises (2026-09-26T09:44:55.507Z; `CompilerBuiltin.fss:768`). That the compiler's prelude spells the two families the other way round until the switch-over (R-348) is in `concepts.md`, R-3, since it is not this entry's alone.
+- The entry says nothing of the compiled `NN32` and `NN64`, which the cold reader asked about: the title says "Under walk". The compiled `NN32`'s `+` already raises (2026-09-26T09:44:55.507Z; `CompilerBuiltin.fss:768`). That the compiler's prelude spells the two families the other way round until the switch-over (R-348) is in `concepts.md`, row 3, since it is not this entry's alone.
 
 Sources:
 - Walk raises: 2026-09-24T09:14:36.395Z "Agreed with the recommendation. Next", to the coordinator's 09:00:30.281Z ("My recommendation: yes, the specification's rule on `walk`").

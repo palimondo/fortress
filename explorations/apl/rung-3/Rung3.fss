@@ -20,7 +20,7 @@
    separated by ⋄ rather than by the book's line break: the optional whitespace
    between two symbols crosses a line break, so `…10 11 4` followed by `1↑mat`
    reads as one strand and `…11 4` followed by `⌽mat` reads as a dyadic rotate
-   (gap R-52, now biting one glyph more than it did in rung 2). *)
+   (gap row 52, now biting one glyph more than it did in rung 2). *)
 component Rung3
 
 import AplCore.{...}

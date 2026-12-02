@@ -9,7 +9,7 @@
    simplest first, so that the first failure names the rule.
 
    The answer (u19_break.out.0, `u19_break.fss:31:24: Syntax Error`) is that the
-   rules are sound and the trap is gap R-52's, one construct further: the gap
+   rules are sound and the trap is gap row 52's, one construct further: the gap
    before a line break is GREEDY across it, so a guard's value followed by a
    line whose first token can continue it swallows that line.  `{⍵>2: 42 (break)
    ¯99}` reads `42 ¯99` as one strand and then has no statement left; `⍺ ← 0

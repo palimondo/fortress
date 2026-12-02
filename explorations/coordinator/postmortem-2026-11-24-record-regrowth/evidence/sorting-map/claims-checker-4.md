@@ -77,7 +77,7 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 3. It admits a name by `isCheckedName` and only a key under which a function is filed by its own name, never the span key. — *the checker: export check*; kind: **detail**; overlap: F-281 (`isCheckedName`).
 4. The 9 that differed are stated once on both sides by the library's rule (named). — *the library: export alignment*; kind: **history**.
 5. A narrower return type in the component is refused at the api's header, which the text accepts (R-834). — *the checker: export check*; kind: **defect** (R-834); overlap: F-294 (R-834's method half); checks: R-834 CONTESTED; the entry gives no status word (scout).
-6. An api operator is not satisfied by a functional method of the component (R-835), nor by a declaration with renamed static parameters (R-836). — *the checker: export check*; kind: **defect** (R-835, R-836); overlap: none found (searched "R-835", "R-836"); checks: 835 NEGATIVE-VERIFIED, 836 CONTESTED (scout).
+6. An api operator is not satisfied by a functional method of the component (R-835), nor by a declaration with renamed static parameters (R-836). — *the checker: export check*; kind: **defect** (R-835, R-836); overlap: none found (searched "row 835", "row 836"); checks: 835 NEGATIVE-VERIFIED, 836 CONTESTED (scout).
 7. Gated by `XXXExportOperatorHeader`, `ExportOperatorMatch`, the per-site list. — kind: **tests**; checks: found (scout).
 8. Detail in `rung-export-operators` report. — kind: **pointer**.
 
@@ -359,7 +359,7 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 1. Under walk, `GCD` and `LCM` on the five integer types, `partitionL` on the fixed widths, `CHOOSE` on `NN64` and `ZZ`, `ZZ`'s `cmp` and `nanoTime` name 18 new helpers, which keep the glue's values and share no state. — *the library: native bindings of integers*; kind: **property**; overlap: F-306 ("seven of the divisors, `ZZ`'s `CHOOSE` and `cmp` (F-314)"), F-305 (`CHOOSE` on `ZZ32`, `ZZ64`, "shares no state"); checks: sound (scout).
 2. It builds P-58, P-70 and P-73. — kind: **pointer**.
 3. Where the helpers stand, and that the fixed widths share one unsigned Euclid's algorithm. — kind: **detail**.
-4. `nanoTime` answers `ZZ64` through a `long`, which the compiled checker reads as `ZZ64` (R-75). — *the checker: native helper typing*; kind: **defect** (R-75); overlap: none found for R-75's subject (the search "R-75" also hits R-750, R-751, R-752, R-753, R-754, R-755, R-756, R-757, R-758, R-759); checks: R-75 NEGATIVE-VERIFIED (scout).
+4. `nanoTime` answers `ZZ64` through a `long`, which the compiled checker reads as `ZZ64` (R-75). — *the checker: native helper typing*; kind: **defect** (R-75); overlap: none found for R-75's subject (the search "row 75" also hits R-750, R-751, R-752, R-753, R-754, R-755, R-756, R-757, R-758, R-759); checks: R-75 NEGATIVE-VERIFIED (scout).
 5. `ZZ`'s `CHOOSE` keeps the 1 of walk's former `BigNum.choose` at `k < 0` or `k > n`, where the specification gives 0 (R-887). — *the library: integer division*; kind: **defect** (R-887); overlap: F-316 ("on the four fixed widths `n CHOOSE k` answers 0 for `k < 0` or `k > n`", R-887); checks: R-887 NEGATIVE-VERIFIED (scout).
 6. Two tests. — kind: **tests**; checks: found (scout).
 7. Detail in `rung-natives-divisors` report. — kind: **pointer**; checks: its "5. Old against new" heading not checked (scout).
@@ -519,5 +519,5 @@ How to read a claim line: the sentence, then its subject label, its kind, its ov
 - F-315, claim 5: a `test` method compiled once in a probe, with no test.
 - F-320, claim 5: F-34's measure on `dbf4825e0` was not re-run.
 - F-321, claim 2, and F-322, claim 3: defects that no ledger row holds; the search found no row for either.
-- F-314, claim 4: R-75's subject could not be told apart by the search, since "R-75" also matches R-750, R-751, R-752, R-753, R-754, R-755, R-756, R-757, R-758, R-759.
+- F-314, claim 4: R-75's subject could not be told apart by the search, since "row 75" also matches R-750, R-751, R-752, R-753, R-754, R-755, R-756, R-757, R-758, R-759.
 - F-299: the count 373 of 401 is false today (372 and 402); which bindings moved was not traced.

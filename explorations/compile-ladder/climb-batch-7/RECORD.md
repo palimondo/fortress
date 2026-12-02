@@ -20,9 +20,9 @@ The hunks interleave, so no order spares every landed citation.
 ## Final row numbers
 
 Assigned in manifest order (H, A, B) from 456, the first free row at the launch (`LEDGER_FROM`):
-- H: provisional 456, 457 and 458 are 456, 457 and 458; provisional 459 is folded into R-407 as a note (its skeptic's correction 2); provisional 460 and 461 are 459 and 460; its skeptic's recommended R-1, R-3 and R-4 are 461, 462 and 463. Its recommended R-2 is the defect that B's skeptic also recommended, opened once, as R-473.
-- A: provisional 456 and 457 are 464 and 465; its skeptic's recommended R-1, R-2 and R-3 are 466, 467 and 468.
-- B: provisional 456, 457 and 458 are 469, 470 and 471; its skeptic's recommended R-1 and R-2 are 472 and 473, and its recommended R-3 is a note on R-447.
+- H: provisional 456, 457 and 458 are 456, 457 and 458; provisional 459 is folded into R-407 as a note (its skeptic's correction 2); provisional 460 and 461 are 459 and 460; its skeptic's recommended rows 1, 3 and 4 are 461, 462 and 463. Its recommended row 2 is the defect that B's skeptic also recommended, opened once, as R-473.
+- A: provisional 456 and 457 are 464 and 465; its skeptic's recommended rows 1, 2 and 3 are 466, 467 and 468.
+- B: provisional 456, 457 and 458 are 469, 470 and 471; its skeptic's recommended rows 1 and 2 are 472 and 473, and its recommended row 3 is a note on R-447.
 
 B lands first, so its commit adds R-469, R-470, R-471, R-472, R-473 after R-455, and the table reads 455 then 469 until H's commit inserts 456 to 463 and A's commit inserts 464 to 468, each in numeric order before B's. Each commit that adds rows re-anchors the two line citations of the `FACTS.md` entry "The ledger" (the worklist and the counts by kind move down by the rows added). R-473 is opened in B's commit because B lands first; H's commit appends its skeptic's evidence to it.
 
@@ -58,7 +58,7 @@ B lands first, so its commit adds R-469, R-470, R-471, R-472, R-473 after R-455,
 3. **The failure mode is recorded.**
    - `REPORT.md` section 3's sentence on `Zilch` now reads that the type is the same and the devices are not. It cites `probes/skeptic/SkStopLocal.diff.txt` (the `VerifyError`), `SkStopWritten.diff.txt`, `SkZilchFail.diff.txt` and `SkZilchLocal.diff.txt`, and `Specification/basic/types-vals-vars.tex:514-515` (programmers must not write `BottomType`). Each was opened at the gather.
    - Section 10's table gains the defect's row, a note on R-447.
-   - `record.md`'s FACTS entry ends with the failure mode, and R-447 carries the skeptic's note (recommended R-3).
+   - `record.md`'s FACTS entry ends with the failure mode, and R-447 carries the skeptic's note (recommended row 3).
 4. **The library's own instance of R-470 is named.** `REPORT.md` names the unary `opr BIG <|[\T\] g:Generator[\T\]|>` (`Library/List.fss:179-180`, `Library/List.fsi:110`), whose body passes its `Any`-bounded `T` to the `Object`-bounded nullary, with `probes/skeptic/SkNullaryVar.edit.check.txt`. It is named in section 12's first point and in the summary's point for Pavol, and also in `probes/for-pavol.txt` point 1, in R-470's text and in the FACTS entry.
 5. **The problem line's citations are complete.** The provenance block's problem line cites `explorations/perf-probes/prelude/distance-triage.md:134` for R1 32 and R4 18, and `explorations/reviews/numerics-plan-coordinator/measure-C.md:46` for the 21 calls of `fail`. Both lines were opened at the gather.
 
@@ -227,7 +227,7 @@ H's own citations were correct as written, since B moves no line.
 **Decisions of the gather.**
 - **R-247's status.** The record says the row is closed and gives no status text. The status follows the form used for R-421 in this batch and for batch 6's fixed rows. The other way, leaving "NEGATIVE-VERIFIED" with a "Fixed" note, would leave the status contradicting the note.
 - **R-467's class and specification cell.** The skeptic gave neither. Its class is "library gap vs spec", since the Meet Rule refuses the library's declarations, and its specification cell is the Meet Rule for dotted methods, which the gather opened.
-- **The note "provisional" in H's test messages.** `ProjectFortress/tests/ExclusionRemainderRungH.fss` (five messages) and `XXXLexicoUnorderedRungH.fss` (two) cited "R-456 (provisional)" and "R-457 (provisional)". Both numbers are final, so the word goes, in the messages only and in this commit. H's commit should have carried it; the gather found it on the merged-tree run below and did not rewrite H's commit. The two tests were run again after the edit (below).
+- **The note "provisional" in H's test messages.** `ProjectFortress/tests/ExclusionRemainderRungH.fss` (five messages) and `XXXLexicoUnorderedRungH.fss` (two) cited "R-456 (provisional)" and "row 457 (provisional)". Both numbers are final, so the word goes, in the messages only and in this commit. H's commit should have carried it; the gather found it on the merged-tree run below and did not rewrite H's commit. The two tests were run again after the edit (below).
 - **Left as the rung wrote it.** The skeptic's finding that needs no correction, the Appendix I entry's example "ivmap beside map" (`Specification/appendices/changes.tex:1050-1051`), is left. The skeptic allows a rewording and requires none, and the sentence is not false.
 
 **Re-anchored in this commit.**

@@ -38,16 +38,16 @@ Count: same 1, same but not enforced 1, stronger 2, differs on purpose 5, partia
 
 ## Notes on rows
 
-**R-1.** For a worker the layers are the design's: the `fortress-repo` core (23 KB), then parts by area and record entries by query, then history "only when the tree disagrees". The coordinator breaks the first layer. Its boot reads POSITIONS whole (121 KB), the FACTS entries that POSITIONS cites (three parts; the first is 27.6 KB), and FACTS whole at the first landing.
+**Row 1.** For a worker the layers are the design's: the `fortress-repo` core (23 KB), then parts by area and record entries by query, then history "only when the tree disagrees". The coordinator breaks the first layer. Its boot reads POSITIONS whole (121 KB), the FACTS entries that POSITIONS cites (three parts; the first is 27.6 KB), and FACTS whole at the first landing.
 
-**R-2.** The stated measures are per unit:
+**Row 2.** The stated measures are per unit:
 - A FACTS entry is "near 600 characters. This is a check, not a cap". `record.py` line 126 says "reported, never refused". The median entry is 1,198 bytes, twice the measure, and the longest is seven times it.
 - A ledger row is capped at 1,200 characters, and the tool enforces it.
 - The orientation has a budget of 8K to 12K characters, "a target", and stands at about three times the upper end.
 
 The post-mortem's own finding is: "No rule on length was enforced: the checks print lists." Its section 5 records the choice: "the target token count is not the important thing. Important thing is the fidelity of the record", which became "no size target in any rule". On 11-24 the proposal to trim FACTS was rejected.
 
-**R-3.** Four files each hold part of the design's map:
+**Row 3.** Four files each hold part of the design's map:
 - `CLAUDE.md` gives the goal and a table from directory to language.
 - The `fortress-repo` core gives how a program runs and where the record is. It does not change from batch to batch, by rule.
 - `PLAN.md`, "Where we stand", is 6.5 KB. Only the coordinator reads it, at boot step 2.
@@ -55,26 +55,26 @@ The post-mortem's own finding is: "No rule on length was enforced: the checks pr
 
 The bold titles of POSITIONS alone come to 14.8 KB, about 4,000 tokens. That is the design's "one line per decision in force", already written and loaded by no worker.
 
-**R-5.** The 107 entries average 1.1 KB, inside the design's 300 words. `record.md` forbids status in an entry on purpose ("no plan and no status"). An open question lives in the review queue, a decision in force in POSITIONS, and a replaced one in the history. The reversal test has no counterpart: one line in POSITIONS matched reversal wording. The general rule in the `fortress-repo` core ("Evidence is new only if the decision did not use it") stands in for it.
+**Row 5.** The 107 entries average 1.1 KB, inside the design's 300 words. `record.md` forbids status in an entry on purpose ("no plan and no status"). An open question lives in the review queue, a decision in force in POSITIONS, and a replaced one in the history. The reversal test has no counterpart: one line in POSITIONS matched reversal wording. The general rule in the `fortress-repo` core ("Evidence is new only if the decision did not use it") stands in for it.
 
-**R-6.** The ledger has 1,171 rows in 888 KB. Of these, 523 are closed (488 FIXED, 28 DUPLICATE, 7 RETIRED) and remain in the file. The design removes a fixed test's line.
+**Row 6.** The ledger has 1,171 rows in 888 KB. Of these, 523 are closed (488 FIXED, 28 DUPLICATE, 7 RETIRED) and remain in the file. The design removes a fixed test's line.
 
-**R-7.** The estimates use the ratio in your measurements, four bytes to a token.
+**Row 7.** The estimates use the ratio in your measurements, four bytes to a token.
 - A fix of walk needs the core and nine parts, 153 KB, plus the brief.
 - The light boot reads about 340 KB: the two skill entry files, three parts, POSITIONS, the cited FACTS, the plan's first section, the boot note and the held list.
 
-**R-10 and R-13.** These are one choice seen twice. An entry "points to the report section that holds the detail", so reports must stay. `record.py check --base` "shows that nothing was lost", so the pass cannot delete. The consolidation's four dispositions are keep, reword, reorganize and investigate; none is delete. The result is in the tree:
+**Rows 10 and 13.** These are one choice seen twice. An entry "points to the report section that holds the detail", so reports must stay. `record.py check --base` "shows that nothing was lost", so the pass cannot delete. The consolidation's four dispositions are keep, reword, reorganize and investigate; none is delete. The result is in the tree:
 - `explorations/` holds 3,377 Markdown files.
 - The four history files hold 8 MB.
 - Three FACTS entries were removed in five weeks.
 
-**R-12.** A rough search finds a test path in 109 of 348 FACTS entries; the rest cite a command, a report or a row. The design's order would end at the test for many "Landed semantics" entries (98 entries, 138 KB). The present rule writes the entry as well: "When a decision lands, write it in FACTS."
+**Row 12.** A rough search finds a test path in 109 of 348 FACTS entries; the rest cite a command, a report or a row. The design's order would end at the test for many "Landed semantics" entries (98 entries, 138 KB). The present rule writes the entry as well: "When a decision lands, write it in FACTS."
 
-**R-16.** The orientation workflow's admission test ("the default assumption a worker would hold, the correction, the consequential mistake it prevents, and the evidence of that mistake") is the design's card rule in other words. Its regression quiz does the job of the card's tests. I did not read the part itself.
+**Row 16.** The orientation workflow's admission test ("the default assumption a worker would hold, the correction, the consequential mistake it prevents, and the evidence of that mistake") is the design's card rule in other words. Its regression quiz does the job of the card's tests. I did not read the part itself.
 
-**R-19.** The design trusts the interpreter as the reference. The present system trusts neither path: a ledger row says which paths show a defect, and the team's sources are the standard.
+**Row 19.** The design trusts the interpreter as the reference. The present system trusts neither path: a ledger row says which paths show a defect, and the team's sources are the standard.
 
-**R-21.** The review queue is 384 KB. The design's bound on reading has no counterpart. The register rules (short sentences, one ask per message, pages with Select) manage how the curator reads, not how much.
+**Row 21.** The review queue is 384 KB. The design's bound on reading has no counterpart. The register rules (short sentences, one ask per message, pages with Select) manage how the curator reads, not how much.
 
 ## What the present system has that the design has no place for
 

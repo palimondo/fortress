@@ -45,7 +45,7 @@ Length in the working instances runs about 1,500 to 3,300 characters (batch-5 an
 1-3: 1,889 / 2,445 / 2,209 chars). When a question needs a refresher because it touches
 something he does not already know (a design's purpose, how peers do it), the message
 grows to 4,700-5,000 chars but keeps the same five-part order with the refresher
-inserted between context and options (answer 6's second try, 4,766 chars; the R-40
+inserted between context and options (answer 6's second try, 4,766 chars; the row-40
 re-explanation, 4,990 chars).
 
 ## 2. Five instances, timestamps and exact words
@@ -62,18 +62,18 @@ exclusion rule?**" Ends "**The ask: option 1.** ... I recommend option 1: design
 sizes a run-time identity, so the rule has to cover them." Reply at
 2026-09-26T09:24:48Z: "Option 1, sizes count / Update protocol."
 
-**R-40 (failed, then fixed by naming the form).** First, terse try at
-2026-09-25T22:04:42Z: "Reading R-40's ground ... **R-40.** On 09-19 the array design
-note left three questions ... What I propose: close R-40 as 'not a decision taken' ...
+**Row 40 (failed, then fixed by naming the form).** First, terse try at
+2026-09-25T22:04:42Z: "Reading row 40's ground ... **Row 40.** On 09-19 the array design
+note left three questions ... What I propose: close row 40 as 'not a decision taken' ...
 Recommendation: close it that way." No options list, no "yes/no" spelled out. After a
 compaction and a garbled boot recap, Pavol replied "???" at 2026-09-25T23:17:42Z, then at
-23:21:38Z: **"Re-explain the R-40 using our best practice"** — naming, in his own words,
+23:21:38Z: **"Re-explain the Row 40 using our best practice"** — naming, in his own words,
 that an established practice exists and asking for it to be used. The coordinator's
 re-explanation at 23:23:23Z (4,990 chars) gives, for each of the three questions: the
 library's own way first, the default, what changed since (with the review that refuted
 or confirmed it), what other languages do, then "the choices" with what each costs, then
-"Recommendation: close R-40 as no decision taken" last. Reply at 2026-09-25T23:36:16Z:
-"R-40: close as no decision taken. What's the switch-over?" — agreed, plus a term he
+"Recommendation: close row 40 as no decision taken" last. Reply at 2026-09-25T23:36:16Z:
+"Row 40: close as no decision taken. What's the switch-over?" — agreed, plus a term he
 did not know, defined per POSITIONS.md's "How he wants to be spoken to" rule.
 
 **Answer 6 (failed, then fixed by adding a refresher and peers).** First ask at
@@ -114,7 +114,7 @@ answered within minutes of one message that had context, numbered options, an ex
 ask and a last-line recommendation.
 
 **Failed, and what was missing:**
-- **R-40**, 2026-09-25T22:04:42Z: the first try skipped the numbered options and the
+- **Row 40**, 2026-09-25T22:04:42Z: the first try skipped the numbered options and the
   explicit "yes/no" ask; it read as a paragraph with a recommendation, and Pavol could
   not answer it (a compaction intervened, then "???", then the explicit request to
   "re-explain ... using our best practice"). Fixed by restoring, per question, the
@@ -143,6 +143,6 @@ Yes, in general terms, in two places, but not as one named checklist:
 What is not written down anywhere: the numbered-options-with-an-explicit-"yes/no"-ask
 layout itself (as distinct from the general "what it does/costs/commits" principle), and
 the rule that when the context assumes knowledge he lacks, a refresher and a peer survey
-go in before the options (this was reconstructed here from the R-40 and answer-6
+go in before the options (this was reconstructed here from the row-40 and answer-6
 instances; `restate-and-hold.md` and `wall-of-text-spiral.md` cover the adjacent but
 different failure of length/register during rapid back-and-forth reading, not this one).

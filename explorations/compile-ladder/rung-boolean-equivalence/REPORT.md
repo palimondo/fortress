@@ -114,7 +114,7 @@ A dispatch error, walk's form of a type error, in place of the InterpreterBug, a
 
 The program over AplCore, in the worktree's scratch and not kept, with `FORTRESS_SOURCE_PATH` as `explorations/apl/rung-1/Rung1.fss:9-11` gives it, on the final tree: `println(≢ x)`, `println(x ≡ x)`, `println(x ≡ y)` for `x: RR64 = 3.0`, `y: RR64 = 4.0`, then `println(t EQV f)` and `println(t NEQV f)`.
 
-- With an empty private caches folder, walk refuses at load an overload pair that is not mine: `StandardPartialOrder`'s `<` (`Library/FortressLibrary.fss:231`) beside AplCore's `<` over two `Array3` (`explorations/apl/base/AplCore.fss:1404-1405`), 'fails the Meet Rule', from `BuildTopLevelEnvironments.for_RewriteFnOverloadDecl` (`-debug stacktrace`). This is walk's cold-cache overload check (R-342), which the APL experiments record for the first component that imports `AplCore` directly (`explorations/apl/gaps.md:158`, their R-82; R-97 and R-98).
+- With an empty private caches folder, walk refuses at load an overload pair that is not mine: `StandardPartialOrder`'s `<` (`Library/FortressLibrary.fss:231`) beside AplCore's `<` over two `Array3` (`explorations/apl/base/AplCore.fss:1404-1405`), 'fails the Meet Rule', from `BuildTopLevelEnvironments.for_RewriteFnOverloadDecl` (`-debug stacktrace`). This is walk's cold-cache overload check (R-342), which the APL experiments record for the first component that imports `AplCore` directly (`explorations/apl/gaps.md:158`, their row 82; rows 97 and 98).
 - With the same folder filled, the same command prints:
 
       1.0

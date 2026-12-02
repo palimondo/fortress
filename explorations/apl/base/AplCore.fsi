@@ -171,7 +171,7 @@ aplTallyC[\nat s\](v: Array1[\Char,0,s\]): RR64
    own m[1,:] does not (R-54, re-confirmed over a runtime-sized matrix); and
    an APL array is MUTABLE through a Vector/Matrix parameter, so v[3] ← ¯1 is
    an in-place put -- no cell, no copy, and no rebinding, which the host would
-   refuse anyway (apl gap R-29). **)
+   refuse anyway (apl gap row 29). **)
 
 (** v[2] and v[1 3]: a scalar index gives a scalar, a vector index a vector.
     The contracts are APL's INDEX ERROR. **)
@@ -210,7 +210,7 @@ aplScatter[\nat r, nat c, nat p, nat q\](m: Matrix[\RR64,r,c\], cs: Matrix[\RR64
 
 (** Squad ⌷.  The left argument's LENGTH decides the result's rank, exactly as
     dyadic ⍴'s does, so the grammar again reads it off the source: `1 1⌷m` fires
-    aplSquad2 and `1⌷m` aplSquad1 (apl gap R-47).  (⊂1 2)⌷m selects leading-axis
+    aplSquad2 and `1⌷m` aplSquad1 (apl gap row 47).  (⊂1 2)⌷m selects leading-axis
     cells and keeps the rank. **)
 aplSquad1[\nat s\](i: RR64, v: Vector[\RR64,s\]): RR64
 aplSquad1[\nat r, nat c\](i: RR64, m: Matrix[\RR64,r,c\]): Vector[\RR64,c\]
@@ -255,7 +255,7 @@ aplDiagPut[\nat r, nat c, nat s\](m: Matrix[\RR64,r,c\], x: Vector[\RR64,s\]): (
    prefix * (../rung-3/t01_ops.out) -- while ⌈ ⌊ | , stay named as in rung 1;
    the library already owns matrix + and matrix - (FortressLibrary.fsi:1581), so
    they are not redeclared here; and a (s,s) comparison is deliberately absent,
-   leaving `2<3` the host's Boolean (gap R-41).
+   leaving `2<3` the host's Boolean (gap row 41).
 
    Scalar extension is written once, in the six private zips of AplCore.fss, so
    each line below is a signature and a one-line body. **)
@@ -265,7 +265,7 @@ aplDiagPut[\nat r, nat c, nat s\](m: Matrix[\RR64,r,c\], x: Vector[\RR64,s\]): (
 (** ↑ Take and ↓ Drop.  A negative count works from the back, an overtake pads
     with 0, and the result keeps the argument's RANK -- 1↑m is a one-row matrix.
     The two-numeral forms `a b↑m` and `a b↓m` are chosen by the grammar, exactly
-    as `r c⍴x` is (gap R-47). **)
+    as `r c⍴x` is (gap row 47). **)
 aplTake(n: RR64, x: RR64): Array[\RR64,ZZ32\]
 aplTake[\nat s\](n: RR64, v: Vector[\RR64,s\]): Array[\RR64,ZZ32\]
 aplTake[\nat r, nat c\](n: RR64, m: Matrix[\RR64,r,c\]): Array[\RR64,(ZZ32,ZZ32)\]
@@ -636,13 +636,13 @@ aplRankD2[\nat a1, nat b1, nat c1, nat a2, nat b2, nat c2\](f: ()->Any,
    `a b c ← …` is a lambda of three parameters applied to it (../rung-5/v01,
    v03).  A tuple PATTERN in a parameter list is a Syntax Error, so the tuple
    each and the tuple display take the elements one by one -- the grammar
-   already counts the names, as it counts the numerals of a reshape (R-47).
+   already counts the names, as it counts the numerals of a reshape (row 47).
 
    Each `¨`, a general `f/ f⌿ f\ f⍀` through aplCall, the direct scans, and the
    power operator `⍣`.  A cell result of `¨` that is not a scalar would be APL's
    NESTED array, which this base does not have: aplAsmV / aplAsmM refuse it by
    contract.  The families that may return any rank are declared `: Object`,
-   for R-67's reason. **)
+   for row 67's reason. **)
 
 (** ¨ Each: monadic over rank 0, 1 and 2, dyadic over the five shapes with
     APL's scalar extension. **)

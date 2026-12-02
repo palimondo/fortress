@@ -107,7 +107,7 @@ Classes: **fidelity** (the rewrite says more or less than its source), **concept
 
 ## F-156, the array vocabulary the library lacks
 
-**Fidelity.** It holds. "reshape, plane, gather, outer product and ravel do not exist in the library" (`run-c4/probes/vocabulary/REPORT.md`, "The short answer"). The plane function is table R-28, and the six declarations of the consequence are R-23, R-26, R-28, R-35, R-36 and R-38. I searched every `Library/*.fsi` for these names and found only comments (`FortressLibrary.fsi:1819`, about a matrix "added to every plane").
+**Fidelity.** It holds. "reshape, plane, gather, outer product and ravel do not exist in the library" (`run-c4/probes/vocabulary/REPORT.md`, "The short answer"). The plane function is table row 28, and the six declarations of the consequence are rows 23, 26, 28, 35, 36 and 38. I searched every `Library/*.fsi` for these names and found only comments (`FortressLibrary.fsi:1819`, about a matrix "added to every plane").
 
 **Comprehension.** It matches. Optional **wording**: "Read by a search of the library's apis (`Library/*.fsi`)", which answers the reader's one question. **Pass.**
 

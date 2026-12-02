@@ -7,7 +7,7 @@ Sources: `assessment.md`, `rows.rewrite`, `dups.txt`, `closes.txt` (empty), `que
 - R-81 (rewrite): apply; the check passes it.
 - R-92 (rewrite, absorbs 168): apply, with corrections. (1) The api case bounded: "its component has the same clash, so the api is not shown checked alone". (2) "Met by the model program's `step`, `model` and `rows`."
 - R-147 (rewrite): apply, with correction: the grep names `Library/FortressLibrary.fsi`.
-- R-167 (rewrite): apply, with correction: the `rows`/`block` clashes attributed to R-92 (`explorations/run-c3/gaps.md`, R-163, in the parent of `a0a0c7c99`).
+- R-167 (rewrite): apply, with correction: the `rows`/`block` clashes attributed to R-92 (`explorations/run-c3/gaps.md`, row 163, in the parent of `a0a0c7c99`).
 - R-168 (duplicate of 92): apply; the check passes it given R-92's correction 1, which is made. `final.dups` adds no text (its facts are in R-92's line).
 - R-322 (rewrite): apply, with corrections. (1) Claim: "an `atomic do … end` block as the trailing expression". (2) Notes: "`compiler_tests/XXXTryInArmRungG`, which also meets R-497".
 - R-324 (rewrite): apply, with corrections. (1) "The mechanism, by reading, not measured:". (2) "Workaround: throw before the block."

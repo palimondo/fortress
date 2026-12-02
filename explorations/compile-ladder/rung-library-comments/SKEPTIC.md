@@ -195,7 +195,7 @@ crash line is unchanged, and the table is identical to the worker's pre-edit tab
   earlier post-edit runs had cached the edited library, so it met a warm cache. The worker's run therefore said nothing about the clause.
 - **F3.** The gated `ArrayOperatorsBesideLibrary.fss` does pin the clause, but only when it meets a
   cold library cache (A4 against A5). Whether `ant testSystem` gives it one was not measured. This
-  goes to the gather as recommended R-1.
+  goes to the gather as recommended row 1.
 - **F4.** The provenance errors of section 0: the `:193` wording, and the specification's silence on
   the scalar block, which is partial and not total.
 - **F5, a note and not a correction.** The worker called the specification silent on rank 3. The

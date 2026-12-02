@@ -1,6 +1,6 @@
 # What a worker has for writing Fortress the team's way
 
-The session had listed R-17 and R-18 of the comparison as worth the curator's time, on the strength of file 5 alone: that there is no index of the original team's code by construct, and no index of the library's declarations. The curator asked whether that was sure. A Sonnet worker checked both statements against the skills, the tools and the tree. Its answer, as written:
+The session had listed rows 17 and 18 of the comparison as worth the curator's time, on the strength of file 5 alone: that there is no index of the original team's code by construct, and no index of the library's declarations. The curator asked whether that was sure. A Sonnet worker checked both statements against the skills, the tools and the tree. Its answer, as written:
 
 1. Statement A: partly true. Rules exist; no index by construct exists.
 Rules (SKILL.md, "Designing a change" list): "Before you design a change to the library, study how the library already does the same kind of thing, and follow its way". library.md, "Designing a change": "If a rule of the language or the checker refuses the way that you want, find how the library writes that kind of thing, and do the same."

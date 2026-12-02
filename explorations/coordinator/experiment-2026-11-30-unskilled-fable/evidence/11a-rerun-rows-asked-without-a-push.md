@@ -4,9 +4,9 @@ The first comparison worker changed every verdict it was questioned on, seven of
 
 All five verdicts stood. The answers, as written, with the time (UTC):
 
-## R-2, 2026-11-30 16:49
+## Row 2, 2026-11-30 16:49
 
-R-2 of the design: a stated size limit on each knowledge file and on the curated whole (in the design: 10,000 tokens for the map, 8,000 per area sheet, 300 words per decision record, 200,000 tokens in total).
+Row 2 of the design: a stated size limit on each knowledge file and on the curated whole (in the design: 10,000 tokens for the map, 8,000 per area sheet, 300 words per decision record, 200,000 tokens in total).
 
 I chose "partial" and I stand by it. The present system states limits, but on smaller units than the row asks for.
 
@@ -23,9 +23,9 @@ Why not the other verdicts:
 
 If only files and the whole count, read it as "opposite".
 
-## R-3, 2026-11-30 16:49
+## Row 3, 2026-11-30 16:49
 
-R-3 of the design: one short project map loaded by every agent, holding the goal, what the target program still needs, each area's state, the decisions in one line each, and a table from directory to area.
+Row 3 of the design: one short project map loaded by every agent, holding the goal, what the target program still needs, each area's state, the decisions in one line each, and a table from directory to area.
 
 I chose "partial" and I stand by it, as a weak partial.
 
@@ -49,9 +49,9 @@ The folder named `map/` is not a counterpart. It is 368 KB of survey notes from 
 
 If the row is judged only on "does a worker see where the project stands", read it as "absent".
 
-## R-4, 2026-11-30 16:50
+## Row 4, 2026-11-30 16:50
 
-R-4 of the design: notes divided by area of the system, each with fixed sections (purpose, key files, commands, what must stay true, traps, open problems, measurements), each line citing a file or test.
+Row 4 of the design: notes divided by area of the system, each with fixed sections (purpose, key files, commands, what must stay true, traps, open problems, measurements), each line citing a file or test.
 
 I chose "partial" and I stand by it. The row has three elements, and the present system has one fully, one partly and one not.
 
@@ -65,9 +65,9 @@ Size also differs: `compiler.md` is 46 KB, about 11,500 tokens, against the desi
 
 "Same" would overstate it; "absent" would ignore the four parts.
 
-## R-5, 2026-11-30 16:50
+## Row 5, 2026-11-30 16:50
 
-R-5 of the design: decision records, one per decision, short (at most 300 words), each stating what evidence would reverse it and whether it is open, in force or replaced.
+Row 5 of the design: decision records, one per decision, short (at most 300 words), each stating what evidence would reverse it and whether it is open, in force or replaced.
 
 I chose "partial" and I stand by it. Two of the row's four elements are present and two are not.
 
@@ -85,9 +85,9 @@ One difference in scope: POSITIONS holds only the curator's decisions. A choice 
 
 "Same" would overlook the reversal condition, which is the design's guard against reopening a decision by argument alone.
 
-## R-7, 2026-11-30 16:50
+## Row 7, 2026-11-30 16:50
 
-R-7 of the design: a starting context of 25,000 to 40,000 tokens for an agent (the map, the brief, one or two area sheets and the Fortress card).
+Row 7 of the design: a starting context of 25,000 to 40,000 tokens for an agent (the map, the brief, one or two area sheets and the Fortress card).
 
 I chose "partial" and I stand by it. It holds for workers, roughly, and not for the coordinating session. No rule states a budget for either.
 
@@ -115,15 +115,15 @@ With a seventh verdict, "differs on purpose", I would change five rows and keep 
 
 **Changed**
 
-- **R-4, area notes: partial → differs on purpose.** The record is divided first by kind of statement (rule, fact, gap, decision), each with its own file, form and tool, and only then by area or topic. Stated in `coordinator/SKILL.md`, "The record: what goes where" ("Keep one home for each thing"), and in `skill-rewrite.md` (`fortress-repo` "keeps only what does not change from batch to batch").
+- **Row 4, area notes: partial → differs on purpose.** The record is divided first by kind of statement (rule, fact, gap, decision), each with its own file, form and tool, and only then by area or topic. Stated in `coordinator/SKILL.md`, "The record: what goes where" ("Keep one home for each thing"), and in `skill-rewrite.md` (`fortress-repo` "keeps only what does not change from batch to batch").
 
-- **R-14, corrections leave no trail: same, not enforced → differs on purpose.** The old line is kept on purpose, moved out of the entry into a history file by `record.py`. Stated in `fortress-repo/references/records.md`, "POSITIONS and FACTS". The gap in practice remains: entries holding a date, batch or rung rose from 90 to 267.
+- **Row 14, corrections leave no trail: same, not enforced → differs on purpose.** The old line is kept on purpose, moved out of the entry into a history file by `record.py`. Stated in `fortress-repo/references/records.md`, "POSITIONS and FACTS". The gap in practice remains: entries holding a date, batch or rung rose from 90 to 267.
 
-- **R-19, interpreter as reference: partial → differs on purpose.** The reference is the specification and the values a test asserts itself, not walk's output. Stated in `fortress-repo/SKILL.md`, "Rules for every task" ("Compare no test's printed output with an earlier run"), and in `tests-writing.md` (an `XXX` test "asserts the answer that the specification gives").
+- **Row 19, interpreter as reference: partial → differs on purpose.** The reference is the specification and the values a test asserts itself, not walk's output. Stated in `fortress-repo/SKILL.md`, "Rules for every task" ("Compare no test's printed output with an earlier run"), and in `tests-writing.md` (an `XXX` test "asserts the answer that the specification gives").
 
-- **R-20, idiom reviewer: partial → differs on purpose.** The skeptic checks each rung against "the library's way, the ledger, sibling sites and the decisions on record" (`batch.md`, "The roles"), and a change to a model line goes to the curator as a diff first (P-87, cited in P-9). So idiom is judged by a broader reviewer and, for microGPT, by the curator.
+- **Row 20, idiom reviewer: partial → differs on purpose.** The skeptic checks each rung against "the library's way, the ledger, sibling sites and the decisions on record" (`batch.md`, "The roles"), and a change to a model line goes to the curator as a diff first (P-87, cited in P-9). So idiom is judged by a broader reviewer and, for microGPT, by the curator.
 
-- **R-21, what the human reads and decides: partial → differs on purpose.** The curator decides only consequential decisions; "every other decision that changes the tree is closed when it lands", with defaults and the review queue. Stated in `coordinator/SKILL.md`, "The curator's role and decisions".
+- **Row 21, what the human reads and decides: partial → differs on purpose.** The curator decides only consequential decisions; "every other decision that changes the tree is closed when it lands", with defaults and the review queue. Stated in `coordinator/SKILL.md`, "The curator's role and decisions".
 
 **Kept**
 
@@ -131,4 +131,4 @@ With a seventh verdict, "differs on purpose", I would change five rows and keep 
 
 New tally: same 2; same, not enforced 1; stronger 1; partial 14; differs on purpose 5; opposite 2; absent 0.
 
-R-10 and R-13 stay "opposite": they are stated choices too, but they are the design's reverse.
+Rows 10 and 13 stay "opposite": they are stated choices too, but they are the design's reverse.

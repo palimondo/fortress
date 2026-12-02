@@ -36,7 +36,7 @@ One failure:
 2. Which of the compiled path's types lack the operators.
    - Class: wording: "on the compiled path's `NN32`, `NN64` and `ZZ`; gap-ledger R-442 records the first two". The writer's note to the coordinator, that no row records `ZZ`, stands.
 3. "The five integer types" is not listed.
-   - Class: concept, the integer types by width: the `fortress-repo` core, the bullet "Numbers are siblings" (as `concepts.md`, R-1, proposes).
+   - Class: concept, the integer types by width: the `fortress-repo` core, the bullet "Numbers are siblings" (as `concepts.md`, row 1, proposes).
 
 ## P-71
 
@@ -79,7 +79,7 @@ One failure:
 3. Which operations "arithmetic" covers under walk. F-132 answers: "Every fixed-width operation whose result can leave its type raises it, `^`, `CHOOSE` and `LCM` included".
    - Class: wording, optional: after the title, "every operation whose result can leave its type, `^`, `CHOOSE` and `LCM` included (F-132)".
 4. Not raised by the reader, but met here: on the compiled path today, `DOTPLUS`, `DOTMINUS` and `DOTCROSS` saturate, and `BOXPLUS` wraps (`CompilerBuiltin.fss:588-599`, R-348). So a compiled test that spells ∔ `DOTPLUS` gets saturation.
-   - Class: concept, the prelude's reversed spellings: `references/library.md`, the bullet on wrapping, as `concepts.md`, R-3, proposes. It is not this entry's alone.
+   - Class: concept, the prelude's reversed spellings: `references/library.md`, the bullet on wrapping, as `concepts.md`, row 3, proposes. It is not this entry's alone.
 
 ## P-75
 
@@ -94,7 +94,7 @@ One failure:
    - Class: wording: "since neither `ZZ64` nor `RR64` coerces into the other" (R-575's note).
 2. What "the ways" are: the first wording above, and the concept below.
 3. "Pavol" is not defined.
-   - Class: concept, the curator's name, which PLAN's list "Pavol's answers, in the order they are needed" carries: the short orientation that replaces the revival part, beside "PLAN and its lists" (`concepts.md`, R-5).
+   - Class: concept, the curator's name, which PLAN's list "Pavol's answers, in the order they are needed" carries: the short orientation that replaces the revival part, beside "PLAN and its lists" (`concepts.md`, row 5).
 
 ## P-76
 
@@ -162,8 +162,8 @@ Question 1 (`RR32`) stands, and the sources do not settle it:
 HIS 2026-09-22T07:28:15.772Z | we do not want to have a big int uh, shift everywhere if the JVM is not able to eliminate it on its own
 HIS 2026-09-22T17:12:42.160Z | agreed with the above
 HIS 2026-09-24T09:33:32.071Z | yes
-HIS 2026-09-22T21:16:39.079Z | R-29 approved as recommended, next row
-HIS 2026-09-22T21:32:27.487Z | R-31 approved as recommended
+HIS 2026-09-22T21:16:39.079Z | Row 29 approved as recommended, next row
+HIS 2026-09-22T21:32:27.487Z | Row 31 approved as recommended
 HIS 2026-09-24T00:06:11.079Z | With the above recommendations you proposed (go, yes, no), launch Batch 3.5 workflow
 HIS 2026-09-22T21:49:15.497Z | R-43 approved as recommended.
 HIS 2026-09-24T09:14:36.395Z | Agreed with the recommendation. Next

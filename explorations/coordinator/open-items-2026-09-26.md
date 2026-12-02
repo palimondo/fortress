@@ -135,7 +135,7 @@ The wrapping-operator library rung and rung O again are decided but not placed i
 
 - R-379, R-380/R-381 and R-383, the three batch 3.5 handed back: POSITIONS.md:88-90.
 - The route: POSITIONS.md:92. The run-time size design: :93.
-- R-39, R-40 and R-47 of the re-approval table: POSITIONS.md:99, :102, :103. R-30: :91.
+- Rows 39, 40 and 47 of the re-approval table: POSITIONS.md:99, :102, :103. Row 30: :91.
 - The judge's tier: POSITIONS.md:104.
 - Rung C's stop, "(a), push": POSITIONS.md:106.
 - Rung O's fork, the specification's wrapping operators first, which also decides R-348's spelling: POSITIONS.md:108.

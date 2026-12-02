@@ -36,7 +36,7 @@ Chapter: https://xpqz.github.io/learnapl/array.html · goldens: `../goldens/ch1-
 The library and grammar live in `../base`, so the source path has to name that
 directory **and** re-list the four entries the shipped
 `default_repository/configuration` puts on it (setting the variable replaces the
-default — gap R-12):
+default — gap row 12):
 
 ```
 export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64; export PATH=$JAVA_HOME/bin:$PATH
@@ -48,7 +48,7 @@ cd $FORTRESS_HOME/explorations/apl/rung-1 && $FORTRESS_HOME/bin/fortress Rung1.f
 ```
 
 Each run regenerates two Rats! parsers (~40 s). `fortress parse` is a 0.6 s
-check for the grammar api but is useless on `Rung1.fss` itself (gap R-13):
+check for the grammar api but is useless on `Rung1.fss` itself (gap row 13):
 
 ```
 $ bin/fortress parse Rung1.fss
@@ -65,9 +65,9 @@ is component-scoped (merged ledger R-30). Added for this chapter:
 | what | spelling that worked | why |
 |---|---|---|
 | index origin | `aplOrigin(): ZZ32 = 0`, used by `aplIota` | the chapter's `⎕IO ← 0`; a `⎕` name is out of scope, a library constant is not |
-| integer display | `aplFmt(v) = if (1.0 (\|\ v /\|)) = v then ("" (\|\ v /\|)) else ("" v) end` | `1` must not print as `1.0`. `RR64.truncate()` does not exist at run time and the floor bracket's `ZZ64` will not `narrow` (gap R-10), but it **stringifies** as `7` (gap R-11) |
+| integer display | `aplFmt(v) = if (1.0 (\|\ v /\|)) = v then ("" (\|\ v /\|)) else ("" v) end` | `1` must not print as `1.0`. `RR64.truncate()` does not exist at run time and the floor bracket's `ZZ64` will not `narrow` (gap row 10), but it **stringifies** as `7` (gap row 11) |
 | `RR64 → ZZ32` for shapes and counts | `aplAsInt`, doubling then halving | same gap; d20 counted up one at a time |
-| matrix display | `aplShow`: `BIG \|\|\|` per row, `BIG //` per matrix, each column padded to `BIG MAX` of its own cells' widths | reproduces Dyalog's layout exactly (gap R-14) |
+| matrix display | `aplShow`: `BIG \|\|\|` per row, `BIG //` per matrix, each column padded to `BIG MAX` of its own cells' widths | reproduces Dyalog's layout exactly (gap row 14) |
 | `≢` tally | `aplTally`: `1` for a scalar, else `shape[0]` | the chapter's rank idiom `≢⍴m` |
 | `≡` match | `aplMatch` via `aplSame`, comparing shape and data with two `while` loops | `List` has no `=`; a scalar `1`/`0` is what APL returns |
 | `⊃` first | `aplFirst(a) = aplScalar(a.data[0])` | enough for simple arrays; Disclose on nested arrays is a later rung |
@@ -82,7 +82,7 @@ Grown from `../../apl-probes/e30_aplg.fsi`; still five APL nonterminals plus a
 comment tail, and still no Fortress-level operator declarations. The four
 additions that mattered, with the spellings that worked:
 
-1. **`f/` and `f⌿` for any glyph, one rule each** (gap R-2):
+1. **`f/` and `f⌿` for any glyph, one rule each** (gap row 2):
 
    ```
    AplE :Expr:=
@@ -97,14 +97,14 @@ additions that mattered, with the spellings that worked:
    evaluation is still the *shape* of the productions, not a precedence table.
 
 2. **Naming a Fortress variable**: `⍎ ( SPACE e:Expr SPACE )`, written `⍎(v)`.
-   An `Id` gap cannot be an expression (gap R-4) and an undelimited `Expr` gap
-   is greedy (gap R-5); the parentheses are what bound it.
+   An `Id` gap cannot be an expression (gap row 4) and an undelimited `Expr` gap
+   is greedy (gap row 5); the parentheses are what bound it.
 
 3. **Zilde and grouping**: `⍬ => <[ aplZilde() ]>` and
    `( SPACE e:AplE SPACE ) => <[ (e) ]>`.
 
 4. **The book's trailing comments**, with a right-recursive `NOT` tail because a
-   `{ NOT ⦈ _ }*` group runs away to end of file (gap R-9):
+   `{ NOT ⦈ _ }*` group runs away to end of file (gap row 9):
 
    ```
    Expr |:= apl⦇ e:AplE SPACE ⍝ t:AplCmt ⦈ => <[ (e) ]>
@@ -115,7 +115,7 @@ additions that mattered, with the spellings that worked:
 The glyph table is one alternative per glyph reducing to a name — `⍳ ⍴ ≢ ≡ ⊃ ⌽
 ⊖ ⍉ ⌈ ⌊ × ÷ - , ≠ ≤ ≥ = < >` as bare terminals, `+` and `*` backtick-escaped —
 and it must stay **below** at least one APL glyph in the file, or the preparser
-rejects the escape (gap R-3).
+rejects the escape (gap row 3).
 
 ## Errors met, verbatim
 
@@ -171,12 +171,12 @@ Could not find an implementation for API FortressLibrary on path
 
 ## Departures from APL that remain
 
-- **A variable is named `⍎(v)`, not `v`.** Forced: gap R-4 and R-5. Three
+- **A variable is named `⍎(v)`, not `v`.** Forced: gap rows 4 and 5. Three
   spellings were tried (parenthesised `Id` gap, bare `Id` gap, bare `Expr` gap)
   and the third is actively dangerous, silently reparsing the line.
 - **There is no `←`.** The session's variables are bound at the Fortress level
   (`m1 = apl⦇ 3 4⍴1+⍳12 ⦈`). A template has no gap position on the left of `:=`
-  (gap R-8); the closest reachable thing is assignment through a user cell
+  (gap row 8); the closest reachable thing is assignment through a user cell
   object, `⍎(c) ← 41` → `c.put(41)` (`p07d_cell.fss`), which buys nothing for
   the book's notation and is not in the grammar.
 - **Display.** One line per row, single-space separation, each column
@@ -185,14 +185,14 @@ Could not find an implementation for API FortressLibrary on path
   command, and only string formatting, not a language question); and a
   non-integral number prints all seventeen digits of the `RR64`
   (`0.3333333333333333`) where Dyalog prints ten. Integers **do** print as
-  integers (gap R-11) — `1`, not `1.0` — which is what the rest of the
+  integers (gap row 11) — `1`, not `1.0` — which is what the rest of the
   chapter's output depends on.
 - **Glyphs the grammar could not accept: none of those tried.** Every glyph of
   this rung works as a terminal, including `⍬ ⍎ ⌿ ⍝ ≢ ⊃ ⊖` on top of the set
   apl-probes had verified. Two carry conditions rather than refusals: `+` and
   `*` need the macro language's backtick escape, which then needs an APL glyph
-  above it in the file (gap R-3); and nothing in the sub-grammar can be made
-  whitespace-sensitive, since `SPACE` is optional whitespace (gap R-1).
+  above it in the file (gap row 3); and nothing in the sub-grammar can be made
+  whitespace-sensitive, since `SPACE` is optional whitespace (gap row 1).
 - **Numeric arrays only.** Scalars, vectors and matrices of `RR64`; no
   characters, no nesting, no `⎕` names, no dfns — the out-of-scope examples are
   named individually in `Rung1.out`.

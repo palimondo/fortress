@@ -9,7 +9,7 @@
 # The runs re-split on 2026-09-28 as Pavol's decision puts G first: 'first' is G and P, 'second' E and V.
 # Amended on 2026-09-28 at the routing after the first run's review: E's intro and overlap strings name R-503's probe.
 # Amended on 2026-09-29 for the second run, after batch N's first run: RUN is 'second', LEDGER_FROM 519 and
-# CHECKER_BASE 75, as the coordinator gave them at N's landing (3fb0cd8c1); E's strings carry the tests batch N owes for R-447
+# CHECKER_BASE 75, as the coordinator gave them at N's landing (3fb0cd8c1); E's strings carry the tests batch N owes for rows 447
 # and 505 (Pavol, 2026-09-29); the intro and the second run's overlaps name batch N's landed rungs and tables; the
 # record is read from $REC65 when it is set (a draft), else from the committed record.
 import json, re, sys, os

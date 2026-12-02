@@ -45,8 +45,8 @@ Nineteen of the 25 lines are APL text; the six host lines are the two hyperparam
 
 ## Departures from the Dyalog text, all of them
 
-- Capital words re-spelled (`NE→Ne` etc.), `v→vw`, `g→gr`: gap R-78 and the closed name sets.
-- Every statement closed by `⋄`: a line break does not separate two statements when the next line can continue the one above (R-52, R-63, R-68, R-81).
+- Capital words re-spelled (`NE→Ne` etc.), `v→vw`, `g→gr`: gap rows 78 and the closed name sets.
+- Every statement closed by `⋄`: a line break does not separate two statements when the next line can continue the one above (rows 52, 63, 68, 81).
 - `sm`'s inline binding as two statements; `¯1E10` as `-10*10`; `1E¯5` as `10.0^(-5)`.
 - L16's `X1∘(+.×⍉)` as `{X1+.×⍉⍵}`: the program's one tacit form, rung 7 not built.
 - `h` and `u` as host adapters over C4's `heads`/`unheads`: rank 4 not in the base, C4's rank-3 views the target by decision; L17's inlined `u` written as `u`.
@@ -64,7 +64,7 @@ Step-1 loss `3.3659669475848517` against C4's `3.3659669475848504` and the golde
 
 ## Pool size 4: what gave
 
-The first run of the check at pool size 4 died after 48 s with `Index -1 out of bounds for length 1024` (`checks/threads4_crash.txt`), and the model's own run with "Access to uninitialized element 1 of array PrimitiveArray[\Any,1024\]" (`checks/model_run_threads4.out.0`). The array is the base's frame stack (rung 4: every APL function value is a zero-parameter lambda over one mutable stack of frames), whose comment assumed `FORTRESS_THREADS=1`; no rung had run at any other pool size. The language evaluates the elements of a tuple expression in parallel in separate implicit threads (`Specification/basic/expressions/tuple-expr.tex:23`), and `¨` over a strand was written as the tuple of its three calls, so three pushes interleaved on one stack. The base now sequences those calls in a block (`aplEachT2`, `aplEachT3`), the model runs at pool size 4 (`checks/model_run_threads4.out`, the same five losses, 5.3 s a step), and rungs 4–6 re-run byte-identical. The limit stands: wherever the host evaluates two APL calls in parallel, tuple components, call arguments or operator operands, the stack is shared; this program has no other such group. Gap R-94 (ledger 265).
+The first run of the check at pool size 4 died after 48 s with `Index -1 out of bounds for length 1024` (`checks/threads4_crash.txt`), and the model's own run with "Access to uninitialized element 1 of array PrimitiveArray[\Any,1024\]" (`checks/model_run_threads4.out.0`). The array is the base's frame stack (rung 4: every APL function value is a zero-parameter lambda over one mutable stack of frames), whose comment assumed `FORTRESS_THREADS=1`; no rung had run at any other pool size. The language evaluates the elements of a tuple expression in parallel in separate implicit threads (`Specification/basic/expressions/tuple-expr.tex:23`), and `¨` over a strand was written as the tuple of its three calls, so three pushes interleaved on one stack. The base now sequences those calls in a block (`aplEachT2`, `aplEachT3`), the model runs at pool size 4 (`checks/model_run_threads4.out`, the same five losses, 5.3 s a step), and rungs 4–6 re-run byte-identical. The limit stands: wherever the host evaluates two APL calls in parallel, tuple components, call arguments or operator operands, the stack is shared; this program has no other such group. Gap row 94 (ledger 265).
 
 ## Cost
 
@@ -78,8 +78,8 @@ The container was restarted between C4's measurements (run-c4/design.md, 873 s a
 | batch-4 step, pool size 1 | 16.6 s | 19.1 s | 1.15 |
 | batch-1 step, pool size 4 | 2.0 s | 3.0 s | — |
 
-The sub-language costs about 1.1× the hand-written program on the whole check at pool size 1 and about 1.5× at pool size 4: the base's general route over rows and planes is written as `while` loops, because its frame stack cannot be pushed from parallel iterations (gap R-94), so it gains nothing from the pool where C4's `rows` lifts are parallel `for` loops. At pool size 1 the story is the one the design expected: which is the first measurement of the rank operator's general route over rows and planes (rung 6 had priced only the per-element route, at 3.8×): one frame push per row or plane and one fresh array per `⍤` result, where C4 returns views, add about a tenth on top of a step that is dominated by the matrix products both programs do through the same `DOT`. The design's expectation, a cost near C4's rather than a multiple of it, holds at pool size 1; the pool-4 gap is the price of the frame stack, stated once more.
+The sub-language costs about 1.1× the hand-written program on the whole check at pool size 1 and about 1.5× at pool size 4: the base's general route over rows and planes is written as `while` loops, because its frame stack cannot be pushed from parallel iterations (gap row 94), so it gains nothing from the pool where C4's `rows` lifts are parallel `for` loops. At pool size 1 the story is the one the design expected: which is the first measurement of the rank operator's general route over rows and planes (rung 6 had priced only the per-element route, at 3.8×): one frame push per row or plane and one fresh array per `⍤` result, where C4 returns views, add about a tenth on top of a step that is dominated by the matrix products both programs do through the same `DOT`. The design's expectation, a cost near C4's rather than a multiple of it, holds at pool size 1; the pool-4 gap is the price of the frame stack, stated once more.
 
 ## Gap rows
 
-R-86 onward of `../gaps.md`, from the probes and the component; the ledger merge enters them after the 85 earlier rows.
+Rows 86 onward of `../gaps.md`, from the probes and the component; the ledger merge enters them after the 85 earlier rows.

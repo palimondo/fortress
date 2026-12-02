@@ -46,7 +46,7 @@ S5 The coordinator's message he answered (calls 12 to 16). The live transcript /
   checks ... I recommend yes"; his 10:21:32.097 (:6740). The same events recur at lines 9302 to 9325 (replay after a resume): cite the first copy, dedupe by uuid. The message he answered = the last assistant text block, sc=False, before his. Supports 1.
 S6 Review (calls 17, 18): grep -n "^#" explorations/reviews/numeric-hierarchy-integration-review.md; cat -n <it> | sed -n 1,127p | cut -c1-900 -> line 1 baseline
   c5eada1b27dcc9c925cbace6c960e48b201dd1f3; :49 "not justified by the chosen design either"; :51 "Selecting a repair requires the project's normal design review"; section 5 :98-103,
-  R-1 "then under an appropriate algebra bound". Supports 1, 2.
+  row 1 "then under an appropriate algebra bound". Supports 1, 2.
 S7 Library then and now (calls 80, 22, 23, 84, 24 to 27, 81, 29, 142 to 144). Then: git show c5eada1b2:Library/FortressLibrary.fss | grep -nE "^trait (Number|RR64|QQ|AnyIntegral|
   Integral|ZZ32|ZZ64|ZZ|NN64|NN32|MultiplicativeRing|AdditiveGroup)\b" -A3 -> Number :352 (extends MultiplicativeRing[\Number\]), RR64 :425, QQ :524, AnyIntegral :612, Integral :615 (no
   ring), ZZ32 :646, ZZ64 :704, NN64 :774, ZZ :826. Now: the same grep on `git show HEAD:Library/FortressLibrary.fsi` (Integral :447, ZZ32 :533, ZZ64 :589, ZZ :646, NN64 :486,

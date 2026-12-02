@@ -87,11 +87,11 @@ A Workflow run starts two agents at a time. A worker beside a batch runs one JVM
 
 ## Notes on the rows
 
-**R-2, R-11 and R-13: size.** The post-mortem of 24 November says it in its own words: "No rule on length was enforced: the checks print lists, the one hold covers only growth, and no stage had the job of cutting." New entries arrived at a median of 1.2K, because a worker is told to "spend no effort on the entry's wording". The pass after it made 342 rewrites in 16 runs, added 5K, and brought 2 entries under 600.
+**Rows 2, 11 and 13: size.** The post-mortem of 24 November says it in its own words: "No rule on length was enforced: the checks print lists, the one hold covers only growth, and no stage had the job of cutting." New entries arrived at a median of 1.2K, because a worker is told to "spend no effort on the entry's wording". The pass after it made 342 rewrites in 16 runs, added 5K, and brought 2 entries under 600.
 
 The missing cap is also a decision. The post-mortem quotes the curator on 29 September: "the target token count is, is not the important thing. Important thing is the fidelity of the record." On 24 November the curator rejected the proposal to split the index and trim FACTS. So on size the present system is not the design left unenforced. It chose fidelity, and the design chose a budget.
 
-**R-3 and R-7: the whole.** The pieces of a project map exist, all in files that only the coordinator reads:
+**Rows 3 and 7: the whole.** The pieces of a project map exist, all in files that only the coordinator reads:
 
 - PLAN's "Where we stand" is 6.5K characters.
 - The boot note's "Where the work stands" holds the ladder and the first errors by model lines.
@@ -100,11 +100,11 @@ The missing cap is also a decision. The post-mortem quotes the curator on 29 Sep
 
 The territory map's README is the survey of 16 September. `compiler.md` warns that a status in the map's notes can be stale. `batch.md` asks each landing to count how many briefed agents read the mission briefing at all.
 
-**R-5.** A POSITIONS entry must be "the smallest text from which a fresh worker or coordinator ... decides right". So it carries the reason and the pointers. The design puts those in a record that is fetched only when an agent is about to contradict a map line. An open question here is not a decision record with the status "open". It is a review-queue item.
+**Row 5.** A POSITIONS entry must be "the smallest text from which a fresh worker or coordinator ... decides right". So it carries the reason and the pointers. The design puts those in a record that is fetched only when an agent is about to contradict a map line. An open question here is not a decision record with the status "open". It is a review-queue item.
 
-**R-10.** The design can discard a report because its findings have gone to their destinations. Here an entry is a summary that "says when the report is needed". So the reports cannot leave without a change to what an entry is.
+**Row 10.** The design can discard a report because its findings have gone to their destinations. Here an entry is a summary that "says when the report is needed". So the reports cannot leave without a change to what an entry is.
 
-**R-16.** The orientation workflow's admission test is "the wrong default, the correction, the mistake it prevents". That is the card's form. The design keeps the card true by making each example a test. Here a workflow rewrites the part after each landing, with a regression quiz.
+**Row 16.** The orientation workflow's admission test is "the wrong default, the correction, the mistake it prevents". That is the card's form. The design keeps the card true by making each example a test. Here a workflow rewrites the part after each landing, with a regression quiz.
 
 ## What the present system has that the design has no place for
 
@@ -137,4 +137,4 @@ The territory map's README is the survey of 16 September. `compiler.md` warns th
 - The every-agent layer, about 6.5K tokens, says how the system works and how to work. It does not say where the project stands.
 - The worker is kept narrow by rule: a brief holds "what only you know", and a worker "loads no part" of the coordinator skill.
 - So the whole lives in one context, the coordinator's. Each boot rebuilds it from files written to be searched, not read. Without the boot, nothing small is left that holds it.
-- What is missing is one file of 10K tokens or less that every agent loads, built from the pieces listed under R-3 and R-7, with the design's rule that only the curator changes it. The design names the cost itself: the curator's reading time, and "a short map that is confidently wrong is worse than none".
+- What is missing is one file of 10K tokens or less that every agent loads, built from the pieces listed under rows 3 and 7, with the design's rule that only the curator changes it. The design names the cost itself: the curator's reading time, and "a short map that is confidently wrong is worse than none".

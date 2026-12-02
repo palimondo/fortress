@@ -117,7 +117,7 @@ system-3/SystemJUTest	135	0	0	0
 # distance     class D1                      8 -> 0      (-8)  abstract method: a bodyless function under compiled desugaring
 # distance     class I1                      1 -> 0      (-1)  integers in generic code: the bound AnyIntegral or none where Integral[\I\] is used
 # distance     class S1                     28 -> 29     (+1)  self type: a generic trait's self is not its type parameter
-# distance     class R4                      2 -> 1      (-1)  StandardMinMax's (T,T) slip in bodies (R-421)
+# distance     class R4                      2 -> 1      (-1)  StandardMinMax's (T,T) slip in bodies (row 421)
 # distance     class V1                     27 -> 25     (-2)  arrays: element type bounded by Number, which declares no arithmetic
 # distance     class V2                     32 -> 28     (-4)  arrays: a sized array's body or factory (sizes lost in joins and factories)
 # distance     class MB                      4 -> 0      (-4)  Maybe: Just and Nothing do not join to Maybe

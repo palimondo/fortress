@@ -54,7 +54,7 @@ Context before = `compactMetadata.preTokens`. Context after = the first API call
     - 2026-09-19T06:55:05.752Z Bash: Read next-climb plan, its directory and POSITIONS :: cat explorations/coordinator/next-climb.md && echo ====DIR && ls -la explorat  (result 2109 chars)
     - 2026-09-19T06:55:07.954Z Bash: Read the next-climb proposal in full :: cat explorations/coordinator/next-climb.md  (result 2109 chars)
     - 2026-09-19T06:55:11.429Z Read: /home/user/fortress/explorations/coordinator/next-climb.md  (result 33795 chars)
-    - 2026-09-19T06:55:16.473Z Bash: Locate ledger R-321 and the ledger file :: grep -rn "^| *321\|^321\|R-321\|\b321\b" explorations/microgpt-port.md explorations  (result 18985 chars)
+    - 2026-09-19T06:55:16.473Z Bash: Locate ledger R-321 and the ledger file :: grep -rn "^| *321\|^321\|row 321\|\b321\b" explorations/microgpt-port.md explorations  (result 18985 chars)
     - 2026-09-19T06:55:46.861Z Bash: Check ledger R-319, R-320, R-321, R-322, R-323, R-324, R-325, R-326, R-327, R-328 as folded into the gap ledger :: echo ====LEDGER321 && grep -n "^| 321 " explorations/fortress-gap-ledge  (result 5631 chars)
     - 2026-09-19T06:56:04.100Z Bash: Check R-321 notes and every thread-count statement in R1's record and the gate :: echo ====321NOTES && sed -n 332p explorations/  (result 13076 chars)
     - 2026-09-19T06:56:27.262Z Bash: Read FACTS.md section headings and its tail :: echo ====FACTS-HEADINGS && grep -n "^## \|^# " explorations/coordinator/FACTS.md &&  (result 23585 chars)

@@ -44,7 +44,7 @@
 
 | attempt | why it was dropped | evidence |
 |---|---|---|
-| `src/MicroGPT.fsi` — exporting the model through an api so drivers could import it | `nat`-generic functions mis-unify on a second instantiation across the API boundary; the api also rejects `var` fields | removed at 17:30:21 (`rm -f experiment/worker/src/MicroGPT.fsi`); `notes/gaps.md` R-9 ("transcript 17:29"); `tools/build.py` composes one component instead |
+| `src/MicroGPT.fsi` — exporting the model through an api so drivers could import it | `nat`-generic functions mis-unify on a second instantiation across the API boundary; the api also rejects `var` fields | removed at 17:30:21 (`rm -f experiment/worker/src/MicroGPT.fsi`); `notes/gaps.md` row 9 ("transcript 17:29"); `tools/build.py` composes one component instead |
 | nullary `opr SUM[\T extends V\]()` beside the library's, accepted by the interpreter | spec-nonconformant (`Specification/basic/overloading.tex`: static parameters may not differ), and it fails at the first prefix use | `probes/probe02c_sumstatic.fss` vs `probes/probe04_arrays.fss`; replaced by `except { opr BIG + }` (`probe02g_except.fss`) |
 | `except { SUM }` and `except { opr SUM }` as the hiding spelling | the parser rejects an operator name there; only `opr BIG +` (and `opr ∑`) parse | `probes/probe02e_except.fss`, `probe02f_except.fss`; `notes/01-orientation.md`, later probes |
 | `opr BIG SIGMA` as the reduction name | typesets as a Greek capital Σ, not the n-ary `∑` the literature writes | `probes/probe02d_bigsigma.fss`; `notes/01-orientation.md` |
@@ -54,7 +54,7 @@
 | `Value[n]`, `Value^n` as the vector type spelling | `T[n]` with a `nat` parameter does not unify with a runtime array; `T^n` denotes the library's `Number`-only `Vector`/`Matrix` | `probes/probe08_types.fss`, `probe08b_typesyntax.fss`, `probe04b_array2.fss`; rendered in `figures/fig01_variants.svg` before being dropped |
 | array comprehensions `[ i ↦ e | i ← g ]` | "Variable i is not defined"; the spec notes they are unsupported | `probes/probe08c_arraycompr.fss` |
 | varargs parameters on the `Value` object constructor | `Varargs parameters of objects are not allowed.` (the spec's objects note agrees) | `probes/probe07_varargs.fss`; replaced by a varargs factory function (`probe07b_varargs.fss`) |
-| `GPT`, `BOS` as names; a local function named `at` | all-uppercase words are operator names; `at` is a keyword | renames at 17:23:28 and 17:59:07; `notes/gaps.md` R-11 |
+| `GPT`, `BOS` as names; a local function named `at` | all-uppercase words are operator names; `at` is a keyword | renames at 17:23:28 and 17:59:07; `notes/gaps.md` row 11 |
 | `x[i]^2.0`, `softmax(z)[k]`, `ref_docs()[k]` written directly | subscript-then-`^` invokes the subscript with an empty argument list; call-then-subscript is a syntax error | `probes/probe17_subexp.fss`; parenthesized at 17:27:14, 17:32:26, 17:53:22, 17:53:51 |
 | `x_h[t]`-style names in rendered regions | Fortify emits a LaTeX double subscript and the figure fails to build | `figures/v1_layer.latex.err`, kept in the tree; names changed to `Qh`, `E`, `P` |
 | v1 (`Indexed`/`Array2`, index form) and v2 (KV cache) as the primary program | superseded by v3; both kept, verified, and used as the article's alternatives | `src/alt/v1_MicroGPT.fss`, `src/alt/v2_kvcache_MicroGPT.fss`; `notes/03-design.md` |
@@ -68,9 +68,9 @@ None. The brief permitted workers of any model and number and required the blind
 
 The run's gap table is `explorations/blinded-fable/notes/gaps.md`: 15 rows in its own three-class scheme (**I** implementation/library gap, **L** language-design limit, **D** justified design choice), each with a reproducer, plus a closing note on summation order.
 
-The run was blinded to `explorations/fortress-gap-ledger.md`, which held 83 rows at the time, so every row was derived independently; read against that ledger afterwards, fourteen of the fifteen restate rows already in it — R-1 (Σ over a user type) restates ledger R-39, R-40, R-41, R-44 and R-45; R-3 restates R-1 and R-3; R-4 restates R-23; R-5 restates R-24; R-6 restates R-50; R-7 restates R-20; R-8 restates R-11; R-9 restates R-83 in nearly the same words; R-10 restates R-14; R-11 restates R-7 and R-8; R-12 restates R-4; R-13 restates R-62 and R-63; R-14's first clause restates R-9; R-15 restates R-67.
+The run was blinded to `explorations/fortress-gap-ledger.md`, which held 83 rows at the time, so every row was derived independently; read against that ledger afterwards, fourteen of the fifteen restate rows already in it — row 1 (Σ over a user type) restates ledger R-39, R-40, R-41, R-44 and R-45; row 3 restates R-1 and R-3; row 4 restates R-23; row 5 restates R-24; row 6 restates R-50; row 7 restates R-20; row 8 restates R-11; row 9 restates R-83 in nearly the same words; row 10 restates R-14; row 11 restates R-7 and R-8; row 12 restates R-4; row 13 restates R-62 and R-63; row 14's first clause restates R-9; row 15 restates R-67.
 
-Two items are not straightforward restatements: R-2, that the interpreter accepts a nullary `SUM` overload with differing static parameters until a prefix use appears, is a sharpening of the ledger's account of the big-operator protocol; and the second clause of R-14, "`do…end` not allowed as a comprehension body", states the opposite of ledger R-10, "`do … end` **is** allowed as a comprehension body" — recorded here as a disagreement between the two documents, not re-verified.
+Two items are not straightforward restatements: row 2, that the interpreter accepts a nullary `SUM` overload with differing static parameters until a prefix use appears, is a sharpening of the ledger's account of the big-operator protocol; and the second clause of row 14, "`do…end` not allowed as a comprehension body", states the opposite of ledger R-10, "`do … end` **is** allowed as a comprehension body" — recorded here as a disagreement between the two documents, not re-verified.
 
 ## Findings
 

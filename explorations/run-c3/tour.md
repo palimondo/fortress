@@ -145,7 +145,7 @@ Fortress:
 corpus: Corpus = loadCorpus(corpusPath, blockSize, bosId)
 ```
 
-Note: `loadCorpus` (`FlatData`, five lines) fills a (documents × 17) integer matrix with BOS and interns the characters; the `Corpus` object carries the matrix, the lengths and the key functions of R-11.
+Note: `loadCorpus` (`FlatData`, five lines) fills a (documents × 17) integer matrix with BOS and interns the characters; the `Corpus` object carries the matrix, the lengths and the key functions of row 11.
 
 ## 11. The keys of a batch
 
@@ -197,7 +197,7 @@ Fortress:
 xp = rows(rmsn, x); x1 = rows(rmsn, xp)
 ```
 
-Note: `rows(f, m)` is the vocabulary's `⍤1`: `f` on every row, stacked; `rmsn` is the vector function of R-2, written once.
+Note: `rows(f, m)` is the vocabulary's `⍤1`: `f` on every row, stacked; `rmsn` is the vector function of row 2, written once.
 
 ## 15. Queries, keys, values
 
@@ -223,7 +223,7 @@ Fortress:
 heads(f, a, b) = cells(f, a, b, blockSize, nHead)
 ```
 
-Note: no data moves. The Dyalog's rank-4 array with axes permuted is, in the flat layout, a matrix whose per-head cells are 16 × 4 blocks; `heads` (`cells` in the vocabulary, seven lines) applies a function to the (document, head) cells of its arguments and lays the results out the same way, so `Qh Kh Vh` never exist as values and the `u` of R-25 is the identity.
+Note: no data moves. The Dyalog's rank-4 array with axes permuted is, in the flat layout, a matrix whose per-head cells are 16 × 4 blocks; `heads` (`cells` in the vocabulary, seven lines) applies a function to the (document, head) cells of its arguments and lays the results out the same way, so `Qh Kh Vh` never exist as values and the `u` of row 25 is the identity.
 
 ## 17. Attention weights
 
@@ -314,7 +314,7 @@ Fortress:
 dX2 = dX4 + rows(rmsnB, dX3, x2); gWO = (dX2^T) hc; dH = dX2 wo
 ```
 
-Note: the dyadic `rows` is the `rmsn_b⍤1`; the Dyalog re-heads `dH` with `h`, the Fortress does not need to (R-16).
+Note: the dyadic `rows` is the `rmsn_b⍤1`; the Dyalog re-heads `dH` with `h`, the Fortress does not need to (row 16).
 
 ## 24. Backward: attention, values and scores
 

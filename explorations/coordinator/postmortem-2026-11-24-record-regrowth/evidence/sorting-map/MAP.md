@@ -877,7 +877,7 @@ Joined from the last list of each claims file, each point once. The file is name
 - F-298: `NamingCzarJUTest.testForeignOneLibrary` was not searched (checker-4).
 - F-309: no test; its design rule rests on one probe with a prototype (checker-4).
 - F-315, claim 5, and F-320, claim 5: a `test` method compiled once in a probe, and F-34's measure on `dbf4825e0`, were not run again (checker-4).
-- F-314, claim 4: the subject of R-75 could not be told apart, since "R-75" also matches R-750, R-751, R-752, R-753, R-754, R-755, R-756, R-757, R-758, R-759 (checker-4).
+- F-314, claim 4: the subject of R-75 could not be told apart, since "row 75" also matches R-750, R-751, R-752, R-753, R-754, R-755, R-756, R-757, R-758, R-759 (checker-4).
 - F-352 and F-353: their history and their present halves could not be told apart where the entry gives no date (checker-5).
 - F-390 cites "the six `OneLibraryVarargs*.test`"; the scout found 7 files (checker-5).
 - F-336, claim 3, against the pilot's finding on F-396 (R-1103 "against either library"): the finding names F-396 only, so whether F-336's scope is wrong is open (checker-5).

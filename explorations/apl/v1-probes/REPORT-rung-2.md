@@ -16,7 +16,7 @@ walk interpreter, JDK 25, `FORTRESS_THREADS=1`, nothing outside
   and the listed primitives". Nineteen run because **the grammar absorbs what
   looked like nesting**: `m[⊂1 1]`, `m[(0 0)(1 1)(2 2)]` and `(⊂1 1)⌷n` are a
   coordinate vector and a matrix of coordinate vectors, not arrays of arrays, so
-  Ex 7, 8, 18, 19 and 21 need no boxed element at all (gap R-20). The rest of
+  Ex 7, 8, 18, 19 and 21 need no boxed element at all (gap row 20). The rest of
   the distance is made up by the workspace (Ex 3, 5, 17, 27, 28, 30, 37, 38 are
   the book's own `v ← …` lines) and by two adaptations named on their own lines:
   Ex 29 and Ex 37 begin `m ← 3 3⍴9?9`, a random **Deal**, so `m` is bound to the
@@ -48,7 +48,7 @@ walk interpreter, JDK 25, `FORTRESS_THREADS=1`, nothing outside
 ## How to run
 
 As rung 1 (`FORTRESS_SOURCE_PATH` must re-list the four shipped entries — gap
-R-12):
+row 12):
 
 ```
 export JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64; export PATH=$JAVA_HOME/bin:$PATH
@@ -71,14 +71,14 @@ data: List[\RR64\])` — so rung 1 is untouched. Added:
 | what | spelling that worked | why |
 |---|---|---|
 | bracket indexing | `aplIx1(a, i)`, `aplIx2(a, i, j)`, and `aplIxRow`/`aplIxCol` for an elided axis, with **result shape = the index shapes concatenated** (`AplArr(i.shape \|\| j.shape, …)`) | that one rule gives APL's own answers: `m[1;1]` a scalar, `m[1;]` and `m[;1]` vectors, `v[5 2]` a vector, `n[;1 2]` a 3×2 matrix |
-| an elided axis | `aplAxisIx(n) = aplVec(<\|[\RR64\] 1.0 k \| k <- seq(0 # n) \|>)` | elision is *all of that axis*, so it is an index vector, not a sentinel — which keeps the sentinel out of `AplArr` (gap R-19) |
+| an elided axis | `aplAxisIx(n) = aplVec(<\|[\RR64\] 1.0 k \| k <- seq(0 # n) \|>)` | elision is *all of that axis*, so it is an index vector, not a sentinel — which keeps the sentinel out of `AplArr` (gap row 19) |
 | indexed assignment | `aplPutAt(a, idx, v)` over a flat position list, with `aplIxSet1/2/Row/Col` computing the positions | `AplArr` is a `value object`: an assignment is an updated **copy**, which the grammar stores back with `aplSet` |
 | selective assignment | one function per invertible left-hand side: `aplSelSet(a, sel, v)` for `(select/data) ← …`, `aplDiagSet(a, v)` for `(0 0⍉m) ← …` | APL inverts an arbitrary expression; a template grammar needs a production and a function per shape |
 | scatter indexing | `aplPick(a, c)` for one coordinate vector; `aplIdxOne`/`aplIdxCons` building a **k×rank matrix** of coordinates and `aplScatter(a, cs)` reading it | this is what makes Ex 7, 8, 18, 19 run on a flat carrier |
 | squad `⌷` | `aplSquad(i, a)` (full coordinates → cell, one index → leading-axis cell) and `aplSquadEncl(i, a)` for `(⊂1 2)⌷m` | Ex 20, 21, X6, X7 |
 | `⍸` Where | `aplWhere(a)` → the indices where the value is non-zero | not in the chapter; `X1`, `X2` |
 | Compress and Replicate | `aplRepList(sel, d)` for a vector; for a matrix, `aplIx2` with `aplSelIx(sel, n)` along the compressed axis and `aplAxisIx` along the other | `select/data`, `select⌿m` and `select/m` then keep APL's ranks: Ex 31 prints one row, Ex 32 three lines, Ex 28 the 17-element replicate |
-| the high minus | `aplScalarNeg`, and `aplFmt(v) = if v < 0.0 then ("¯" aplFmt(-v)) …` | Ex 5's `¯1` must print as `¯1`; a string literal has no `\u` escape, so the character stands in the source (gap R-22) |
+| the high minus | `aplScalarNeg`, and `aplFmt(v) = if v < 0.0 then ("¯" aplFmt(-v)) …` | Ex 5's `¯1` must print as `¯1`; a string literal has no `\u` escape, so the character stands in the source (gap row 22) |
 | the workspace | `object AplWs()` with `var names: List[\String\]`, `var vals: List[\AplArr\]`, held in `aplWs: AplWs = AplWs()`, behind `aplSet`/`aplGet`/`aplWsClear` | APL's variables; `aplSet` returns what it stored, so assignment is an expression as in APL |
 
 ## What the grammar needed (`../base/AplSyntax.fsi`)
@@ -86,8 +86,8 @@ data: List[\RR64\])` — so rung 1 is untouched. Added:
 Still one `Expr` extension and no Fortress-level operator declarations. The
 additions, with the spellings that worked:
 
-1. **A name is spelled, not spliced** (gap R-16). An `Id` gap cannot be an
-   expression (rung 1, gap R-4), so the name is built one character at a time
+1. **A name is spelled, not spliced** (gap row 16). An `Id` gap cannot be an
+   expression (rung 1, gap row 4), so the name is built one character at a time
    as the shipped `Xml.fsi:120-133` builds attribute names, and looked up in the
    workspace:
 
@@ -103,7 +103,7 @@ additions, with the spellings that worked:
    numeral, so one class that admitted a leading digit would read the `9` of
    `9 2 6` as a name.
 
-2. **`←` is a call** (gap R-17):
+2. **`←` is a call** (gap row 17):
    `n:AplId SPACE ← SPACE r:AplE => <[ aplSet((n), (r)) ]>`, and one rule per
    indexed or invertible left-hand side, for instance
 
@@ -119,7 +119,7 @@ additions, with the spellings that worked:
    The compress form must take an **`AplAtom`** and not an `AplE` on the left of
    the slash: `AplE` would match `select/data` whole and then fail at the `/`,
    and Rats does not re-enter a nonterminal for a shorter match (rung 1, gap
-   R-5).
+   row 5).
 
 3. **Six bracket shapes, six productions**, with `[` and `]` backtick-escaped
    because they are the macro language's character-class brackets:
@@ -136,11 +136,11 @@ additions, with the spellings that worked:
    ```
 
    One production per shape is a **choice for elision only**: a repeated gap
-   does splice as a list (`xs**`, `p17_ixlist.fss`, gap R-19), so the axis
+   does splice as a list (`xs**`, `p17_ixlist.fss`, gap row 19), so the axis
    list could have any arity, but the elided axis of `m[1;]` would then need a
    sentinel value, a bound optional gap being unimplemented.
 
-4. **`⊂` and coordinate lists are absorbed by the grammar** (gap R-20): `⊂`
+4. **`⊂` and coordinate lists are absorbed by the grammar** (gap row 20): `⊂`
    appears only as a terminal inside an index bracket or before `⌷`, and
 
    ```
@@ -167,7 +167,7 @@ p12_g.fsi:20:7:
       (the nonterminal was called WE.  A word of two or more uppercase letters is
        an OPERATOR, not an identifier; renaming it WEx fixed it.  p12a_oprword.out
        bisects eleven names: WE AB ABC AAA A_B rejected, AA Ab AbC A W2 AB2 Ok,
-       which also shows the implementation is looser than the spec -- gap R-15)
+       which also shows the implementation is looser than the spec -- gap row 15)
 
 p14_idx.fss:35:45:
     Syntax Error
@@ -185,7 +185,7 @@ p18_uesc.fss:10:19:
     Invalid string literal content: \
 p18_uesc.fss:10:14-51:
     Unmatched delimiters """ and "]".
-      (a \u escape in a string literal; the character itself works -- gap R-22)
+      (a \u escape in a string literal; the character itself works -- gap row 22)
 
 p16_g.fsi:9:25-61:
     Unmatched delimiters "do" and ")".
@@ -199,12 +199,12 @@ Four routes were tried, in this order.
 
 1. **A template expanding to a Fortress binding or assignment. NO**, four
    spellings. Rung 1 tried three against `:=` — parenthesised `Expr` gap, bare
-   `Expr` gap, `Id` gap — all `Syntax Error` at the `:=` (gap R-8,
+   `Expr` gap, `Id` gap — all `Syntax Error` at the `:=` (gap row 8,
    `../rung-1/p07_assign.out`, `.out.0`, `.out.1`). Rung 2 adds the fourth, a
    **declaration** `do t = (r); … end` with the `Id` gap in what is a binder
    position in the shipped `For.fsi`: it reaches the template parser's
    `AssignLeft` production and the gap's text arrives null (`p16_decl.out`, gap
-   R-18). So the left of `=` and of `:=` is closed to gaps, and an APL
+   row 18). So the left of `=` and of `:=` is closed to gaps, and an APL
    variable cannot be a Fortress variable.
 
 2. **The host binds the value of an `apl⦇ … ⦈` block and APL names it through
@@ -255,7 +255,7 @@ therefore not the representation but everything typed against the old one: 1
 trait + 2 variants + 1 carrier, and then the **65 top-level functions** of
 `AplCore.fss`, every one of which takes or returns `AplArr`/`RR64`, rewritten.
 That is a rung of its own (the ladder's rung 8, nested arrays and boxes), so
-`base/` keeps the flat carrier and those 16 examples stay `SKIP` (gap R-21).
+`base/` keeps the flat carrier and those 16 examples stay `SKIP` (gap row 21).
 
 ## Departures from APL that remain
 

@@ -196,7 +196,7 @@ The whole step on ``yuheng``, in numbers:
 - Every value in an Output box: runs under walk of `MicroGptFlat.fss` and of copies of it with print lines added.
 - Adam in Karpathy's program: [explorations/microgpt-port.md, line 10](src:explorations/microgpt-port.md#L10). The name's long form is the field's and is in no file of the repository.
 - The stored gradient: [explorations/run-c/goldens/grad_step0.txt](src:explorations/run-c/goldens/grad_step0.txt).
-- The order of the operations in line 74: [explorations/run-c4/tour.md, R-27](src:explorations/run-c4/tour.md).
+- The order of the operations in line 74: [explorations/run-c4/tour.md, row 27](src:explorations/run-c4/tour.md).
 - `/` between two integers as a fraction: the gap ledger's R-174.
 - The 1,000 steps of the reference run: [explorations/experiment/run-c-goldens/make_goldens.py, line 21](src:explorations/experiment/run-c-goldens/make_goldens.py#L21).
 - `loadParams`: [FlatData.fss, lines 93 to 101](src:explorations/run-c4/src/FlatData.fss#L93).

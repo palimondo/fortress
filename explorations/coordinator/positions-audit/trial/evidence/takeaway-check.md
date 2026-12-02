@@ -46,7 +46,7 @@ Three things are unclear to the cold reader. None is a drift.
 ## P-85
 
 **Drift, from the rewrite, in two sentences.** The other takeaways match his decisions:
-- No decision and no default on the three questions: "R-40: close as no decision taken." (2026-09-25T23:36:16.868Z). It took the coordinator's 23:23:23.166Z option: the three stop being defaults and come back with the array design after the switch-over.
+- No decision and no default on the three questions: "Row 40: close as no decision taken." (2026-09-25T23:36:16.868Z). It took the coordinator's 23:23:23.166Z option: the three stop being defaults and come back with the array design after the switch-over.
 - They return after the switch-over with decisions A, B and D: "I am fine with delaying the array work after the switchover to the library" (2026-09-22T05:21:45.608Z).
 
 1. "Array fork 3, on the third question's ground, is built at a default that waits for his review (review-queue item 30)."

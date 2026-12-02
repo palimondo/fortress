@@ -65,7 +65,7 @@ s is an Array1[\String,0,2\], no vector
 
 - Spaces separate the elements of a row. A semicolon or a new line separates rows, and two semicolons separate the planes of a 3-dimensional array.
 - `ZZ32[3,3]` is the specification’s shorthand for `Array2[\ZZ32, 0, 3, 0, 3\]`: for each dimension, a lowest index, 0, and a size, 3. That’s the notation on the number type that you saw.
-- `A[1,0]` is R-1, column 0, counted from 0.
+- `A[1,0]` is row 1, column 0, counted from 0.
 - One literal syntax gave a matrix, a `Vector` and a plain `Array1`. The specification lets the context decide. The library’s factory decides, by testing the element type against the eight number types.
 - The overview’s `RR^3`, a vector of 3, isn’t built. Walk reads it as a type of its own. Today `v: RR64^3 = [1.0 2.0 3.0]` bound, and the `println(v)` after it stopped: “Couldn’t figure out Matrix [\RR64\]^(3) <: Object”.
 

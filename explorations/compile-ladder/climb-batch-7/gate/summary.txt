@@ -124,7 +124,7 @@ system-3/SystemJUTest	107	0	0	0
 # distance     class L1                     85 -> 81     (-4)  overloading: the static-parameter sentence's families
 # distance     class M1                    100 -> 103    (+3)  overloading: the Meet Rule
 # distance     class O1                     15 -> 0      (-15)  overloading: same parameter type (LEXICO, INVERSE, SQCAP)
-# distance     class R1                     32 -> 0      (-32)  return type: StandardMinMax's (T,T) slip (R-421)
+# distance     class R1                     32 -> 0      (-32)  return type: StandardMinMax's (T,T) slip (row 421)
 # distance     class R2                     19 -> 2      (-17)  return type: the comparisons' CMP
 # distance     class R3                     40 -> 27     (-13)  return type: other declared-type slips
 # distance     class N1                    340 -> 0      (-340)  natives: builtinPrimitive's T not inferred
@@ -132,7 +132,7 @@ system-3/SystemJUTest	107	0	0	0
 # distance     class I2                     18 -> 20     (+2)  integers in generic code: the dummy-ZZ32 device of # and :
 # distance     class I1                     81 -> 82     (+1)  integers in generic code: the bound AnyIntegral or none where Integral[\I\] is used
 # distance     class I3                    149 -> 148    (-1)  integers in generic code: a numeral where a type parameter is expected
-# distance     class R4                     18 -> 4      (-14)  StandardMinMax's (T,T) slip in bodies (R-421)
+# distance     class R4                     18 -> 4      (-14)  StandardMinMax's (T,T) slip in bodies (row 421)
 # distance     class V1                     44 -> 36     (-8)  arrays: element type bounded by Number, which declares no arithmetic
 # distance     class V2                     39 -> 32     (-7)  arrays: a sized array's body or factory (sizes lost in joins and factories)
 # distance     class G1                     18 -> 12     (-6)  generic code with no bound compares its values (tuples' <, CMP; LexicographicOrder)

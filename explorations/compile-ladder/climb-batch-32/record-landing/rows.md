@@ -41,7 +41,7 @@ Print a row whole with `facts-extract.sh 'ledger:N'`, from the worktree.
 - Claim at the base: a superscript may not follow a dotted access: `x.v^T`, `B.data^T`, `B.n^2`, `B.data^*`, and the same after a getter or a method call, give a bare `Syntax Error` at the `^`; a postfix `!` there works (`B.data!`)
 - Reproducer: `ProjectFortress/tests/SuperscriptAfterDottedAccess.fss`
 - Notes now: fixed `a10f1cd59`; full text: history, R-84
-- The notes gained: fixed `a10f1cd59`;; they lost: siblings: R-1. `PrimaryItem` tries `LeftAssociatedPrimary` before `MathPrimary` (`ProjectFortress/src/com/sun/fortress/parser/Expression.rats:384-386`); `LeftAssociatedPrimary` (`:388-434`) admits `Subscripting*`, `ParenthesisDelimited*` and `Selector*` but no `MathItem`, and exponentiation is a `MathItem` (`:651-656`) that attaches only to a `MathPrimary` (`:463-465`), which a dotted form never...
+- The notes gained: fixed `a10f1cd59`;; they lost: siblings: 1. `PrimaryItem` tries `LeftAssociatedPrimary` before `MathPrimary` (`ProjectFortress/src/com/sun/fortress/parser/Expression.rats:384-386`); `LeftAssociatedPrimary` (`:388-434`) admits `Subscripting*`, `ParenthesisDelimited*` and `Selector*` but no `MathItem`, and exponentiation is a `MathItem` (`:651-656`) that attaches only to a `MathPrimary` (`:463-465`), which a dotted form never...
 
 ## R-133, closed as FIXED
 

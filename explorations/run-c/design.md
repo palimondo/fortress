@@ -299,7 +299,7 @@ one method per library operation the wrapper hides (`DOT`, the product,
 model would have to be wrapped and unwrapped at the views. (i) is shipped.
 A third form, the APL base's per-rank spelling (one declaration per operator
 per rank), was read and not tried: (i) subsumes it with a third of the lines
-(gap R-162). Two things (i) could not do: a row-scaling `×` on
+(gap row 162). Two things (i) could not do: a row-scaling `×` on
 (vector, matrix) beside the generic `×` is rejected at declaration (gap
 R-159) — the model spells it `diag(v) m`, which is the formula's spelling
 anyway; and the postfix `^T` cannot be exported through an API (R-133), so
@@ -319,7 +319,7 @@ Dyalog's four attention lines are six Fortress lines in one-to-one
 correspondence with no loop and no `assignInto`; (B) is two loops of five
 statements. Nothing is copied in (A) beyond what the Dyalog copies: `h` and
 `u` are views (the Dyalog's reshape copies), the products allocate their
-results. The price is measured in gap R-165: (A) costs 1.4× (B) at one
+results. The price is measured in gap row 165: (A) costs 1.4× (B) at one
 thread and 1.6× at four on the attention block, because every read of a
 product goes through one more view level and a rank-3 `fill` costs more per
 element than a rank-2 one. Four variants of (A) were timed to make sure the
@@ -375,8 +375,8 @@ none: the layout is functions of the index and the head loops are gone.
 
 Given by the library, used unchanged: everything round one listed, and in
 addition the prefix reduction `SUM v` over a vector (gap R-160), varargs
-functions over runtime-typed matrices (R-161), top-level tuple bindings of
-the hyperparameters (R-163), `fail` as a non-zero exit (R-164),
+functions over runtime-typed matrices (row 161), top-level tuple bindings of
+the hyperparameters (row 163), `fail` as a non-zero exit (row 164),
 `map`/`ivmap` on every rank as the two skeletons of the algebra, `assign` on
 a view as the row write of the lift, `Array3` as the storage the rank-3 views
 sit on, and `Rank1`/`Rank2`/`Rank3`'s mutual exclusion as the reason the
@@ -411,7 +411,7 @@ hosts at 1.8× apart), a batch-4 step 19 s; the check took 610 s at one
 thread and 247 s at four (2.0 s per batch-1 step and 7.0 s per batch-4 step
 there), against round one's 855 and 353 on the slower host and 451 and 226 on
 the reviewer's; the two outputs are identical apart from their timing fields. The difference is the attention form
-(gap R-165) and the lifts' row views; no speed work was done.
+(gap row 165) and the lifts' row views; no speed work was done.
 
 ### Blinding
 

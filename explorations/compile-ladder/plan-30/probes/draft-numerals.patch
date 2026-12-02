@@ -1756,7 +1756,7 @@ index 5b2d7d069a..0000000000
 -(*) ProjectFortress/LibraryBuiltin/CompilerBuiltin.fsi:378-410 -- and every
 -(*) body is "throw CompilerFailureDetectedAtRunTime" (.fss:816-848).  Such a
 -(*) program therefore compiles clean, links clean, and dies on its first
--(*) comparison.  That is gap-ledger R-80.
+-(*) comparison.  That is gap-ledger row 80.
 -(*)
 -(*) The interpreter does not have this trap, and its IntLiteral shows where
 -(*) the line belongs.  ProjectFortress/LibraryBuiltin/FortressBuiltin.fss:472-481

@@ -32,7 +32,7 @@ A token is a row of the embedding table *E*; its position is a row of *P*. The m
 
 {{pair:embed|embed|v2_model}}
 
-`E[tokens]` is a subscript of a matrix node by a list of indices, and `P[0 # |tokens|]` the same by a range: both are one operator declaration, `opr [ts: Generator[\ZZ32\]]`, because a list and the range value `0 # n` are both generators (a second overload for `Range` next to a `Generator` one is rejected by the overloading rules, gaps R-84; the independent worker found that `List` next to `Generator` is accepted and `List` next to `Range` is not). The layers are applied in sequence; `seq` marks the one loop in the model whose order matters. The last line, `X W_lmᵀ`, is the logits: one row of vocabulary scores per position.
+`E[tokens]` is a subscript of a matrix node by a list of indices, and `P[0 # |tokens|]` the same by a range: both are one operator declaration, `opr [ts: Generator[\ZZ32\]]`, because a list and the range value `0 # n` are both generators (a second overload for `Range` next to a `Generator` one is rejected by the overloading rules, gaps row 84; the independent worker found that `List` next to `Generator` is accepted and `List` next to `Range` is not). The layers are applied in sequence; `seq` marks the one loop in the model whose order matters. The last line, `X W_lmᵀ`, is the logits: one row of vocabulary scores per position.
 
 ### 3.2 RMS normalization
 
@@ -56,7 +56,7 @@ Attention lets each position read from the others. For every position, a *query*
 
 {{pair:attention|attention|v2_attention}}
 
-This is the formula of Vaswani et al. with the mask written in; the reference reaches the same numbers by never computing a later position's score at all (its `keys`/`values` lists hold only the past). In Fortress, `Q K^T` is the library's matrix product on the values, `^T` is the spec's postfix transpose declared on the carrier (ledger R-34), the tight `/(SQRT d_k)` is what makes Fortify set the stacked fraction, and `mask(|Q|)` is a constant matrix node. `−∞` is spelled `-infinity`, with `infinity` imported from the optional `Constants` API (the default library has no `∞` object; gaps R-104).
+This is the formula of Vaswani et al. with the mask written in; the reference reaches the same numbers by never computing a later position's score at all (its `keys`/`values` lists hold only the past). In Fortress, `Q K^T` is the library's matrix product on the values, `^T` is the spec's postfix transpose declared on the carrier (ledger R-34), the tight `/(SQRT d_k)` is what makes Fortify set the stacked fraction, and `mask(|Q|)` is a constant matrix node. `−∞` is spelled `-infinity`, with `infinity` imported from the optional `Constants` API (the default library has no `∞` object; gaps row 104).
 
 ### 3.5 Heads, the residual stream, and the layer
 
@@ -100,11 +100,11 @@ The program's engine is this table made executable: a node holds its value, the 
 
 Three carriers, one per rank: `Num`, `Vec`, `Mat`. Each holds a value from the library (`RR64`, `Array[\RR64,ZZ32\]`, `Array[\RR64,(ZZ32,ZZ32)\]`; the runtime-sized array types, ledger R-57), its `children`, its `backprop` closure, and a lazily allocated adjoint: the field `adj` is a `Maybe`, the getter `grad` returns a fresh zero node until the first accumulation, the setter stores, and `x.grad += g` goes through both (verified: `probes/c14_lazy_grad_generators.fss`). The laziness is what lets an adjoint be a carrier at all: an eagerly allocated zero adjoint would itself need an adjoint, without end. `push()` runs the backward map on the node's own adjoint.
 
-A `Vec` is a generator of its elements, so `z_i <- z`, `|z|` and `z[i]` are available from two library mix-ins (ledger R-47); a `Mat` is a generator of its *row nodes*, by a `generate` method of its own, so `x <- X` yields differentiable rows. A `Mat` also answers `X[t]` (a row node), `X[t, j]` (an element node), `X[tokens]` (a gather), and `X[:, c]` (a column block), each with its backward map. The `ZeroIndexed` mix-in was dropped from `Mat` because its abstract range subscript shadows the user's gather (gaps R-85).
+A `Vec` is a generator of its elements, so `z_i <- z`, `|z|` and `z[i]` are available from two library mix-ins (ledger R-47); a `Mat` is a generator of its *row nodes*, by a `generate` method of its own, so `x <- X` yields differentiable rows. A `Mat` also answers `X[t]` (a row node), `X[t, j]` (an element node), `X[tokens]` (a gather), and `X[:, c]` (a column block), each with its backward map. The `ZeroIndexed` mix-in was dropped from `Mat` because its abstract range subscript shadows the user's gather (gaps row 85).
 
 {{fig:v2_factories}}
 
-Constants are nodes with no children and a backward map that does nothing; graph nodes are made by the three-argument forms, whose trailing varargs collect the children (a factory overloaded on one child, a pair and a list is rejected by the Meet Rule, gaps R-84; varargs after the closure is the form that works, verified: `probes/c15b_factory_varargs.fss`).
+Constants are nodes with no children and a backward map that does nothing; graph nodes are made by the three-argument forms, whose trailing varargs collect the children (a factory overloaded on one child, a pair and a list is rejected by the Meet Rule, gaps row 84; varargs after the closure is the form that works, verified: `probes/c15b_factory_varargs.fss`).
 
 ### 4.3 The operator table
 
@@ -136,7 +136,7 @@ The topological sort is Karpathy's, over nodes instead of scalars; the ids come 
 
 The brief required at least two materially different shapes as working skeletons before a choice. Both are under `probes/`, both are finite-difference checked on the same small model with a shared parameter and a residual fan-out.
 
-**The tape** (`probes/s01_tape.fss`, max |analytic − finite difference| = 4.7·10⁻¹⁰). Nodes with a mutable adjoint, `(child, transposed Jacobian)` pairs, Karpathy's backward. Its first skeleton kept adjoints as raw library arrays, and paid for it in notation: the two `^T` overloads it tried, on the library's `Array[\RR64,ZZ32\]` and `Array[\RR64,(ZZ32,ZZ32)\]`, are rejected by the overloading rules (gaps R-84), so the backward maps read `outer(g, x.v)` and `W.v.t() g`. The independent worker later found the route this skeleton missed: overloads on the library's generic `Vector[\RR64,n\]` and `Matrix[\RR64,n,p\]`, which exclude each other, dispatch on runtime-sized arrays (`probes/worker/w01_transpose.fss`); with it the raw-adjoint tape could have written `g x^T` and `W^T g`. The skeleton also needed one dependency object per (parent kind, child kind) pair, because the accumulation `c.grad += f(g)` must be typed by the child; that cost stands.
+**The tape** (`probes/s01_tape.fss`, max |analytic − finite difference| = 4.7·10⁻¹⁰). Nodes with a mutable adjoint, `(child, transposed Jacobian)` pairs, Karpathy's backward. Its first skeleton kept adjoints as raw library arrays, and paid for it in notation: the two `^T` overloads it tried, on the library's `Array[\RR64,ZZ32\]` and `Array[\RR64,(ZZ32,ZZ32)\]`, are rejected by the overloading rules (gaps row 84), so the backward maps read `outer(g, x.v)` and `W.v.t() g`. The independent worker later found the route this skeleton missed: overloads on the library's generic `Vector[\RR64,n\]` and `Matrix[\RR64,n,p\]`, which exclude each other, dispatch on runtime-sized arrays (`probes/worker/w01_transpose.fss`); with it the raw-adjoint tape could have written `g x^T` and `W^T g`. The skeleton also needed one dependency object per (parent kind, child kind) pair, because the accumulation `c.grad += f(g)` must be typed by the child; that cost stands.
 
 {{fig:s01_ops}}
 
@@ -189,7 +189,7 @@ The brief asks that pairs which read better in the scalar form be shown in both.
 
 {{fig:v2_params}}
 
-The parameters are the reference's `state_dict`: a map from a name to a matrix. The elementwise algebra Adam needs is declared once over the record (a `+`, scalar multiples, `⊙`, division, `√`, `+ ε`), so the optimizer is written over θ as a whole. The record is immutable; `each` and `zip` build new ones. Building it by a map comprehension fails on matrices of different shapes (gaps R-87), so `record` folds.
+The parameters are the reference's `state_dict`: a map from a name to a matrix. The elementwise algebra Adam needs is declared once over the record (a `+`, scalar multiples, `⊙`, division, `√`, `+ ε`), so the optimizer is written over θ as a whole. The record is immutable; `each` and `zip` build new ones. Building it by a map comprehension fails on matrices of different shapes (gaps row 87), so `record` folds.
 
 {{fig:v2_build}}
 
@@ -199,7 +199,7 @@ The parameters are the reference's `state_dict`: a map from a name to a matrix. 
 
 {{pair:adam|adam|v2_adam}}
 
-This is Algorithm 1 of Kingma & Ba, line for line, over the whole record: *g ⊙ g* is the paper's own footnote for *g²*, the hats are Fortify's rendering of `m_hat`, `v_hat`, and the update is a pure function returning the new triple. The reference's `eps_adam = 1e-8` is the `epsilon` field (an object field may shadow the top-level `epsilon` of RMSNorm; the spec permits exactly this shadowing, gaps R-92). The learning rate decays linearly:
+This is Algorithm 1 of Kingma & Ba, line for line, over the whole record: *g ⊙ g* is the paper's own footnote for *g²*, the hats are Fortify's rendering of `m_hat`, `v_hat`, and the update is a pure function returning the new triple. The reference's `eps_adam = 1e-8` is the `epsilon` field (an object field may shadow the top-level `epsilon` of RMSNorm; the spec permits exactly this shadowing, gaps row 92). The learning rate decays linearly:
 
 {{math:eta}}
 
@@ -229,7 +229,7 @@ Inference feeds the model its own output: each new token is drawn from the softm
 
 {{py:params}}
 
-The Gaussian initializer is Box–Muller over the library's uniform `random`; `pi` is not in the default library but in the optional `Constants` API, as a plain `FloatLiteral` rather than the spec's `RationalValueTimesPi` object (gaps R-98, a row the independent worker corrected: this run had first written the numeral). The verified runs start from the reference's own initial weights (imported through the data component), so the initializer is exercised only by the smoke test.
+The Gaussian initializer is Box–Muller over the library's uniform `random`; `pi` is not in the default library but in the optional `Constants` API, as a plain `FloatLiteral` rather than the spec's `RationalValueTimesPi` object (gaps row 98, a row the independent worker corrected: this run had first written the numeral). The verified runs start from the reference's own initial weights (imported through the data component), so the initializer is exercised only by the smoke test.
 
 ## 6. Verification
 
@@ -277,41 +277,41 @@ Every place where the rendered Fortress still differs from the formula beside it
 | # | departure | class | reproducer / row |
 |---|---|---|---|
 | 1 | `A.v B.v`: the forward value of an operator is computed on the nodes' `.v` fields, not on the nodes | JC | a node is not its value: the library's `Vector`/`Matrix` are sealed to `Number` (ledger R-22, R-52, R-53), so a carrier cannot extend them and must hold an array |
-| 2 | `mat(value, fn G => …, A, B)`: the children after the backward map | DL (Meet Rule) | gaps R-84; `probes/c15_factory_overloads.fss` vs `c15b` |
-| 3 | `SUM[t <- 0#n]`, `BIG MAX[z_i <- z] z_i`: bounds as generator clauses, `MAX` set as a word | DL / TS | Fortress's Σ syntax (ledger R-65); the prefix `BIG MAX z` finds no overload (gaps R-88) |
+| 2 | `mat(value, fn G => …, A, B)`: the children after the backward map | DL (Meet Rule) | gaps row 84; `probes/c15_factory_overloads.fss` vs `c15b` |
+| 3 | `SUM[t <- 0#n]`, `BIG MAX[z_i <- z] z_i`: bounds as generator clauses, `MAX` set as a word | DL / TS | Fortress's Σ syntax (ledger R-65); the prefix `BIG MAX z` finds no overload (gaps row 88) |
 | 4 | `e/(SUM e)`, `(Q K^T)/(SQRT d_k)`: the reduction and the divisor parenthesized | DL / TS | ledger R-6; the tight `/(` is what sets the fraction (adopted from Astra's render) |
-| 5 | `(x DOT x)/(|x|)` for (1/d)Σx_i² | DL + JC | `/|` lexes as one token (gaps R-91); the dot product is the differentiable node, the elementwise Σ is not |
+| 5 | `(x DOT x)/(|x|)` for (1/d)Σx_i² | DL + JC | `/|` lexes as one token (gaps row 91); the dot product is the differentiable node, the elementwise Σ is not |
 | 6 | `stack(⟨rmsnorm(x) | x <- X⟩)`: an explicit row lift instead of broadcasting | JC | the library has no broadcasting; the lift is the paper's "applied to each position" |
 | 7 | `Q[:, c]` with `c = (h d_h) # d_h` instead of `Q_h`, `W_q^{(h)}` | JC | the reference slices columns; per-head weight matrices would render `(W_q)[h]` because `W_q[h]` typesets as a double subscript (ledger R-62) |
-| 8 | `concat(⟨head(h) | h <- 0#n_head⟩)` instead of `Concat(head_1, …, head_H)` or `[head_1 … head_H]` | TS / IG | `BIG ||` typesets literally (this run's and the blinded run's figures); matrix pasting fails (gaps R-96) |
+| 8 | `concat(⟨head(h) | h <- 0#n_head⟩)` instead of `Concat(head_1, …, head_H)` or `[head_1 … head_H]` | TS / IG | `BIG ||` typesets literally (this run's and the blinded run's figures); matrix pasting fails (gaps row 96) |
 | 9 | `mask(|Q|)` as a function of the length | JC | the mask depends on *n* |
 | 10 | `-(1/n) (SUM …)` and `P[t, y[t]]` in brackets | DL / TS | ledger R-6; a subscript with a subscripted index is not set as a subscript |
 | 11 | `10.0^(-5)`, `10.0^(-8)` | DL | no exponent numerals (ledger R-14, R-16) |
 | 12 | `beta1`, `beta2`, not `beta_1` | TS | `beta_1` sets literally; a numeral suffix subscripts (ledger R-66) |
 | 13 | `Array[\RR64,(ZZ32,ZZ32)\]` spelled out in the carriers and the record | IG | type aliases unimplemented (ledger R-18) |
 | 14 | `<|[\Node\] c | c <- cs|>`, `{[\String, …\] }`: static arguments on aggregates | IG | ledger R-20 |
-| 15 | `.grad` accessor and `self.grad` inside the objects | JC / DL | Karpathy's name; a getter is not a naked name (gaps R-94) |
-| 16 | `record` by a fold; `grads` by a loop | IG | the map comprehension over matrices of different shapes (gaps R-87) |
+| 15 | `.grad` accessor and `self.grad` inside the objects | JC / DL | Karpathy's name; a getter is not a naked name (gaps row 94) |
+| 16 | `record` by a fold; `grads` by a loop | IG | the map comprehension over matrices of different shapes (gaps row 87) |
 | 17 | `(g ODOT g)` for g² | JC | `M^2` is a matrix power in the spec (`opr-overview.tex`); Kingma & Ba define g² as elementwise |
 | 18 | `pick` as a count with `MIN` | JC | the reference's bisection stated as arithmetic |
 | 19 | the Σ reduction typed over `Any` | JC | ledger R-40, R-45; one nullary declaration per program |
-| 20 | `import Constants.{pi}` for the spec's `pi` object | LG | gaps R-98: a `FloatLiteral` in an optional API, not the spec's `RationalValueTimesPi` |
-| 21 | `hadamard`, `positive`, `rowInto`, `entryInto`, `colsInto`, `scatter` helpers on raw arrays | LG | no elementwise product on `Matrix` (gaps R-99), no scatter |
+| 20 | `import Constants.{pi}` for the spec's `pi` object | LG | gaps row 98: a `FloatLiteral` in an optional API, not the spec's `RationalValueTimesPi` |
+| 21 | `hadamard`, `positive`, `rowInto`, `entryInto`, `colsInto`, `scatter` helpers on raw arrays | LG | no elementwise product on `Matrix` (gaps row 99), no scatter |
 | 22 | `x <- X` allocates a row node per row | JC | the differentiable rows are the point |
-| 23 | no `requires` shape contracts on the operators | JC | contracts work (gaps R-106) and would add a line to every rendered pair |
+| 23 | no `requires` shape contracts on the operators | JC | contracts work (gaps row 106) and would add a line to every rendered pair |
 | 24 | `d_k = cols(Q)` bound in a `do` block | JC | the paper's *d_k* is a symbol, here a size read from the argument |
 
 ### 7.3 New rows for the ledger
 
-`gaps.md` records 25 rows in the ledger's format: the overloading rule that shapes the design (R-84), the silent unbound array literal (R-95, a defect that produces no error), matrix pasting and unpasting (96–97), the map comprehension over shapes (87), the `BIG UNION` collision between `Set` and `Map` (86), the `pi` object (98), `===` on value objects (105), and the positive rows the engine stands on (100–107). Ledger R-9 is sharpened: the leading `||` on a continuation line fails as the trailing one does, and the parenthesized expression is the form that works.
+`gaps.md` records 25 rows in the ledger's format: the overloading rule that shapes the design (row 84), the silent unbound array literal (row 95, a defect that produces no error), matrix pasting and unpasting (96–97), the map comprehension over shapes (87), the `BIG UNION` collision between `Set` and `Map` (86), the `pi` object (98), `===` on value objects (105), and the positive rows the engine stands on (100–107). Ledger R-9 is sharpened: the leading `||` on a continuation line fails as the trailing one does, and the parenthesized expression is the form that works.
 
 ### 7.4 Independent reproduction
 
-Eighteen of these claims were handed to a worker as goals to achieve, with the specification, the library and its own probes, and without this run's probes, source or reasoning (`probes/worker/BRIEF.md`). Its report is `probes/worker/REPORT.md` (45 probes with their outputs, every verdict with a specification citation); the last column of `gaps.md` records, per row, whether the worker's finding agreed. Twelve goals were achieved and six were not. Two of its findings corrected this run: `pi` exists after `import Constants.{...}` (the program now uses it), and `===` on a `value object` compares only the dynamic type, where this run had read a `true` on equal arguments as a field comparison. Three findings sharpened rows: the transpose overloads work on the library's generic `Vector`/`Matrix` types where they fail on `Array` (R-84), the prefix `BIG MAX g` is unreachable for any `Generator[\RR64\]` because of the library's `StandardMax` bound and works over `Number` (R-88), and matrix pasting fails at static sizes too, with the defect located in the interpreter's tuple pasting (R-96). Every other verdict agreed with the row it was handed.
+Eighteen of these claims were handed to a worker as goals to achieve, with the specification, the library and its own probes, and without this run's probes, source or reasoning (`probes/worker/BRIEF.md`). Its report is `probes/worker/REPORT.md` (45 probes with their outputs, every verdict with a specification citation); the last column of `gaps.md` records, per row, whether the worker's finding agreed. Twelve goals were achieved and six were not. Two of its findings corrected this run: `pi` exists after `import Constants.{...}` (the program now uses it), and `===` on a `value object` compares only the dynamic type, where this run had read a `true` on equal arguments as a field comparison. Three findings sharpened rows: the transpose overloads work on the library's generic `Vector`/`Matrix` types where they fail on `Array` (row 84), the prefix `BIG MAX g` is unreachable for any `Generator[\RR64\]` because of the library's `StandardMax` bound and works over `Number` (row 88), and matrix pasting fails at static sizes too, with the defect located in the interpreter's tuple pasting (row 96). Every other verdict agreed with the row it was handed.
 
 ### 7.5 For the revival worklist
 
-In the order of rows closed: the join of two `nat` instantiations of one generic object (R-87, which would also let list literals of mixed-shape matrices type); the silent unbound literal (R-95); an elementwise product and a `pi` and `∞` object in the library (R-98, R-99, R-104); matrix pasting at runtime sizes (R-96); the prefix big-operator inference (R-88); the `ZeroIndexed` abstract subscript (R-85).
+In the order of rows closed: the join of two `nat` instantiations of one generic object (row 87, which would also let list literals of mixed-shape matrices type); the silent unbound literal (row 95); an elementwise product and a `pi` and `∞` object in the library (rows 98–99, 104); matrix pasting at runtime sizes (row 96); the prefix big-operator inference (row 88); the `ZeroIndexed` abstract subscript (row 85).
 
 ## 8. Process and standards
 

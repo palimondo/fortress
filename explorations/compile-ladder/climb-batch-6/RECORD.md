@@ -175,7 +175,7 @@ The summary, the table and the ladder files are in `explorations/compile-ladder/
 
 **Rows and folds.**
 - R's provisional R-431, R-432 and R-433 are R-446, R-447 and R-448, the ledger's first free rows at the landing. Their citations are corrected in `record.md` and `REPORT.md`. `SKEPTIC.md` and `JUDGE.md` keep the provisional numbers, with their note line restated.
-- The recommended rows the gather left with R: the numeral split and the declared-type context land as R's notes on R-79 and R-21. R-433's second face (the second judgement's recommended R-1) is appended to R-448 as the skeptic wrote it.
+- The recommended rows the gather left with R: the numeral split and the declared-type context land as R's notes on R-79 and R-21. R-433's second face (the second judgement's recommended row 1) is appended to R-448 as the skeptic wrote it.
 - Folded from `record.md`:
   - `FACTS.md`: its entry at the end of "The checker and the one library", its entry at the end of "The harness and the gate", and its amendment to "The compiled type checker checks `nat` and `int` static parameters";
   - the ledger: its notes on R-400 (with its status), 416, 418, 79 and 21, and R-446, R-447, R-448 after R-445;

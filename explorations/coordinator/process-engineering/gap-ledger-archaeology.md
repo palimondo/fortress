@@ -39,7 +39,7 @@ Method.
 | Era | Dates | Commits that touch the ledger | Rows entered | How they were written |
 |---|---|---|---|---|
 | A | 2026-09-08 to 09-16 | 17 | 309 (rows 1-310, 148 vacant) | Each microGPT run and the APL study wrote a `gaps.md` "in the ledger's column format". A merge worker re-ran every reproducer, gave each row its ledger number and folded repeats (`b9c8ee33e`, `6f97fe3af`, `2b43a3e7e`, `e26d254f3`, `b176a4b79`). |
-| B | 09-17 to 09-21 | 37 | 43 (311-353) | Ladder rungs 1 to 8, the repair batch, the first climb batches. The coordinating session committed a rung's row with the rung. A follow-up commit added the closing hash, as in "Ledger R-80: record the commit that closed it" (`0be58b257`). |
+| B | 09-17 to 09-21 | 37 | 43 (311-353) | Ladder rungs 1 to 8, the repair batch, the first climb batches. The coordinating session committed a rung's row with the rung. A follow-up commit added the closing hash, as in "Ledger row 80: record the commit that closed it" (`0be58b257`). |
 | C | 09-22 to 09-27 | 57 | 102 (354-455) | Climb batches 3 to 6b. A rung worker wrote `record.md`; a gather agent folded it into the ledger. |
 | D | 09-28 to 09-30 | 43 | 103 (456-558) | Climb batches 6.5, 7, 7R, 7C, N, 7b, the same way. |
 | E | 10-02 to 10-03 | 21 | 81 (559-639) | Climb batches 8 to 10, the same way. |

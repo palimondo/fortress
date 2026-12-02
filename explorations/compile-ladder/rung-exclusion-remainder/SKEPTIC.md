@@ -1,6 +1,6 @@
 # Skeptic of rung H (`rung-exclusion-remainder`): approved, with required corrections
 
-*Row numbers, noted at the gather of climb batch 7: the R-456, R-457, R-458, R-459, R-460, R-461 this file cites are rung H's provisional numbers. The gather opened 456, 457 and 458 as R-456, R-457 and R-458, folded 459 into R-407 as a note (correction 2), and opened 460 and 461 as R-459 and R-460. Its recommended R-1, R-3 and R-4 are R-461, R-462 and R-463, and its recommended R-2 is a note on R-473, rung B's row for the same defect (`explorations/compile-ladder/climb-batch-7/RECORD.md`, "Final row numbers").*
+*Row numbers, noted at the gather of climb batch 7: the R-456, R-457, R-458, R-459, R-460, R-461 this file cites are rung H's provisional numbers. The gather opened 456, 457 and 458 as R-456, R-457 and R-458, folded 459 into R-407 as a note (correction 2), and opened 460 and 461 as R-459 and R-460. Its recommended rows 1, 3 and 4 are R-461, R-462 and R-463, and its recommended row 2 is a note on R-473, rung B's row for the same defect (`explorations/compile-ladder/climb-batch-7/RECORD.md`, "Final row numbers").*
 
 The claim holds. The 18 exclusion errors are gone and none appears in their place. The count stage reads 44 when I re-run it in the worktree, and the distance stage reads 1,661, the worker's table class for class. The edit is the one the report describes. The record is not honest in three places, and all three can be corrected:
 - a second walk output changes, and the rung neither measured it nor named it;

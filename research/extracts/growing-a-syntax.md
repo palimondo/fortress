@@ -56,7 +56,8 @@ p4). Two properties of the pattern notation are load-bearing for "similar syntax
 for definition and use": "Tokens appear in a macro definition where they appear
 in a use site of the macro", and "The whitespace between symbols represents
 optional Fortress whitespace. When a space is required, the nonterminal `Space`
-specifies the required space" (§4, p3). **[repo]** this is exactly gaps.md R-1's POSITIVE-VERIFIED finding about whitespace and `SPACE`, here stated as
+specifies the required space" (§4, p3). **[repo]** this is exactly gaps.md row
+1's POSITIVE-VERIFIED finding about whitespace and `SPACE`, here stated as
 intent.
 
 How a right-hand side becomes host code: **not** by string substitution and
@@ -157,7 +158,8 @@ examples need bracketing they simply use Fortress parentheses at the use site
 abstract — "In a PEG, the second alternative of the former would never succeed
 because the first alternative is always taken if the input string to be
 recognized starts with `a`" (§5.1.1, p5) — but never connects that to an
-undelimited `Expr` gap swallowing following host tokens. **[repo]** gaps.md R-5 is the concrete bill for this silence.
+undelimited `Expr` gap swallowing following host tokens. **[repo]** gaps.md row
+5 is the concrete bill for this silence.
 
 ## 3. Escaping, literal terminals, and the pre-parser
 
@@ -196,7 +198,7 @@ modified or defined nonterminal in an extension grammar" and per-template parser
 generation and caching; it mentions no bracket-matching pass and no `Opening`/
 `Closing` delimiter table. So the pass in which the backtick actually breaks
 (`PreCompilation.rats`, `PreParserState.java`) has no counterpart in the design
-at all. **[repo]** gaps.md R-3 is therefore a collision between the paper's
+at all. **[repo]** gaps.md row 3 is therefore a collision between the paper's
 "any sequence of Unicode characters" and a component the paper does not know
 exists.
 

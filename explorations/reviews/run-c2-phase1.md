@@ -38,7 +38,7 @@ Three faults, none fatal, and all of the same family as round one's — a
 measurement quoted where the tree holds a different one.
 
 1. **The cost claim rests on an unstated assumption about which host it ran
-   on, and the tree's own comparison points the other way.** `gaps.md` R-165
+   on, and the tree's own comparison points the other way.** `gaps.md` row 165
    and `design.md`'s "Numerics and cost" say the step is "about 1.1×" round
    one's. The four check outputs in `checks/` say round one took 855 s and
    353 s and round two 610 s and 247 s for the same work — round two **1.4×
@@ -185,7 +185,7 @@ Departures, and whether they are recorded:
 | 3 | `pos` is `r MOD blockSize`, not a cyclic reshape `N⍴⍳BLK` | yes — `tour.md` R-11 |
 | 4 | the per-head cells are a rank-3 array of `B·NH` planes where the Dyalog has a rank-4 array `(B,NH,BLK,HD)` | partly — `tour.md` R-14 and `design.md` call it "a rank-3 view", so the shape is stated, but neither says in so many words that the Dyalog's leading two axes are fused. The `⍤2` operations only see the trailing two axes, so nothing computed differs |
 | 5 | `dX1 = dQ wq + dK wk + dV wv` groups left, `((a+b)+c)`; the Dyalog's `(dQ+.×wq)+(dK+.×wk)+dV+.×wv` groups right | no. Below every tolerance here (the gradient agrees with the numpy golden to 1.1e-16), and numpy's own grouping is the left one, so the program is right and the Dyalog line is the odd one; it is still an undeclared difference in an arithmetic order, in the one place the Dyalog parenthesises explicitly |
-| 6 | the views are more than the Dyalog's (`v←{…⍴P[…]}` copies; `viewAt` does not) | yes — `tour.md` R-9, `design.md` |
+| 6 | the views are more than the Dyalog's (`v←{…⍴P[…]}` copies; `viewAt` does not) | yes — `tour.md` row 9, `design.md` |
 | 7 | the reductions are the library's parallel `SUM`/`BIG MAX` where round one and the Dyalog wrote index sums | yes — `design.md` "Numerics and cost" |
 | 8 | `gWTE`/`gWPE` spell the transpose `transpose(onehot(…))` and not `^T` | yes — `tour.md` R-25, gap R-144/R-158 |
 

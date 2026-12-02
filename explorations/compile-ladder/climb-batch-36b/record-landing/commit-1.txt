@@ -1,10 +1,10 @@
-Climb batch 36b's record-landing: FACTS after the asRR64 getter, P-165's citation, R-579, R-1000, R-237, R-1150, R-1151 and new R-1152
+Climb batch 36b's record-landing: FACTS after the asRR64 getter, P-165's citation, rows 579, 1000, 237, 1150, 1151 and new row 1152
 
-- F-324, F-336, F-396, F-410, F-411: the landed entries brought to the record's form; F-410's claim on a helper's raise of an object without value parameters moved into F-336 with its test; F-396 lists R-1149 and R-1151 among the one library's departures.
+- F-324, F-336, F-396, F-410, F-411: the landed entries brought to the record's form; F-410's claim on a helper's raise of an object without value parameters moved into F-336 with its test; F-396 lists rows 1149 and 1151 among the one library's departures.
 - F-323, F-311, F-151, F-168, F-109, F-299, F-308, F-310, F-313, F-345: asFloat, which no type declares now, becomes the getter asRR64; F-109 names step 7's list under the one library.
 - F-342: a getter on a numeral or a folded quotient runs at its default type, by P-173 (tests/expTest.fss:22).
 - P-165: its citation corrected from traits.tex:430 to :431, the fewest words; decision unchanged.
-- R-579 and R-1000: the radix-point numeral's and the RR64's round moved from R-579 back to R-1000, with XXXOneLibraryRoundNumeral as reproducer.
-- R-1150 and R-237: NEGATIVE-VERIFIED by the No Duplicates Rule (source-code.tex); R-237 is now walk's departure.
-- R-1151: NEGATIVE-VERIFIED for the RR64 case by P-173; the QQ[3] case is the open part.
-- R-1152, new: QQ's getter asRR64 divides two floats, NaN past 2^1024, CONTESTED (by reading and the team's note).
+- Rows 579 and 1000: the radix-point numeral's and the RR64's round moved from row 579 back to row 1000, with XXXOneLibraryRoundNumeral as reproducer.
+- Rows 1150 and 237: NEGATIVE-VERIFIED by the No Duplicates Rule (source-code.tex); row 237 is now walk's departure.
+- Row 1151: NEGATIVE-VERIFIED for the RR64 case by P-173; the QQ[3] case is the open part.
+- Row 1152, new: QQ's getter asRR64 divides two floats, NaN past 2^1024, CONTESTED (by reading and the team's note).

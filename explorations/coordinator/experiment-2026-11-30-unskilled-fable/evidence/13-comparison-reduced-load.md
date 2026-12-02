@@ -38,7 +38,7 @@ An asterisk marks a row judged without a skill part that I was told not to read.
 
 ## Notes on the rows
 
-**R-2 and R-11, size.** The only limit on FACTS and POSITIONS is `record.md`'s "Keep an entry near 600 characters. This is a check, not a cap". `record.py` says of it "reported, never refused".
+**Rows 2 and 11, size.** The only limit on FACTS and POSITIONS is `record.md`'s "Keep an entry near 600 characters. This is a check, not a cap". `record.py` says of it "reported, never refused".
 
 - FACTS: 311 of 349 entries are over 600 characters, and 174 are over 1,200.
 - POSITIONS: 93 of 108 are over 600; the mean is 1,114.
@@ -46,7 +46,7 @@ An asterisk marks a row judged without a skill part that I was told not to read.
 - No file has a limit. INDEX is 404 KB, PLAN 287 KB, the review queue 384 KB, the ledger 908 KB.
 - The project found this itself. `postmortem-2026-11-24-record-regrowth/REPORT.md` says: "No rule on length was enforced: the checks print lists, the one hold covers only growth, and no stage had the job of cutting."
 
-**R-3, the map.** Three things each hold a piece of the design's map.
+**Row 3, the map.** Three things each hold a piece of the design's map.
 
 - The skill core tells every agent how the system works: 23 KB, stable, with no state.
 - PLAN's "Where we stand" is 6.5 KB. Only the coordinator reads it, at boot.
@@ -55,29 +55,29 @@ An asterisk marks a row judged without a skill part that I was told not to read.
 
 No file gives each area's state in a paragraph and each decision in one line.
 
-**R-5, decisions.** A POSITIONS entry holds the decision, the reason, where it applies and what it requires. That is close to the design's record.
+**Row 5, decisions.** A POSITIONS entry holds the decision, the reason, where it applies and what it requires. That is close to the design's record.
 
 - It lacks the evidence that would reverse the decision. No entry contains "would reverse" or "reopen".
 - `record.md` forbids status in an entry: "It holds no plan and no status". Open questions live in the review queue (98 numbered items), and replaced decisions in `POSITIONS-history.md` (1.0 MB).
 - The design's map carries each decision in 25 words. Here the only form of a decision is its entry, about 170 words, so the coordinator reads POSITIONS whole at every boot.
 
-**R-7, the start.** These are sizes of files, not measurements of sessions.
+**Row 7, the start.** These are sizes of files, not measurements of sessions.
 
 - The skill's own example, a fix of walk, names eight parts. With the core that is about 150 KB, or 45K to 50K tokens. A compiler task is nearer 60K. The brief and the record slices come on top.
 - For the coordinator, `postmortem-2026-11-16-light-boot/ANALYSIS.md` gives a median light boot of 62K tokens and a full boot of about 430K.
 - The same file says the first call after a compaction already holds a median of 120K.
 - The boot's step 1 today prints three slices of about 28 KB each, plus POSITIONS at 121 KB.
 
-**R-8 and R-9, the brief and the task.** I sampled rung K of `CLIMB-BATCH-37.md`.
+**Rows 8 and 9, the brief and the task.** I sampled rung K of `CLIMB-BATCH-37.md`.
 
 - Its brief is 9.4 KB, with a 3.1 KB manifest entry.
 - Its parts recur across rungs: the mission, the decisions it builds, what to build with each test, rows, files, reserved points, points to report.
 - It carries seven ledger rows in one worktree. The design gives one task to one session.
 - The batch record that holds it is 170 KB.
 
-**R-10, reports.** This is the plainest reversal. The design's report is 300 words and leaves the tree. Here `records.md` has the entry "Point the entry to that section, by your report's file and the section's heading", so FACTS depends on the reports staying. `explorations/` holds 3,377 Markdown files, and INDEX has 712 lines.
+**Row 10, reports.** This is the plainest reversal. The design's report is 300 words and leaves the tree. Here `records.md` has the entry "Point the entry to that section, by your report's file and the section's heading", so FACTS depends on the reports staying. `explorations/` holds 3,377 Markdown files, and INDEX has 712 lines.
 
-**R-13 and R-14, deletion and trails.**
+**Rows 13 and 14, deletion and trails.**
 
 - The consolidation's dispositions are keep, reword, reorganize and investigate. There is no "delete".
 - Three FACTS entries were removed since 22 October.
@@ -85,11 +85,11 @@ No file gives each area's state in a paragraph and each decision in one line.
 - The live files are clean of trails. One FACTS line says "corrected" or "superseded", and 13 carry a date.
 - The trail is kept beside them on purpose: four history files of 2.8, 2.7, 1.7 and 1.0 MB. The coordinator skill requires reading an entry's history "before any claim about the entry's reasons".
 
-**R-16, the card.** The orientation workflow admits an entry by "the wrong default, the correction, the mistake it prevents". That is the design's rule for a card entry, without the test as the example. Its README gives a budget of 8K to 12K characters; `revival-changes.md` is 34.5 KB. I could not tell whether the budget is for the file or for a section.
+**Row 16, the card.** The orientation workflow admits an entry by "the wrong default, the correction, the mistake it prevents". That is the design's rule for a card entry, without the test as the example. Its README gives a budget of 8K to 12K characters; `revival-changes.md` is 34.5 KB. I could not tell whether the budget is for the file or for a section.
 
-**R-19, checking.** F-185's title says "no test compares the two paths on one program". The skill also forbids comparing printed outputs. That is a chosen difference: correctness lives in the test's assertions.
+**Row 19, checking.** F-185's title says "no test compares the two paths on one program". The skill also forbids comparing printed outputs. That is a chosen difference: correctness lives in the test's assertions.
 
-**R-23, placing a finding.** Take a defect that a rung fixes. Under the design's question 1 it writes nothing. Here it gets a test, a ledger row closed as FIXED, a report section, often a FACTS entry under "Landed semantics" (100 entries), and possibly a line of the skill through the orientation workflow.
+**Row 23, placing a finding.** Take a defect that a rung fixes. Under the design's question 1 it writes nothing. Here it gets a test, a ledger row closed as FIXED, a report section, often a FACTS entry under "Landed semantics" (100 entries), and possibly a line of the skill through the orientation workflow.
 
 ## What the present system has that the design has no place for
 

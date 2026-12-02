@@ -40,7 +40,7 @@ Every capture named below is under `explorations/compile-ladder/rung-overflow-na
    - The deviation line cites the guard lines `NN32.java:105-126` and `UnsignedLong.java:106-127`.
    - The historical line names every file of the 2012 tree the net diff edits: the four glue classes, `intPrim.fss`, `longPrim.fss`, `HeapShakedown.fss`, and the renamed campaign test. The six new files are new, not historical.
    - No spec line cites `Specification/library/apis/`.
-3. **The recorded failure** is `probes/failure-preedit.txt` in `0e4d3214d`, a commit that touches no glue class. It shows "FAIL: R-379: ZZ32 MAX + 1 throws IntegerOverflow" with rc=1, and the two team tests failing on their new assertions.
+3. **The recorded failure** is `probes/failure-preedit.txt` in `0e4d3214d`, a commit that touches no glue class. It shows "FAIL: row 379: ZZ32 MAX + 1 throws IntegerOverflow" with rc=1, and the two team tests failing on their new assertions.
 4. **The diff** is unchanged since the first judgement, where I read it line by line. The signed half is `natives.patch` hunk for hunk. The unsigned half is the compiled helpers' tests. `SkNativeCheck-edit.txt` records 0 mismatches in 9,133,632 direct checks. The repair round's six files are tests only.
 5. **The precedent search** stands as verified in the first judgement. The rule-2 count is ten remaining natives, named. The repair round's test shapes follow `FixedWidthOverflowRungB.fss:1` and the two-file compiled shape.
 6. **The tests.** Each new file carries exactly one comment line, pointing at the rung's `REPORT.md`, and assert messages that carry specification lines only. Each exercises the defect its row names (section 1).
@@ -110,7 +110,7 @@ No loud failure becomes a quiet value. The rung turns quiet wraps into the catch
 - **R-450, R-451, R-452, R-453 (the first judgement's A to D): home 2.** Each is an `XXX` file that fails today for its defect (section 1).
 - **The `:989` reliance on descending `NN32` and `NN64` ranges (W01, W08): home 2, by site.** It is in `XXXRangeBoundsRungO.fss:22-24`. That assertion fails at the same body, and the emptiness-first fix answers these too. The record must describe it (correction 1).
 - **`MIN # 0` on walk (W10, W11, C06 walk): home 2, not yet in place.** Correction 2 adds its file.
-- **`MIN # 0` on the compiled path (C06 compiled).** It is the prelude's `#` at `:446`, which the one library replaces at the switch-over. The new file of correction 2 gates the one library's `#`. The prelude's `#` has no compiled gate of its own; recommended R-1 names it for the gather.
+- **`MIN # 0` on the compiled path (C06 compiled).** It is the prelude's `#` at `:446`, which the one library replaces at the switch-over. The new file of correction 2 gates the one library's `#`. The prelude's `#` has no compiled gate of its own; recommended row 1 names it for the gather.
 - **`|r|` of an `NN32` range (W13): home 2, not yet in place.** Correction 3 adds its assertion.
 - **Compiled split on the other routes (C01 to C05, C09): home 2.** It is the `XXXSeqMidpointRungO` pair, the same function by reading.
 - **E, F and G** of the ruling are notes on R-325, R-315 and R-326, and they are in `record.md`. R-427 is repaired with no gated home, and R-449 is a ledger row, both accepted by the judge.

@@ -238,7 +238,7 @@ The coordinator's offer, its last paragraph (the rest is on rung P):
 
 > Rung W was one of the three rungs of climb batch 2, which landed on the 20th. It added the four conversion functions `widen`, `narrow`, `unsigned` and `signed` to the compiler's prelude, on the four fixed-width integer types, because ladder files needed them. It also fixed a sign-extension bug in one coercion. Forty-seven assertions gate it. Its record is `explorations/compile-ladder/rung-int-conversions/record.md`.
 >
-> While writing `narrow`, its worker had to pick what happens out of range, found the spec silent, and chose the throw. It opened ledger R-346 itself to say so, and the batch's report listed it as waiting on you. That is why it is R-43 of the re-approval table: the choice was the worker's, taken under a silent spec, and never yours.
+> While writing `narrow`, its worker had to pick what happens out of range, found the spec silent, and chose the throw. It opened ledger R-346 itself to say so, and the batch's report listed it as waiting on you. That is why it is row 43 of the re-approval table: the choice was the worker's, taken under a silent spec, and never yours.
 >
 > Reversing it costs one line in the prelude body, from the throwing helper to the wrapping one already imported beside it. The rest of rung W stands.
 
@@ -288,7 +288,7 @@ The answer, its bullet on R-43:
 >
 > [...]
 
-The queue line of 1.6 shows that he sent "R-43 approved as recommended." at 21:48:12.164, 26.8 seconds before the coordinator's 21:48:38.929 message. So there was a crossing. The audit's scout recorded the queue line on 2026-10-22 (`explorations/coordinator/positions-audit/full/evidence/P-72.md:5`).
+The queue line of 1.6 shows that he sent "Row 43 approved as recommended." at 21:48:12.164, 26.8 seconds before the coordinator's 21:48:38.929 message. So there was a crossing. The audit's scout recorded the queue line on 2026-10-22 (`explorations/coordinator/positions-audit/full/evidence/P-72.md:5`).
 
 ### 1.8 2026-09-23 to 24: batch 3.5 and rider 2, the signed half
 
@@ -377,10 +377,10 @@ Delivered:
 ### 1.10 The record's entries that cite the exchanges
 
 - `explorations/coordinator/POSITIONS.md:79`, P-72, the decision as it stands: "`narrow` keeps the low 32 bits of a value that the narrower type cannot hold, signed and unsigned, on both paths, and raises no `IntegerOverflow`." "The decision covers `narrow` from a `ZZ64` to a `ZZ32` and from an `NN64` to an `NN32`." Its reason names the specification's silence, `UnsignedTest.fss` and the bit-operation reading of 21:35:51.
-- Commit `3326c7272` (2026-09-22 21:49:35, 20 seconds after the delivery), "R-346 approved by Pavol as recommended: narrow truncates on both paths". It added the POSITIONS line: "2026-09-22, ledger R-346, `narrow` out of range (R-43 of the re-approval table): "approved as recommended" — truncate on both paths, the low 32 bits kept, as Steele's own boundary test of 2008-07-21 (`tests/UnsignedTest.fss:210-211`) asserts; rung W's throw is reversed on this one point, one prelude body from the throwing helper to the wrapping one already imported; the signed sibling checked to match; batch 4's integer rung." It also added the line of `decisions-for-reapproval.md:74`.
+- Commit `3326c7272` (2026-09-22 21:49:35, 20 seconds after the delivery), "Row 346 approved by Pavol as recommended: narrow truncates on both paths". It added the POSITIONS line: "2026-09-22, ledger row 346, `narrow` out of range (row 43 of the re-approval table): "approved as recommended" — truncate on both paths, the low 32 bits kept, as Steele's own boundary test of 2008-07-21 (`tests/UnsignedTest.fss:210-211`) asserts; rung W's throw is reversed on this one point, one prelude body from the throwing helper to the wrapping one already imported; the signed sibling checked to match; batch 4's integer rung." It also added the line of `decisions-for-reapproval.md:74`.
 - Commit `eb52b16fb` (2026-09-24 00:06:52). Its POSITIONS line: "the rider "signed narrow unchanged" is declined (the signed `narrow` truncates too)".
 - `explorations/coordinator/CLIMB-BATCH-3.5.md:23`, (d) R-346. It quotes the recommendation of 21:35:51 and reads "checked to match" as "`ZZ64.narrow` truncates too, on both paths".
-- `explorations/coordinator/postmortem-2026-09-19/open-at-compaction-2026-09-23.md:16-24`, the note behind the answer of 2026-09-23 06:49 (1.7): "No crossing: he had not approved R-43 before 21:48:38". The queue line (1.6) contradicts it.
+- `explorations/coordinator/postmortem-2026-09-19/open-at-compaction-2026-09-23.md:16-24`, the note behind the answer of 2026-09-23 06:49 (1.7): "No crossing: he had not approved row 43 before 21:48:38". The queue line (1.6) contradicts it.
 - `explorations/coordinator/POSITIONS-history.md:1696` (the audit's rewrite, 2026-10-22 08:30Z) and `:2390` (the clarity pass, 2026-10-22 09:47Z). Both name his 21:49:15.497 yes to the coordinator's 21:35:51.674, and his 00:06:11.079 no to rider 2 of 23:58:01.153. The first also corrects the reason's scope: the team's lines assert `narrow` on `NN64` values only, and only walk runs the file.
 - `explorations/coordinator/positions-audit/full/evidence/P-72.md:3-6`, the audit's scout. It records the queue line, and it says: "So at 09-22 only walk's unsigned case truncated" (`:8`).
 - `explorations/coordinator/positions-audit/full/evidence/judgement-c6.md:43-44`, `corrections-c6.md:56`, `takeaway-c6.md:6` and `:34-38`: the audit's judgement that P-72 states fairly what he approved.
@@ -399,7 +399,7 @@ Delivered:
 - 2026-09-19, 17:29. The question came as item 7 of seven: "what `narrow` does out of range". The default: "the rung decides and records it, you see it at landing." You said that you could not decide in that form. At 17:53 the coordinator wrote: "Everything else is mine." The question left your table.
 - 2026-09-20, 05:28. You asked for batch 2's goals. You were told that the rung "has to decide what `narrow` does out of range, since the specification is silent." You said "Go".
 - Rung W's worker chose to raise `IntegerOverflow`. It opened ledger R-346.
-- 2026-09-22, 05:03. R-43 of the fourteen rows. You were told: the compiled path throws; the interpreter truncates; the team's test expects truncation. The advice: "truncate on both, one prelude body; the team's unused helper says they meant wrapping." You said that you must review all the rows in detail (05:21).
+- 2026-09-22, 05:03. Row 43 of the fourteen rows. You were told: the compiled path throws; the interpreter truncates; the team's test expects truncation. The advice: "truncate on both, one prelude body; the team's unused helper says they meant wrapping." You said that you must review all the rows in detail (05:21).
 - 2026-09-22, 06:02. R-43 in one paragraph. The same advice. You asked to go row by row, with refreshers and with what other languages do (06:16).
 - 2026-09-22, 21:35. R-43 in the nine moves. This is the text that you approved.
   - The question: keep the low 32 bits, or refuse.
@@ -417,7 +417,7 @@ Delivered:
 
 ### What you decided, in your own words
 
-- 2026-09-22, sent 21:48:12, delivered 21:49:15: "R-43 approved as recommended."
+- 2026-09-22, sent 21:48:12, delivered 21:49:15: "Row 43 approved as recommended."
 - 2026-09-24, 00:06: "With the above recommendations you proposed (go, yes, no), launch Batch 3.5 workflow". The "no" declined rider 2. So the signed `narrow` truncates too.
 - You gave no reason of your own in these two messages. The reasons in the advice were the coordinator's.
 - The derivation applied your words of that morning, on the shifts:
@@ -464,9 +464,9 @@ These are mine, not the record's and not yours.
 - The 21:35 text said: "Rung W's own unused import of the wrapping helper says the same." Rung W's report reads the same import block the other way: seven natives bound, one used for a conversion, and that one checks (`REPORT.md:52`). I see no evidence of intent in an unused import.
 - The derivation called `narrow` on the unsigned types "a bit operation". That label was the coordinator's. P-66 says: "A hardware behaviour that bytecode can express gets its own explicit spelling". Read so, keeping the low bits is a hardware behaviour. That points to Swift's shape: a checked plain conversion, and a low-bits conversion with its own name. Your own words at 07:17 name Swift's trapping operators.
 - Steele's test line 210 wrote `-x1` for 2^64-1. That needs a negation that wraps, and the line passed under walk until the revival changed it to `DOTMINUS x1` (`ab914b6e0`, 2026-09-26). The team's walk arithmetic on the fixed-size types wrapped (2026-09-23 07:42 text: "the interpreter's silently wrapping `+`, `-`, `·`"). So the 2008 test shows `narrow` in a world that wrapped. In 2011 Steele made the compiled prelude's arithmetic and `asZZ32` checked.
-- At 06:49 on 2026-09-23 you were told: "No crossing on R-43". The queue line shows that you sent your approval at 21:48:12, before the coordinator's 21:48:38 "R-43 still waits on your word". The gap that you felt was real. It does not change what you had read before you approved: the texts of 21:35:51 and 21:36:35.
+- At 06:49 on 2026-09-23 you were told: "No crossing on row 43". The queue line shows that you sent your approval at 21:48:12, before the coordinator's 21:48:38 "Row 43 still waits on your word". The gap that you felt was real. It does not change what you had read before you approved: the texts of 21:35:51 and 21:36:35.
 
 ### Why `narrow` came up then
 
-- Rung W (climb batch 2, 2026-09-20) added `widen`, `narrow`, `unsigned` and `signed` to the compiler's prelude, on the four fixed-size types, because ladder files needed them (the 21:36:35 text). Its worker chose the throw and opened R-346. The re-approval table brought it to you as R-43.
+- Rung W (climb batch 2, 2026-09-20) added `widen`, `narrow`, `unsigned` and `signed` to the compiler's prelude, on the four fixed-size types, because ladder files needed them (the 21:36:35 text). Its worker chose the throw and opened R-346. The re-approval table brought it to you as row 43.
 - `ZZ`'s conversions were outside rung W. `ZZ`'s `widen` came up later as R-502. The specification rung (climb batch 6.5) stated `ZZ`'s `narrow` and left `widen` out, and its skeptic measured walk's `widen` (`widen-evidence.md`, section 4.1).

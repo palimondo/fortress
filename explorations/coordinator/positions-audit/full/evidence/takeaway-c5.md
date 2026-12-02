@@ -147,7 +147,7 @@ The reader reads the two named designs as still open, which is right. The subscr
 
 ## P-70
 
-**Match.** The reader's rule and status are the 2026-09-22T19:26:01.176Z text: "nonnegative results, and an overflow error when the multiple does not fit". He approved it with "R-29 approved as recommended, next row" (21:16:39.079Z), and confirmed on 2026-09-23T06:43:28.130Z. The unsigned exception is R-442.
+**Match.** The reader's rule and status are the 2026-09-22T19:26:01.176Z text: "nonnegative results, and an overflow error when the multiple does not fit". He approved it with "Row 29 approved as recommended, next row" (21:16:39.079Z), and confirmed on 2026-09-23T06:43:28.130Z. The unsigned exception is R-442.
 
 **Outside his decision.** The reader's `GCD(minimum ZZ32, 0)`, whose nonnegative answer 2^31 does not fit, is a case that neither the ask nor the ledger treats. It belongs to a ledger probe, not to the entry.
 

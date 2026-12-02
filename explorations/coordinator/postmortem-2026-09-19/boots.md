@@ -23,7 +23,7 @@ Next message from Pavol: Read FACTS whole, not just tail! Don't forget that you 
 - 2026-09-19T06:55:10.985Z USAGE: context_in=83617 (input 32, cache_read 82724, cache_creation 861), output 164
 - 2026-09-19T06:55:11.429Z Read: /home/user/fortress/explorations/coordinator/next-climb.md  -> result 33795 chars 
 - 2026-09-19T06:55:15.152Z USAGE: context_in=96644 (input 32, cache_read 83585, cache_creation 13027), output 293
-- 2026-09-19T06:55:16.473Z Bash: Locate ledger R-321 and the ledger file :: grep -rn "^| *321\|^321\|R-321\|\b321\b" explorations/microgpt-port.md explorations/compile-ladder/repa  -> result 18985 chars 
+- 2026-09-19T06:55:16.473Z Bash: Locate ledger R-321 and the ledger file :: grep -rn "^| *321\|^321\|row 321\|\b321\b" explorations/microgpt-port.md explorations/compile-ladder/repa  -> result 18985 chars 
 - 2026-09-19T06:55:44.373Z USAGE: context_in=104310 (input 32, cache_read 96612, cache_creation 7666), output 1345
 - 2026-09-19T06:55:46.861Z Bash: Check ledger R-319, R-320, R-321, R-322, R-323, R-324, R-325, R-326, R-327, R-328 as folded into the gap ledger :: echo ====LEDGER321 && grep -n "^| 321 " explorations/fortress-gap-ledger.md | cut -c1-600 &  -> result 5631 chars 
 - 2026-09-19T06:56:00.997Z USAGE: context_in=108127 (input 32, cache_read 104278, cache_creation 3817), output 1206

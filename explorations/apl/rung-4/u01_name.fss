@@ -2,7 +2,7 @@
    names?  An APL dfn {⍺+⍵} is to expand to fn (alpha, omega) => ... and dfns
    NEST, so the expansion of { a ← 45 ⋄ _ ← {⍵+1} 3 ⋄ a } puts a lambda with
    parameters (alpha, omega) inside the body of a lambda with the same two.
-   gaps.md R-29 says the host refuses that; this pins the exact text and
+   gaps.md row 29 says the host refuses that; this pins the exact text and
    measures the neighbouring cases.
 
    (a) lambda (alpha, omega) inside lambda (alpha, omega)  -- REJECTED, the text

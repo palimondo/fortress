@@ -70,7 +70,7 @@
 - The 101 assertion messages in the new files are in plain words. None cites a `.tex` line, a ledger row, a POSITIONS entry, a FACTS title or a PLAN item.
 - No `XXX` run test is keyed on `PASS`, the fault of 6.5b's red gate. The seven run tests key on output the failing run prints, and the fifteen refusals on `compile_err_contains`.
 - Two exceptions, both promoted files.
-  - `ComprisesMeetCompiled.fss` and `ComprisesMeetWalk.fss` keep their old pointer line to a batch 7C report, and a message with "R-492" and a `.tex` line.
+  - `ComprisesMeetCompiled.fss` and `ComprisesMeetWalk.fss` keep their old pointer line to a batch 7C report, and a message with "row 492" and a `.tex` line.
   - Their message also still says "V is the intersection of S and T", the conclusion item 26 revised to "V covers S ∩ T" (review-routed.1).
 - The old convention still costs.
   - S's commit changed 49 existing test files and W's 2, 310 lines in all. Every changed line moves a specification line number in a message, except one message S was asked to reword.

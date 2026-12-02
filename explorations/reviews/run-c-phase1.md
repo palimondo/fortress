@@ -294,8 +294,8 @@ restating it, as the brief asks.
 
 **Missing across the board: outputs.** `run-c/probes/` holds 22 `.fss` files
 and zero `.out` files. Every quoted diagnostic in `gaps.md`, and all ten
-timings in R-154, must be re-earned by running. That is more than a
-bookkeeping point for R-154, whose figures are stated as "the second of two
+timings in row 154, must be re-earned by running. That is more than a
+bookkeeping point for row 154, whose figures are stated as "the second of two
 repetitions; the first is up to 2× slower" — a measurement whose selection rule
 is recorded but whose data is not.
 

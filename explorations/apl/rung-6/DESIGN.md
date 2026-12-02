@@ -16,7 +16,7 @@ Out, with a `note`: tacit naming `prod ← ∘.×`, `rank ← ×⍤0 1` (Ex 5; a
 
 ## Inner product
 
-- `l:AplAtom SPACE `+ . × SPACE r:AplE => <[ aplMatMul((l), (r)) ]>`: `(M,M)` the textbook triple loop into a fresh matrix, `(V,M)` and `(M,V)` a vector, `(V,V)` a scalar (the shipped `Vector` may have a dot product — use it if it is there, `Matrix` has no `×`, R-76). LENGTH ERROR as a contract on the inner extents.
+- `l:AplAtom SPACE `+ . × SPACE r:AplE => <[ aplMatMul((l), (r)) ]>`: `(M,M)` the textbook triple loop into a fresh matrix, `(V,M)` and `(M,V)` a vector, `(V,V)` a scalar (the shipped `Vector` may have a dot product — use it if it is there, `Matrix` has no `×`, row 76). LENGTH ERROR as a contract on the inner extents.
 - `+.=` → `aplInnerPlusEq` on vectors (a count of equal positions) and on matrices; general `l f.g r` → `aplInner((f), (g), (l), (r))`: for each row of `l` and column of `r`, the `g` products through `aplCall` and then `f` folded right to left through `aplCall`, ranks as for `+.×`.
 - `AplFnD` gains `` `+ . × => <[ fn (): Any => aplMatMul(aplAlpha(), aplOmega()) ]> `` so that `Qh+.×⍤2⊢⍉⍤2⊢Kh` goes through rung 4's `aplRankD2` with matrix cells and assembles a rank-3 result. This is the one place where the derived function is a value; check the order of the `⍤` rules against the new glyph pair.
 
@@ -26,4 +26,4 @@ Out, with a `note`: tacit naming `prod ← ∘.×`, `rank ← ×⍤0 1` (Ex 5; a
 
 ## Deliverables (worker)
 
-As rung 5, in `rung-6/`: probes `w01_…`, `Rung6.fss` over the 18 examples plus a beyond-chapter section — `+.×` in the four rank pairs against hand-computed values, `+.×⍤2⊢` over a rank-3 pair (the program's `S←(Qh+.×⍤2⊢⍉⍤2⊢Kh)÷HD*0.5` with small numbers), `ids∘.=⍳VS` as a one-hot and `(⍉ids∘.=⍳VS)+.×dX` as a scatter-add, `¯1E10×~(⍳4)∘.≥⍳4` as the mask, `vm ×⍤0 1⊢Pr`, `tg⌷⍤0 1⊢Pr`, `{⍺+⍵}.{⍺×⍵}` as the general product equal to `+.×` — `REPORT.md`, gap rows continuing from rung 5's last, README R-6. Rungs 1–5 re-run and green.
+As rung 5, in `rung-6/`: probes `w01_…`, `Rung6.fss` over the 18 examples plus a beyond-chapter section — `+.×` in the four rank pairs against hand-computed values, `+.×⍤2⊢` over a rank-3 pair (the program's `S←(Qh+.×⍤2⊢⍉⍤2⊢Kh)÷HD*0.5` with small numbers), `ids∘.=⍳VS` as a one-hot and `(⍉ids∘.=⍳VS)+.×dX` as a scatter-add, `¯1E10×~(⍳4)∘.≥⍳4` as the mask, `vm ×⍤0 1⊢Pr`, `tg⌷⍤0 1⊢Pr`, `{⍺+⍵}.{⍺×⍵}` as the general product equal to `+.×` — `REPORT.md`, gap rows continuing from rung 5's last, README row 6. Rungs 1–5 re-run and green.

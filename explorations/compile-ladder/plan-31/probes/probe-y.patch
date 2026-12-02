@@ -44,7 +44,7 @@ index 9761cf65d3..9fb7dfe4da 100644
         In any case, the FlatString object supports substring without copying*)
 -        assert((r1 ∩ self.bounds).isEmpty, r1.isEmpty,
 -                    "Empty substring of non-empty string")
-+        (* SWITCH HACK (rehearsal): the varargs assert left out, R-624 *)
++        (* SWITCH HACK (rehearsal): the varargs assert left out, row 624 *)
          if r1.isEmpty then ""
          else self.javaSubstr(r1.left.get, r1.right.get + 1)    (* Java substr's endIndex is one past the last character *)
          end
@@ -53,7 +53,7 @@ index 9761cf65d3..9fb7dfe4da 100644
  
      verify():() = do
 -        assert(self.depth, 0, self)
-+        (* SWITCH HACK (rehearsal): the varargs assert left out, R-624 *)
++        (* SWITCH HACK (rehearsal): the varargs assert left out, row 624 *)
 +        ()
      end
  
@@ -92,7 +92,7 @@ index 50570cd4a3..0aa6847d18 100644
 -            end
 -            Nothing[\I\]
 -        end found
-+        fail[\Maybe[\I\]\]("SWITCH HACK (rehearsal): label and exit, R-81")
++        fail[\Maybe[\I\]\]("SWITCH HACK (rehearsal): label and exit, row 81")
  end
  
  trait ZeroIndexed[\E\] extends Indexed[\E,ZZ32\]
@@ -102,8 +102,8 @@ index 50570cd4a3..0aa6847d18 100644
  opr (x:ZZ32): : LeftRange[\ZZ32\] = x#
 -opr (x:(ZZ32,ZZ32)): : LeftRange[\(ZZ32,ZZ32)\] = x#
 -opr (x:(ZZ32,ZZ32,ZZ32)): : LeftRange[\(ZZ32,ZZ32,ZZ32)\] = x#
-+opr (x:(ZZ32,ZZ32)): : LeftRange[\(ZZ32,ZZ32)\] = fail[\LeftRange[\(ZZ32,ZZ32)\]\]("SWITCH HACK (rehearsal): R-819")
-+opr (x:(ZZ32,ZZ32,ZZ32)): : LeftRange[\(ZZ32,ZZ32,ZZ32)\] = fail[\LeftRange[\(ZZ32,ZZ32,ZZ32)\]\]("SWITCH HACK (rehearsal): R-819")
++opr (x:(ZZ32,ZZ32)): : LeftRange[\(ZZ32,ZZ32)\] = fail[\LeftRange[\(ZZ32,ZZ32)\]\]("SWITCH HACK (rehearsal): row 819")
++opr (x:(ZZ32,ZZ32,ZZ32)): : LeftRange[\(ZZ32,ZZ32,ZZ32)\] = fail[\LeftRange[\(ZZ32,ZZ32,ZZ32)\]\]("SWITCH HACK (rehearsal): row 819")
  
  opr #(x:ZZ32) : RangeWithExtent[\ZZ32\] = extent1Range(x)
  opr #(xy:(ZZ32,ZZ32)) : RangeWithExtent[\(ZZ32,ZZ32)\] =
@@ -113,8 +113,8 @@ index 50570cd4a3..0aa6847d18 100644
  opr (l:ZZ32):: : LeftRange[\ZZ32\] = l#
 -opr (l:(ZZ32,ZZ32)):: : LeftRange[\(ZZ32,ZZ32)\] = l#
 -opr (l:(ZZ32,ZZ32,ZZ32)):: : LeftRange[\(ZZ32,ZZ32,ZZ32)\] = l#
-+opr (l:(ZZ32,ZZ32)):: : LeftRange[\(ZZ32,ZZ32)\] = fail[\LeftRange[\(ZZ32,ZZ32)\]\]("SWITCH HACK (rehearsal): R-819")
-+opr (l:(ZZ32,ZZ32,ZZ32)):: : LeftRange[\(ZZ32,ZZ32,ZZ32)\] = fail[\LeftRange[\(ZZ32,ZZ32,ZZ32)\]\]("SWITCH HACK (rehearsal): R-819")
++opr (l:(ZZ32,ZZ32)):: : LeftRange[\(ZZ32,ZZ32)\] = fail[\LeftRange[\(ZZ32,ZZ32)\]\]("SWITCH HACK (rehearsal): row 819")
++opr (l:(ZZ32,ZZ32,ZZ32)):: : LeftRange[\(ZZ32,ZZ32,ZZ32)\] = fail[\LeftRange[\(ZZ32,ZZ32,ZZ32)\]\]("SWITCH HACK (rehearsal): row 819")
  
  opr ::(s:ZZ32) : OpenRange[\ZZ32\] = open1Range(s)
  opr ::(ij:(ZZ32,ZZ32)) : OpenRange[\(ZZ32,ZZ32)\] =
@@ -132,7 +132,7 @@ index 50570cd4a3..0aa6847d18 100644
 -      i += 1
 -    end
 -    (* println("use naive implementaion") *)
-+    (* SWITCH HACK (rehearsal): label and exit, R-81; the naive implementation always *)
++    (* SWITCH HACK (rehearsal): label and exit, row 81; the naive implementation always *)
      naiveImpl[\ R, L1, L2 \](q, r, f)
 -    end dispatchingLoop
    end
@@ -148,7 +148,7 @@ index fc2fe80767..73713a9fcb 100644
          then flush the stream. *)
 -    print(args:Any...): ()
 -    println(args:Any...): ()
-+    (* SWITCH HACK (rehearsal): the varargs print and println left out, R-624 *)
++    (* SWITCH HACK (rehearsal): the varargs print and println left out, row 624 *)
  
      (** %flush% any output to the stream that is still buffered. **)
      abstract flush():()
@@ -162,7 +162,7 @@ index f4df1259f2..cb579cebd1 100644
          then flush the stream. *)
 -    print(args:Any...): () = do writes(args,""); flush() end
 -    println(args:Any...): () = do writes(args,"\n"); flush() end
-+    (* SWITCH HACK (rehearsal): the varargs print and println left out, R-624 *)
++    (* SWITCH HACK (rehearsal): the varargs print and println left out, row 624 *)
  
      (** %flush% any output to the stream that is still buffered. **)
      abstract flush():()
@@ -884,7 +884,7 @@ index 82997045f4..b3d3e61baf 100644
 +    // SWITCH HACK (rehearsal): the methods begun on this class, so that one left open is closed before the class is written.
 +    private final java.util.List<CodeGenMethodVisitor> hackOpen = new java.util.ArrayList<CodeGenMethodVisitor>();
 +    // SWITCH HACK (rehearsal): each method is kept apart until the class is written.  A method written twice into
-+    // one class (R-571's kind) keeps its first copy; a method that a refused declaration left without its
++    // one class (row 571's kind) keeps its first copy; a method that a refused declaration left without its
 +    // visitMaxs is written as a body that throws.
 +    private static class HackNode extends org.objectweb.asm.tree.MethodNode {
 +        boolean maxs = false;
@@ -1090,7 +1090,7 @@ index eec162a9e4..8c5d417076 100644
 +            try {
 +                jos.putNextEntry(ze);
 +            } catch (java.util.zip.ZipException dup) {
-+                // SWITCH HACK (rehearsal): a class written twice into the jar (R-315's kind) keeps its first copy.
++                // SWITCH HACK (rehearsal): a class written twice into the jar (row 315's kind) keeps its first copy.
 +                if (!keepFirstCopyOfAClass || !String.valueOf(dup.getMessage()).startsWith("duplicate entry")) throw dup;
 +                System.out.println("@@CG DUPCLASS\t" + fileName);
 +                return;

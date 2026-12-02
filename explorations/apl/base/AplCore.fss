@@ -29,8 +29,8 @@ component AplCore
 export AplCore
 
 (* ------------------------------------------------------------- numbers ---- *)
-(* RR64 -> ZZ32 in one line: there is still no narrowing (apl/gaps.md R-10),
-   but the floor bracket's ZZ64 stringifies as an integer (R-11) and
+(* RR64 -> ZZ32 in one line: there is still no narrowing (apl/gaps.md row 10),
+   but the floor bracket's ZZ64 stringifies as an integer (row 11) and
    strToInt reads it back.  v1/base/AplCore.fss spent 14 lines on this. *)
 aplInt(v: RR64): ZZ32 = strToInt("" (|\ v /|))
 
@@ -69,7 +69,7 @@ aplShow[\nat s\](v: Vector[\RR64,s\]): String =
     if |v| = 0 then "" else (BIG |||[ i <- seq(0 # |v|) ] aplFmt(v[i])) end
 
 (* Dyalog's matrix display: one line per row, each column padded to its own
-   width (apl/gaps.md R-14, now over the library's own matrix). *)
+   width (apl/gaps.md row 14, now over the library's own matrix). *)
 aplShow[\nat r, nat c\](m: Matrix[\RR64,r,c\]): String = do
     (rows, cols) = m.sizes
     if (rows = 0) OR (cols = 0) then ""
@@ -359,7 +359,7 @@ aplTallyC[\nat s\](v: Array1[\Char,0,s\]): RR64 = 1.0 |v|
    (a) a library array is MUTABLE through a Vector/Matrix parameter -- v.put(i,x)
        and m.put((i,j),x) -- so APL's indexed and selective assignment are
        in-place puts.  That is what lets an APL variable be a plain lambda
-       parameter: the name never has to be rebound (apl gap R-29 says it
+       parameter: the name never has to be rebound (apl gap row 29 says it
        cannot be) and nothing is copied.
    (b) the library's own row view m[1,:] is NOT an AnyVector (merged ledger
        R-54, re-confirmed here over a runtime-sized matrix), so it carries no
@@ -558,7 +558,7 @@ aplSelPut[\nat s, nat t, nat u\](d: Vector[\RR64,s\], sel: Vector[\RR64,t\],
 (* APL extends a scalar right argument over the selection.  Without this overload
    `(select/data) ← ¯1` is not an APL error but a host "Unification error: Cannot
    unify Float with Vector[\RR64,u\]" reported against AplSyntax.fsi:1:1
-   (Rung2.out.1 -- gap R-35's span again). *)
+   (Rung2.out.1 -- gap row 35's span again). *)
 aplSelPut[\nat s, nat t\](d: Vector[\RR64,s\], sel: Vector[\RR64,t\], x: RR64): ()
         requires { |sel| = |d| } = do
     k: ZZ32 := 0
@@ -638,7 +638,7 @@ aplResS(a: RR64, b: RR64): RR64 = if a = 0.0 then b else b - (a (1.0 (|\ b / a /
 
 (* ------------------------------------------------------- comparisons ------ *)
 (* (s,s) is deliberately NOT declared: a scalar comparison stays the library's
-   Boolean one (gap R-41), so `2<3` is a host Boolean and not APL's 1. *)
+   Boolean one (gap row 41), so `2<3` is a host Boolean and not APL's 1. *)
 opr =[\nat s\](a: RR64, v: Vector[\RR64,s\]): Array[\RR64,ZZ32\] = aplZipSV(aplEqS, a, v)
 opr =[\nat s\](v: Vector[\RR64,s\], a: RR64): Array[\RR64,ZZ32\] = aplZipVS(aplEqS, v, a)
 opr =[\nat r, nat c, nat p, nat q\](a: Matrix[\RR64,r,c\], b: Matrix[\RR64,p,q\]):
@@ -775,7 +775,7 @@ opr *[\nat r, nat c\](a: RR64, m: Matrix[\RR64,r,c\]): Array[\RR64,(ZZ32,ZZ32)\]
     aplZipSM(aplPowS, a, m)
 opr *[\nat r, nat c\](m: Matrix[\RR64,r,c\], a: RR64): Array[\RR64,(ZZ32,ZZ32)\] =
     aplZipMS(aplPowS, m, a)
-(* monadic * is APL's exp.  Gap R-40 bites the USE site, not this
+(* monadic * is APL's exp.  Gap row 40 bites the USE site, not this
    declaration: `( * x)` without the space opens a comment. *)
 opr *(x: RR64): RR64 = exp(x)
 opr *[\nat s\](v: Vector[\RR64,s\]): Array[\RR64,ZZ32\] =
@@ -1185,7 +1185,7 @@ aplDefaultAlpha(e: Any): () = if NOT aplHasAlpha() then AplFrames.setA(e) end
 aplDepth(): ZZ32 = AplFrames.depth()
 
 (* A guard's condition is APL's 0/1 -- but a comparison of two SCALARS is the
-   host's Boolean (gap R-41), so both have to be accepted.  Boolean and RR64
+   host's Boolean (gap row 41), so both have to be accepted.  Boolean and RR64
    are not a declared excluding pair, so this is one function over Any with a
    typecase and not an overload family. *)
 aplTruthyN(x: RR64): Boolean = x =/= 0.0
@@ -1679,7 +1679,7 @@ aplRankD2[\nat a1, nat b1, nat c1, nat a2, nat b2, nat c2\](f: ()->Any,
 (* A cell result that is not a scalar would be APL's nested array.  This base
    has none, so aplAsmV and aplAsmM refuse it by contract. *)
 (* A cell result is a scalar if it is an RR64 -- or a host BOOLEAN, because a
-   comparison of two SCALARS is the host's Boolean and not APL's 0/1 (R-41),
+   comparison of two SCALARS is the host's Boolean and not APL's 0/1 (row 41),
    so `{⍺<⍵}` as the operand of ¨ or ∘. hands one back. *)
 aplIsScalar(x: Any): Boolean =
     typecase x of RR64 => true; Boolean => true; else => false end
@@ -1704,7 +1704,7 @@ aplAsmM(rs: Array[\Any,ZZ32\], d0: ZZ32, d1: ZZ32): Array[\RR64,(ZZ32,ZZ32)\]
    themselves of unequal shape (`vw¨⍳9`, L14).  The arities are the ones a
    destructuring rule can take apart: 2, 3 and 9.  A tuple is not an Object by
    the spec (types-vals-vars.tex:263) but the walk interpreter accepts one
-   where Object is declared, which is what keeps aplEach out of R-67.
+   where Object is declared, which is what keeps aplEach out of row 67.
 
    Only MATRIX cells take this road.  A VECTOR cell result is still APL's
    nested array and still a contract violation, which is what rung 5's Y20

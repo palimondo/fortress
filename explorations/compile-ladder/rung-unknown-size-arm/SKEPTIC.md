@@ -209,7 +209,7 @@ It stands as the first judgement found it: one discard site, all six application
 - R-432 against `repair-diff.txt:43-62` and `repair-stacks.txt:174-203`: it holds.
   - The crash is in the static initializer of the instantiated arrow class, which `run` loads (`SkTypeRangeSingle.fss:9`), and the cause's first frame outside the JDK is `InstantiatingClassloader.java:202`.
   - The worker's departure from the judge's "when the body builds" is right.
-- R-433 against `repair-diff.txt:63-132` and `repair-stacks.txt:2-133`: it holds as far as it goes. Section K adds a second face it does not name (recommended R-1).
+- R-433 against `repair-diff.txt:63-132` and `repair-stacks.txt:2-133`: it holds as far as it goes. Section K adds a second face it does not name (recommended row 1).
 - The ledger's last row is 430, and 431 to 433 are provisional. R-21, R-79, R-400, R-416 and R-418 exist, and nothing is renumbered.
 - The new entry on the harness is true (`FileTests.java:341-361`, `:377-402`).
 - One claim is false for a measured program: section D, and correction N.
@@ -230,8 +230,8 @@ My own measurements:
   - The only gated form this harness offers for "the compiler must refuse this call" is an `XXX` test pinned on the refusal. That test would be red today, so no expected-failure form exists for this shape.
   - The probes are committed: `explorations/compile-ladder/rung-unknown-size-arm/probes/skeptic/Sk2ArrowDomain.fss`, `explorations/compile-ladder/rung-unknown-size-arm/probes/skeptic/Sk2ArrowDomainSingle.fss` and `explorations/compile-ladder/rung-unknown-size-arm/probes/skeptic/Sk2ArrowDomainVal.fss`. The captures are `sk2-diff.txt:3-16` and `:159-198`.
   - The row is 400, which stays open for this shape (correction N).
-- **`Sk2FnValueArg`** is R-433's defect with a second face. Its home 2 is `XXXOverloadedFnValue`, which a fix of the defect turns red. Recommended R-1 adds the face.
-- **`Sk2InheritedPlain`**: walk accepts a dotted-method overloading that the Meet Rule refuses. It is outside this rung, and it is recommended R-2.
+- **`Sk2FnValueArg`** is R-433's defect with a second face. Its home 2 is `XXXOverloadedFnValue`, which a fix of the defect turns red. Recommended row 1 adds the face.
+- **`Sk2InheritedPlain`**: walk accepts a dotted-method overloading that the Meet Rule refuses. It is outside this rung, and it is recommended row 2.
 - **`Sk2CoercePlain`** reproduces R-390 (`NoSuchMethodError` for the dispatcher `=ec{...}(Any)`). Nothing is new.
 
 ## J. The count table (check 8)
@@ -255,9 +255,9 @@ Every row is from `explorations/compile-ladder/rung-unknown-size-arm/probes/skep
 | `Sk2AllSized` (`:139-157`) | every arm sized: `ee[\nat n\](x: ZZ32)`, `ee[\nat m\](x: Any)` | 1 | refused, both named | the same | control: no candidate, so rung N's refusal, unchanged |
 | `Sk2Coerce` (`:64-77`) | `ec[\nat n\](x: ZZ64)` beside `ec(x: Any)`; `ec(z)` for `z: ZZ32` | 1 | 2 | 2 | rightly not refused (see the list below). Walk's 1 comes from its number tower, which rung F flattens, and is F's to measure |
 | `Sk2CoercePlain` (`:231-247`) | the same pair without the size | 1 | `NoSuchMethodError` for the dispatcher `=ec{...}(Any)` | the same | R-390, unchanged by the rung |
-| `Sk2Inherited` (`:78-98`), `Sk2InheritedPlain` (`:249-270`) | `m[\nat n\](x: ZZ32)`, or `m(x: ZZ32)`, in `trait Tm`, and `m(x: Any)` in `object Om extends Tm`; `Om.m(z)`, `Om.m("s")` | 1, 2 | refused at the declaration, "Invalid overloading of m in trait Om" | the same | does not depend on the size; recommended R-2 |
+| `Sk2Inherited` (`:78-98`), `Sk2InheritedPlain` (`:249-270`) | `m[\nat n\](x: ZZ32)`, or `m(x: ZZ32)`, in `trait Tm`, and `m(x: Any)` in `object Om extends Tm`; `Om.m(z)`, `Om.m("s")` | 1, 2 | refused at the declaration, "Invalid overloading of m in trait Om" | the same | does not depend on the size; recommended row 2 |
 | `Sk2FnValueOther` (`:99-108`) | `f = ee` for `SkDeadTop`'s pair, applied only to `"s"` | 2 | `IndexOutOfBoundsException` | the same | the refusal pre-empts R-433's crash only where the call reaches the sized arm, as the record says |
-| `Sk2FnValueArg` (`:199-218`; `explorations/compile-ladder/rung-unknown-size-arm/probes/skeptic/sk2-fnarg-stack.txt`) | `hh(x: ZZ32): ZZ32 = 1`, `hh(x: Any): ZZ32 = 2`, `app2(g: ZZ32 -> ZZ32, x: ZZ32): ZZ32 = g(x)`; `println(app2(hh, z))` | 1 | compiles; the run dies with "Unable to read serialized data for AbstractIntersection??, recommend you delete the Fortress bytecode cache and relink" | the same | R-433's second face; recommended R-1 |
+| `Sk2FnValueArg` (`:199-218`; `explorations/compile-ladder/rung-unknown-size-arm/probes/skeptic/sk2-fnarg-stack.txt`) | `hh(x: ZZ32): ZZ32 = 1`, `hh(x: Any): ZZ32 = 2`, `app2(g: ZZ32 -> ZZ32, x: ZZ32): ZZ32 = g(x)`; `println(app2(hh, z))` | 1 | compiles; the run dies with "Unable to read serialized data for AbstractIntersection??, recommend you delete the Fortress bytecode cache and relink" | the same | R-433's second face; recommended row 1 |
 | `Sk2FnValueArgTop` (`:219-229`) | `r = app2(hh, z); println(r)` | 1 | `IndexOutOfBoundsException` | the same | R-433 as written |
 
 The outcomes, by rule 4:
@@ -267,8 +267,8 @@ The outcomes, by rule 4:
   - Strictly this is the first outcome, repair, since the fix is in this rung's own condition.
   - It is taken as a deferral with home 3 because this is the rung's last judgement, and the edit is right wherever it applies. Correction N states the gap.
 - **`Sk2Coerce`:** the `Any` arm applies without coercion and is selected first (`Specification/basic/conversions-coercions.tex:455-458`). `moreSpecificCandidate` gives an arm that needs no coercion precedence (`STypesUtil.scala:1085-1094`), so the sized arm, which needs one, is not more specific, and the call is rightly not refused. The compiled 2 is the specification's answer.
-- **`Sk2InheritedPlain`:** the Meet Rule for dotted methods (`Specification/advanced/overloading.tex:344-356`) settles it against walk. It is outside this rung, so it is recommended R-2.
-- **`Sk2FnValueArg`:** the specification settles it against the compiled run (`functions.tex:209-216`). The repair lies outside this rung, in code generation and the run time, so it goes to R-433 (recommended R-1).
+- **`Sk2InheritedPlain`:** the Meet Rule for dotted methods (`Specification/advanced/overloading.tex:344-356`) settles it against walk. It is outside this rung, so it is recommended row 2.
+- **`Sk2FnValueArg`:** the specification settles it against the compiled run (`functions.tex:209-216`). The repair lies outside this rung, in code generation and the run time, so it goes to R-433 (recommended row 1).
 
 The rung's three checks for the skeptic hold again:
 

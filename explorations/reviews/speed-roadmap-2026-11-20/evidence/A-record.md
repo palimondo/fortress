@@ -134,7 +134,7 @@ Read only, at `main` `a62e1e30e6` (2026-11-20). This file reports evidence and m
 **Measured**
 - `double[]` against `float[]` dot and matrix kernels, interleaved in one JVM, two runs at loads 9 and 1.3: no difference beyond noise. The `float` dot product's running sum differs by 4e-6 relative (AW §6). These were scalar loops; no vectors were tried.
 - The parameters take 33 KB as `double[]` and 17 KB as `float[]` (AW §6).
-- A NumPy fp32 run was timed only outside the repository, with no fp64 pair (PC §2, R-4).
+- A NumPy fp32 run was timed only outside the repository, with no fp64 pair (PC §2, row 4).
 
 **Decided**
 - Nothing on the width.

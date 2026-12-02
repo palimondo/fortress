@@ -755,7 +755,7 @@ The record's form moves the error rather than removing it. A probe of that shape
 The one error my clause keeps is a checker defect: TypeHierarchyChecker.scala:209-212 refuses any api trait that extends a trait whose comprises clause has '...', even one the clause lists. The team's own Compiled3.q has the same shape and gets the same refusal.
 That defect now has a gated expected-failure test, compiler_tests/XXXComprisesEllipsisListed. It went red under a deliberate local checker fix and back to expected failure after the revert.
 With that checker fix in place the stage reads 102, the record's number. Under rung P's placement, rebuilt from the triage's committed patches, my library reads 24 where the record's text reads 23. Condition.map's unmasked error is gone either way.
-The manifest must declare expectedCheckerCount 103 for L, and the merged expectation with P becomes 24 (FortressLibrary R-6).
+The manifest must declare expectedCheckerCount 103 for L, and the merged expectation with P becomes 24 (FortressLibrary row 6).
 Nothing broke that I could measure. Thirteen interpreter programs are byte-identical before and after, apart from two timing lines. Across the nine compiled programs that import List and the eighteen microGPT components, phases and first errors are unchanged.
 Precondition failure: neither my worktree nor my branch existed at launch. I created only mine, by remote-container.md:96-110, and pushed it.
 The harness refused REPORT.md and record.md. Their content is in this result, and the RECORD items in notDone are ready for the coordinator to fold.

@@ -17,7 +17,7 @@
    symbol sequence is not optional whitespace.  On one line the rule works.
    u17_gram.out.3 -- a dfn binding followed by a LINE BREAK and an application
    swallows the next line: the monadic call rule reads `{…}` as a function and
-   the whole next line as its argument (gap R-63's trap, now for dfns), so a
+   the whole next line as its argument (gap row 63's trap, now for dfns), so a
    `⋄` is needed after the closing brace. *)
 component u17_gram
 import AplCore.{...}

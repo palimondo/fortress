@@ -141,7 +141,7 @@ What each way would do to the distance is therefore by reading only (the 2 H2 er
 
 ## 6. Re-measured against the record
 
-- **The count on the tree.** 22, `FortressLibrary` R-2 (`captures/count/base.txt`), against 22 in the gate (`compile-ladder/climb-batch-7/gate/checker-count.txt`): they agree.
+- **The count on the tree.** 22, `FortressLibrary` row 2 (`captures/count/base.txt`), against 22 in the gate (`compile-ladder/climb-batch-7/gate/checker-count.txt`): they agree.
 - **The count with the clause cleared.** 87, `FortressLibrary` 132, `NativeArray` 0, `RangeInternals` 42, against rung H's 190, `FortressLibrary` 294, `NativeArray` 44, `RangeInternals` 42 (`compile-ladder/rung-exclusion-remainder/probes/cleared/checker-count-cleared.txt`, and FACTS). They differ by 103: the api has 81 fewer errors and `NativeArray` 22 fewer. The cause is a tree change: rung H measured on its base `ff1649cea` before rungs A (`f3b62bc83`, `fill`/`tabulate`, `NativeArray` 44 to 0) and B (`de22fd928`) landed.
 - **The three shapes giving one list.** `self`, `sketch` and `open` give one list, against rung H's "one list of 192 errors" (`probes/cleared/checker-count-ways.txt`): they agree, and the numbers differ by the same tree change.
 - **The 2008 clause.** 26 with 5 "does not extend Integral[\I\]" errors, against the skeptic's 48 with the same 5 (`probes/skeptic/variant-counts.txt:3-30`): the 5 agree, and the 22 of difference is `NativeArray`'s, removed by rung A (`f3b62bc83`).

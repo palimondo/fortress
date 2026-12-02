@@ -16,14 +16,14 @@
 #class	L1	85	overloading: the static-parameter sentence's families
 #class	M1	100	overloading: the Meet Rule
 #class	O1	15	overloading: same parameter type (LEXICO, INVERSE, SQCAP)
-#class	R1	32	return type: StandardMinMax's (T,T) slip (R-421)
+#class	R1	32	return type: StandardMinMax's (T,T) slip (row 421)
 #class	R2	19	return type: the comparisons' CMP
 #class	R3	40	return type: other declared-type slips
 #class	D1	12	abstract method: a bodyless function under compiled desugaring
 #class	D2	18	abstract method: RangeInternals' CAP, IN, |_|
 #class	X1	11	export: component against api
 #class	Z1	11	sizes: arithmetic on nat static arguments
-#class	F1	4	reductions: fusion pairs' bound (R-433)
+#class	F1	4	reductions: fusion pairs' bound (row 433)
 #class	N1	340	natives: builtinPrimitive's T not inferred
 #class	N2	24	a result-only static parameter not inferred (fail, ...)
 #class	I2	18	integers in generic code: the dummy-ZZ32 device of # and :
@@ -33,7 +33,7 @@
 #class	I4	3	integers in generic code: a fixed width where a type parameter is expected
 #class	I6	8	integers in generic code: [\ZZ32,ZZ32\] written for [\I,J\]
 #class	S1	28	self type: a generic trait's self is not its type parameter
-#class	R4	18	StandardMinMax's (T,T) slip in bodies (R-421)
+#class	R4	18	StandardMinMax's (T,T) slip in bodies (row 421)
 #class	V1	44	arrays: element type bounded by Number, which declares no arithmetic
 #class	V2	39	arrays: a sized array's body or factory (sizes lost in joins and factories)
 #class	G1	18	generic code with no bound compares its values (tuples' <, CMP; LexicographicOrder)

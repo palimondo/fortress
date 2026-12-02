@@ -1,6 +1,6 @@
 # The diagonal's product as an override of `mul`
 
-Probe for R-39 of the re-approval table (POSITIONS 2026-09-24): the
+Probe for row 39 of the re-approval table (POSITIONS 2026-09-24): the
 microGPT vocabulary's `Diag[\nat s\]` stays a subtype of the library's
 `Matrix[\RR64,s,s\]` and gets its row-scaling product back by overriding
 `mul`, the method the library's `Matrix Matrix` juxtaposition and `DOT`
@@ -198,11 +198,11 @@ the override ran:
 
 ```
 (0) replicas before any product: 0
-(1) diagM(v) cm, the plain view: replicas 0; R-2 = 15.0 18.0
-(2) diag(v) cm, FlatArrays' Diag: replicas 1; R-2 = 15.0 18.0
-(3) viaMatrix(diag(v), cm), both typed Matrix: replicas 2; R-2 = 15.0 18.0
-(4) diag(v) DOT cm: replicas 3; R-2 = 15.0 18.0
-(5) viaMatrix(diagM(v), cm), the plain view again: replicas 3; R-2 = 15.0 18.0
+(1) diagM(v) cm, the plain view: replicas 0; row 2 = 15.0 18.0
+(2) diag(v) cm, FlatArrays' Diag: replicas 1; row 2 = 15.0 18.0
+(3) viaMatrix(diag(v), cm), both typed Matrix: replicas 2; row 2 = 15.0 18.0
+(4) diag(v) DOT cm: replicas 3; row 2 = 15.0 18.0
+(5) viaMatrix(diagM(v), cm), the plain view again: replicas 3; row 2 = 15.0 18.0
 ```
 
 `viaMatrix[\nat n, nat m, nat p\](a: Matrix[\RR64,n,m\], b: Matrix[\RR64,m,p\]) = a b`

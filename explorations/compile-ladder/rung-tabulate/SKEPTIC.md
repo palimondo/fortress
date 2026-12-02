@@ -87,7 +87,7 @@ Written by me, none of them the worker's; outputs under `explorations/compile-la
   - Verdict: same.
 - **`SkGen22D.fss`** (`Generator22D`'s `rows`, `cols`, `rects`).
   - Walk: base and edit identical up to the moved library positions. Both stop at `Generator22D.fss:146` on `(Ratio,Ratio)`, one line before the respelled call, because `:144-145` halve with `/`, which gives a rational (R-174) (`walk-base-edit.txt:59-136`).
-  - Verdict: same. The site at `:146` is reached by no run on either tree, which is recommended R-3.
+  - Verdict: same. The site at `:146` is reached by no run on either tree, which is recommended row 3.
 - **`SkMss.fss`** (`MSS2DReductionAbove` and `Beside` over `SumReduction`). It reaches `createArray2`, `ABV`, `BSD` and `tri`, the respelled sites at `Generator22D.fss:314-327`.
   - Walk: base and edit identical, 54 lines each (`walk-base-edit.txt:138-247`).
 - **`SkArgs.fss alpha beta gamma`** (`System.args`, built by `System.fss:34`).
@@ -99,7 +99,7 @@ Written by me, none of them the worker's; outputs under `explorations/compile-la
   - `SkOldFillNumeric.fss`: base 0 5 10; edit "Unification error: Closure/Constructor for fill param 1 (v:ZZ32) got arg FnExpr", exit 1 (`old-spelling.txt:4-15`). Compiled: "Function array is not defined" (`compiled.txt:4-8`).
   - `SkOldFillAny.fss`: the base tabulates (the number 10) and the edit stores the function (`old-spelling.txt:17-24`).
   - `SkOldVector.fss` and `SkOldArray1.fss`: base values; edit "Failed to find any matching overload", listing the two remaining factories (`old-spelling.txt:26-54`).
-- **`SkTwiceInit.fss`**: a second `fill` on an initialized array is silently ignored on both trees, and the first values stay (`old-spelling.txt:56-63`). The specification's footnote says the implementation signals a fatal error. This predates the rung and is recommended R-1.
+- **`SkTwiceInit.fss`**: a second `fill` on an initialized array is silently ignored on both trees, and the first values stay (`old-spelling.txt:56-63`). The specification's footnote says the implementation signals a fatal error. This predates the rung and is recommended row 1.
 - **`SkZZ32VectorFill.fss`**: the compiler prelude's `ZZ32Vector.fill(f)`.
   - Compiled: `v 0 5 10`, `w 7 7`. Walk: `makeZZ32Vector` is not defined (`compiled.txt:32-41`).
 - **The seven respelled team tests**, base against edit: six identical. `ShuffleTest`'s first line, the array the respelled line builds, is identical, and its later lines are random by design (`respelled-tests.txt:3-13`).
@@ -130,7 +130,7 @@ I searched the ledger for "Meet Rule", "init0" and "initializ", "Generator22D" a
 - R-72 and R-305 (the compiled path has no arrays) and R-174 (`/` on integers is rational, as specified).
 - R-33, R-97, R-99, R-159 and R-444, on the Meet Rule; none names `copy` at `StandardMutableArrayType`.
 No row changes what the rung should do. The sibling sites:
-- `copy`'s Meet Rule refusal at `StandardMutableArrayType`: recommended R-2.
+- `copy`'s Meet Rule refusal at `StandardMutableArrayType`: recommended row 2.
 - The compiler prelude's `ZZ32Vector.fill(f)`: not a defect (section 4).
 - The root `CompilerLibrary/` relic: not read by anything (section 4).
 - `mg.fss:20`: R-456, as the worker opened it.
@@ -183,5 +183,5 @@ No row changes what the rung should do. The sibling sites:
 ## 16. Findings that need no correction
 
 - The Appendix I entry's rationale says "Where the library derived a second name, it gave it to a form that takes a function (ivmap beside map)" (`Specification/appendices/changes.tex:1050-1051`). `map` takes a function too; `ivmap` names the variant whose function also takes the index. The library's closer case, a second name for a function form beside a value form, is `fill2` in the compiler's prelude, which the specification does not describe. The sentence is not false, but its example is weak. The commit stage may reword it.
-- My programs reach most of the 33 respelled library sites on both trees, with identical answers (section 8). `Generator22D.fss:146` is reached by no run on either tree (recommended R-3).
+- My programs reach most of the 33 respelled library sites on both trees, with identical answers (section 8). `Generator22D.fss:146` is reached by no run on either tree (recommended row 3).
 - For Pavol, I confirm the worker's five points with my own evidence (`forPavol`). I add none of my own.

@@ -522,8 +522,8 @@ Overlap:
 - 1: F-55, F-51, F-137 (walk's twin), F-173. Searched "narrowest", "P-74", "NatLitArgChecker".
 - 3: F-349 (walk's choice among coerced declarations). Searched "Ambiguous coercion".
 - 5: F-74, F-342, F-407 (P-173). Searched "P-173".
-- 6: F-78 (R-507). Searched "R-507".
-- 7: none found. Searched "R-506".
+- 6: F-78 (R-507). Searched "row 507".
+- 7: none found. Searched "row 506".
 
 Checks: tests found; R-506, R-507 NEGATIVE-VERIFIED, agree (S2). No SC finding.
 

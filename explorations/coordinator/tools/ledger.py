@@ -1285,7 +1285,7 @@ def check_base(base, led, p, new_rows=False):
 # ---------------------------------------------------------------- landing-check
 
 # How a commit message or a FACTS or POSITIONS entry names rows: "R-642", "R-642, R-644 and R-651", and the
-# prose forms before R-N: "R-642", "R-642, R-644 and R-651", "gap-ledger R-8"; not "R-314's", a part of the row.
+# prose forms before R-N: "row 642", "rows 642, 644 and 651", "gap-ledger row 8"; not "row 314's", a part of the row.
 NUMS = r'\d{1,4}(?:(?:,? (?:and|or) |, )\d{1,4})*'
 KEYS = r'R-\d{1,4}(?:(?:,? (?:and|or) |, )R-\d{1,4})*'
 ROWS = r"(?:\b(?:gap-ledger |ledger )?(?:[Rr]ows? (" + NUMS + r")|(?<![\w/?-])(" + KEYS + r")))\b(?![’']s)(?!-\w)"

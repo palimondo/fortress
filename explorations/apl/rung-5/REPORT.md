@@ -27,7 +27,7 @@ and grammar: `../base/` (`AplCore`, `AplSyntax`) · walk interpreter, JDK 25,
   (n-wise reduction), Ex 16 (`⍞` and `?`), Ex 18, 20 (`⎕ ←`, a second binding
   target, and Ex 1's `assert` — their values are `Y1`–`Y3`), Ex 23, 25, 26
   (direct operators `⍺⍺ ⍵⍵`, a tacit fork), Ex 27, 29 (set assignment `⊢←`,
-  R-29), Ex 28, 30, 31 (characters, `⎕NGET`), Ex 32–34, 36, 37 (`⎕CY`, `cmpx`,
+  row 29), Ex 28, 30, 31 (characters, `⎕NGET`), Ex 32–34, 36, 37 (`⎕CY`, `cmpx`,
   tacit).
 - **Rungs 1, 2, 3 and 4 still pass on the extended base**, re-run after the
   library additions and again after the grammar additions: `../rung-1/Rung1.out`
@@ -38,10 +38,10 @@ and grammar: `../base/` (`AplCore`, `AplSyntax`) · walk interpreter, JDK 25,
   a Fortress tuple, and `Q K Vv ← e` is a lambda of three parameters applied to
   one tuple-valued expression. No nested APL array is built, and the grammar
   reads the length of the strand off the source exactly as it reads the rank of
-  a reshape (R-47). The cost is a **third closed name set** — see below.
+  a reshape (row 47). The cost is a **third closed name set** — see below.
 - **The rung's one blocked road was the strand over ordinary names.** The
   design's `AplTuple` reads `AplName`; over every APL name it breaks rung 3 and
-  rung 4, because a line break does not separate two names (R-68 again).
+  rung 4, because a line break does not separate two names (row 68 again).
 
 ## How to run
 
@@ -56,7 +56,7 @@ cd $FORTRESS_HOME/explorations/apl/rung-5 && $FORTRESS_HOME/bin/fortress Rung5.f
 
 If the caches have just been wiped, **run it twice**: on a cold cache the first
 component that imports `AplCore` directly fails a static overload-conflict check
-and the second run of the same file succeeds (v04, gap R-82).
+and the second run of the same file succeeds (v04, gap row 82).
 
 ## What the library needed (`../base/AplCore.fsi`, `AplCore.fss`)
 
@@ -108,7 +108,7 @@ excluded), 14 new names in `AplName`, 5 in `AplFnName`, and the 9 of the new
   **`AplFnName`** gains `Sscan step Fib h u`.
 - Neither `\` nor `⍀` nor `¨` nor `⍣` takes the backtick escape. For `\` the
   escape is not merely unnecessary: it is a Syntax Error, because `\` is not one
-  of the macro language's SpecialChars (v02, gap R-77).
+  of the macro language's SpecialChars (v02, gap row 77).
 
 ## Errors met, verbatim
 
@@ -151,7 +151,7 @@ excluded), 14 new names in `AplName`, 5 in `AplFnName`, and the 9 of the new
   the same for the dyadic swap, so `×⍨¨1+⍳9` and `-⍨/` work". `×⍨¨` needs only
   `AplFnM`; giving `AplFnD` a `⍨` alternative would make it swallow the `⍨` of
   rung 3's `v↑⍨1`, and PEG does not re-enter a nonterminal that has already
-  succeeded (R-60). `-⍨/` is therefore not available, and is noted.
+  succeeded (row 60). `-⍨/` is therefore not available, and is noted.
 - **The book's `BLK` is written `Blk`.** A word of two or more uppercase letters
   is a Fortress operator, not an identifier, so it cannot be an APL name at all
   (`v06_caps.out.0`). The design did not anticipate this; nor did rung 4, which
@@ -178,10 +178,10 @@ excluded), 14 new names in `AplName`, 5 in `AplFnName`, and the 9 of the new
 
 ## New gap rows
 
-R-77, R-78, R-79, R-80, R-81, R-82 of `../gaps.md`: `\` and `.` as plain items and the escape as a
+Rows 77–82 of `../gaps.md`: `\` and `.` as plain items and the escape as a
 Syntax Error (77), an all-uppercase word as a name (78), a tuple pattern in a
 parameter list (79), what tuples do give — arity dispatch, a tuple result type,
-a destructuring application (80), R-68 widened to name strands (81), and the
+a destructuring application (80), row 68 widened to name strands (81), and the
 cold-cache overload-conflict check (82).
 
 ## Probes

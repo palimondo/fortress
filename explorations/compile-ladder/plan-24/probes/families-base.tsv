@@ -158,9 +158,9 @@ out:FlatString, outside the scope	FlatString.fss:85	FlatString	cmp(other:FlatStr
 out:FlatString, outside the scope	FlatString.fss:89	FlatString	javaSubstr(lo:ZZ32,hi:ZZ32): String	B	FlatString$Substr	stringOps.substring
 out:FlatString, outside the scope	FlatString.fss:94	FlatString	flatConcat(self, b:FlatString):String	B	FlatString$Concat	simpleConcatenate.nativeConcatenate
 out:asFloat, fork 12	FortressBuiltin.fss:396	NN32	asFloat(self): Float	B	NN32$AsFloat	simpleUnsignedIntArith.unsignedIntToDouble
-out:its helper answers its operand, R-860	FortressLibrary.fss:936	NN64	opr DOTMINUS(self):NN64	B	UnsignedLong$WrappingNegate	simpleUnsignedLongArith.unsignedLongWrappingNeg
-out:its helper prints signed, R-326	FortressBuiltin.fss:478	UnsignedLong	getter asString(): String	A	UnsignedLong$ToString	simpleUnsignedLongArith.unsignedLongToString
-out:its helper prints signed, R-326	FortressBuiltin.fss:480	UnsignedLong	getter asExprString(): String	B	UnsignedLong$ToString	simpleUnsignedLongArith.unsignedLongToString
-out:its helper writes another form, R-861	FortressBuiltin.fss:614	Char	getter asExprString(): String	A	Char$ToExprString	simpleChar.charToExprString
-out:over String, R-846	FortressLibrary.fss:4632	(top)	printlnWithThread(a:String):()	B	StringPrim$PrintlnWithThread	simplePrintln.nativePrintlnWithThreadInfo
-out:over String, R-846	System.fss:45	(top)	getProperty(name:String, defaultValue:String):String	A	StringPrim$GetProperty	systemOps.getProperty
+out:its helper answers its operand, row 860	FortressLibrary.fss:936	NN64	opr DOTMINUS(self):NN64	B	UnsignedLong$WrappingNegate	simpleUnsignedLongArith.unsignedLongWrappingNeg
+out:its helper prints signed, row 326	FortressBuiltin.fss:478	UnsignedLong	getter asString(): String	A	UnsignedLong$ToString	simpleUnsignedLongArith.unsignedLongToString
+out:its helper prints signed, row 326	FortressBuiltin.fss:480	UnsignedLong	getter asExprString(): String	B	UnsignedLong$ToString	simpleUnsignedLongArith.unsignedLongToString
+out:its helper writes another form, row 861	FortressBuiltin.fss:614	Char	getter asExprString(): String	A	Char$ToExprString	simpleChar.charToExprString
+out:over String, row 846	FortressLibrary.fss:4632	(top)	printlnWithThread(a:String):()	B	StringPrim$PrintlnWithThread	simplePrintln.nativePrintlnWithThreadInfo
+out:over String, row 846	System.fss:45	(top)	getProperty(name:String, defaultValue:String):String	A	StringPrim$GetProperty	systemOps.getProperty

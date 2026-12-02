@@ -14,12 +14,12 @@
 #class	D1	12	abstract method: a bodyless function under compiled desugaring
 #class	X1	8	export: component against api
 #class	Z1	11	sizes: arithmetic on nat static arguments
-#class	F1	4	reductions: fusion pairs' bound (R-433)
+#class	F1	4	reductions: fusion pairs' bound (row 433)
 #class	I2	2	integers in generic code: the dummy-ZZ32 device of # and :
 #class	I1	5	integers in generic code: the bound AnyIntegral or none where Integral[\I\] is used
 #class	I3	4	integers in generic code: a numeral where a type parameter is expected
 #class	S1	28	self type: a generic trait's self is not its type parameter
-#class	R4	2	StandardMinMax's (T,T) slip in bodies (R-421)
+#class	R4	2	StandardMinMax's (T,T) slip in bodies (row 421)
 #class	V1	28	arrays: element type bounded by Number, which declares no arithmetic
 #class	V2	32	arrays: a sized array's body or factory (sizes lost in joins and factories)
 #class	MB	7	Maybe: Just and Nothing do not join to Maybe

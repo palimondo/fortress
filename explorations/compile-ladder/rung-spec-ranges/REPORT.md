@@ -54,7 +54,7 @@ No test can go red for a prose edit. What was captured before the edit and after
 - **Pass, after**: `explorations/compile-ladder/rung-spec-ranges/probes/examples/GeneratorDefn-edit-walk.txt`, `<|2, 4, 6, 8, 10, 12, 14, 16, 18, 20|>`, `rc=0`; `explorations/compile-ladder/rung-spec-ranges/probes/examples/mySum-edit-walk.txt`, `6`, `rc=0` (the original also printed `6`, `explorations/compile-ladder/rung-spec-ranges/probes/examples/mySum-base-walk.txt`). The edited build: 626 pages, `BUILD SUCCESSFUL` (`explorations/compile-ladder/rung-spec-ranges/probes/build/edit-tex.txt`).
 - The probe `explorations/compile-ladder/rung-spec-ranges/probes/examples/RespelledRanges.fss` (`RespelledRanges-base-walk.txt`) runs the respellings harder on the base: the generator's own `seq`, the one range the example builds (G2, `1 2 ... 10` in order); negative bounds (G3); `SUM[\ZZ32\]` over it (G4, `0`); the truncating alternative's midpoint (G5, `(-3 + -2) DIV 2 = -2`); `mySum(100000) = 5000050000`, above the ℤ32 maximum (S2); the section's loop summing to 3 (W1) and `j: ZZ64 = i` binding a `ZZ64` (W2).
 
-These ran on the base's library. The gather runs both examples again on the merged tree, over J's library (decision record section 6, R-5).
+These ran on the base's library. The gather runs both examples again on the merged tree, over J's library (decision record section 6, row 5).
 
 ## How it was checked
 

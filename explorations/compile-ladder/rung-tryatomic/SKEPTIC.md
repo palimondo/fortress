@@ -246,7 +246,7 @@ thrown by any subexpression … other than those listed in the `throws` clause".
 does it, so this is not a walk-versus-compiled divergence at all — it is a conformance gap
 both paths share, which `map/spec-to-implementation.md:269` records as behaviour ("ignored"
 on the interpreter, "accepted since 2011 … for functions" on the compiler) with an empty
-ledger column. Outside this rung's scope; recommended R-1. It also retires a worry about
+ledger column. Outside this rung's scope; recommended row 1. It also retires a worry about
 the rung's own test: its `throwTryAtomicFailure(): ZZ32` has no `throws` clause and links
 clean, which the report notes and which my probe explains.
 
@@ -268,7 +268,7 @@ literal, which is carried as `IntLiteral` and not as `ZZ32` — R-79's own sente
 ("an integer literal is carried as `IntLiteral`, not `ZZ32`. The most dangerous item here").
 Outcome: the specification settles it against the compiled run, the repair is far outside
 this rung, and the row exists; I recommend an append with this narrowing, not a new row
-(recommended R-3). It also explains why the worker's `TypecaseBindingRef` reached the
+(recommended row 3). It also explains why the worker's `TypecaseBindingRef` reached the
 clause body at all — its scrutinee was a `ZZ32` local widened to `Object`, which matches.
 
 One by-product worth a sentence, since it came out of differential 2: the two worlds'

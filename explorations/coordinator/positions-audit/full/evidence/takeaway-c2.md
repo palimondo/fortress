@@ -168,7 +168,7 @@ Its doubts:
 
 **What he decided.** Each yes covered one item, and each item is left as it is in the prelude:
 - the `Maybe` block (2026-09-21T21:20:29.106Z);
-- the `REM` guard, "R-30 approve as landed." (2026-09-24T13:49:02.932Z);
+- the `REM` guard, "Row 30 approve as landed." (2026-09-24T13:49:02.932Z);
 - the inverted wrapping and saturating spellings, R-348, with the compiled tests respelled at the switch-over (2026-09-26T07:48:29.318Z, the wrap note's section 10).
 
 On the shifts:

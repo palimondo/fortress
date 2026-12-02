@@ -103,7 +103,7 @@ Of the boxing and cell costs, the boxing report counts four allocations per iter
 **Evidence:** R-214, R-23 and R-254, which I read as gap-ledger rows, and entries F-40, F-67 and F-129. The source given is `Specification/basic/trait-parameters.tex:97`. The entry does not say which claim that line supports, probably the definition of sizes as static parameters. No test is named in the entry.
 
 **Could not resolve:**
-- "R-214", "R-23", "R-254": unclear wording. The table is not named. Using `records.md`, I read them as gap-ledger rows.
+- "row 214", "row 23", "row 254": unclear wording. The table is not named. Using `records.md`, I read them as gap-ledger rows.
 - "they check shapes": unclear wording, minor. The phrase does not say who does the checking or when. The rest of the entry answers it: the compiled checker statically, and walk at dispatch.
 - "The array-type syntax `T[n]` ... does not unify": unclear which path. It sits in the walk sentences, and "Cannot unify" reads like walk's inference at dispatch, but the entry does not say.
 - "Source: `Specification/basic/trait-parameters.tex:97`": unclear which claim it supports.

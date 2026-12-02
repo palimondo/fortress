@@ -19,11 +19,11 @@ The five sources, in the order the numbering rule names them:
 | `perf-probes/kernels/REPORT.md` §5 | 289, 290, 291, 292 | **303, 304, 305, 306** |
 | `perf-probes/prelude/REPORT.md` | none — the report has no candidate table | **307, 308, 309, 310**, written here from its findings |
 
-**Why grammar-compile keeps its numbers.** Its four candidates were drafted as 288-291 and two documents written the next day already cite them: `reviews/template-checking-plan.md:146-147, 154, 174` cites R-288, R-290 and R-291, and `explorations/coordinator/FACTS.md:37` cites "Candidate R-288, R-289, R-290, R-291 in the report".
+**Why grammar-compile keeps its numbers.** Its four candidates were drafted as 288-291 and two documents written the next day already cite them: `reviews/template-checking-plan.md:146-147, 154, 174` cites R-288, R-290 and R-291, and `explorations/coordinator/FACTS.md:37` cites "Candidate rows 288-291 in the report".
 (`reviews/nat-checking-plan.md` cites no ledger row by number; the brief expected it to cite these, and it does not.)
 Every other report's candidates were therefore numbered from 292 upward in the order vocabulary, boxing, kernels, prelude, and each report now carries a line at the top of its candidate section giving the ledger's final numbers.
 
-**The vocabulary report's collision.** Its candidates were drafted as 284-293, and 284-287 were taken by the APL rung 4b before it was written; `reviews/fortress-characterized.md:240-259` already warns of exactly this ("candidate R-284, R-287 of `vocabulary/REPORT.md:74-89`" — "ledger R-284 and R-287 are rung 4b's"). Those two candidates are now rows **292** and **295**, and the ledger's own note under "What the recount changed" says so.
+**The vocabulary report's collision.** Its candidates were drafted as 284-293, and 284-287 were taken by the APL rung 4b before it was written; `reviews/fortress-characterized.md:240-259` already warns of exactly this ("candidate rows 284, 287 of `vocabulary/REPORT.md:74-89`" — "ledger R-284 and R-287 are rung 4b's"). Those two candidates are now rows **292** and **295**, and the ledger's own note under "What the recount changed" says so.
 
 Where the 23 rows went, by section:
 
@@ -149,12 +149,12 @@ Everything else held: `Library/FortressLibrary.fsi:1652-1655` (`Array3`, which a
 
 - `explorations/fortress-gap-ledger.md` — 23 rows, two folds written into R-288 and R-305, the header comment's sources and its re-run claim, the counts by status, by class and by kind, worklist item 2 and the new items 43-46, the two paragraphs under the worklist, and a new closing section.
 - `explorations/gap-cross-run.md` — the 23 rows (ten marked `run-c4`, thirteen `ours`), the header's 286 → 309, the source comment, the `run-c4` paragraph, and a closing section for the probe merge.
-- `explorations/run-c4/probes/vocabulary/REPORT.md` — the candidate table renumbered 284-293 → 292-301, one internal cross-reference (its "R-288" is R-296), and a note at the top of §C.
+- `explorations/run-c4/probes/vocabulary/REPORT.md` — the candidate table renumbered 284-293 → 292-301, one internal cross-reference (its "row 288" is R-296), and a note at the top of §C.
 - `explorations/perf-probes/boxing/REPORT.md` — its candidate renumbered 288 → 302, and a note above the table.
-- `explorations/perf-probes/kernels/REPORT.md` — its candidates renumbered 289-292 → 303-306, its "Refines R-288" now R-302, and a note above the table.
+- `explorations/perf-probes/kernels/REPORT.md` — its candidates renumbered 289-292 → 303-306, its "Refines row 288" now R-302, and a note above the table.
 - `explorations/perf-probes/grammar-compile/REPORT.md` — a note above the table saying the numbers are final and why, and where the four rows sit.
 - `explorations/perf-probes/prelude/REPORT.md` — a new short section listing R-307, R-308, R-309, R-310 and the two folds.
-- `explorations/coordinator/FACTS.md` — **numbers only**, where a citation would otherwise point at the wrong row: "candidate R-291" → R-305, "candidate R-290" → R-304, "Candidate ledger R-288 in the report" → R-302, "(R-284; …)" → R-292, "(R-64, R-109, R-285)" → R-64, R-109, R-293 (285 is a different, existing ledger row, so this one was a live misdirection), and "(its candidate row, unmerged)" → (R-295). No fact was rewritten.
+- `explorations/coordinator/FACTS.md` — **numbers only**, where a citation would otherwise point at the wrong row: "candidate row 291" → R-305, "candidate row 290" → R-304, "Candidate ledger R-288 in the report" → R-302, "(rows 284; …)" → R-292, "(R-64, R-109, R-285)" → R-64, R-109, R-293 (285 is a different, existing ledger row, so this one was a live misdirection), and "(its candidate row, unmerged)" → (R-295). No fact was rewritten.
 - This file, `rerun-vocabulary.out` and `rerun-nat-interpreter.out`.
 
 Nothing outside `explorations/` was modified.

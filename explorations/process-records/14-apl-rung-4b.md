@@ -15,7 +15,7 @@ Written by the coordinating session itself, the same day, in the common format o
 | tokens, workers | `subagent_tokens` of the completion notices: probes 126,352; build (no notice: ended by a stop while writing its last files, its notes and report complete on disk, its transcript not summed); vocabulary review 302,214 |
 | wall time | 2 h 5 min from the decision to the closing commit; the design 4 min after the probes' brief, the probes 12 min, the build about 80 min, the review 28 min in parallel with the build; the recorded checks 8 and 4 min plus two C4 samples of 9 min |
 | gates | the design's: the same 40 checks at both pool sizes with identical values; cost equal to C4's on the same host within noise; the `step` block's expansion checked against C4:51–72; no `aplCall`, no frame stack, no `Any`, no `Object` |
-| outcome | `mg/MicroGptApl.fss` 70 code lines, 19 of 25 lines APL text, the Dyalog's own tacit spelling on L16 restored; forward pass identical to C4's bit for bit (`checks/diag_fwd.out`); `checks/threads1.txt` 40 of 40 in 439 s and `threads4.txt` 40 of 40 in 254 s against C4's 528 s (second sample 444 s) and 263 s; the grammar 446 lines (73 rules, 124 name lines) against the universal base's 899, the glue 11 declarations against the universal library's 2,343 lines; gap R-95, R-96, R-97, R-98 (ledger 284–287); the vocabulary review: 10 habits and 19 narrow shapes among C4's 40 declarations, `FlatArrays2` with 28, nine candidate rows |
+| outcome | `mg/MicroGptApl.fss` 70 code lines, 19 of 25 lines APL text, the Dyalog's own tacit spelling on L16 restored; forward pass identical to C4's bit for bit (`checks/diag_fwd.out`); `checks/threads1.txt` 40 of 40 in 439 s and `threads4.txt` 40 of 40 in 254 s against C4's 528 s (second sample 444 s) and 263 s; the grammar 446 lines (73 rules, 124 name lines) against the universal base's 899, the glue 11 declarations against the universal library's 2,343 lines; gap rows 95–98 (ledger 284–287); the vocabulary review: 10 habits and 19 narrow shapes among C4's 40 declarations, `FlatArrays2` with 28, nine candidate rows |
 | sources | the session transcript from the user turn at 07:35; the three worker transcripts under `.../subagents/`; commits a56e7d48b through the closing commit |
 
 ## Timeline
@@ -57,7 +57,7 @@ Three workers, about 430k tokens counted plus the build's uncounted transcript, 
 
 ## Gaps found
 
-`apl/gaps.md` R-95, R-96, R-97, R-98, entered as ledger 284–287 the same day; nine candidate rows in the vocabulary review, not yet entered (they belong to the ledger review's merge pass, with their reproducers re-run).
+`apl/gaps.md` rows 95–98, entered as ledger 284–287 the same day; nine candidate rows in the vocabulary review, not yet entered (they belong to the ledger review's merge pass, with their reproducers re-run).
 
 ## Findings
 

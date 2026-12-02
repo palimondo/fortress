@@ -426,7 +426,7 @@ __DefaultMatrix[\RR64,2,2\]), overload = {
 fails in exactly the same way (`u16_res.out.0`). `Object` as the result type
 dispatches and carries both an `RR64` and an array (`u16_res.out`), so
 `aplRank1`, `aplRank2`, `aplRankD1`, `aplRankD2`, `aplAsm1` and `aplAsm2` are
-declared `: Object`. Gap R-67.
+declared `: Object`. Gap row 67.
 
 ## u17 — the rung-4 grammar, one line per rule
 
@@ -444,11 +444,11 @@ of `AplFnName` written with its `NOT [A:Za:z0:9]` on the next line never matches
 either. Both work on one line. A line break inside a production's symbol
 sequence is therefore not optional whitespace — it is a required line break at
 the use site, which is exactly what rung 2's two spellings of every statement
-rule (one with `⋄`, one with a line break) were written for. Gap R-71.
+rule (one with `⋄`, one with a line break) were written for. Gap row 71.
 
 `u17_gram.out.3`: a dfn bound on one line and applied on the next swallows the
 next line — the monadic call rule reads `{…}` as the function and the whole
-following line as its argument. Gap R-68.
+following line as its argument. Gap row 68.
 
 ## u18 — the constructs the chapter's later examples need
 
@@ -456,7 +456,7 @@ following line as its argument. Gap R-68.
 of the binding rule does not accept the underscore (`u18_gram.out.1`,
 `u18_gram.fss:27:34: Syntax Error`, where the same line with `x` in place of `_`
 runs). The reported column is the reshape three tokens earlier — the
-furthest-failure position is not the offending one. Gap R-69.
+furthest-failure position is not the offending one. Gap row 69.
 
 Everything else passes (`u18_gram.out`): an inner dfn that mutates an array
 bound in the enclosing dfn, an inner dfn with a guard applied to a name, `i⊃v`,
@@ -470,7 +470,7 @@ with its own `⍵`.
 every body line (Ex 9) and fails without them (`Rung4.out.0`,
 `Rung4.fss:117:47: Syntax Error`). Which rule is at fault?
 
-**Answer.** None: the trap is gap R-52's, one construct further. The gap
+**Answer.** None: the trap is gap row 52's, one construct further. The gap
 before a line break is greedy across it, so a statement followed by a line whose
 first token can continue it is swallowed. `{⍵>2: 42 ⟨break⟩ ¯99}` reads `42 ¯99`
 as one strand and then has no statement left (`u19_break.out.0`,
@@ -494,7 +494,7 @@ use site (`u20_free.out.0`):
 ```
 
 Nothing runs. With `g` bound first, the same line runs and prints 92
-(`u20_free.out`). So Ex 14 is out of scope for the rung. Gap R-70.
+(`u20_free.out`). So Ex 14 is out of scope for the rung. Gap row 70.
 
 ## u21 — what a dfn call costs
 

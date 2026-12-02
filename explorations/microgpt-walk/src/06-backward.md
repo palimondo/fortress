@@ -57,9 +57,9 @@ dB &= A^{\top}\,dY
 \end{aligned}
 $$
 
-The smallest case of rule 4 uses numbers from Part 2. Let `A` be the one R-5, 6 and `B` the one column 1, 3. Their product is one number: 5 times 1, plus 6 times 3, is 23. Let the loss be that number, so `dY` is 1.
+The smallest case of rule 4 uses numbers from Part 2. Let `A` be the one row 5, 6 and `B` the one column 1, 3. Their product is one number: 5 times 1, plus 6 times 3, is 23. Let the loss be that number, so `dY` is 1.
 
-- Raise the 5 by one unit: the product rises by 1, the element of `B` that the 5 meets. Raise the 6: the product rises by 3. So the gradient at `A` is the R-1, 3. That is `B^T`.
+- Raise the 5 by one unit: the product rises by 1, the element of `B` that the 5 meets. Raise the 6: the product rises by 3. So the gradient at `A` is the row 1, 3. That is `B^T`.
 - Raise the 1 by one unit: the product rises by 5. Raise the 3: it rises by 6. So the gradient at `B` is the column 5, 6. That is `A^T`.
 
 A larger product is many such sums. Each element of `A` enters several elements of `Y`, and by rule 2 its parts add. Written out, the additions give the two formulas above. The sizes are a check that you can make at every line: `dY B^T` has the size of `A`, and `A^T dY` has the size of `B`. The experiment of the last section is the check by a run: it agrees with the gradient that these rules give.
@@ -92,7 +92,7 @@ diag(d3) x (3 x 2):
 
 `diag` is a function of `FlatArrays.fss`. It makes an object of the type `Diag`, which extends `Matrix`. The object never builds the 16 by 16 matrix. It has its own method for the product, `mul`, which multiplies each row of the other matrix by one element of the vector.
 
-A run printed row 0 of `dL`, its sum, and the start of R-9:
+A run printed row 0 of `dL`, its sum, and the start of row 9:
 
 ```out
 dL[0,:] = 0.004509373192524319 0.005699735195957315 0.007723173788316122 0.002784444848234319 0.006373563461181426 0.00445486534715389 0.004162377166685465 0.00536304130501513 0.004659826847633262 0.00696112881773077 0.007105936901321407 0.00658926772339339 0.003161244482467386 0.004885578262711555 0.008809312665813621 0.004084536058661723 0.00458988146986157 0.0026247722839469584 0.007792368790906924 0.004208053039143981 0.006095096062885299 0.003856049370303797 0.004191819463418026 0.006488274542068688 -0.1390624822196018 0.007230003284556968 0.004658757847708478
@@ -102,7 +102,7 @@ dL[9,0..3] = 0.0 0.0 0.0 0.0
 
 - The first number is the probability of the token 0 in row 0, 0.0316, divided by 7.
 - The twenty-fifth number belongs to ``y``, the right answer. It is 0.0266 minus 1, divided by 7: -0.1391. It is the only negative number of the row.
-- R-9 does not count, and its gradient is 0.
+- Row 9 does not count, and its gradient is 0.
 
 Read the row as an instruction: to lower the loss, raise the score of ``y`` and lower every other score, each in proportion to its probability.
 
@@ -278,10 +278,10 @@ dX[1,0..3] = 0.02444797853510436 0.10385342691476042 -0.11380900808712022 0.1327
 dX[9,0..3] = 0.0 0.0 0.0 0.0
 ```
 
-- The token ``y``, 24, was read once, in R-1. So R-24 of `gWTE` is R-1 of `dX`.
+- The token ``y``, 24, was read once, in row 1. So row 24 of `gWTE` is row 1 of `dX`.
 - The token ``a``, 0, does not occur in ``yuheng``. Row 0 of `gWTE` is 0: this step says nothing about the embedding of ``a``.
-- Position 1 belongs to R-1 alone, so R-1 of `gWPE` is also R-1 of `dX`.
-- R-9 of `dX` is 0. R-9 does not count in the loss, and no row that counts reads it, because of the mask. So R-9 of `gWPE` is 0.
+- Position 1 belongs to row 1 alone, so row 1 of `gWPE` is also row 1 of `dX`.
+- Row 9 of `dX` is 0. Row 9 does not count in the loss, and no row that counts reads it, because of the mask. So row 9 of `gWPE` is 0.
 
 ## The result
 
@@ -320,7 +320,7 @@ zero rows of gWTE: 0 1 2 3 5 8 9 10 11 12 14 15 16 17 18 19 21 22 23 25
 zero rows of gWPE: 7 8 9 10 11 12 13 14 15
 ```
 
-``yuheng`` uses seven tokens: the mark, 26, and the letters ``e``, ``g``, ``h``, ``n``, ``u``, ``y``, which are 4, 6, 7, 13, 20, 24. The other twenty rows of `gWTE` are 0: 20 times 16 is 320 entries. The name fills positions 0 to 6. R-7, R-8, R-9, R-10, R-11, R-12, R-13, R-14, R-15 of `gWPE` are 0: 9 times 16 is 144 entries. 320 plus 144 is 464. Every entry of the other seven matrices is different from 0.
+``yuheng`` uses seven tokens: the mark, 26, and the letters ``e``, ``g``, ``h``, ``n``, ``u``, ``y``, which are 4, 6, 7, 13, 20, 24. The other twenty rows of `gWTE` are 0: 20 times 16 is 320 entries. The name fills positions 0 to 6. Rows 7 to 15 of `gWPE` are 0: 9 times 16 is 144 entries. 320 plus 144 is 464. Every entry of the other seven matrices is different from 0.
 
 ## Sources
 

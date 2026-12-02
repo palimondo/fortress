@@ -220,7 +220,7 @@ Raw counts (sentences that meet each test, whatever their class):
 ## 2. Counts per entry at each commit
 
 
-Quartiles use `statistics.quantiles(n=4, method="inclusive")`; median is the second. All entries counted, zeros included. "sentences" excludes the title. Test names = distinct backticked spans that pass `is_testname` in fa.py. file:line citations = occurrences of a backticked span holding `path.ext:digits`. "row N" = occurrences of `rows? \d+` (case-insensitive; "R-3, R-4" counts once). F-/P- = occurrences of `\b[FP]-\d+` in the entry line (own number included in the title? the line starts "- F-N", which is counted: so the count includes the entry's own number once; subtract 1 for pointers). Detail paths = backticked spans inside sentences that start "Detail:".
+Quartiles use `statistics.quantiles(n=4, method="inclusive")`; median is the second. All entries counted, zeros included. "sentences" excludes the title. Test names = distinct backticked spans that pass `is_testname` in fa.py. file:line citations = occurrences of a backticked span holding `path.ext:digits`. "row N" = occurrences of `rows? \d+` (case-insensitive; "rows 3, 4" counts once). F-/P- = occurrences of `\b[FP]-\d+` in the entry line (own number included in the title? the line starts "- F-N", which is counted: so the count includes the entry's own number once; subtract 1 for pointers). Detail paths = backticked spans inside sentences that start "Detail:".
 
 | commit | measure | min | Q1 | median | Q3 | max | mean | entries with >=1 |
 |---|---|---|---|---|---|---|---|---|
