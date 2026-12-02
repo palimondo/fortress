@@ -54,3 +54,47 @@
 
 - R-262: the citations moved since the draft: not found again explorations/fortress-gap-ledger.md:42; not in the draft explorations/fortress-gap-ledger.md:42; repoint the row again
 - R-1020: the citations moved since the draft: not found again explorations/fortress-gap-ledger.md:1024; not in the draft explorations/fortress-gap-ledger.md:1055, explorations/fortress-gap-ledger.md:1203, explorations/fortress-gap-ledger.md:1204; repoint the row again
+
+## Finished after S19 (2026-12-02)
+
+Base `839234d11`; S19's head `4d13c39ea`.
+
+### The `add NEW<k>` lines
+
+The repoint workers' final messages (chunks r02, r05 to r09) hold 43 distinct `add` lines, over 15 split rows. Each was found by its quoted text in the row's `repoint.draft` (every one at its drafted line still), and the new number written beside `R-N`, one commit per row. FACTS and POSITIONS entries were written with `record.py set`, ledger rows with `ledger.py rewrite`. No line already named the new row, and none was left unplaced.
+
+- R-120, R-1191: ledger R-121; commit 1d7895e58
+- R-511, R-1211: `revival-changes.md:103`, `sources.md:571`, F-92's line (FACTS `:235`), PLAN `:102`, POSITIONS `:93`; commit a58cabaa3
+- R-453, R-1208: FACTS `:230`, PLAN `:93`, `tools/plan-consolidate/brief-A.md:28`; commit c9b80ca6a
+- R-460, R-1209: FACTS `:77`; commit 6718db431
+- R-500, R-1210: PLAN `:270`, review-queue `:1032`; commit 393a22edf
+- R-304, R-1203, R-1204: `compiler.md:55`, `sources.md:1052`, `:1059`, FACTS `:155`, PLAN `:81`, `:123`, `:674`, `brief-A.md:21`; commit 0e74094f1
+- R-363, R-1206: FACTS `:222`; commit f8f0d57b5
+- R-693, R-1214: FACTS `:245`; commit 5cd5f5781
+- R-818, R-1216, R-1217: FACTS `:159`; commit b2db3c0b1
+- R-868, R-1220: PLAN `:311`; commit 9fd00fad8
+- R-999, R-1221: `revival-changes.md:43`, `sources.md:1422`, FACTS `:268`; commit 694411383
+- R-1033, R-1223, R-1224: PLAN `:289`; commit 90c4435cf
+- R-1095, R-1229: PLAN `:57`, review-queue `:1001` (both its citations); commit aa74d629c
+- R-1086, R-1228: `compiler.md:45`, FACTS `:179`, PLAN `:56`, `:78`, ledger R-624; commit 86c5aeb0b
+- R-1106, R-1230: FACTS `:301`, PLAN `:59`, `:60`, `:61`, `:785`, `tools/orientation/regression/key.md:168`; commit c9f1537c2
+
+### The five repoints whose lines shifted
+
+Each was found by the quoted text of its row's draft. Each landed in the row that the draft meant and names the new row now, so none was rewritten: R-395 names R-1211 (R-511's split), R-697 names R-1187 (R-99's), R-118 names R-1190 (R-115's), R-83 names R-1194 (R-151's), R-258 names R-1199 (R-252's).
+
+### The two refused rows, repointed again and applied
+
+`split-row.py draft` was run again on the tree of `c9f1537c2`, and each citation was judged by brief 18 and its rulings. The citations that the old draft also had keep its judgement (`keep`). The new ones are all `keep`: R-262's BOOT `:9` (the row as a whole), this file's refused line (evidence) and R-8's sibling citation (the reserved-word half); R-1020's BOOT `:9`, this file's refused line, and the `Walk: only without static parameters (R-1020)` sentences of R-304, R-1203 and R-1204 (the row's whole subject). No `add` line.
+
+- R-262 into R-262, R-1235; commit b41f52ebb; R-1235 new in "1. Syntax: lexing, expressions and declarations"; 0 citations repointed, 21 kept
+- R-1020 into R-1020, R-1236; commit 1f884140f; R-1236 new in "2. Types: generics, static parameters, inference and coercion"; 0 citations repointed, 94 kept
+
+### Checks
+
+```
+$ python3 explorations/coordinator/tools/ledger.py landing-check 839234d11
+ledger.py landing-check: 839234d11..HEAD: no finding
+$ python3 explorations/coordinator/tools/record.py check --base 839234d11
+record.py check: FACTS.md 348 entries, POSITIONS.md 107 entries; 0 failures; reported: from 34, size 2
+```
