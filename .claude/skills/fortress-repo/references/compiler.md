@@ -42,7 +42,7 @@ For a construct that it cannot compile yet, the code generator calls `sayWhat` o
 - an array literal, such as `[1 2 3]`;
 - a built-in number type named as a value, as `x: Object = ZZ32`: 'Can't compile the number type ZZ32 as a value yet' (ledger R-1082).
 
-Against the compiler's prelude, it refuses a varargs parameter: 'Can't compile VarArgs yet: the library in use, CompilerLibrary, declares no ImmutableArray, ...'. With `FORTRESS_LIBRARY=one`, it compiles a varargs parameter. There it stops with `OptionUnwrapException` on a varargs method, or a generic varargs function, where another declaration of its name has the same number of parameters, the varargs parameter counted as one (ledger R-1086). Give the varargs declaration its own name.
+Against the compiler's prelude, it refuses a varargs parameter: 'Can't compile VarArgs yet: the library in use, CompilerLibrary, declares no ImmutableArray, ...'. With `FORTRESS_LIBRARY=one`, it compiles a varargs parameter. There it stops with `OptionUnwrapException` on a varargs method, or a generic varargs function, where another declaration of its name has the same number of parameters, the varargs parameter counted as one (ledger R-1086, R-1228). Give the varargs declaration its own name.
 
 Against the one library, a compiled program fails where walk runs these constructs:
 
