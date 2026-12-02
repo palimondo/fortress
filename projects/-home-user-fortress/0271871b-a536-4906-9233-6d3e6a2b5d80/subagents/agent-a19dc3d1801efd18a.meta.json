@@ -1,1 +1,1 @@
-{"agentType":"general-purpose","isBuiltIn":true,"description":"S10 positive rows analysis","toolUseId":"toolu_012N7VXLCStNLwcW4YHiVvbN","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","effort":"high","pickedEffortModel":"claude-opus-5-5"}
+{"agentType":"general-purpose","isBuiltIn":true,"description":"S10 positive rows analysis","toolUseId":"toolu_012N7VXLCStNLwcW4YHiVvbN","spawnDepth":1,"requestShape":"background","requestNonInteractive":true,"model":"opus","effort":"high","pickedEffortModel":"claude-opus-5-5","finished":true}
