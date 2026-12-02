@@ -19049,3 +19049,21 @@ split into R-136 and R-1193; this row keeps the part on its new line
 split off R-136; the line it was split from
 
 | 136 | a `Map` is a generator of `(key, value)` pairs in `for`, in a list comprehension and in a map comprehension, and `dom` is a functional method on it | POSITIVE-VERIFIED | — | `Specification/basic/expressions/comprehensions.tex`, "Comprehensions" | none | run-b2 | `for (k,v) <- seq(e1) do …`, `<\|[\String\] k \| (k,v) <- e1 \|>` and `{[\String,RR64\] k \|-> v[0,0] \| (k,v) <- e1 }` all work; `dom(bu)` prints `{W,b,c}`. `Map` extends `Generator[\(Key,Val)\]` and declares `dom(self)` (`Library/Map.fsi`). The generator is parallel unless wrapped in `seq` (R-111). Probe `explorations/run-b2/probes/g1e_gen.fss`, in the parent of `22ea0cd90`. |
+
+### Row 151
+
+split into R-151 and R-1194; this row keeps the part on its new line
+
+| 151 | a component may `export Executable` and its own API on two `export` lines, and an importing component calls its runtime-typed API functions (`Array[\RR64,ZZ32\]`, `Array[\ZZ32,ZZ32\]`) whose bodies call `nat`-generic functions, at two different sizes, correctly | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/appendices/grammars/concrete-syntax.tex:162-164`, "Components and APIs" (`Exports ::= Export+`) | none | run-c | `Chk.run: l = 3.0 g = [0#6][ 0.0 1.0 2.0 3.0 4.0 5.0 ]` and `Chk.run: l2 = 7.5 \|g2\| = 9`: two sizes through one API, both right. Bears on contested R-83: no mis-unification when the `nat` generics stay behind runtime-sized API signatures. An API file must end with `end` (`Unmatched delimiter "api"` otherwise). The importer must run with the API's directory as the working directory (the source path starts at `.`). Probes `explorations/run-c/probes/api/` (`Prog.fsi`, `Prog.fss`, `Chk.fss`), in the parent of `4ebf80aec`. |
+
+### Row 1194
+
+split off R-151; the line it was split from
+
+| 151 | a component may `export Executable` and its own API on two `export` lines, and an importing component calls its runtime-typed API functions (`Array[\RR64,ZZ32\]`, `Array[\ZZ32,ZZ32\]`) whose bodies call `nat`-generic functions, at two different sizes, correctly | POSITIVE-VERIFIED | — | `Specification-1.0-frozen/appendices/grammars/concrete-syntax.tex:162-164`, "Components and APIs" (`Exports ::= Export+`) | none | run-c | `Chk.run: l = 3.0 g = [0#6][ 0.0 1.0 2.0 3.0 4.0 5.0 ]` and `Chk.run: l2 = 7.5 \|g2\| = 9`: two sizes through one API, both right. Bears on contested R-83: no mis-unification when the `nat` generics stay behind runtime-sized API signatures. An API file must end with `end` (`Unmatched delimiter "api"` otherwise). The importer must run with the API's directory as the working directory (the source path starts at `.`). Probes `explorations/run-c/probes/api/` (`Prog.fsi`, `Prog.fss`, `Chk.fss`), in the parent of `4ebf80aec`. |
+
+### Row 83
+
+its citation of R-151 repointed to R-1194 at R-151's split
+
+| 83 | `nat`-generic functions mis-unify on a second instantiation when called through an exported API | CONTESTED | implementation gap (walk) | `basic/trait-parameters.tex`, "Nat and Int Parameters" | none | blinded | No reproducer: blinded's evidence is a transcript timestamp (`17:29`, the `src/MicroGPT.fsi` attempt). Not reproduced by run-b2's `apix` probes (R-132, R-133), Run C's `explorations/run-c/probes/api/` pair, in the parent of `4ebf80aec` (R-151), nor a `nat` static parameter in the API's own signature: `vsum[\nat n\](a: Array1[\RR64, 0, n\]): RR64` in an api, called from another component at sizes 3, 5, 3, prints `first 3.0`, `second 10.0`, `first again 3.0` under walk at c124c6b65; compiled, `Array1 is undefined.` (the prelude). Every case named is tried; whether it is retired is the curator's. full text: history, R-83 |
