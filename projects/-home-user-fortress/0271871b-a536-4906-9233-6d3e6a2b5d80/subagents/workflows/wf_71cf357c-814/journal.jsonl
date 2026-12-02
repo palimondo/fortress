@@ -1,0 +1,5 @@
+{"type":"launched"}
+{"type":"started","key":"v2:010c1eda5cfef898a9884b320bd3be254350d18ea7121648ab2b07611fe08aae","agentId":"a75f67a4ac04d0c49","label":"find-b f14","phase":"Chunks"}
+{"type":"started","key":"v2:3e694601c442256789c4922495a70535ef252ca1f00e64f882e311ae1751c687","agentId":"a936dbdf89cba845c","label":"find-b f15","phase":"Chunks"}
+{"type":"result","key":"v2:3e694601c442256789c4922495a70535ef252ca1f00e64f882e311ae1751c687","agentId":"a936dbdf89cba845c","result":"DONE f15 one=22 several=0 unsure=3\n579, 591, 640","remoteControlDeviceReport":false,"toolsUsed":["Bash","SubagentHandback"],"sessionId":"0271871b-a536-4906-9233-6d3e6a2b5d80"}
+{"type":"started","key":"v2:eabf0812af750c98cdd132a70e2bd4a85d2a077fcaeb91b123650c82c8c9c6a8","agentId":"af41565d9bd5f7f27","label":"find-b f16","phase":"Chunks"}
