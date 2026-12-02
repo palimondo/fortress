@@ -1029,7 +1029,7 @@ Each with the ground that settles it: a decision of his, a landed fix, a row tha
 - **110, `LessThan`'s and `GreaterThan`'s `CMP` answer the converse of their `<` (row…** R-456 and R-457 hold the team library's two defects, left as they are since each repair changes a value that walk prints.
 - **118, `FlatString.rangeContains` finds only the first occurrence of a character…** R-607 holds the defect, pinned by a test.
 - **131, The api's advice for a range subscript, `(bounds())[r]`, reads `r` as…** R-674 holds the comment fix: the advice names `narrowToRange`.
-- **144, Three `shift` properties of the integer chapter are wrong or garbled (row…** R-500 holds the defect and its route; `property` declarations are not built, so nothing checks or runs the three lines.
+- **144, Three `shift` properties of the integer chapter are wrong or garbled (row…** R-500 and R-1210 hold the defects and their route; `property` declarations are not built, so nothing checks or runs the three lines.
 - **148, Batch N's rung M added a compiled test pair outside its file list, for row…** A file outside a rung's list lands with its rung and is listed only for sight (`coordinator` skill, `references/batch.md`); the pair landed gated and nothing builds on it.
 - **150, A rung's test asserted walk's numeral reading as the text's answer; the…** No other way was proposed; the gather's rewrite of the two calls, on which both paths agree, landed (PLAN-history, "Climb batch 10, listed for his review").
 - **152, Batch 13's crash test for two-bound overloading adds an object outside the…** A confirmation with no other way; the test landed and gates.
