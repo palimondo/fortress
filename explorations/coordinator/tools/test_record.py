@@ -702,5 +702,93 @@ class RecordTest(unittest.TestCase):
             re.escape(sub[0].section), sum(x.section == sub[0].section for x in st.files['P'].entries)))
 
 
+    # ------------------------------------------------------------ split, and the citations of an entry in every file
+
+    def track(self, rel, text):
+        """A file of the copy that git tracks, so that the search of every tracked file reads it."""
+        write(os.path.join(self.root, rel), text)
+        git(self.root, 'add', '--', rel)
+
+    def test_split(self):
+        src, n, ptr = self.pointing()
+        st = self.store()
+        k = 'F-%d' % (st.max_used('F') + 1)
+        pointing = sorted('%s/%s:%d' % (COORD, R.FILES[e.kind], e.lineno) for e in st.entries()
+                          if e.key and e.key != n.key and any(q.key == n.key for q in R.pointers(e.line)))
+        here = '%s/%s:%d' % (COORD, R.FILES[src.kind], src.lineno)
+        self.assertIn(here, pointing)
+        self.track('explorations/notes.md', 'See %s.\nNot %s0, nor x%s.\n' % (n.key, n.key, n.key))
+        kept = self.line_file(n.line + ' Kept.')
+        new = self.line_file('**A part split off for the test.** It holds.')
+        p = self.run_tool('split', n.key, kept, new, '--dry-run', '--note', 'n')
+        lines = [ln for ln in p.stdout.split('\n') if ln and not ln.startswith('#')]
+        self.assertEqual(sorted(lines), sorted(['%s keep %s' % (w, n.key[2:]) for w in pointing + ['explorations/notes.md:1']]))
+        self.assertIn('%s new' % k, p.stdout)
+        before = self.snapshot()
+        p = self.run_tool('split', n.key, kept, new, '--note', 'n', ok=False)
+        self.assertIn('writes nothing until --repoint FILE', p.stderr)
+        repoint = ['%s %s' % (here, k), 'explorations/notes.md:1 %s' % k] + ['%s keep %s' % (w, n.key[2:]) for w in pointing if w != here]
+        p = self.run_tool('split', n.key, kept, new, '--note', 'n', '--repoint', self.line_file('\n'.join(repoint[1:])), ok=False)
+        self.assertIn('%s is not judged' % here, p.stderr)
+        p = self.run_tool('split', n.key, kept, self.line_file('- F-7 **Numbered.** x'), '--note', 'n',
+                          '--repoint', self.line_file('\n'.join(repoint)), ok=False)
+        self.assertIn('takes its number from split', p.stderr)
+        self.assertEqual(self.snapshot(), before)
+        self.assertEqual(R.read(os.path.join(self.root, 'explorations/notes.md')), 'See %s.\nNot %s0, nor x%s.\n' % (n.key, n.key, n.key))
+        p = self.run_tool('split', n.key, kept, new, '--note', 'two facts, one entry', '--repoint', self.line_file('\n'.join(repoint)))
+        self.assertIn('%s: split; %s new; 2 pointers repointed' % (n.key, k), p.stdout)
+        st = self.store()
+        self.assertEqual(st.live[k].line, '- %s **A part split off for the test.** It holds.' % k)
+        self.assertEqual(st.live[k].section, n.section)
+        self.assertEqual(st.live[n.key].line, n.line + ' Kept.')
+        bn, bk = self.blocks(n.key)[-1], self.blocks(k)[-1]
+        self.assertEqual(bk.kind, 'added, split off %s' % n.key)
+        self.assertEqual(bn.kind, '%s split off, rewritten' % k)
+        self.assertEqual(bn.earlier, n.line)
+        self.assertIn('pointers to %s repointed to %s in: %s' % (n.key, k, src.key), bn.extra)
+        moved = [q for q in R.pointers(st.live[src.key].line) if q.key == k]
+        self.assertTrue(moved)
+        for q in moved:
+            if q.words:
+                self.assertTrue(R.words_open(q.words, st.live[k].title), q.words)
+        self.assertEqual([x.kind for x in self.blocks(src.key)], ['numbered'])       # no block of its own: N's names it
+        self.assertEqual(R.read(os.path.join(self.root, 'explorations/notes.md')), 'See %s.\nNot %s0, nor x%s.\n' % (k, n.key, n.key))
+        self.run_tool('check', '--base', self.base)
+
+    def test_merge_usage(self):
+        """merge N --into M FILE, as the header writes it, parses on the Python of this machine (3.11), as on 3.13."""
+        src, n, ptr = self.pointing()
+        m = [e for e in self.store().files['F'].entries if e.key not in (src.key, n.key)][0]
+        p = self.run_tool('merge', n.key, '--into', m.key, self.line_file(m.line + ' Merged.'), '--note', 'one fact')
+        self.assertIn('%s: merged into %s' % (n.key, m.key), p.stdout)
+        p = self.run_tool('merge', m.key, '--into', src.key, 'a.md', 'b.md', '--note', 'x', ok=False)
+        self.assertIn('unrecognized arguments', p.stderr)
+
+    def test_check_row_pointers(self):
+        self.run_tool('check')                                    # no ledger in the copy: R-N is not checked
+        ledger_text = ('## 1. A section\n\n| # | claim | status | class | spec citation | reproducer | found by | notes / workaround |\n'
+                       '|---|---|---|---|---|---|---|---|\n| 1 | a row | NEGATIVE-VERIFIED | implementation gap (walk) | silent | none | t | none |\n')
+        write(os.path.join(self.root, 'explorations/fortress-gap-ledger.md'), ledger_text)
+        e = self.store().files['F'].entries[2]
+        text = R.read(self.p.files['F']).replace(e.line, e.line + ' See R-1, R-2 and row 3.')
+        write(self.p.files['F'], text)
+        out = self.run_tool('check', ok=False).stdout
+        self.assertIn('row-pointer: %s points to R-2, which is no row of the gap ledger' % e.key, out)
+        self.assertNotIn('points to R-1,', out)
+        self.assertIn('%s cites "row 3", and 3 is no row of the gap ledger' % e.key, out)       # a report, not a failure
+        self.assertRegex(out, r'; 1 failures \(row-pointer 1\)')
+
+    def test_facts_extract_places(self):
+        src, n, ptr = self.pointing()
+        self.track('explorations/notes.md', 'See %s.\nNot %s0.\n(%s), and %s.\n' % (n.key, n.key, n.key, n.key))
+        self.track('explorations/coordinator/FACTS-history.md', R.read(self.p.histories['F']) + '\nSee %s.\n' % n.key)
+        out = self.fx(n.key + '+').stdout
+        self.assertIn('explorations/notes.md:1: See %s.' % n.key, out)
+        self.assertIn('explorations/notes.md:3: ', out)
+        self.assertNotIn('explorations/notes.md:2: ', out)
+        self.assertIn('cited on 2 lines of 1 other file', out)
+        self.assertRegex(out, r'and on \d+ lines? of the history files and transcripts, not printed')
+        self.assertIn('; it points to %s' % n.key, out)
+
 if __name__ == '__main__':
     unittest.main()

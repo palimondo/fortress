@@ -57,6 +57,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TOOLS)
 import record as R      # noqa: E402  the worktree's own record.py: the form of FACTS, POSITIONS and their histories
 import ledger as L      # noqa: E402  the worktree's own ledger.py: the ledger's rows and cells
+import citations        # noqa: E402  the worktree's own citations.py: R-N and the prose forms of a row's citation
 
 COORD = 'explorations/coordinator/'
 LEDGER = 'explorations/fortress-gap-ledger.md'
@@ -142,21 +143,13 @@ def sentences_at(text, spans):
     return out
 
 
-ROWS = re.compile(r'(?<![\w-])[Rr]ows? (\d{1,4}(?:(?:,\s*|,? and |,? or | to |\s*[-–]\s*)\d{1,4}(?![\d.]))*)')
-
-
 def rows_named(text):
-    """[(row number, (start, end))] for each gap-ledger row that text names: row N, rows N and M, rows N to M."""
-    out = []
-    for m in ROWS.finditer(text):
-        seg = m.group(1)
-        nums = [int(x) for x in re.findall(r'\d+', seg)]
-        for r in re.finditer(r'(\d+)(?: to |\s*[-–]\s*)(\d+)', seg):
-            lo, hi = int(r.group(1)), int(r.group(2))
-            if 0 < hi - lo < 40:
-                nums += range(lo + 1, hi)
-        out += [(n, m.span()) for n in nums]
-    return out
+    """[(row number, (start, end))] for each gap-ledger row that text names: R-N, and the prose forms before it,
+    row N, rows N and M, rows N to M (each row of the range), siblings: N (citations.py)."""
+    out = [(n, (a, b)) for a, b, n in citations.new_rows(text)]
+    for c in citations.parse_rows(text):
+        out += [(n, (c.start, c.end)) for n in c.numbers]
+    return sorted(out, key=lambda x: x[1])
 
 
 def entries_named(text, keys):
@@ -375,7 +368,7 @@ def describe(ents, rows):
     if ents:
         parts.append(', '.join(ents))
     if rows:
-        parts.append(('row ' if len(rows) == 1 else 'rows ') + ', '.join(map(str, rows)))
+        parts.append(', '.join('R-%d' % n for n in rows))
     return ' and '.join(parts)
 
 
@@ -450,7 +443,7 @@ SHARE_MAX = 10          # entries listed for each changed entry
 
 def terms_of(text):
     """The terms of an entry: each code span of four characters or more, and each gap-ledger row that it names."""
-    return {'`%s`' % s.strip() for s in SPAN.findall(text)} | {'row %d' % n for n, _ in rows_named(text)}
+    return {'`%s`' % s.strip() for s in SPAN.findall(text)} | {'R-%d' % n for n, _ in rows_named(text)}
 
 
 def shared():
@@ -472,7 +465,7 @@ def shared():
         hits = []
         for e in live:
             s = mine & terms[e.key] if e.key != k else set()
-            if len(s) >= 2 or any(t.startswith('row ') or df[t] <= 3 for t in s):
+            if len(s) >= 2 or any(t.startswith('R-') or df[t] <= 3 for t in s):
                 hits.append((-len(s), R.sort_key(e.key), e.key, sorted(s)))
         if not hits:
             continue

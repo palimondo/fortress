@@ -28,6 +28,9 @@ TREE = os.path.dirname(os.path.dirname(os.path.dirname(TOOLS)))   # the checkout
 sys.path.insert(0, TOOLS)
 import ledger as ledger_tool   # ledger.py beside this file owns the gap ledger's format and parser
 import record as record_tool   # record.py owns the form of FACTS.md, POSITIONS.md and their histories
+import citations               # how F-87, P-48 and R-307 are cited, and the search of every tracked file
+
+holds = citations.contains     # a substring match in which a number at either end of the query matches whole
 
 FACTS_REL = 'explorations/coordinator/FACTS.md'
 INDEX_REL = 'explorations/coordinator/INDEX.md'
@@ -72,10 +75,20 @@ whether there is a next one, and --part N prints part N.
 QUERY is one of:
   F-87, P-48             the entry of that number in FACTS.md or POSITIONS.md
   F-87+                  the entry, then each entry it points to and each entry
-                         that points to it, each once, one level
+                         that points to it, each once, one level; then each row
+                         it cites, each row that cites it, and each line of
+                         every other tracked file that cites it, as file:line
+                         with the line (whole up to 1,200 characters); the
+                         history files and the transcripts by count alone
+  R-307, R-307+          row 307 of the gap ledger, as ledger:307 prints it; with
+                         +, the same as F-87+: the entries and rows it cites,
+                         and every row, entry and file line that cites it, in
+                         the form R-307 or in the prose forms (row 307, rows
+                         306 and 307, rows 305 to 308, siblings: 307)
   history:F-87           the entry's blocks in FACTS-history.md or
                          POSITIONS-history.md, oldest first: the provenance line
-                         of each change and the line it replaced
+                         of each change and the line it replaced; history:R-307,
+                         the row's blocks in fortress-gap-ledger-history.md
   TITLE                  the FACTS.md entry whose title holds TITLE: an entry's
                          title is its bold opening, or where it has none, its
                          opening words up to the first colon, semicolon or full
@@ -127,7 +140,9 @@ QUERY is one of:
                          .fsi) through its more indented lines and its end
   code:PATH#FROM..TO     from the declaration at FROM through the end of the
                          one at the first line after it that holds TO
-WORDS match as whole words, or as the start of one when a word ends in *.
+WORDS match as whole words, or as the start of one when a word ends in *. A
+number matches whole in every query: F-87 is not F-878, and a TITLE or
+HEADING that ends in a number does not match a longer one.
 Matching ignores case, backticks and double quotes, reads curly quotes as
 straight ones, and takes any run of spaces as one space.
 
@@ -270,7 +285,8 @@ def nearest_titles(q, entries, k=3):
 
 # ---------------------------------------------------------------- numbered entries, through record.py
 
-NUMBER_QUERY = re.compile(r'(history:)?([FP]-\d+)(\+?)$')
+NUMBER_QUERY = re.compile(r'(history:)?([FPR]-\d+)(\+?)$')
+FILE_LINES = 1200     # a line of another file is printed whole up to this length, else cut around the citation
 
 
 def numbered_store(rec):
@@ -285,6 +301,125 @@ def entry_block(rec, store, e, note=''):
     path = store.files[e.kind].path
     sec = '## %s, ### %s' % (e.top, e.section) if e.top else '## %s' % e.section
     return ('== %s, %s' % (rec.rel(path), sec), '%s:%d\n%s%s' % (os.path.basename(path), e.lineno, note, e.line))
+
+
+def row_block(rec, row, header=True):
+    """A ledger row under its section, with its table's header (as ledger:ROW prints it) or without."""
+    num, n, sec, head, r = row
+    return ('== %s, ## %s' % (rec.rel(rec.ledger), sec),
+            '%s:%d\n%s' % (os.path.basename(rec.ledger), n, '\n'.join((head if header else []) + [r.line])))
+
+
+def ledger_history_blocks(rec, num):
+    """(line, text) of each `### Row N` block of the ledger's history, oldest first."""
+    path = os.path.join(os.path.dirname(rec.ledger), ledger_tool.HISTORY_NAME)
+    if not os.path.isfile(path):
+        return path, []
+    lines = read_lines(path)
+    out, cur = [], None
+    for i, ln in enumerate(lines, 1):
+        if ln.startswith('### '):
+            cur = [i, [ln]] if ln.strip() == '### Row %d' % num else None
+            if cur:
+                out.append(cur)
+        elif ln.startswith('#'):
+            cur = None
+        elif cur is not None:
+            cur[1].append(ln)
+    return path, [(i, '\n'.join(t).rstrip('\n')) for i, t in out]
+
+
+def places(rec, store, rows, key, own_line):
+    """What a + query adds, for an entry or a row: (blocks, summary). Forward, one level: the entries and
+    the rows that own_line cites. Back: the rows and the entries that cite key, and every other tracked
+    file's lines that cite it, as file:line with the line; the history files and the transcripts by count."""
+    blocks, said = [], []
+    by_num = {r[0]: r for r in rows}
+    own_num = int(key[2:]) if key[0] == 'R' else None
+    seen = {key}
+    # forward: entries, then rows
+    if key[0] == 'R':
+        out, gone = [], []
+        for p in record_tool.pointers(own_line):
+            if p.key not in seen:
+                seen.add(p.key)
+                (out if p.key in store.live else gone).append(p.key)
+        for k in out:
+            ctx, text = entry_block(rec, store, store.live[k])
+            blocks.append((ctx + '; %s points to it' % key, text))
+        said.append('points to %d entr%s (%s)' % (len(out), 'y' if len(out) == 1 else 'ies', ', '.join(out) or 'none'))
+        if gone:
+            said.append('points to no live %s' % ', '.join(gone))
+    cited = [n for n in citations.rows_cited(own_line, own=own_num) if n in by_num]
+    for n in cited:
+        ctx, text = row_block(rec, by_num[n], header=False)
+        blocks.append((ctx + '; %s points to it' % key, text))
+    said.append('points to %d row%s (%s)' % (len(cited), '' if len(cited) == 1 else 's', ', '.join('R-%d' % n for n in cited) or 'none'))
+    # back: entries (for a row; record.py's pointers give an entry's), rows, then the other files
+    if key[0] == 'R':
+        into = [x.key for x in store.entries() if x.key and x.key not in seen and citations.spans_citing(x.line, key)]
+        for k in into:
+            ctx, text = entry_block(rec, store, store.live[k])
+            blocks.append((ctx + '; it points to %s' % key, text))
+        said.append('pointed to by %d entr%s (%s)' % (len(into), 'y' if len(into) == 1 else 'ies', ', '.join(into) or 'none'))
+    back = [r for r in rows if r[0] != own_num and citations.spans_citing(r[4].line, key)]
+    for r in back:
+        ctx, text = row_block(rec, r, header=False)
+        blocks.append((ctx + '; it points to %s' % key, text))
+    said.append('pointed to by %d row%s (%s)' % (len(back), '' if len(back) == 1 else 's', ', '.join('R-%d' % r[0] for r in back) or 'none'))
+    skip = {rec.rel(p) for p in (rec.facts, rec.positions, rec.ledger)}
+    hits, frozen = citations.search(rec.root, key, skip=skip)
+    piece, files = [], []
+    for h in hits:
+        if h.path not in files:
+            files.append(h.path)
+        ln = '%s: %s' % (h.where, citations.clip_line(h.line, h.spans, FILE_LINES))
+        if piece and nbytes('\n'.join(piece + [ln])) > PAGE_BYTES // 4:
+            blocks.append(('== the other tracked files\' lines that cite %s' % key, '\n'.join(piece)))
+            piece = []
+        piece.append(ln)
+    if piece:
+        blocks.append(('== the other tracked files\' lines that cite %s' % key, '\n'.join(piece)))
+    said.append('cited on %d line%s of %d other file%s' % (len(hits), '' if len(hits) == 1 else 's', len(files), '' if len(files) == 1 else 's'))
+    if frozen:
+        said.append('and on %d line%s of the history files and transcripts, not printed (%s)' % (
+            sum(frozen.values()), '' if sum(frozen.values()) == 1 else 's', ', '.join('%s %d' % kv for kv in sorted(frozen.items()))))
+    return blocks, '; '.join(said)
+
+
+def find_row(rec, store, rows, q):
+    """R-307, R-307+ and history:R-307: a row of the gap ledger by its number, as ledger:307 prints it."""
+    f = Found(q)
+    m = NUMBER_QUERY.match(q.strip())
+    key, plus = m.group(2), bool(m.group(3))
+    num = int(key[2:])
+    if m.group(1):
+        if plus:
+            f.bad, f.missing = True, 'history: takes a number alone, such as history:R-307'
+            return f
+        path, blocks = ledger_history_blocks(rec, num)
+        if not blocks:
+            f.bad, f.missing = True, 'no block ### Row %d in %s' % (num, rec.rel(path))
+            return f
+        for i, text in blocks:
+            f.blocks.append(('== %s, ### Row %d' % (rec.rel(path), num), '%s:%d\n%s' % (os.path.basename(path), i, text)))
+        f.where = '%s: %d block%s, %s:%s' % (os.path.basename(path), len(blocks), '' if len(blocks) == 1 else 's',
+                                         os.path.basename(path), ', :'.join(str(i) for i, t in blocks))
+        return f
+    hits = [r for r in rows if r[0] == num]
+    if not hits:
+        f.bad, f.missing = True, 'no row %d in %s' % (num, rec.rel(rec.ledger))
+        return f
+    f.bad = len(hits) > 1
+    for r in hits:
+        f.blocks.append(row_block(rec, r))
+    name = os.path.basename(rec.ledger)
+    f.where = '; '.join('%s:%d, %s' % (name, r[1], r[2]) for r in hits) + ('' if len(hits) == 1 else '  (%d rows, not one)' % len(hits))
+    if plus:
+        blocks, said = places(rec, store, rows, key, hits[0][4].line)
+        f.blocks += blocks
+        f.where += '; ' + said
+    return f
 
 
 def find_number(rec, store, q):
@@ -335,6 +470,9 @@ def find_number(rec, store, q):
             len(out), ', '.join(out) or 'none', len(into), ', '.join(into) or 'none')
         if gone:
             f.where += '; points to no live %s' % ', '.join(gone)
+        blocks, said = places(rec, store, store.rows, key, e.line)
+        f.blocks += blocks
+        f.where += '; ' + said
     return f
 
 
@@ -346,7 +484,7 @@ def former_title_hits(rec, store, kind, want):
     for b in store.hist[kind].blocks:
         titles = b.former_titles() + ([record_tool.title_of(b.earlier)] if b.earlier else [])
         for t in titles:
-            if want and want in norm(t):
+            if want and holds(want, norm(t)):
                 found.setdefault(b.key, t)
     out, shown = [], set()
     for key, t in found.items():
@@ -405,7 +543,7 @@ def find_titles(rec, q, prefix):
         top_of[i] = over if level == 3 else i
     want = norm(q[len(prefix):])
     if want:
-        hits = [h for h in rf.headings if want in norm(h[2])]
+        hits = [h for h in rf.headings if holds(want, norm(h[2]))]
         lines = {h[0] for h in hits}
         hits = [h for h in hits if top_of[h[0]] == h[0] or top_of[h[0]] not in lines]
         if not hits:
@@ -628,7 +766,7 @@ def find_code(rec, spec):
         return f
     lines = read_lines(path)
     want = norm(frm)
-    starts = [n for n, ln in enumerate(lines, 1) if want in norm(ln)]
+    starts = [n for n, ln in enumerate(lines, 1) if holds(want, norm(ln))]
     if not starts:
         f.bad, f.missing = True, 'no line of %s holds "%s"' % (rec.rel(path), frm.strip())
         return f
@@ -639,7 +777,7 @@ def find_code(rec, spec):
         b = decl_end(lines, a, braces)
         if to.strip():
             want_to = norm(to)
-            later = [n for n in range(a + 1, len(lines) + 1) if want_to in norm(lines[n - 1])]
+            later = [n for n in range(a + 1, len(lines) + 1) if holds(want_to, norm(lines[n - 1]))]
             if not later:
                 f.bad, f.missing = True, 'no line of %s after :%d holds "%s"' % (rec.rel(path), a, to.strip())
                 return f
@@ -684,7 +822,7 @@ def find_doc(rec, spec, one):
         hits = None
         for part in heading.split(' > '):
             q = norm(part)
-            within = [(a, b, h) for (lvl, h, a, b) in heads if q in norm(h)
+            within = [(a, b, h) for (lvl, h, a, b) in heads if holds(q, norm(h))
                       and (hits is None or any(pa <= a and b <= pb and (pa, pb) != (a, b) for pa, pb, ph in hits))]
             # A heading that is the query exactly wins over the ones that hold it.
             hits = [x for x in within if norm(x[2]) == q] or within
@@ -796,7 +934,7 @@ def main(argv):
         elif q.startswith('section:'):
             f = Found(q)
             want = norm(q[len('section:'):])
-            hits = [s for s in sections if want and want in norm(s[1])]
+            hits = [s for s in sections if want and holds(want, norm(s[1]))]
             if not hits:
                 f.bad, f.missing = True, 'no FACTS.md heading holds it'
             else:
@@ -857,7 +995,7 @@ def main(argv):
                 # A key with no date: its words as a substring of one bold title of POSITIONS.md.
                 want, name = title_key(key), os.path.basename(rec.positions)
                 titled = [e for e in bullets(rec.positions)[1] if record_tool.body_of(e.text).startswith('**')]
-                hits = [e for e in titled if want and want in norm(e.title)]
+                hits = [e for e in titled if want and holds(want, norm(e.title))]
                 former = former_title_hits(rec, store(), 'P', want) if not hits else []
                 if len(hits) == 1:
                     e = hits[0]
@@ -905,7 +1043,10 @@ def main(argv):
                         f.blocks.append(('== %s, ## %s%s' % (rec.rel(path), e.section, note), '%s:%d\n%s%s' % (name, e.line, comment, e.text)))
                     f.where = '; '.join('%s:%d' % (name, e.line) for e in hits) + ('' if len(hits) == 1 else '  (%d entries, not one)' % len(hits))
         elif NUMBER_QUERY.match(q.strip()):
-            f = find_number(rec, store(), q.strip())
+            st = store()
+            st.rows = rows
+            f = find_row(rec, st, rows, q.strip()) if NUMBER_QUERY.match(q.strip()).group(2)[0] == 'R' \
+                else find_number(rec, st, q.strip())
         elif q.startswith('map:') or q.startswith('doc:'):
             f = find_doc(rec, q, True)
         elif q.startswith('code:'):
@@ -913,7 +1054,7 @@ def main(argv):
         else:
             f = Found(q, '"%s"' % q)
             want = title_key(q)
-            hits = [e for e in entries if want and want in norm(e.title)]
+            hits = [e for e in entries if want and holds(want, norm(e.title))]
             former = former_title_hits(rec, store(), 'F', want) if not hits else []
             if former:
                 f.bad = len(former) > 1
@@ -924,7 +1065,7 @@ def main(argv):
             elif not hits:
                 near = nearest_titles(want, entries)
                 hint = ('; nearest: ' + '; '.join('"%s" (%s:%d)' % (e.title[:90], facts_name, e.line) for e in near)) if near else ''
-                heads = [h for n, h in sections if want in norm(h)]
+                heads = [h for n, h in sections if holds(want, norm(h))]
                 if heads:
                     hint = '; a section heading holds it: section:%s' % heads[0] + hint
                 f.bad, f.missing = True, 'no entry\'s title holds it' + hint

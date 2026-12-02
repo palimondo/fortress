@@ -68,6 +68,23 @@ usage: record.py COMMAND [ARGS] [PROVENANCE] [--root DIR]
                                  TIME: 2026-10-13 19:07Z, or 2nd 2026-10-14 04:41Z
       record.py note P-25 --from 'positions-audit/full/evidence/corrections-c1.md#History lines the tool cannot write' --note 'his message behind the text: 2026-09-26T08:01:03.475Z, ...'
       record.py note P-7 --correcting '2026-10-13 19:07Z' --commit b87a17de5 --note 'that block names bc8902f47, ...'
+  split N KEPT NEW... [--section TITLE] [--dry-run] [--repoint FILE]
+                                 an entry holds one fact: N keeps KEPT's line, each
+                                 NEW file's line (no number) becomes a new entry in
+                                 N's section or TITLE's. Its history links the parts:
+                                 N's block `M split off`, each new one's `added, split
+                                 off N`. Every pointer to N in the tracked files is
+                                 listed (the history files and transcripts aside);
+                                 --dry-run prints them as a repoint file, a line each,
+                                 `FILE:LINE M` (it means the part M) or `FILE:LINE keep
+                                 N`, and split writes nothing until --repoint FILE
+                                 judges each. Then, in one step: the entries that
+                                 point to N, their words refreshed (N's block names
+                                 them: `pointers to N repointed to M in: ...`), the
+                                 ledger's rows through ledger.py's history, any other
+                                 file in place
+      record.py split F-87 f87.md f412.md --dry-run > repoint.txt
+      record.py split F-87 f87.md f412.md --repoint repoint.txt --note 'two facts, one entry'
   apply FILE                     many changes from one file, all or none (below)
       record.py apply chunk3.md --by 'consolidation chunk 3'
   check [--base COMMIT]          the store's checks; exit 1 on a failure
@@ -89,15 +106,19 @@ twice. One call writes one block per entry, so an entry is noted, or changed,
 once in a file.
 
 check fails on: an entry line without its number, or a line under an entry
-that continues it; a number on two lines; a number with no `numbered` or
+that continues it; a number on two lines; a pointer R-N to no row of the gap
+ledger (where the checkout has one); a number with no `numbered` or
 `added` block, or one gone from its file whose last block is not `merged into`
 or `removed`; a noted block that holds an earlier line, or whose `correcting`
 names no earlier block of its entry, or more than one; a pointer to no live
 entry, or quoted words that do not open the target's title; with --base, an
 entry at COMMIT that is neither its line now nor the earlier line of a block
 in its history (pointer words refreshed by the tool aside). It reports, without failing: the entries over 600 characters, the
-entries without a bold title, and the `--from` paths and the report sections
-an entry cites (`PATH`, "HEADING") that do not resolve.
+entries without a bold title, the `--from` paths and the report sections
+an entry cites (`PATH`, "HEADING") that do not resolve, a row cited in a
+prose form (row N, rows N and M) that is no row of the ledger, and the
+entries that still cite a row in a prose form, which the rewrite of row
+citations makes R-N.
 
 The reads are facts-extract.sh's: `F-87`, `F-87+` (with the entries it points
 to and that point to it), `history:F-87`, and the title queries, which fall
@@ -118,6 +139,8 @@ TREE = os.path.dirname(os.path.dirname(os.path.dirname(TOOLS)))   # the checkout
 
 sys.path.insert(0, TOOLS)
 from ledger import Lock, write_text, norm, clip, one_line   # noqa: E402  ledger.py's lock, one-step write and matching
+from citations import contains   # noqa: E402  a substring match in which a number matches whole
+import citations                  # noqa: E402  how an entry or a row is cited, and the search of every tracked file
 
 COORD = 'explorations/coordinator'
 FILES = {'F': 'FACTS.md', 'P': 'POSITIONS.md'}
@@ -223,7 +246,7 @@ def resolve_words(words, entries):
         hits = exact or hits
     if not hits:
         first = _segments(words)[0]
-        hits = [e for e in entries if first and first in norm(e.title)]
+        hits = [e for e in entries if first and contains(first, norm(e.title))]
     return hits
 
 
@@ -707,6 +730,8 @@ class Op:
         self.where = where          # where the op was written, for messages
         self.prov_given = False
         self.correcting = correcting    # a note's (nth or None, time) of the block it corrects
+        self.split_from = None          # an added entry's: the entry it was split off
+        self.repoint = None             # a split's kept entry's: {pointing entry: new key} for the pointers it moves
 
 
 def entry_line(key, text, where=''):
@@ -749,6 +774,10 @@ def execute(store, ops, call_prov, pc):
         raise RecordError('\n  '.join(['the changes are refused:'] + errors))
 
     changed = {}            # key -> [kind parts], in the order of the ops
+    split_off = collections.defaultdict(list)    # a split entry -> the entries split off it
+    for op in ops:
+        if op.what == 'add' and op.split_from:
+            split_off[op.split_from].append(op.key)
     merged = {}             # N -> M
     removed = []
     own_prov = {}
@@ -757,7 +786,7 @@ def execute(store, ops, call_prov, pc):
         try:
             if op.what == 'add':
                 st.insert(op.key, op.line, op.section)
-                changed[op.key] = ['added']
+                changed[op.key] = ['added'] + (['split off %s' % op.split_from] if op.split_from else [])
             elif op.what in ('set', 'merge-target'):
                 if op.line is not None:
                     st.set_line(op.key, op.line)
@@ -823,6 +852,30 @@ def execute(store, ops, call_prov, pc):
                 for n in hit:
                     rewritten_in[n].append(k)
 
+    # A split moves the pointers that its repoint file judges to mean a part split off: each pointer to the
+    # split entry in that pointing entry becomes a pointer to the part, its words refreshed to the part's title.
+    repointed = collections.defaultdict(list)     # (split entry, part) -> entries rewritten
+    for op in ops:
+        for k, target in (op.repoint or {}).items():
+            line = st.line(k)
+            if line is None:
+                errors.append('%s is no live entry, so its pointer to %s is not repointed' % (k, op.key))
+                continue
+            def to_part(p, op=op, target=target):
+                if p.key == op.key:
+                    words = refresh_words(p.words, title_of(store.live[op.key].line), st.title(target)) if p.words else None
+                    return p.text(key=target, words=words)
+                return None
+            new = rewrite(line, to_part)
+            if new == line:
+                errors.append('%s holds no pointer to %s to repoint' % (k, op.key))
+                continue
+            st.set_line(k, new)
+            repointed[(op.key, target)].append(k)
+            rewritten_in.setdefault(op.key, [])
+    if errors:
+        raise RecordError('\n  '.join(['the changes are refused:'] + errors))
+
     # A retitled entry's pointer words follow its new title in every entry that points to it.
     retitled = {k: (title_of(store.live[k].line), st.title(k)) for k in changed
                 if k in live and k in store.live and norm(title_of(store.live[k].line)) != norm(st.title(k))}
@@ -849,7 +902,7 @@ def execute(store, ops, call_prov, pc):
             continue
         old_line, old_section = st.old[k]
         new_line, new_section = st.line(k), st.section_of(k)
-        parts = []
+        parts = ['%s split off' % x for x in split_off.get(k, ())]
         if k in merged.values():
             parts += ['%s merged in' % n for n, m in merged.items() if m == k]
         if norm(new_section or '') != norm(old_section or ''):
@@ -863,7 +916,8 @@ def execute(store, ops, call_prov, pc):
 
     # The checks of the state left: the lines written hold pointers to live entries,
     # with words that open their titles; nothing points to a removed entry.
-    written = {k for k in changed if changed[k][0] != 'noted'} | {x for xs in rewritten_in.values() for x in xs}
+    written = {k for k in changed if changed[k][0] != 'noted'} | {x for xs in rewritten_in.values() for x in xs} \
+        | {x for xs in repointed.values() for x in xs}
     for k in st.keys():
         line = st.line(k)
         for p in pointers(line):
@@ -902,17 +956,23 @@ def execute(store, ops, call_prov, pc):
     blocks = {'F': [], 'P': []}
     for k, (parts, prov_line) in changed.items():
         extra = []
-        if k in rewritten_in:
+        if rewritten_in.get(k):
             who = ', '.join(sorted(set(rewritten_in[k]), key=sort_key))
             extra.append(('pointers to %s rewritten to %s in: ' % (k, follow(k)) if k in merged else 'pointer words refreshed in: ') + who)
+        for (n, target), ks in sorted(repointed.items()):
+            if n == k:
+                extra.append('pointers to %s repointed to %s in: %s' % (k, target, ', '.join(sorted(set(ks), key=sort_key))))
         earlier = store.live[k].line if k in store.live and parts[0] != 'noted' else None
         blocks[k[0]].append((k, prov_line, extra, earlier))
     report = []
     for k, (parts, prov_line) in changed.items():
         report.append('%s: %s' % (k, ', '.join(parts)))
     for n, ks in rewritten_in.items():
-        report.append('%s: %s %s' % (n, 'pointers rewritten in' if n in merged else 'pointer words refreshed in',
-                                     ', '.join(sorted(set(ks), key=sort_key))))
+        if ks:
+            report.append('%s: %s %s' % (n, 'pointers rewritten in' if n in merged else 'pointer words refreshed in',
+                                         ', '.join(sorted(set(ks), key=sort_key))))
+    for (n, target), ks in sorted(repointed.items()):
+        report.append('%s: pointers repointed to %s in %s' % (n, target, ', '.join(sorted(set(ks), key=sort_key))))
     report += [h.replace(' ', ': ', 1) + '; skipped' for h in held]
     return st, blocks, report
 
@@ -1029,6 +1089,126 @@ def cmd_remove(a, p):
 def cmd_note(a, p):
     key = key_of(*parse_key(a.n))
     run_ops(p, [Op('note', key, correcting=parse_time(a.correcting) if a.correcting else None)], call_prov(a))
+
+
+class LedgerPaths:
+    """ledger.py's paths for a checkout at root: its ledger and history."""
+    def __init__(self, root):
+        import ledger as L
+        self.root = root
+        self.ledger = os.path.join(root, L.LEDGER_REL)
+        self.history = os.path.join(os.path.dirname(self.ledger), L.HISTORY_NAME)
+        self.lock = os.path.join(os.path.dirname(self.ledger), L.LOCK_NAME)
+
+
+def cmd_split(a, p):
+    """Entry N keeps KEPT's line; each NEW file's line becomes a new entry, `added, split off N`, and N's block
+    says `M split off`; every pointer to N in the tracked files is listed, and repointed as the repoint file
+    judges it: the entries of FACTS.md and POSITIONS.md in this call (the block of N names them), the ledger's
+    rows through ledger.py's history, any other file in place."""
+    import ledger as L
+    kind, num = parse_key(a.n)
+    key = key_of(kind, num)
+    kept = entry_line(key, read(a.kept))
+    news = []
+    for f in a.new:
+        lines = [ln for ln in read(f).split('\n') if ln.strip()]
+        if lines and re.match(r'(?:- )?[FP]-\d+ ', lines[0].strip()):
+            raise RecordError('%s: a part takes its number from split: write the line without one' % f)
+        news.append(read(f))
+    root = p.root
+    rel = lambda f: (lambda r: None if r.startswith('..') else r)(os.path.relpath(os.path.abspath(f), root))
+    given = {x for x in [rel(f) for f in [a.kept] + a.new + ([a.repoint] if a.repoint else [])] if x}
+    prov = call_prov(a)
+    pc = ProvChecker(root)
+    with Lock(p.lock):
+        store = Store(p)
+        if not all(store.files[k].numbered for k in 'FP'):
+            raise RecordError('the record is not numbered yet: run tools/record-number.py first')
+        e = store.entry(key)
+        section = a.section or e.section
+        if a.section:
+            store.files[kind].heading_named(a.section)
+        top = store.max_used(kind)
+        parts = [key_of(kind, top + 1 + i) for i in range(len(news))]
+        lines = [entry_line(k, t, '%s: ' % f) for k, t, f in zip(parts, news, a.new)]
+        own = '%s/%s' % (COORD, FILES[kind])
+        hits, frozen = citations.search(root, key, skip=given)
+        hits = [h for h in hits if not (h.path == own and h.lineno == e.lineno)]
+        if a.dry_run or not a.repoint:
+            if a.dry_run:
+                print('# record.py split %s: %s keeps the line of %s; %s new, from %s, in "%s".' % (
+                    key, key, a.kept, ', '.join(parts), ', '.join(a.new), section))
+                print('# %d line%s point to %s; %d more in the history files and transcripts stay as they stand.' % (
+                    len(hits), '' if len(hits) == 1 else 's', key, sum(frozen.values())))
+                print('# Judge each: FILE:LINE %s (a new part) or FILE:LINE keep %d (the part %s keeps); then run split again '
+                      'with --repoint FILE.' % (parts[0][2:], num, key))
+                sys.stdout.write(citations.skeleton(hits, key, parts[0]))
+                return 0
+            raise RecordError('the split writes nothing until --repoint FILE judges each of the %d pointers to %s; '
+                              'run it with --dry-run for the list, as a repoint file to fill in' % (len(hits), key))
+        try:
+            repoint = citations.read_repoint(a.repoint, key)
+        except citations.RepointError as err:
+            raise RecordError(str(err))
+        problems = citations.coverage(repoint, hits, set(parts))
+        if problems:
+            raise RecordError('the repoint file does not judge the split\'s pointers, so nothing is written:\n  ' + '\n  '.join(problems))
+        moves = citations.by_file(repoint)
+        # the entries of the record that point to N and now mean a part
+        entry_moves = {}
+        for k2 in 'FP':
+            path = '%s/%s' % (COORD, FILES[k2])
+            by_line = {x.lineno: x for x in store.files[k2].entries}
+            for n, target in moves.get(path, {}).items():
+                x = by_line.get(n)
+                if x is None or not x.key:
+                    raise RecordError('%s:%d is no numbered entry: keep it, and rewrite it with set' % (path, n))
+                entry_moves[x.key] = target
+        op = Op('set', key, kept)
+        op.repoint = entry_moves
+        ops = [op]
+        for k2, line in zip(parts, lines):
+            add = Op('add', k2, line, section)
+            add.split_from = key
+            ops.append(add)
+        st, blocks, report = execute(store, ops, prov, pc)
+        # the ledger's rows, through its history, and the other files
+        ledger_rel = L.LEDGER_REL
+        lp = LedgerPaths(root)
+        led_changes = []
+        with L.Lock(lp.lock):
+            led = L.Ledger(lp.ledger) if moves.get(ledger_rel) else None
+            if led is not None:
+                by_line = {r.lineno: r for r in led.rows}
+                for n, target in sorted(moves[ledger_rel].items()):
+                    r = by_line.get(n)
+                    line = led.lines[n - 1]
+                    if not citations.spans_citing(line, key):
+                        raise RecordError('%s:%d no longer points to %s' % (ledger_rel, n, key))
+                    new = citations.repoint_line(line, key, target)
+                    if r is None:
+                        led.lines[n - 1] = new
+                    else:
+                        led_changes.append((r, new, 'its pointer to %s repointed to %s at %s\'s split' % (key, target, key)))
+            try:
+                texts = citations.prepare_plain(root, key, moves, skip={ledger_rel, '%s/FACTS.md' % COORD, '%s/POSITIONS.md' % COORD})
+            except citations.RepointError as err:
+                raise RecordError(str(err))
+            write_state(p, store, st, blocks)
+            if led is not None:
+                if led_changes:
+                    L.replace_rows(lp, led, led_changes)
+                else:
+                    write_text(lp.ledger, led.text())
+        written = citations.write_all(root, texts)
+    for ln in report:
+        print(ln)
+    kept_n = sum(1 for t in repoint.values() if t is None)
+    print('%s: split; %s new; %d pointer%s repointed, %d kept%s' % (
+        key, ', '.join(parts), len(repoint) - kept_n, '' if len(repoint) - kept_n == 1 else 's', kept_n,
+        '; written: ' + ', '.join(([L.LEDGER_REL] if led is not None else []) + written) if (led is not None or written) else ''))
+    return 0
 
 
 def parse_apply(text, store):
@@ -1236,10 +1416,24 @@ def check(p, base=None):
                     resolve_section(p.root, path, heading or None)
                 except RecordError as e:
                     reports.append(('%s:%d' % (HISTORIES[k], b.lineno), 'from', '%s: %s' % (b.key, e)))
+    rows = ledger_rows(p.root)
+    prose = []
     for e in store.entries():
         if not e.key:
             continue
         where = '%s:%d' % (FILES[e.kind] if e.kind in FILES else '?', e.lineno)
+        if rows is not None:
+            for s_, e_, n in citations.new_rows(e.line):
+                if n not in rows:
+                    fails.append((where, 'row-pointer', '%s points to R-%d, which is no row of the gap ledger' % (e.key, n)))
+            cites = citations.parse_rows(e.line)
+            for c in cites:
+                for n in c.numbers:
+                    if n not in rows:
+                        reports.append((where, 'row-pointer', '%s cites "%s", and %d is no row of the gap ledger' % (
+                            e.key, clip(e.line[c.start:c.end], 60), n)))
+            if cites:
+                prose.append(e.key)
         for ptr in pointers(e.line):
             t = store.live.get(ptr.key)
             if t is None:
@@ -1254,9 +1448,19 @@ def check(p, base=None):
                 resolve_section(p.root, path, heading)
             except RecordError as err:
                 reports.append((where, 'section', '%s: %s' % (e.key, err)))
+    if prose:
+        reports.append(('FACTS.md, POSITIONS.md', 'row-form', '%d entries cite a row in a prose form (row N, rows N and M), '
+                        'which rewrite-row-citations.py makes R-N: %s' % (len(prose), ', '.join(prose[:12]) + (' ...' if len(prose) > 12 else ''))))
     if base:
         fails += check_base(p, store, base)
     return fails, reports
+
+
+def ledger_rows(root):
+    """The gap ledger's row numbers at root, or None where the checkout has no ledger."""
+    import ledger as L
+    path = os.path.join(root, L.LEDGER_REL)
+    return {r.num for r in L.Ledger(path).rows} if os.path.isfile(path) else None
 
 
 def check_base(p, store, base):
@@ -1339,10 +1543,24 @@ def main(argv):
     s.add_argument('--correcting', metavar='TIME', help='the earlier block this one corrects, by its time')
     s = sp('apply', cmd_apply, prov)
     s.add_argument('file')
+    s = sp('split', cmd_split, prov)
+    s.add_argument('n')
+    s.add_argument('kept')
+    s.add_argument('new', nargs='+')
+    s.add_argument('--section')
+    s.add_argument('--repoint', metavar='FILE')
+    s.add_argument('--dry-run', action='store_true')
     s = sp('check', cmd_check)
     s.add_argument('--base', metavar='COMMIT')
     s.add_argument('--summary', action='store_true', help='leave out the reported lines')
-    a = ap.parse_args(argv)
+    # merge's usage puts its optional FILE after --into M. Python's argparse before 3.13 (3.11 and 3.12 here)
+    # matches an optional positional empty when an option follows it, and then refuses FILE as unrecognized;
+    # the one argument left over is merge's FILE.
+    a, extra = ap.parse_known_args(argv)
+    if a.cmd == 'merge' and a.file is None and len(extra) == 1 and not extra[0].startswith('-'):
+        a.file, extra = extra[0], []
+    if extra:
+        ap.error('unrecognized arguments: %s' % ' '.join(extra))
     try:
         return a.func(a, Paths(a.root)) or 0
     except RecordError as e:

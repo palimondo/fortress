@@ -64,7 +64,8 @@ usage: ledger.py COMMAND [ARGS] [--root DIR] [--ledger FILE] [--history FILE]
                              order
   note N TEXT [--check]      adds TEXT to row N's notes, before the row's own
                              "full text: history, row N" marker where it has
-                             one, else at their end (notes of `none` are
+                             one (`R-N` or the older `row N`), else at their
+                             end (notes of `none` are
                              replaced); checks the notes cell and the row's
                              length only, so a failure in another cell does
                              not block it; a row keeps its own cells. With
@@ -94,13 +95,38 @@ usage: ledger.py COMMAND [ARGS] [--root DIR] [--ledger FILE] [--history FILE]
                              it; writes the one-line FIXED row (the claim's
                              first sentence, the test or none as reproducer,
                              notes `fixed HASH[; settled by TEXT][; TEXT];
-                             full text: history, row N`); the options give
+                             full text: history, R-N`); the options give
                              cells the old row lacks in the template's form
   duplicate N --of M [--add TEXT] [--claim C] [--class C] [--spec C]
         [--reproducer C] [--found-by C]
                              makes row N a DUPLICATE pointer to row M (notes
-                             `duplicate of row M; full text: history, row N`);
+                             `duplicate of R-M; full text: history, R-N`);
                              --add appends TEXT to row M's notes
+  split N KEPT NEW... [--section TITLE] [--dry-run] [--repoint FILE] [--note TEXT]
+                             a row holds one defect: row N keeps KEPT's line
+                             (its # cell N or ?), and each NEW file's line
+                             (# cell ?) becomes a new row, numbered max + 1
+                             on, in N's section or TITLE's; each line checked
+                             against the template, as add and rewrite check.
+                             It finds every citation of R-N in the tracked
+                             files, in the form R-N or a prose form (row N,
+                             rows N and M, rows N to M, siblings: N): the
+                             other rows, FACTS, POSITIONS and every other
+                             file; the history files and the transcripts stay
+                             as they stand. --dry-run writes nothing and prints
+                             them as a repoint file to fill in, one line each:
+                               FILE:LINE 1173     the citation now means R-1173
+                               FILE:LINE keep N   it means the part N keeps
+                             Which part a citation means is a judgement, so
+                             split writes nothing until --repoint FILE judges
+                             every citation found. Then it writes, in one
+                             step: the ledger's history (row N "split into",
+                             each new row "split off R-N" over N's old line,
+                             each repointed row), the ledger, the entries of
+                             FACTS and POSITIONS through record.py (a
+                             rewritten block each, --note its note), and the
+                             other files; a citation repointed is written
+                             R-M, its list in the new form
   check [--rows FILE] [--base COMMIT] [--summary]
                              lints every row against the template, and the
                              tables' headers, numbers and order; --rows lints
@@ -152,6 +178,9 @@ import unicodedata
 TOOLS = os.path.dirname(os.path.realpath(__file__))
 TREE = os.path.dirname(os.path.dirname(os.path.dirname(TOOLS)))   # the checkout this tool is in
 
+sys.path.insert(0, TOOLS)
+import citations   # noqa: E402  how a row is cited, R-307 or the prose forms, and the search of every tracked file
+
 LEDGER_REL = 'explorations/fortress-gap-ledger.md'
 HISTORY_NAME = 'fortress-gap-ledger-history.md'
 LOCK_NAME = '.ledger.lock'
@@ -178,7 +207,10 @@ TEST_FOLDERS_EXTRA = ('shelltests', 'compiler_regressions', 'long_term_not_worki
 TOOLS_REL = 'explorations/coordinator/tools'    # a tool's own test may close a row of the tools
 FACTS_REL = 'explorations/coordinator/FACTS.md'
 POSITIONS_REL = 'explorations/coordinator/POSITIONS.md'
-MARKER = 'full text: history, row %d'
+MARKER = 'full text: history, R-%d'
+# The marker and the DUPLICATE note as they read in either form: R-N, and "row N" from before R-N.
+MARKER_EITHER = r'full text: history, (?:R-|row )%d(?!\d)'
+DUPLICATE_OF = re.compile(r'\bduplicate of (?:R-|row )(\d+)', re.I)
 # The cell each template rule checks; row-length, cells and pipe are the line's own.
 RULE_CELL = {'number': 'num', 'status': 'status', 'class': 'class',
              'spec': 'spec', 'spec-path': 'spec', 'spec-line': 'spec', 'spec-section': 'spec',
@@ -345,7 +377,7 @@ class Ledger:
         secs = self.row_sections
         hits = [s for s in secs if norm(s.title) == want or norm(re.sub(r'^\d+\.\s*', '', s.title)) == want]
         if not hits and not exact:
-            hits = [s for s in secs if want and want in norm(s.title)]
+            hits = [s for s in secs if want and citations.contains(want, norm(s.title))]
         if len(hits) == 1:
             return hits[0]
         if not hits:
@@ -625,11 +657,11 @@ class Linter:
         if status == 'FIXED' and not (re.search(r'\bfixed\b', row.notes, re.I) and HASH.search(row.notes)):
             out.append(('closed', 'a FIXED row\'s notes say `fixed HASH`'))
         if status == 'DUPLICATE':
-            m = re.search(r'\bduplicate of row (\d+)', row.notes, re.I)
+            m = DUPLICATE_OF.search(row.notes)
             if not m:
-                out.append(('closed', 'a DUPLICATE row\'s notes say `duplicate of row M`'))
+                out.append(('closed', 'a DUPLICATE row\'s notes say `duplicate of R-M`'))
             elif int(m.group(1)) == row.num or (self.numbers and int(m.group(1)) not in self.numbers):
-                out.append(('closed', 'duplicate of row %s, which is not another row' % m.group(1)))
+                out.append(('closed', 'duplicate of R-%s, which is not another row' % m.group(1)))
         return out
 
     def lint_ledger(self, ledger):
@@ -881,7 +913,7 @@ def insert_note(notes, text, num):
     """notes with text added: before the row's own history marker where it has one, else at the end; notes of none replaced."""
     if notes.strip() in ('', 'none'):
         return text
-    marks = list(re.finditer(re.escape(MARKER % num) + r'(?!\d)', notes))
+    marks = list(re.finditer(MARKER_EITHER % num, notes))
     if not marks:
         return notes + ' ' + text
     at = marks[-1].start()
@@ -962,7 +994,7 @@ def cmd_rewrite(a, p):
                 raise LedgerError('a FIXED row\'s notes open with `fixed HASH`, the commit that fixed it')
             commit_in_head(p.root, m.group(1))
         if now == 'DUPLICATE':
-            other = led.one(int(re.search(r'\bduplicate of row (\d+)', new.notes, re.I).group(1)))
+            other = led.one(int(DUPLICATE_OF.search(new.notes).group(1)))
             if other.status_word == 'DUPLICATE':
                 raise LedgerError('row %d is itself a duplicate: point at the row it names' % other.num)
         replace_rows(p, led, [(r, line, 'rewritten')])
@@ -1013,19 +1045,169 @@ def cmd_duplicate(a, p):
         numbers = {x.num for x in led.rows}
         cells = [str(r.num), pick(a.claim, first_sentence(r.claim)), 'DUPLICATE', pick(a.klass, r.klass),
                  pick(a.spec, r.spec), pick(a.reproducer, r.reproducer), pick(a.found_by, r.found_by),
-                 'duplicate of row %d; full text: history, row %d' % (other.num, r.num)]
+                 'duplicate of R-%d; full text: history, R-%d' % (other.num, r.num)]
         line = join_cells(cells)
         template_row(line, numbers, p.root)
-        changes = [(r, line, 'duplicate of row %d' % other.num)]
+        changes = [(r, line, 'duplicate of R-%d' % other.num)]
         if a.add:
             oc = other.template_cells()
             oc[7] = (oc[7] + ' ' + escape_pipes(one_line(a.add))).strip()
             oline = join_cells(oc)
             template_row(oline, numbers, p.root)
-            changes.append((other, oline, 'note added from row %d, now its duplicate' % r.num))
+            changes.append((other, oline, 'note added from R-%d, now its duplicate' % r.num))
         replace_rows(p, led, changes)
     print('row %d: DUPLICATE of row %d%s; earlier lines in %s' % (
         r.num, other.num, ', and row %d\'s notes extended' % other.num if a.add else '', os.path.basename(p.history)))
+
+
+def rel_to(root, path):
+    r = os.path.relpath(os.path.abspath(path), root)
+    return None if r.startswith('..') else r
+
+
+def split_record_ops(root, key, moves, note):
+    """record.py's ops that repoint the entries of FACTS.md and POSITIONS.md named in moves ({path: {line:
+    new key}}), with the store they read; (None, []) when no entry is named. Raise on a line that is no entry."""
+    import record
+    files = {'%s/%s' % (record.COORD, name): kind for kind, name in record.FILES.items()}
+    named = {path: m for path, m in moves.items() if path in files}
+    if not named:
+        return None, []
+    rp = record.Paths(root)
+    store = record.Store(rp)
+    ops = []
+    for path, m in named.items():
+        by_line = {e.lineno: e for e in store.files[files[path]].entries}
+        for n, new in sorted(m.items()):
+            e = by_line.get(n)
+            if e is None or not e.key:
+                raise LedgerError('%s:%d is no numbered entry: keep it in the repoint file and edit it with record.py' % (path, n))
+            if not citations.spans_citing(e.line, key):
+                raise LedgerError('%s:%d no longer cites %s' % (path, n, key))
+            ops.append(record.Op('set', e.key, citations.repoint_line(e.line, key, new), prov=record.Prov(note=note)))
+    return rp, ops
+
+
+def cmd_split(a, p):
+    """Row N keeps the line of KEPT; each NEW file's line becomes a new row; every citation of R-N in the
+    tracked files is listed, and repointed as the repoint file judges it."""
+    key = 'R-%d' % a.n
+    kept = read_row_file(a.kept, str(a.n))
+    if kept[0] not in PLACEHOLDERS and kept[0] != str(a.n):
+        raise LedgerError('the kept line is numbered as row %s; split %d keeps row %d (write %d or ? in its # cell)' % (kept[0], a.n, a.n, a.n))
+    news = [read_row_file(f) for f in a.new]
+    for f, cells in zip(a.new, news):
+        if cells[0] not in PLACEHOLDERS:
+            raise LedgerError('%s: a new part takes its number from split: write ? in its # cell, not %s' % (f, cells[0]))
+    # The citations are searched in the checkout that holds the ledger (--root's, unless --ledger names another).
+    root = os.path.dirname(os.path.dirname(p.ledger)) if p.ledger.endswith(os.sep + LEDGER_REL.replace('/', os.sep)) else p.root
+    given = {x for x in [rel_to(root, f) for f in [a.kept] + a.new + ([a.repoint] if a.repoint else [])] if x}
+    with Lock(p.lock):
+        led = Ledger(p.ledger)
+        r = led.one(a.n)
+        if r.status_word in CLOSED:
+            raise LedgerError('row %d is %s: a closed row is not split' % (r.num, r.status_word))
+        if tuple(r.table.titles) != HEADER:
+            raise LedgerError('row %d is in a table of %d columns: rewrite it to the template first' % (r.num, len(r.table.titles)))
+        sec = led.section(a.section, exact=True) if a.section else next(s for s in led.sections if s.title == r.section)
+        table = sec.row_tables[-1]
+        top = max(x.num for x in led.rows)
+        nums = [top + 1 + i for i in range(len(news))]
+        numbers = {x.num for x in led.rows} | set(nums)
+        kept[0] = str(a.n)
+        kept_line = join_cells(kept)
+        lines = [(a.n, kept_line)] + [(n, join_cells([str(n)] + c[1:])) for n, c in zip(nums, news)]
+        fails = []
+        for n, line in lines:
+            try:
+                row = template_row(line, numbers, p.root)
+            except LedgerError as e:
+                fails.append('the line of row %d: %s' % (n, e))
+                continue
+            if row.status in ('FIXED', 'DUPLICATE'):
+                fails.append('row %d would be %s: a part of a split is an open row; close it after, with close or duplicate' % (n, row.status))
+        if fails:
+            raise LedgerError('the split is refused:\n' + '\n'.join(fails))
+        ledger_rel = rel_to(root, p.ledger) or p.ledger
+        hits, frozen = citations.search(root, key, known=numbers, skip=given)
+        hits = [h for h in hits if not (h.path == ledger_rel and h.lineno == r.lineno)]
+        targets = {'R-%d' % n for n in nums}
+        parts = ', '.join(sorted(targets, key=lambda k: int(k[2:])))
+        head = ['# ledger.py split %d: row %d keeps the line of %s; %s new, from %s, in "%s".' % (
+                    a.n, a.n, a.kept, parts, ', '.join(a.new), sec.title),
+                '# %d line%s cite %s; %d more in the history files and transcripts stay as they stand.' % (
+                    len(hits), '' if len(hits) == 1 else 's', key, sum(frozen.values())),
+                '# Judge each: FILE:LINE %s (a new part) or FILE:LINE keep %d (row %d\'s kept part); then run split again with --repoint FILE.' % (
+                    nums[0], a.n, a.n)]
+        if a.dry_run or not a.repoint:
+            if a.dry_run:
+                sys.stdout.write('\n'.join(head) + '\n' + citations.skeleton(hits, key, 'R-%d' % nums[0]))
+                return 0
+            raise LedgerError('the split writes nothing until --repoint FILE judges each of the %d citations of %s; '
+                              'run it with --dry-run for the list, as a repoint file to fill in' % (len(hits), key))
+        try:
+            repoint = citations.read_repoint(a.repoint, key)
+        except citations.RepointError as e:
+            raise LedgerError(str(e))
+        problems = citations.coverage(repoint, hits, targets)
+        if problems:
+            raise LedgerError('the repoint file does not judge the split\'s citations, so nothing is written:\n  ' + '\n  '.join(problems))
+        moves = citations.by_file(repoint)
+        note = a.note or '%s split into %s and %s; this citation repointed' % (key, key, parts)
+        # the ledger's own lines: rows through the history, other lines as they are
+        led_moves = moves.get(ledger_rel, {})
+        by_line = {x.lineno: x for x in led.rows}
+        changes = []
+        for n, new in sorted(led_moves.items()):
+            line = led.lines[n - 1]
+            rl = citations.repoint_line(line, key, new, numbers)
+            x = by_line.get(n)
+            if x is not None:
+                changes.append((x, rl, 'its citation of %s repointed to %s at %s\'s split' % (key, new, key)))
+            else:
+                led.lines[n - 1] = rl
+        try:
+            rp, ops = split_record_ops(root, key, moves, note)
+            texts = citations.prepare_plain(root, key, moves, numbers, skip={ledger_rel, FACTS_REL, POSITIONS_REL})
+        except citations.RepointError as e:
+            raise LedgerError(str(e))
+        import record
+        state = None
+        if ops:
+            with record.Lock(rp.lock):
+                store = record.Store(rp)
+                try:
+                    state = record.execute(store, ops, record.Prov(note=note), record.ProvChecker(root))
+                except record.RecordError as e:
+                    raise LedgerError('the entries cannot be repointed: %s' % e)
+                write_split(p, led, r, kept_line, lines[1:], table, changes, key, parts)
+                record.write_state(rp, store, state[0], state[1])
+        else:
+            write_split(p, led, r, kept_line, lines[1:], table, changes, key, parts)
+        written = citations.write_all(root, texts)
+    kept_n = sum(1 for t in repoint.values() if t is None)
+    print('row %d: split; %s new in "%s"; %d citation%s repointed, %d kept; written: %s' % (
+        a.n, parts, sec.title, len(repoint) - kept_n, '' if len(repoint) - kept_n == 1 else 's', kept_n,
+        ', '.join([os.path.basename(p.ledger)] + (['FACTS.md or POSITIONS.md'] if ops else []) + written)))
+    if state:
+        for ln in state[2]:
+            print('  ' + ln)
+    return 0
+
+
+def write_split(p, led, r, kept_line, new_lines, table, changes, key, parts):
+    """The ledger's history, then the ledger: row N's line, the repointed rows, the new rows at the end of table."""
+    entries = [(r.num, 'split into %s and %s; this row keeps the part on its new line' % (key, parts), r.line)]
+    entries += [(n, 'split off %s; the line it was split from' % key, r.line) for n, line in new_lines]
+    entries += [(x.num, what, x.line) for x, new, what in changes if x.num != r.num]
+    append_history(p.history, entries)
+    for x, new, what in changes:
+        if x.num != r.num:
+            led.lines[x.lineno - 1] = new
+    led.lines[r.lineno - 1] = kept_line
+    at = table.rows[-1].lineno if table.rows else table.index + 2
+    led.lines[at:at] = [line for n, line in new_lines]
+    write_text(p.ledger, led.text())
 
 
 def pick(given, old):
@@ -1102,10 +1284,11 @@ def check_base(base, led, p, new_rows=False):
 
 # ---------------------------------------------------------------- landing-check
 
-# How a commit message or a FACTS or POSITIONS entry names rows: "row 642", "rows 642, 644 and 651",
-# "gap-ledger row 8"; not "row 314's", a part of the row.
+# How a commit message or a FACTS or POSITIONS entry names rows: "R-642", "R-642, R-644 and R-651", and the
+# prose forms before R-N: "row 642", "rows 642, 644 and 651", "gap-ledger row 8"; not "row 314's", a part of the row.
 NUMS = r'\d{1,4}(?:(?:,? (?:and|or) |, )\d{1,4})*'
-ROWS = r"\b(?:gap-ledger |ledger )?[Rr]ows? (" + NUMS + r")\b(?![’']s)"
+KEYS = r'R-\d{1,4}(?:(?:,? (?:and|or) |, )R-\d{1,4})*'
+ROWS = r"(?:\b(?:gap-ledger |ledger )?(?:[Rr]ows? (" + NUMS + r")|(?<![\w/?-])(" + KEYS + r")))\b(?![’']s)(?!-\w)"
 FIX_DONE = r'(?:fixed|repaired|closed|resolved)'
 # The row's status in words next to its number, as a statement and not a plan or a part.
 SAID_FIXED = (re.compile(ROWS + r',? (?:(?:is|are|was|were|now|both|all|each|also) )*' + FIX_DONE + r'\b'),
@@ -1122,6 +1305,11 @@ def numbers_in(body):
     return [int(x) for x in re.findall(r'\d{1,4}', body)]
 
 
+def rows_of(m):
+    """The rows a match of a pattern built on ROWS names, in either form: its first group that matched."""
+    return numbers_in(next(g for g in m.groups() if g))
+
+
 def said(text, patterns):
     """[(row, the words around it)] for each row that one of the patterns says the status of, not in a plan or a part."""
     out = []
@@ -1131,7 +1319,7 @@ def said(text, patterns):
             if NOT_SO.search(clause):
                 continue
             words = text[max(0, m.start() - 60):m.end() + 20].strip()
-            out += [(n, words) for n in numbers_in(m.group(1))]
+            out += [(n, words) for n in rows_of(m)]
     return out
 
 
@@ -1183,7 +1371,7 @@ def commits_say_fixed(p, led, old, base, head, label):
         flat = one_line(body)
         hits = []
         if not NOT_A_FIX.search(subject):
-            hits += [('subject-names-row', n, subject) for m in re.finditer(r'\(' + ROWS + r'\)', subject) for n in numbers_in(m.group(1))]
+            hits += [('subject-names-row', n, subject) for m in re.finditer(r'\(' + ROWS + r'\)', subject) for n in rows_of(m)]
         hits += [('commit-says-fixed', n, w) for n, w in said(flat, SAID_FIXED + (SAID_FIXES,))]
         seen = set()
         for kind, n, words in hits:
@@ -1223,7 +1411,7 @@ def records_disagree(p, led, base, files):
             owed = re.search(r'Still to build:?(.*)$', ln)
             if owed:
                 what += [(n, 'named under "Still to build:"', owed.group(1)[max(0, m.start() - 60):m.end() + 20].strip())
-                         for m in re.finditer(ROWS, owed.group(1)) for n in numbers_in(m.group(1))
+                         for m in re.finditer(ROWS, owed.group(1)) for n in rows_of(m)
                          if by.get(n) and by[n].status_word in CLOSED]
             seen = set()
             for n, how, words in what:
@@ -1309,6 +1497,14 @@ def main(argv):
     s.add_argument('--add')
     for opt in ('--claim', '--class', '--spec', '--reproducer', '--found-by'):
         s.add_argument(opt, dest=opt[2:].replace('-', '_').replace('class', 'klass'))
+    s = sp('split', cmd_split)
+    s.add_argument('n', type=int)
+    s.add_argument('kept')
+    s.add_argument('new', nargs='+')
+    s.add_argument('--section')
+    s.add_argument('--repoint', metavar='FILE')
+    s.add_argument('--dry-run', action='store_true')
+    s.add_argument('--note')
     s = sp('check', cmd_check)
     s.add_argument('--rows', metavar='FILE')
     s.add_argument('--base', metavar='COMMIT')

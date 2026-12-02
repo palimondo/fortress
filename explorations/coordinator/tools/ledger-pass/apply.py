@@ -137,7 +137,7 @@ for c in chunks:
                 continue
             n, m, text = int(f[0]), int(f[1]), (f[2].strip() if len(f) > 2 else '')
             r = now(n)
-            if r is not None and r.status_word == 'DUPLICATE' and re.search(r'duplicate of row %d\b' % m, r.notes):
+            if r is not None and r.status_word == 'DUPLICATE' and re.search(r'duplicate of (?:R-|row )%d\b' % m, r.notes):
                 counts['already'] += 1; print('already duplicate %d' % n); continue
             run('duplicate', n, ['duplicate', str(n), '--of', str(m)] + (['--add', text] if text else []), [n] + ([m] if text else []))
     p = os.path.join(c, names[2])

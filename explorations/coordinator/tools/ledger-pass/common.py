@@ -10,12 +10,12 @@ TOOLS = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(TOOLS)))      # the main tree
 sys.path.insert(0, TOOLS)
 import ledger as L                                                     # noqa: E402
+import citations as CITE                                               # noqa: E402  R-N and the prose forms of a row's citation
 
 OPEN = ('NEGATIVE-VERIFIED', 'NEGATIVE-BOUNDED', 'CONTESTED')
 NEAR = 10            # two citations of one file this close link two rows
 RARE = 4             # a backticked name held by at most this many open rows is rare
 WORD = re.compile(r'^[A-Za-z_$][\w$.]*[\w$]$|^[A-Za-z_][\w$]*\(.*\)$')
-ROWREF = re.compile(r'\b(?:rows?|siblings?:?)\s+((?:\d{1,4}(?:,\s*|\s+and\s+|\s+to\s+|-|\s*))+)', re.I)
 PIN = re.compile(r'\bat\s+`?([0-9a-f]{7,40})`?\b')
 
 
@@ -169,13 +169,9 @@ def hashes(text):
 
 
 def row_refs(text, own=None):
-    """The row numbers text names: 'row N', 'rows N, M and K', 'siblings: N, M'."""
-    out = []
-    for m in ROWREF.finditer(text):
-        for x in L.numbers_in(m.group(1)):
-            if x != own and x not in out:
-                out.append(x)
-    return out
+    """The row numbers text names, in order, each once (own left out): R-N, and the prose forms before it,
+    'row N', 'rows N, M and K', 'rows N to M' (each row of the range), 'siblings: N, M' (citations.py)."""
+    return CITE.rows_cited(text, own=own)
 
 
 def names(r):

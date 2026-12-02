@@ -429,7 +429,8 @@ def check(where):
 # ---------------------------------------------------------------- pointers
 
 ITEMS = re.compile(r'[Rr]eview-queue items? (\d+(?:(?:,\s*|,? and |,? or )\d+)*)')
-ROWS = re.compile(r'\b[Rr]ows? (\d{1,4}(?:(?:,\s*|,? and |,? or | to )\d{1,4})*)\b')
+ROWS = re.compile(r'\b[Rr]ows? (\d{1,4}(?:(?:,\s*|,? and |,? or | to )\d{1,4})*)\b'      # row N, rows N and M, rows N to M
+                  r'|(?<![\w/?-])(R-\d{1,4}(?:(?:,\s*|,? and |,? or )R-\d{1,4})*)(?![\w-])')  # R-N, R-N and R-M
 ENTRY = re.compile(r'(?<!history:)\b([FP])-(\d+)\b')    # `history:P-N` cites a retired entry's block, not an entry
 HOME = re.compile(r'(?<![-\w])PLAN, ((?:"[^"]+",? ?)+)(.*?)(?=;|$)')
 
@@ -523,7 +524,7 @@ def pointers(where):
                 elif n not in opened:
                     looks.append('review-queue item %d is settled, in (a): %s' % (n, short))
         for m in ROWS.finditer(ln):
-            for n in nums(m.group(1)):
+            for n in nums(m.group(1) or m.group(2)):
                 if n not in status:
                     fails.append('row %d is not in the ledger: %s' % (n, short))
                 elif status[n] in ('FIXED', 'DUPLICATE', 'RETIRED'):
